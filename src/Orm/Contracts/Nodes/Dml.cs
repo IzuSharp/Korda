@@ -20,7 +20,9 @@ public enum ConflictAction
     /// <summary>The do update option.</summary>
     DoUpdate,
 }
-internal sealed record AssignmentNode(ColumnNode Target, SqlNode Value);
+internal abstract record UpdateAssignment(SqlNode Value);
+internal sealed record AssignmentNode(ColumnNode Target, SqlNode Value) : UpdateAssignment(Value);
+internal sealed record RowAssignmentNode(RowValueNode Target, SqlNode Value) : UpdateAssignment(Value);
 internal sealed record ConflictTargetNode(ConflictTargetKind Kind,
     ImmutableArray<ColumnNode> Columns, SqlName? Constraint, SqlNode? Predicate)
 {
@@ -49,11 +51,11 @@ internal sealed record InsertNode(TableNode Target, ImmutableArray<ColumnNode> C
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
 internal sealed record UpdateNode(TableNode Target,
-    ImmutableArray<AssignmentNode> Assignments, ImmutableArray<SqlNode> From,
+    ImmutableArray<UpdateAssignment> Assignments, ImmutableArray<SqlNode> From,
     SqlNode? Where, bool AllowAllRows, ReturningProjectionNode? Returning,
     ImmutableArray<CteDefinitionNode> Ctes) : DmlNode(NodeKind.Update)
 {
-    public ImmutableArray<AssignmentNode> Assignments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Assignments);
+    public ImmutableArray<UpdateAssignment> Assignments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Assignments);
     public ImmutableArray<SqlNode> From { get; init => field = Frozen.Copy(value); } = Frozen.Copy(From);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }

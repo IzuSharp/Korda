@@ -35,6 +35,17 @@ internal static partial class DmlValidator
     internal static void Assignments(TableNode target, ImmutableArray<AssignmentNode> assignments, string operation) =>
         CheckColumns(target, assignments.Select(assignment => assignment.Target), operation);
 
+    internal static void Assignments(TableNode target, ImmutableArray<UpdateAssignment> assignments, string operation) =>
+        CheckColumns(target, assignments.SelectMany(AssignedColumns), operation);
+
+    internal static IEnumerable<ColumnNode> AssignedColumns(UpdateAssignment assignment) => assignment switch
+    {
+        AssignmentNode scalar => [scalar.Target],
+        RowAssignmentNode row => row.Target.Items.Select(item => item as ColumnNode ??
+            throw Invalid("Set", "A row assignment must target physical columns.")),
+        _ => throw Invalid("Set", "Unknown update assignment.")
+    };
+
     internal static void RequireRow(ImmutableArray<ColumnNode> columns, ImmutableArray<SqlTypeDescriptor> types, string operation)
     {
         if (columns.IsEmpty || columns.Length != types.Length)
