@@ -18,6 +18,7 @@ internal interface IFieldPayload
     SqlNode Node { get; }
     ParameterValues Captured { get; }
     IField CaptureInput(object? input, IFieldInputFactory factory);
+    IField CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory);
 }
 
 internal interface IFieldInputFactory
@@ -36,6 +37,9 @@ public sealed class Field<T> : IField, IFieldPayload
     internal ParameterValues Captured { get; }
     SqlNode IFieldPayload.Node => Node;
     ParameterValues IFieldPayload.Captured => Captured;
+
+    IField IFieldPayload.CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory) =>
+        factory.Capture(record.Get(ordinal, Type), Type);
 
     // Explicitly erased builder inputs still dispatch through their declared closed carrier.
     IField IFieldPayload.CaptureInput(object? input, IFieldInputFactory factory)
