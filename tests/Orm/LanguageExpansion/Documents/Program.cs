@@ -64,6 +64,7 @@ foreach (var operation in new[] { Sql.ArrayAnyMatch(array, source, Sql.Lambda(ot
 DocumentCases.Run(args[0], pg, sqlite);
 XmlModelCases.Run(args[0], pg);
 ArrayModelCases.Run(args[0], pg);
+JsonModelCases.Run(args[0], pg, sqlite);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
 static IEnumerable<SqlNode> Descendants(SqlNode node)
@@ -90,7 +91,11 @@ internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
     private readonly StringBuilder text = new();
     public SqlProfile Profile => profile;
     public void Write(string sql) => text.Append(sql);
-    public string Quote(SqlName name) => string.Join('.', name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+    public string Quote(SqlName name)
+    {
+        string delimiter = Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "`" : "\"";
+        return string.Join('.', name.Segments.Select(s => delimiter + s.Replace(delimiter, delimiter + delimiter) + delimiter));
+    }
     public void Visit(SqlNode node, int parentPrecedence)
     {
         switch (node)
@@ -98,6 +103,24 @@ internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
             case LiteralNode { Value: TypedLiteral.IntegerValue number }: text.Append(number.Value); break;
             case LiteralNode { Value: TypedLiteral.TextValue str }: text.Append("'").Append(str.Value.Replace("'", "''")).Append("'"); break;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
+            case SelectNode select:
+                Write("SELECT ");
+                foreach (var item in select.Projection)
+                {
+                    Visit(item.Expression, 0); Write(" AS " + Quote(new([item.Alias])));
+                }
+                if (select.From != null) { Write(" FROM "); Visit(select.From, 0); }
+                if (select.Where != null) { Write(" WHERE "); Visit(select.Where, 0); }
+                for (int i = 0; i < select.OrderBy.Length; i++)
+                {
+                    var sort = select.OrderBy[i];
+                    Write(i == 0 ? " ORDER BY " : ", "); Visit(sort.Expression, 0);
+                    Write(sort.Direction == SortDirection.Descending ? " DESC" : " ASC");
+                }
+                if (select.Limit != null) { Write(" LIMIT "); Visit(select.Limit, 0); }
+                break;
+            case AliasNode alias: Visit(alias.Expression, 0); break;
+            case TableNode table: Write(Quote(table.Name)); break;
             case ColumnNode column: Write(Quote(column.Name)); break;
             case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
             case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
