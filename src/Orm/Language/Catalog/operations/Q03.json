@@ -3,6 +3,54 @@
   "FamilyId": "Q03",
   "Operations": [
     {
+      "OperationId": "postgresql.declared-oid",
+      "FamilyId": "Q03",
+      "NodeKind": "PhysicalLocator",
+      "OrderedChildRoles": [
+        "physical-table",
+        "bound-column"
+      ],
+      "BuilderTransition": "Korda.Orm.PhysicalRowLocators.PostgresOid",
+      "TypeRule": "Actual declared PostgreSQL oid value widened without sign extension to Int64.",
+      "NullRule": "An outer-null-extended value uses its nullable result descriptor.",
+      "ConversionRule": "Retain explicit mapping identity and require the registered physical wire.",
+      "ScopeRule": "Actual declared PostgreSQL oid value widened without sign extension to Int64.",
+      "ResultShapeRule": "Actual declared PostgreSQL oid value widened without sign extension to Int64.",
+      "SemanticConstructor": "Korda.Orm.PhysicalRowLocators.PostgresOid",
+      "Renderer": "Korda.Orm.PhysicalLocatorWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Closed row-location projection, with the full table scope checked before execution.",
+      "Upstream": "org.jooq.impl.QualifiedRowid, org.jooq.util.sqlite.SQLiteDSL, org.jooq.util.postgres.PostgresDSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "PostgresOid",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "PHYSICAL-ROWID",
+        "POSTGRES-TID",
+        "POSTGRES-OID"
+      ]
+    },
+    {
       "OperationId": "relation.derived",
       "FamilyId": "Q03",
       "NodeKind": "DerivedTable",
@@ -1089,6 +1137,176 @@
       "Fixtures": [
         "TABLE-OPERANDS",
         "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.rowid",
+      "FamilyId": "Q03",
+      "NodeKind": "PhysicalLocator",
+      "OrderedChildRoles": [
+        "physical-table",
+        "bound-column"
+      ],
+      "BuilderTransition": "Korda.Orm.PhysicalRowLocators.RowId",
+      "TypeRule": "Qualified Table.rowid and two QOM operands. Explicit SQLite Int64 or exact PostgreSQL tuple ID.",
+      "NullRule": "An outer-null-extended value uses its nullable result descriptor.",
+      "ConversionRule": "Retain explicit mapping identity and require the registered physical wire.",
+      "ScopeRule": "Qualified Table.rowid and two QOM operands. Explicit SQLite Int64 or exact PostgreSQL tuple ID.",
+      "ResultShapeRule": "Qualified Table.rowid and two QOM operands. Explicit SQLite Int64 or exact PostgreSQL tuple ID.",
+      "SemanticConstructor": "Korda.Orm.PhysicalRowLocators.RowId",
+      "Renderer": "Korda.Orm.PhysicalLocatorWriter.Write",
+      "AvailabilityId": "postgresql.tid",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Closed row-location projection, with the full table scope checked before execution.",
+      "Upstream": "org.jooq.impl.QualifiedRowid, org.jooq.util.sqlite.SQLiteDSL, org.jooq.util.postgres.PostgresDSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "RowId",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "RowId",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<Korda.Orm.SqlTupleId>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<Korda.Orm.SqlTupleId>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "PostgresTupleId",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversionId",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "GetRowIdTable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "WithRowIdTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "WithPostgresRowIdTable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "PHYSICAL-ROWID",
+        "POSTGRES-TID",
+        "POSTGRES-OID"
       ]
     },
     {
@@ -3677,6 +3895,54 @@
         "SQLITE-DOCUMENT-PATH",
         "SQLITE-CORRELATED-CHILDREN"
       ]
+    },
+    {
+      "OperationId": "sqlite.unqualified-rowid",
+      "FamilyId": "Q03",
+      "NodeKind": "PhysicalLocator",
+      "OrderedChildRoles": [
+        "physical-table",
+        "bound-column"
+      ],
+      "BuilderTransition": "Korda.Orm.PhysicalRowLocators.SqliteRowId",
+      "TypeRule": "Unqualified _rowid_ only in a proven single physical SQLite rowid-table scope.",
+      "NullRule": "An outer-null-extended value uses its nullable result descriptor.",
+      "ConversionRule": "Retain explicit mapping identity and require the registered physical wire.",
+      "ScopeRule": "Unqualified _rowid_ only in a proven single physical SQLite rowid-table scope.",
+      "ResultShapeRule": "Unqualified _rowid_ only in a proven single physical SQLite rowid-table scope.",
+      "SemanticConstructor": "Korda.Orm.PhysicalRowLocators.SqliteRowId",
+      "Renderer": "Korda.Orm.PhysicalLocatorWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Closed row-location projection, with the full table scope checked before execution.",
+      "Upstream": "org.jooq.impl.QualifiedRowid, org.jooq.util.sqlite.SQLiteDSL, org.jooq.util.postgres.PostgresDSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "SqliteRowId",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "PHYSICAL-ROWID",
+        "POSTGRES-TID",
+        "POSTGRES-OID"
+      ]
     }
   ],
   "Signatures": [
@@ -4478,8 +4744,85 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "Field<RowId> rowid()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.rowid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "RowId",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "RowId",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<Korda.Orm.SqlTupleId>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<Korda.Orm.SqlTupleId>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "PostgresTupleId",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversionId",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7584,8 +7927,25 @@
       "DeclaringType": "org.jooq.impl.QOM.QualifiedRowid",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.rowid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "GetRowIdTable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -7594,8 +7954,55 @@
       "DeclaringType": "org.jooq.impl.QOM.QualifiedRowid",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "QualifiedRowid $table(Table<?> newTable)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.rowid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "WithRowIdTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "WithPostgresRowIdTable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8003,8 +8410,25 @@
       "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Field<Long> oid(Table<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "postgresql.declared-oid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "PostgresOid",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8038,8 +8462,25 @@
       "DeclaringType": "org.jooq.util.sqlite.SQLiteDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/sqlite/SQLiteDSL.java",
       "Signature": "Field<Long> rowid()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "sqlite.unqualified-rowid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "SqliteRowId",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

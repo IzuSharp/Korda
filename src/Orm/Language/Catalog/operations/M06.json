@@ -321,7 +321,8 @@
       "Signature": "Batch batch()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language",
+      "DispositionReason": "QueriesImpl.batch() at pin lines 102–105 creates a deferred execution BatchMultiple through DefaultDSLContext.batch(Query...). The wrapper owns transport and ordered execution of already-formed queries. ORM-BATCH / ORM-EXECUTION own that bridge."
     },
     {
       "Id": "org.jooq.Queries.block.8129070d44007a000b1eaf04",
@@ -374,7 +375,8 @@
       "Signature": "int @NotNull [] executeBatch()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language",
+      "DispositionReason": "QueriesImpl.executeBatch() at pin lines 136–139 calls configuration.dsl().batch(this).execute() and returns per-command update counts. ORM-BATCH / ORM-EXECUTION own command transport and count ordering."
     },
     {
       "Id": "org.jooq.Queries.fetchMany.7b896236b00027f56005ad30",
@@ -383,7 +385,8 @@
       "Signature": "Results fetchMany()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language",
+      "DispositionReason": "QueriesImpl.fetchMany() at pin lines 121–134 executes each existing result query through fetchMany or executes the mutation for its update count. ORM-MULTIRESULT / ORM-EXECUTION own acquisition and ordered rowsets/counts. Each input SQL projection retains its own language binding."
     },
     {
       "Id": "org.jooq.Queries.queries.63cc9c098fe3094d6bbf1612",

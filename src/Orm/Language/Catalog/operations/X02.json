@@ -29948,9 +29948,10 @@
       "RelatedFamilies": [
         "M01",
         "M02",
-        "M03"
+        "M03",
+        "M06"
       ],
-      "Evidence": "Java execution and JDBC services are outside the pure SQL graph. AbstractDMLQuery.getReturnedRecord() and getReturnedRecords() read the result of a completed mutation (Apache jOOQ 3.21.10, lines 296–319). Both accessors belong to ORM-EXECUTION.",
+      "Evidence": "Java execution and JDBC services are outside the pure SQL graph. AbstractDMLQuery.getReturnedRecord() and getReturnedRecords() read the result of a completed mutation (Apache jOOQ 3.21.10, lines 296–319). Both accessors belong to ORM-EXECUTION. QueriesImpl.batch(), executeBatch() and fetchMany() (lines 102–105 and 121–139) create an execution batch or execute existing queries to return ordered rowsets and update counts. ORM-BATCH and ORM-MULTIRESULT share this execution boundary.",
       "Owner": "ORM-EXECUTION",
       "RuleSets": [
         "mariadb-11.8",

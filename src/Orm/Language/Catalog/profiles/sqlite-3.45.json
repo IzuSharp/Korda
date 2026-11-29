@@ -26752,6 +26752,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "postgresql.declared-oid",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "table.physical-row-locator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "query.asterisk",
       "AvailabilityId": "static-shape",
       "State": "Native",
@@ -27642,6 +27657,36 @@
       ],
       "LoweringRuleId": "table.values-union-all",
       "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.rowid",
+      "AvailabilityId": "postgresql.tid",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "table.physical-row-locator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.rowid",
+      "AvailabilityId": "sqlite.rowid",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -31699,6 +31744,21 @@
       "ValidatorIds": [
         "table-function.shape",
         "scope.lexical"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "sqlite.unqualified-rowid",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
       ],
       "LoweringRuleId": null,
       "Phase": "None",

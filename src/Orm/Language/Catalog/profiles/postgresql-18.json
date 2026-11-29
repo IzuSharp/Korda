@@ -26752,6 +26752,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "postgresql.declared-oid",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "query.asterisk",
       "AvailabilityId": "static-shape",
       "State": "Native",
@@ -27643,6 +27658,38 @@
       "LoweringRuleId": "table.values-union-all",
       "Phase": "BeforeDialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.rowid",
+      "AvailabilityId": "postgresql.tid",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "postgresql.tid.exact-codec",
+      "RequiredCodecIds": [
+        "postgresql.tid.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.rowid",
+      "AvailabilityId": "sqlite.rowid",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "table.physical-row-locator",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -31297,6 +31344,21 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "sqlite.json1-identity",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "sqlite.unqualified-rowid",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "table.physical-row-locator",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
