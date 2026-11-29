@@ -430,6 +430,154 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
         }
       ],
       "Fixtures": [
@@ -2963,8 +3111,97 @@
       "DeclaringType": "org.jooq.CreateViewAsStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
       "Signature": "CreateViewFinalStep as(String query, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.create-view-as.as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2972,8 +3209,69 @@
       "DeclaringType": "org.jooq.CreateViewAsStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
       "Signature": "CreateViewFinalStep as(SQL query)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.create-view-as.as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2981,8 +3279,97 @@
       "DeclaringType": "org.jooq.CreateViewAsStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
       "Signature": "CreateViewFinalStep as(String query, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.create-view-as.as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3046,8 +3433,97 @@
       "DeclaringType": "org.jooq.CreateViewAsStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
       "Signature": "CreateViewFinalStep as(String query)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.create-view-as.as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
