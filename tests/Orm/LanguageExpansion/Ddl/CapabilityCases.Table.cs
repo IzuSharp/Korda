@@ -7,12 +7,20 @@ internal static partial class RenderCases
     {
         var absent = new SqlName(["korda_ddl_absent_schema", "matrix_t"]);
         var longColumn = N(new string('列', 25));
+        var table = Table.Define(N("matrix_t"));
+        var value = table.Column("val", SqlTypes.Int64);
         var oldName = N("a");
         var newName = N("b");
         WriteOperations(directory, "PostgreSql.change-boundaries.sql",
             [Sql.AlterTableIfExists(absent).ChangeColumnIfExists(oldName, newName).Set(SqlTypes.Int64).ToCommand().Node,
              Sql.AlterTable(absent).ChangeColumnIfExists(oldName, newName).Set(SqlTypes.Int64).ToCommand().Node,
-             Sql.AlterTable(N("matrix_t")).ChangeColumnIfExists(longColumn, newName).Set(SqlTypes.Int64).ToCommand().Node],
+             Sql.AlterTable(N("matrix_t")).ChangeColumnIfExists(longColumn, newName).Set(SqlTypes.Int64).ToCommand().Node,
+             Sql.AlterTable(table).ChangeColumnIfExists(Sql.UnquotedName("VAL"), Sql.UnquotedName("val")).Set(SqlTypes.Int64).ToCommand().Node,
+             Sql.AlterTable(table).ChangeColumnIfExists(longColumn, N(new string('列', 24) + "x")).Set(SqlTypes.Int64).ToCommand().Node,
+             Sql.CreateIndex(Sql.UnquotedName("KORDA_BARE")).On(table, value).ToCommand().Node,
+             Sql.CreateTable(table).Column("val", SqlTypes.Int64)
+                .Indexes(Sql.CreateIndex(Sql.UnquotedName("KORDA_INLINE")).On(table, value),
+                         Sql.CreateIndex(Sql.QuotedName("KORDA_INLINE")).On(table, value)).ToCommand().Node],
             DatabaseFamily.PostgreSql);
     }
 

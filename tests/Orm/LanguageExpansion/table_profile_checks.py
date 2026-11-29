@@ -164,7 +164,8 @@ def verify_postgres_table_blocks(cases, execute, directory):
         assert entry["sql"] and not entry["diagnostic"], entry
         return entry["sql"]
 
-    optional_schema, required_schema, long_column = (directory / "PostgreSql.change-boundaries.sql").read_text().splitlines()
+    boundaries = (directory / "PostgreSql.change-boundaries.sql").read_text().splitlines()
+    optional_schema, required_schema, long_column, folded, truncated, bare_index, inline_indexes = boundaries
     long_name = "列" * 25
     create = sql("create-table-comment.with-indexes")
     # Run in an isolated schema. Index failures must roll back the table and its comment.
@@ -207,6 +208,16 @@ def verify_postgres_table_blocks(cases, execute, directory):
         {long_column};
         SELECT b, pg_typeof(b) FROM matrix_t;
         DROP TABLE matrix_t;
+        CREATE TABLE matrix_t("{long_name}" integer); INSERT INTO matrix_t VALUES (47);
+        {truncated};
+        SELECT "{long_name}", pg_typeof("{long_name}") FROM matrix_t;
+        DROP TABLE matrix_t;
+        CREATE TABLE matrix_t(val integer); INSERT INTO matrix_t VALUES(43);
+        {folded}; {bare_index};
+        SELECT val, pg_typeof(val), to_regclass('korda_bare') IS NOT NULL FROM matrix_t;
+        DROP TABLE matrix_t; {inline_indexes};
+        SELECT to_regclass('korda_inline') IS NOT NULL, to_regclass('"KORDA_INLINE"') IS NOT NULL;
+        DROP TABLE matrix_t;
         DO $probe$ BEGIN
             BEGIN {sql("alter-table.change-column-if-exists")}; RAISE EXCEPTION 'expected missing table';
             EXCEPTION WHEN undefined_table THEN NULL; END;
@@ -214,7 +225,7 @@ def verify_postgres_table_blocks(cases, execute, directory):
         ROLLBACK;
     """)
     assert result == ["t|t", "matrix $$ $korda1$ 'quoted'", "t|t", "t", "17|existing", "17|bigint",
-                      "17", "2|1", "41|bigint"], result
+                      "17", "2|1", "41|bigint", "47|bigint", "43|bigint|t", "t|t"], result
 
 
 def check_table_boundaries(family, cases, client):

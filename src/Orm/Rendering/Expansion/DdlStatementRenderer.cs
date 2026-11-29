@@ -178,7 +178,7 @@ internal sealed partial class DdlStatementRenderer
         if (action is DefineIndex { Unique: true }) Text("UNIQUE ");
         Text(ObjectName(d.Object)); Text(" "); Existence(d.Existence);
         if (d.Name is { } targetName)
-            Name(action is DefineIndex && Pg ? new SqlName([targetName.Segments[^1]]) : targetName);
+            Name(action is DefineIndex && Pg ? targetName.Slice(targetName.Segments.Length - 1, 1) : targetName);
         else if (action is DefineIndex anonymous && !Pg) Name(GeneratedIndexName(anonymous));
         else Need(Pg && d.Existence == DdlExistence.Default, "index.unnamed");
         switch (action)

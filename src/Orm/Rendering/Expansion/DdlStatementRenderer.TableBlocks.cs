@@ -47,16 +47,21 @@ internal sealed partial class DdlStatementRenderer
         {
             child.Text("IF EXISTS (SELECT 1 FROM pg_catalog.pg_attribute WHERE attrelid = ");
             child.Literal(writer.Identifier(target));
-            child.Text("::pg_catalog.regclass AND attnum > 0 AND NOT attisdropped AND attname = (pg_catalog.parse_ident(");
-            child.Literal(writer.Identifier(oldName));
-            child.Text("))[1]::pg_catalog.name) THEN ");
+            child.Text("::pg_catalog.regclass AND attnum > 0 AND NOT attisdropped AND attname = ");
+            child.PostgresAttributeName(oldName);
+            child.Text(") THEN ");
         }
         if (oldName != newName)
         {
+            child.Text("IF ");
+            child.PostgresAttributeName(oldName);
+            child.Text(" <> ");
+            child.PostgresAttributeName(newName);
+            child.Text(" THEN ");
             child.Words("ALTER TABLE ", target);
             child.Words(" RENAME COLUMN ", oldName);
             child.Words(" TO ", newName);
-            child.Text("; ");
+            child.Text("; END IF; ");
         }
         child.Words("ALTER TABLE ", target);
         child.Text(" ");
@@ -67,4 +72,11 @@ internal sealed partial class DdlStatementRenderer
         child.WrapPostgreSqlBody();
         parts.AddRange(child.parts);
     }
+    private void PostgresAttributeName(SqlName name)
+    {
+        Text("(pg_catalog.parse_ident(");
+        Literal(writer.Identifier(name));
+        Text("))[1]::pg_catalog.name");
+    }
+
 }
