@@ -14,25 +14,24 @@ public sealed class SqlRecordReference<TChild, TParent>
         var key = constraint.Node;
         if (key.Kind != DdlConstraintKind.ForeignKey || key.SourceRelation is not { } childId ||
             key.ReferencedRelation is not { } parentId || key.Columns.IsEmpty ||
-            key.ColumnTypes.Length != key.Columns.Length || key.ReferencedTypes.Length != key.Columns.Length ||
+            key.SourceFields.Length != key.Columns.Length || key.TargetFields.Length != key.Columns.Length ||
             key.ReferencedColumns.Length != key.Columns.Length)
             throw NavigationSide.Invalid("Navigation requires a completed, relation-bound foreign key.");
 
-        child = new(childRows, childId, key.Columns, key.ColumnTypes);
+        var foreignFields = key.SourceFields.Select(RequireField).ToImmutableArray();
+        child = new(childRows, childId, foreignFields);
         var parentQuery = parentRows.Query();
         if (parentQuery.Node is not SelectNode { From: TableNode parentTable } || parentTable.Relation != parentId)
             throw NavigationSide.Scope();
-        var referenced = key.ReferencedColumns.Select((name, i) => (Name: name.Segments.Single(), Type: key.ReferencedTypes[i]))
-            .ToDictionary(column => column.Name, column => column.Type, StringComparer.Ordinal);
+        var referenced = key.TargetFields.Select(RequireField).ToDictionary(
+            column => column.Name.Segments.Single(), StringComparer.Ordinal);
         var mapped = referenced.Keys.ToHashSet(StringComparer.Ordinal);
         // ReferenceImpl.table reads the referenced unique key's declaration order and truncates to the shorter degree.
         var declarations = parentTable.Keys.Where(k => !k.IsPartial && k.Columns.Length >= mapped.Count &&
             mapped.SetEquals(k.Columns.Take(mapped.Count))).ToArray();
         if (declarations.Length != 1)
             throw NavigationSide.Invalid("Expected one declared referenced key with the foreign key's leading columns.");
-        var names = declarations[0].Columns.Take(mapped.Count).Select(name => new SqlName([name])).ToImmutableArray();
-        var types = names.Select(name => referenced[name.Segments[0]]).ToImmutableArray();
-        parent = new(parentRows, parentId, names, types);
+        parent = new(parentRows, parentId, [.. declarations[0].Columns.Take(mapped.Count).Select(name => referenced[name])]);
         for (int i = 0; i < child.Columns.Length; i++)
         {
             SqlSemanticBuilder.RequireMatch(child.Columns[i].Type, parent.Columns[i].Type, "Reference.Key", allowNullablePair: true);
@@ -40,6 +39,9 @@ public sealed class SqlRecordReference<TChild, TParent>
                 throw SqlSemanticBuilder.TypeMismatch("Reference.Key.Conversion");
         }
     }
+
+    private static ColumnNode RequireField(ColumnNode? column) =>
+        column ?? throw NavigationSide.Invalid("The foreign key requires concrete source and referenced column witnesses.");
 
     /// <summary>Builds the parent table filtered by one child record's current foreign-key values.</summary>
     public DerivedTable<TParent> Parent(SqlTableRecord<TChild> record) => Parents([record]);
@@ -97,7 +99,7 @@ internal sealed class NavigationSide<T>
     private readonly TableNode table;
     internal ImmutableArray<ColumnNode> Columns { get; }
 
-    internal NavigationSide(SqlTableRow<T> rows, RelationId id, ImmutableArray<SqlName> names, ImmutableArray<SqlTypeDescriptor> types)
+    internal NavigationSide(SqlTableRow<T> rows, RelationId id, ImmutableArray<ColumnNode> keys)
     {
         tableQuery = rows.Query();
         if (tableQuery.Node is not SelectNode { From: TableNode physical } || physical.Relation != id)
@@ -114,8 +116,9 @@ internal sealed class NavigationSide<T>
                 !declared.TryAdd(column.Name.Segments[0], column))
                 throw NavigationSide.Invalid("The table projection requires distinct, physically named columns.");
         }
-        Columns = [.. names.Select((name, i) => declared.TryGetValue(name.Segments.Single(), out var column) && column.Type == types[i]
-            ? column : throw NavigationSide.Invalid("A declared foreign-key column is absent or has a different SQL descriptor."))];
+        Columns = [.. keys.Select(key => key.Relation == id && declared.TryGetValue(key.Name.Segments.Single(), out var column) &&
+            column.Type == key.Type && column.ConversionId == key.ConversionId
+            ? column : throw NavigationSide.Invalid("A foreign-key column is absent or has a different SQL descriptor or conversion."))];
     }
 
     internal DerivedTable<T> Filter<TSource>(NavigationSide<TSource> source, IEnumerable<SqlTableRecord<TSource>> records)

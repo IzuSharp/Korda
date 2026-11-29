@@ -47,6 +47,14 @@ internal static class ReferenceCases
         var absentRows = Sql.TableRow(absent,Sql.SelectDynamic(missing).Projection);
         Reject("KORM-QUERY-002", () => Sql.ForeignKey(childRegion).References(absent,missing).RecordReference(childRows,absentRows));
 
+        var altered = children.Column("region", SqlTypes.Int32, "unrelated-conversion");
+        var wrongConversion = Sql.TableRow(children, Sql.SelectDynamic(childId, linked, altered).Projection);
+        Reject("KORM-QUERY-002", () => constraint.RecordReference(wrongConversion, parentRows));
+        var duplicate = Table.Define(Sql.Name("same_prefix"), [new(["region","a"],true,true),new(["region","b"],false,true)]);
+        var otherRegion = duplicate.Column("region",SqlTypes.Int32);
+        var ambiguousRows = Sql.TableRow(duplicate,Sql.SelectDynamic(otherRegion).Projection);
+        Reject("KORM-QUERY-002", () => Sql.ForeignKey(childRegion).References(duplicate,otherRegion).RecordReference(childRows,ambiguousRows));
+
         // The source uses the referenced key's own order and, for a shorter foreign key, its leading prefix.
         var shorter = Sql.ForeignKey(childRegion).References(parents,region).RecordReference(childRows,parentRows);
         var reverse = Sql.ForeignKey(new IField[]{childRegion,linked}.AsEnumerable()).References(parents,id,region).RecordReference(childRows,parentRows);
