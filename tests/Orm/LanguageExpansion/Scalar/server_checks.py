@@ -56,6 +56,10 @@ def verify(path):
                 raise ValueError("Scalar AES fixtures require aes-128-ecb")
             if engine == "MariaDb" and run("SELECT @@old_passwords;") != ["0"]:
                 raise ValueError("MariaDB scalar PASSWORD fixtures require old_passwords=0")
+        if engine == "MariaDb":
+            rejected = subprocess.run(client, input="SELECT REGEXP_REPLACE('aaaa','a','b',1,1);", text=True, capture_output=True)
+            if rejected.returncode == 0 or "1582 (42000)" not in rejected.stderr:
+                raise AssertionError("MariaDB unexpectedly supplied a REGEXP_REPLACE occurrence argument.")
         owned = [case for case in cases if case["engine"] == engine]
         if len(owned) < 25 or len({case["case"] for case in owned}) != len(owned):
             raise ValueError("Incomplete or duplicated scalar server fixtures")
@@ -74,6 +78,8 @@ def verify(path):
             if case["type"] == "binary":
                 sql = f"encode(({sql}), 'hex')" if pg else f"LOWER(HEX(({sql})))"
             sql = f"SELECT COALESCE(CAST(({sql}) AS " + ("text" if pg else "CHAR") + "), '<sql-null>')"
+            if case["case"].startswith("portable-translate-correlated-"):
+                sql += " FROM (SELECT CONVERT(X'6162f09f9880' USING utf8mb4) AS scalar_value) AS fixture"
             values = [data(arg, pg) for arg in args]
             if pg:
                 types = ", ".join(PG_TYPES[arg["type"]] for arg in args)
@@ -85,6 +91,13 @@ def verify(path):
                 using = " USING " + ", ".join(f"@p{i}" for i in range(len(args))) if args else ""
                 text = sql.encode("utf-8").hex()
                 command = f"{assignments}SET @stmt = CONVERT(X'{text}' USING utf8mb4); PREPARE q FROM @stmt; EXECUTE q{using};"
+            if case["case"] == "portable-translate-recursion-limit":
+                setting = "cte_max_recursion_depth" if engine == "MySql" else "max_recursive_iterations"
+                error = subprocess.run(client, input=f"SET SESSION {setting}=2; " + command, text=True, capture_output=True)
+                expected_error = "3636 (HY000)" if engine == "MySql" else "1242 (21000)"
+                if error.returncode == 0 or expected_error not in error.stderr:
+                    raise AssertionError(f"{engine} partial transliteration escaped its recursion limit: {error.stderr}")
+                continue
             if case["expected"] == "error-21000":
                 error = subprocess.run(client, input=("\\set VERBOSITY sqlstate\n" if pg else "") + command, text=True, capture_output=True)
                 if error.returncode == 0 or "21000" not in error.stderr:

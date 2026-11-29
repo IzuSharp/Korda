@@ -182,6 +182,7 @@ internal static partial class Program
         Sqlite("server-clock-precision", Sql.CurrentTimestamp(5));
         Sqlite("server-timestamp", Sql.CurrentTimestamp());
         Sqlite("server-local-timestamp", Sql.CurrentLocalDateTime());
+        Sqlite("server-instant", Sql.CurrentInstant(), new TemporalGrammarRules());
         Sqlite("server-now", Sql.Now());
         Check(Render(Sql.CurrentInstant(), DatabaseFamily.PostgreSql).Sql == "CURRENT_TIMESTAMP", "PG instant uses server time.");
         Expect("KORM-DIALECT-001", () => Render(Sql.CurrentInstant(), DatabaseFamily.Sqlite));
@@ -198,6 +199,9 @@ internal static partial class Program
         Sqlite("uuid-roundtrip", Sql.BinToUuid(Sql.UuidToBin(uuid)));
         Sqlite("uuid-null", Sql.BinToUuidNullable((byte[]?)null));
         Sqlite("new-uuid", Sql.Uuid());
+        Sqlite("portable-trunc", Sql.Trunc(-2.9));
+        Sqlite("portable-trunc-integral", Sql.Trunc(1e150));
+        Sqlite("portable-trunc-null", Sql.TruncNullable((double?)null));
         Sqlite("portable-ascii", Sql.Ascii("😀a"));
         Sqlite("portable-ascii-empty", Sql.Ascii(""));
         Sqlite("portable-reverse", Sql.Reverse("A😀\0ç"));
@@ -244,12 +248,19 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => Sql.Shr(1, -1));
         Expect("KORM-DIALECT-001", () => Render(Sql.Sin(0D), DatabaseFamily.Sqlite));
         Expect("KORM-DIALECT-001", () => Render(Sql.BinaryMd5(bytes), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Md5("a"), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.RegexpReplaceAll("aa","a","b"), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.RegexpReplaceFirst("aa","a","b"), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.RegexpReplaceFirst("aa","a","b"), DatabaseFamily.MariaDb));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Trunc(0.29,2), DatabaseFamily.Sqlite));
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorAesEncrypt(bytes, bytes), DatabaseFamily.MySql));
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorPassword("word"), DatabaseFamily.MariaDb));
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorEncode(bytes, bytes), DatabaseFamily.MySql));
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.PostgreSql));
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.MySql));
         Expect("KORM-QUERY-002", () => Sql.CubridIncr(Sql.Literal(1, SqlTypes.Int32)));
+        var stringColumn = Table.Define(new SqlName(["fixture"])).Column("scalar_value",SqlTypes.Text);
+        Expect("KORM-DIALECT-001", () => Render(Sql.Translate(stringColumn,"a","A"),DatabaseFamily.MariaDb));
         var vendorColumn = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
         foreach (var family in Enum.GetValues<DatabaseFamily>())
             Expect("KORM-DIALECT-001", () => Render(Sql.CubridDecr(vendorColumn), family));
@@ -433,6 +444,7 @@ internal static partial class Program
         {
             switch (node)
             {
+                case ColumnNode { Name.Segments: ["scalar_value"] }: Write("fixture.scalar_value"); return;
                 case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); return;
                 case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); return;
                 case CastNode c:

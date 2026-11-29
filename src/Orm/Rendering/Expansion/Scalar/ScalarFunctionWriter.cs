@@ -53,6 +53,16 @@ internal static class ScalarFunctionWriter
 
         if (TemporalScalarWriter.TryWrite(node, writer)) return true;
 
+        string? limitation = node.Function switch
+        {
+            FunctionId.Md5 or FunctionId.BinaryMd5 when sqlite => "sqlite.digest.md5-unavailable",
+            FunctionId.RegexpReplaceAll or FunctionId.RegexpReplaceFirst when sqlite => "sqlite.regex.replacement-unavailable",
+            FunctionId.RegexpReplaceFirst when family == DatabaseFamily.MariaDb => "mariadb.regex.replacement-occurrence-unavailable",
+            FunctionId.Trunc when sqlite && node.ResultType.Id.Value == "float64" => "sqlite.numeric-trunc.decimal-places",
+            _ => null
+        };
+        if (limitation is not null) throw ExpansionSelect.Unsupported(writer.Profile, limitation);
+
         switch (node.Function)
         {
             case FunctionId.VendorAesDecrypt or FunctionId.VendorAesEncrypt when mysql:
