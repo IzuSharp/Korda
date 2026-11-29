@@ -441,3 +441,28 @@ time.sleep(120)
         self.assertEqual(
             list(provider_metadata_items(ET.fromstring(valid), "provider.props"))[0]["Family"], "Sqlite"
         )
+
+    def test_publish_inventory_is_bound_to_the_actual_restored_project(self):
+        import hashlib
+        from orm_package_payload import verify_publishes
+
+        traces = self.root / "publish-inventories"
+        receipts = self.root / "receipts"
+        traces.mkdir()
+        receipts.mkdir()
+        project = str(self.root / "Actual.csproj")
+        write_json(receipts / "app.json", {"project": {"restore": {"projectPath": project}}})
+        digest = hashlib.sha256((receipts / "app.json").read_bytes()).hexdigest()
+        marker = traces / "build.assets"
+        marker.write_text(digest)
+        marker.with_suffix(".project").write_text(str(self.root / "Different.csproj"))
+        for stage in ("copy", "publish", "native"):
+            marker.with_suffix("." + stage).write_text("a" * 64 + ":/verified/Application.dll")
+        contexts = [{"id": "app", "kind": "application"}]
+        with self.assertRaisesRegex(ValueError, "Missing actual native publish"):
+            verify_publishes(traces, receipts, contexts, {}, self.root / "cache")
+        marker.with_suffix(".project").write_text(project)
+        verify_publishes(traces, receipts, contexts, {}, self.root / "cache")
+        marker.with_suffix(".native").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing actual native inventory"):
+            verify_publishes(traces, receipts, contexts, {}, self.root / "cache")

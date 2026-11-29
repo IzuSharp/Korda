@@ -1,0 +1,42 @@
+<Project>
+  <!-- Preserve the SDK's ordinary import, including a caller-supplied override. -->
+  <Import Project="$(NW_OriginalAfterCommonTargets)" Condition="'$(NW_OriginalAfterCommonTargets)' != '' and Exists('$(NW_OriginalAfterCommonTargets)')" />
+  <Import Project="$(MSBuildExtensionsPath)/v$(MSBuildToolsVersion)/Custom.After.Microsoft.Common.targets" Condition="'$(NW_OriginalAfterCommonTargets)' == '' and Exists('$(MSBuildExtensionsPath)/v$(MSBuildToolsVersion)/Custom.After.Microsoft.Common.targets')" />
+  <PropertyGroup Condition="'$(NW_PUBLISH_TRACES)' != '' and '$(PublishAot)' == 'true' and '$(OutputType)' == 'Exe'">
+    <_OrmArchiveTrace>$(NW_PUBLISH_TRACES)/$([System.Guid]::NewGuid().ToString('N'))</_OrmArchiveTrace>
+  </PropertyGroup>
+
+  <Target Name="KordaArchiveObserveNativeInputs" AfterTargets="ComputeIlcCompileInputs" Condition="'$(_OrmArchiveTrace)' != ''">
+    <ItemGroup>
+      <_OrmManagedInput Include="@(IlcCompileInput);@(IlcReference)" />
+    </ItemGroup>
+    <GetFileHash Files="@(_OrmManagedInput)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_OrmNativeHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(_OrmArchiveTrace).native" Lines="@(_OrmNativeHash->'%(FileHash):%(FullPath)')" Overwrite="true" />
+  </Target>
+
+  <Target Name="KordaArchiveObservePublishedFiles" AfterTargets="Publish" Condition="'$(_OrmArchiveTrace)' != ''">
+    <PropertyGroup>
+      <_OrmPublishedDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))</_OrmPublishedDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_OrmCopyLocal Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'" />
+      <_OrmCopyLocal Include="$(TargetDir)**/*.dll" Exclude="$(_OrmPublishedDir)**/*" />
+      <_OrmPublishFile Include="$(_OrmPublishedDir)**/*" />
+    </ItemGroup>
+    <GetFileHash Files="@(_OrmCopyLocal)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_OrmCopyHash" />
+    </GetFileHash>
+    <GetFileHash Files="@(_OrmPublishFile)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_OrmPublishHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(ProjectAssetsFile)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_OrmAssetsHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(_OrmArchiveTrace).copy" Lines="@(_OrmCopyHash->'%(FileHash):%(FullPath)')" Overwrite="true" />
+    <WriteLinesToFile File="$(_OrmArchiveTrace).publish" Lines="@(_OrmPublishHash->'%(FileHash):%(FullPath)')" Overwrite="true" />
+    <WriteLinesToFile File="$(_OrmArchiveTrace).project" Lines="$(MSBuildProjectFullPath)" Overwrite="true" />
+    <WriteLinesToFile File="$(_OrmArchiveTrace).assets" Lines="@(_OrmAssetsHash->'%(FileHash)')" Overwrite="true" />
+  </Target>
+</Project>

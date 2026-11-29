@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 
 from orm_package_archives import REGISTRY, compatibility
 from orm_package_graph import read_json
+from orm_package_payload import host_only
 
 # These are the reviewed net11 transitive versions for the SQLite provider.
 SQLITE_CLOSURE = {
@@ -24,7 +25,6 @@ SDK_PACKS = {
     "Microsoft.NETCore.App.Host.linux-x64",
     "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
 }
-HOST_ASSEMBLIES = {"korda.orm.compiler.dll", "korda.orm.precompile.build.dll", "korda.orm.generators.dll"}
 
 
 def externals(cohort, owned, extra):
@@ -178,10 +178,7 @@ def verify_restores(directory, cohort, paths, cache, feeds, records, tool_stores
             for library in target.values():
                 for asset in ("runtime", "native", "runtimeTargets"):
                     for path in library.get(asset, {}):
-                        filename = Path(path).name.casefold()
-                        if filename in HOST_ASSEMBLIES or filename.startswith(
-                            ("microsoft.codeanalysis", "microsoft.build.")
-                        ):
+                        if host_only(path):
                             raise ValueError(f"Compiler or MSBuild asset leaked into runtime paths: {path}")
         compatibility().validate_closure(
             {"schema_version": 1, "packages": [records[name] for name in sorted(owned)]},

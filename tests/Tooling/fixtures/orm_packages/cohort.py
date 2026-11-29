@@ -121,6 +121,16 @@ def pack_archive(root, env, *, commit=HEAD, override=None, extra_files=None):
         if name == PRE:
             for family, file in PROFILE_FILES.items():
                 entries["tools/net11.0/any/catalog/profiles/" + file] = family.encode()
+            if (root / "leak-host.dll").exists():
+                entries["tools/net11.0/any/Korda.Orm.Compiler.dll"] = (root / "leak-host.dll").read_bytes()
+                entries[f"buildTransitive/{name}.props"] = b"""<Project><ItemGroup>
+  <Reference Include="Korda.Orm.Compiler">
+    <HintPath>$(MSBuildThisFileDirectory)../tools/net11.0/any/Korda.Orm.Compiler.dll</HintPath>
+    <Private>true</Private>
+  </Reference>
+  <None Include="$(MSBuildThisFileDirectory)../tools/net11.0/any/Korda.Orm.Compiler.dll"
+        Link="RenamedPayload.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+</ItemGroup></Project>"""
     elif name in [PG, LITE, MYSQL]:
         families = [name.split(".")[-1]]
         if name == MYSQL:

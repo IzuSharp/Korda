@@ -49,6 +49,48 @@ def build_tool(root):
     shutil.copyfile(source / "out" / f"{SCHEMA}.{NUMBER}.nupkg", root / "schema-tool.nupkg")
 
 
+def reject_host_payload(root, catalog):
+    library = root / "leak-library"
+    library.mkdir()
+    project = library / "Korda.Orm.Compiler.csproj"
+    project.write_text(
+        '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0'
+        "</TargetFramework><NuGetAudit>false</NuGetAudit></PropertyGroup></Project>"
+    )
+    (library / "Host.cs").write_text("public static class FixtureHost { public static int Version => 51; }")
+    subprocess.run(
+        ["dotnet", "build", str(project), "-c", "Release", "--nologo", "-v:q"], cwd=library, check=True
+    )
+    shutil.copyfile(library / "bin/Release/net11.0/Korda.Orm.Compiler.dll", root / "leak-host.dll")
+    output = root / "bad-output"
+    output.mkdir()
+    with tempfile.TemporaryDirectory(dir=root) as staging:
+        try:
+            run_job(
+                output,
+                Path(staging),
+                catalog,
+                root,
+                module(LITE),
+                plan(),
+                NUMBER,
+                HEAD,
+                TREE,
+                run_command(root),
+            )
+        except ValueError as error:
+            if "Host-only DLL leaked" not in str(error) or any(
+                stage + ":" not in str(error) for stage in ("copy", "native", "publish")
+            ):
+                raise
+        else:
+            raise AssertionError("An actual host assembly entered the app/linker without rejection")
+    print(
+        "Rejected actual tool assembly in CopyLocal, Native AOT link inputs and renamed published output.",
+        flush=True,
+    )
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="korda-packaging-fixtures-") as temp:
         root = Path(temp)
@@ -97,6 +139,8 @@ def main():
             if set(target) != {name} or (name == GEN and len(record["packages"]) != 1):
                 raise ValueError("Fixture dependency leaked into publication")
             print(f"Verified real NuGet restore and Native AOT consumer for fixture {name}", flush=True)
+
+        reject_host_payload(root, catalog)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ from orm_package_archives import (
 )
 from orm_package_graph import Cohort, read_json
 from orm_package_contexts import capture_tool_assets
+from orm_package_payload import observe_publish, verify_publishes
 from orm_package_restore import restore_config, verify_restores
 
 
@@ -129,10 +130,12 @@ def run_job(
             DisableImplicitLibraryPacksFolder="true",
             DisableImplicitNuGetFallbackFolder="true",
         )
+        env.update(observe_publish(temporary))
         command(catalog.modules[module]["consume"], env)
         validate_consumer(path, cohort, records, feeds, plan["inputs"], commit)
         stores = capture_tool_assets(cohort, tool_root, receipts)
         verify_restores(receipts, cohort, paths, cache, feeds, records, stores)
+        verify_publishes(Path(env["NW_PUBLISH_TRACES"]), receipts, cohort.contexts, records, cache)
     real = sorted({cohort.target} | cohort.dependencies)
     release = dict(
         schema_version=1,

@@ -125,6 +125,9 @@ const bool auto = false;
 if (args.Length != 2 || mapping != bool.Parse(args[0]) || auto != bool.Parse(args[1]))
     throw new InvalidOperationException("The native output does not contain the expected tool settings");
 """)
+            if (Path.cwd() / "leak-host.dll").is_file():
+                with (app / "Program.cs").open("a") as source:
+                    source.write("if (FixtureHost.Version != 51) throw new InvalidOperationException();")
             modes = ["Auto", "Off"] if context["id"] == "combined" else ["Auto"]
             first_libraries = None
             for mode in modes:
