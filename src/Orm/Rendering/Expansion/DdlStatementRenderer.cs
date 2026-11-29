@@ -145,6 +145,8 @@ internal sealed class DdlStatementRenderer
                 Need(false, "create.if-not-exists");
         }
         Text(d.Existence == DdlExistence.OrReplace ? "CREATE OR REPLACE " : "CREATE ");
+        if (action is DefineView { As: { } body } && ViewQueryWriter.Access(body) == ViewAccess.ReadOnly && Mysql)
+            Text("ALGORITHM=TEMPTABLE ");
         if (action is DefineTable t && t.Scope != DdlTableScope.Persistent)
         {
             if (t.Scope is DdlTableScope.GlobalTemporary or DdlTableScope.LocalTemporary)
@@ -162,7 +164,13 @@ internal sealed class DdlStatementRenderer
             case DefineIndex index: Index(index); break;
             case DefineView v:
                 if (!v.OutputNames.IsEmpty) Names(v.OutputNames);
-                Text(" AS "); Child(v.As!);
+                var access = ViewQueryWriter.Access(v.As!);
+                Need(access == ViewAccess.Default || d.Object == DdlObject.View, "view.access.materialized");
+                Need(access != ViewAccess.CheckOption || !Lite, "view.check-option.sqlite");
+                Need(access != ViewAccess.ReadOnly || !Pg || d.Existence != DdlExistence.OrReplace, "view.readonly.retained-update-rules");
+                Text(" AS ");
+                Child(ViewQueryWriter.Body(v.As!, family));
+                if (access == ViewAccess.CheckOption) Text(" WITH CASCADED CHECK OPTION");
                 if (v.Data != DdlDataMode.Default) Text(v.Data == DdlDataMode.WithData ? " WITH DATA" : " WITH NO DATA");
                 break;
             case DefineDomain dom:

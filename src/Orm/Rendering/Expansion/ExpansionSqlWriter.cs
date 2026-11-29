@@ -8,6 +8,14 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case SelectNode { ViewAccess: ViewAccess.CheckOption }:
+                throw ExpansionSelect.Unsupported(writer.Profile, "view.check-option-context");
+            case SelectNode { ViewAccess: ViewAccess.ReadOnly } view:
+                writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
+                return true;
+            case SetNode { ViewAccess: ViewAccess.ReadOnly } view:
+                writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
+                return true;
             case ParameterNode { Constraint: not ParameterValueConstraint.None } parameter:
                 writer.Write(writer.NextParameter(parameter.Slot, -1, parameter.Type, parameter.Constraint));
                 return true;

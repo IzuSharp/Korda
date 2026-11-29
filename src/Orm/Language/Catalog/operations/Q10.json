@@ -478,6 +478,100 @@
         "LOCK-REPLACE",
         "LOCK-DISABLE"
       ]
+    },
+    {
+      "OperationId": "view.check-option",
+      "FamilyId": "Q10",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "view-body",
+        "access-policy"
+      ],
+      "BuilderTransition": "Korda.Orm.ExtendedRelationalOperations.WithCheckOption",
+      "TypeRule": "Keep the original result type, order and duplicates.",
+      "NullRule": "A check option enforces the underlying SQL predicate, including UNKNOWN. A read-only view retains NULL rows.",
+      "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
+      "ScopeRule": "Check option requires an ordinary view. Read-only views reject writes using profile-specific grammar.",
+      "ResultShapeRule": "Keep the original projection unchanged.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.Access",
+      "Renderer": "Korda.Orm.ViewQueryWriter.Body",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "ValuePolicy": "The selected access mode is structural and belongs to the defining query.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.setWithCheckOption/setWithReadOnly; PostgreSQL18 automatic view updatability; MySQL/MariaDB TEMPTABLE algorithm; SQLite view grammar.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithCheckOption",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "VIEW-READONLY",
+        "VIEW-CHECK-OPTION",
+        "VIEW-DISTINCT"
+      ]
+    },
+    {
+      "OperationId": "view.read-only",
+      "FamilyId": "Q10",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "view-body",
+        "access-policy"
+      ],
+      "BuilderTransition": "Korda.Orm.ExtendedRelationalOperations.WithReadOnly",
+      "TypeRule": "Keep the original result type, order and duplicates.",
+      "NullRule": "A check option enforces the underlying SQL predicate, including UNKNOWN. A read-only view retains NULL rows.",
+      "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
+      "ScopeRule": "Check option requires an ordinary view. Read-only views reject writes using profile-specific grammar.",
+      "ResultShapeRule": "Keep the original projection unchanged.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.Access",
+      "Renderer": "Korda.Orm.ViewQueryWriter.Body",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "ValuePolicy": "The selected access mode is structural and belongs to the defining query.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.setWithCheckOption/setWithReadOnly; PostgreSQL18 automatic view updatability; MySQL/MariaDB TEMPTABLE algorithm; SQLite view grammar.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithReadOnly",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "VIEW-READONLY",
+        "VIEW-CHECK-OPTION",
+        "VIEW-DISTINCT"
+      ]
     }
   ],
   "Signatures": [
@@ -717,8 +811,25 @@
       "DeclaringType": "org.jooq.SelectForUpdateStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
       "Signature": "SelectFinalStep<R> withCheckOption()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "view.check-option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithCheckOption",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -726,8 +837,25 @@
       "DeclaringType": "org.jooq.SelectForUpdateStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
       "Signature": "SelectFinalStep<R> withReadOnly()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "view.read-only",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithReadOnly",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

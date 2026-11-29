@@ -58,7 +58,7 @@ internal static partial class SqlSemanticBuilder
         var alias = "__korda_set";
         var names = set.Ctes.Select(cte => cte.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         while (names.Contains(alias)) alias += "_";
-        var source = new DerivedTableNode(set with { Ctes = [], OrderBy = [], Offset = null, Limit = null, LimitPercent = false, LimitWithTies = false }, RelationId.Allocate(), alias);
+        var source = new DerivedTableNode(set with { Ctes = [], OrderBy = [], Offset = null, Limit = null, ViewAccess = ViewAccess.Default, LimitPercent = false, LimitWithTies = false }, RelationId.Allocate(), alias);
         var fields = outputs.Select(p => p with
         {
             Expression = Column(source.Relation, new SqlName([p.Alias]), p.Type, EffectiveConversion(p.Expression))
@@ -71,6 +71,6 @@ internal static partial class SqlSemanticBuilder
             return key with { Expression = fields[match].Expression };
         }).ToImmutableArray();
         return Select(fields, source, [], null, [], null, [], null, order, set.Limit, set.Offset,
-            new(SelectDistinctKind.All, []), set.Ctes, null) with { LimitPercent = set.LimitPercent, LimitWithTies = set.LimitWithTies };
+            new(SelectDistinctKind.All, []), set.Ctes, null) with { ViewAccess = set.ViewAccess, LimitPercent = set.LimitPercent, LimitWithTies = set.LimitWithTies };
     }
 }

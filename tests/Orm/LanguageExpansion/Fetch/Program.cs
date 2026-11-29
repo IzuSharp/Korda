@@ -34,6 +34,20 @@ foreach (string path in Directory.GetFiles(args[1], "*.json"))
     Directory.CreateDirectory(folder);
     if (profile.Family == DatabaseFamily.PostgreSql)
         Reject("KORM-DIALECT-001", () => Render(query.LimitLiteral(1).WithTies().ForUpdate().SkipLocked()));
+    var writeChecked = query.Where(value.Gt(Sql.Literal(0))).WithCheckOption();
+    Reject("KORM-DIALECT-001", () => Render(writeChecked));
+    void View<T>(string name, Query<T> viewQuery)
+    {
+        var ddl = Sql.CreateView(name).As(viewQuery).ToCommand();
+        var w = new Writer(profile);
+        w.Visit(ddl.Node, 0);
+        File.WriteAllText(Path.Combine(folder, name + ".sql"), w.ToString());
+    }
+    if (profile.Family == DatabaseFamily.Sqlite)
+        Reject("KORM-DIALECT-004", () => View("check_view", writeChecked));
+    else View("check_view", writeChecked);
+    View("readonly_view", writeChecked.WithReadOnly());
+    View("readonly_distinct", query.Distinct().WithReadOnly());
     Save("ties", query.LimitLiteral(2).WithTies());
     Save("ties-offset", query.LimitLiteral(1).Offset(Sql.Literal(2)).WithTies());
     Save("zero", query.LimitLiteral(0).Offset(Sql.Literal(2)).WithTies());

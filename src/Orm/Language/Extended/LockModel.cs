@@ -5,6 +5,22 @@ namespace Korda.Orm;
 
 public static partial class ExtendedRelationalOperations
 {
+    /// <summary>Requires writes through a view to satisfy its defining predicate.</summary>
+    public static Query<T> WithCheckOption<T>(this Query<T> query) => Access(query, ViewAccess.CheckOption);
+    /// <summary>Prevents implicit writes through a view defined from this query.</summary>
+    public static Query<T> WithReadOnly<T>(this Query<T> query) => Access(query, ViewAccess.ReadOnly);
+
+    private static Query<T> Access<T>(Query<T> query, ViewAccess access)
+    {
+        QueryNode next = query.Node switch
+        {
+            SelectNode select when select.LockClause is null => select with { ViewAccess = access },
+            SetNode set when access == ViewAccess.ReadOnly => set with { ViewAccess = access },
+            _ => throw new KordaOrmException("KORM-QUERY-002", "View.Access", "This query block cannot carry the requested view access policy.")
+        };
+        return QueryOperations.Replace(query, next);
+    }
+
     /// <summary>Changes the lock to FOR UPDATE, or clears the entire locking clause.</summary>
     public static Query<T> SetForUpdate<T>(this Query<T> query, bool enabled) => Mode(query, LockStrength.Update, enabled);
     /// <summary>Changes the lock to FOR SHARE, or clears the entire locking clause.</summary>

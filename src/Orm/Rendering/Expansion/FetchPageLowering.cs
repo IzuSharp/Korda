@@ -25,7 +25,7 @@ internal static class FetchPageLowering
         var items = select.Projection.ToBuilder();
         var order = select.OrderBy.Select(key => key with { Expression = SortInput(key.Expression) }).ToImmutableArray();
         var input = select with { Projection = items.ToImmutable(), Limit = null, Offset = null, LimitPercent = false,
-            LimitWithTies = false, OrderBy = select.Distinct.Kind == SelectDistinctKind.On ? select.OrderBy : [], Ctes = [] };
+            ViewAccess = ViewAccess.Default, LimitWithTies = false, OrderBy = select.Distinct.Kind == SelectDistinctKind.On ? select.OrderBy : [], Ctes = [] };
         var source = new DerivedTableNode(input, inputId, names.Take("__korda_page_input"));
         var visible = select.Projection.Select(p => p with { Expression = ExpansionSelect.Column(inputId, p) }).ToImmutableArray();
         var rankedItems = visible.ToBuilder();
@@ -59,7 +59,7 @@ internal static class FetchPageLowering
         var ranked = ExpansionSelect.From(source, rankedItems.ToImmutable());
         var relation = new DerivedTableNode(ranked, rankedId, names.Take("__korda_page_ranked"));
         return ExpansionSelect.From(relation, [.. visible.Select(item => item with { Expression = ExpansionSelect.Column(rankedId, item) })], predicate)
-            with { Ctes = select.Ctes, OrderBy = [new(number, SortDirection.Ascending, NullOrder.Unspecified)] };
+            with { ViewAccess = select.ViewAccess, Ctes = select.Ctes, OrderBy = [new(number, SortDirection.Ascending, NullOrder.Unspecified)] };
 
         SqlNode SortInput(SqlNode key)
         {
