@@ -232,7 +232,6 @@ Q01	select.append-fields select.append-from select.count select.distinct-project
 Q01	select.from-model select.from-table select.get select.having select.one select.plain-distinct	ordered projection|from and join group|where, grouping, having, window and qualify|distinct policy
 Q01	select.projection select.read-fields select.replace-fields select.start select.where select.zero	ordered projection|from and join group|where, grouping, having, window and qualify|distinct policy
 Q01	select.hint select.option	owning query block|fixed profile text
-Q02	join.inverse-key join.kind-metadata	declared-metadata
 Q02	join.divide-*	dividend|divisor|on|returning
 Q02	join.project-as	grouped-relation|projection|alias
 Q02	join.complete-optional	join-stage|declared-keys
@@ -241,7 +240,6 @@ Q02	join.natural	left|right|join-kind
 Q02	join.append join.by-kind join.cross join.cross-apply join.full join.inner	left|right|join-kind|qualification
 Q02	join.left join.natural-* join.on join.outer-apply join.right join.straight	left|right|join-kind|qualification
 Q02	join.membership	left|right|on
-Q02	join.using	left|right|ordered-columns
 Q02	join.on-key	left|right|ordered-foreign-columns|ordered-reference-columns
 Q02	join.path-endpoint	path
 Q02	join.extend-predicate	prior-join|predicate
@@ -297,3 +295,20 @@ X01	declared.inferred-field	profile|single-typed-scalar-hole
 X01	declared.result-query	static profile and SQL text|typed SQL holes in lexical order|declared ordered scalar outputs
 X01	declared.condition declared.field declared.fragment	static profile and text|typed expression children|ordered lexical hole occurrences
 X01	declared.storage	table-definition|profile|storage-clause|ordered-children
+Q02	join.divide-start	dividend|divisor
+Q02	join.divide-predicate join.divide-predicate.and-not join.divide-predicate.or join.divide-predicate.or-not	division predicate|additional predicate
+Q02	join.divide-predicate.and-exists join.divide-predicate.and-not-exists join.divide-predicate.or-exists join.divide-predicate.or-not-exists	division predicate|existence source
+Q02	join.divide-by	division predicate|ordered returning projection|derived alias
+Q02	join.divide-on	division stage|match predicate
+Q02	join.inverse-key join.inverse-key.copied-fields join.inverse-key.ordered-fields	inverse foreign key
+Q02	join.kind-metadata join.kind-metadata.correlated join.kind-metadata.qualified join.kind-metadata.sql	join kind
+Q02	join.kind-metadata.optional-keywords	join kind|include optional keywords
+Q02	join.model-hint.read join.model-on.read join.model-partition.read-left join.model-partition.read-right join.model-table1.read join.model-table2.read join.model-using.read	joined table
+Q02	join.model-table1	joined table|left relation
+Q02	join.model-hint	joined table|optional algorithm hint
+Q02	join.model-using	joined table|ordered column pairs
+Q02	join.model-partition join.model-partition.replace-right	joined table|ordered partition fields
+Q02	join.model-on	joined table|predicate
+Q02	join.model-table2	joined table|right relation
+Q02	join.using	left|right|ordered-columns
+Q02	join.using-column-pair	left field|right field

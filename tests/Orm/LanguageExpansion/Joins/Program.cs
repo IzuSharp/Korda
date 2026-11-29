@@ -73,6 +73,16 @@ var emptyNeed = Sql.Select(required).From(need).Where(Sql.False()).AsTable("no_n
 var emptyDivision = skills.DivideBy(emptyNeed).On(skill.Eq(emptyNeed.Column("skill", SqlTypes.NullableInt32)))
     .Returning("q_empty", [worker]);
 var impossible = div.And(Sql.False()).Returning("q_none", [worker]);
+var oneRow = Sql.Select(Sql.Literal(1));
+var noRows = oneRow.Where(Sql.False());
+var layeredDivision = div.Or(Sql.False()).AndNot(Sql.False()).OrNot(Sql.True())
+    .AndExists(oneRow).OrExists(noRows).AndNotExists(noRows).OrNotExists(oneRow)
+    .Returning("layered_quotient", [worker]);
+var sameName = Sql.JoinColumns(x, y);
+if (sameName.Left.Relation != a.Id || sameName.Right.Relation != b.Id)
+    throw new InvalidOperationException("The typed USING pair changed relation order.");
+Reject("KORM-QUERY-002", () => Sql.JoinColumns(x, x));
+Reject("KORM-QUERY-002", () => Sql.JoinColumns(x, b.Column("other", SqlTypes.Int32)));
 var key = Sql.ForeignKey(y).References(a, x);
 var endpoint = new JoinPath(b, key);
 if (!ReferenceEquals(endpoint.Endpoint, b)) throw new InvalidOperationException("Join path lost its endpoint identity.");
@@ -208,10 +218,19 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     Emit("where-not-exists", Sql.Select(openId).From(open.WhereNotExists(Sql.Select(z).From(c).Where(z.Eq(openId)))).Node);
     Emit("division", Sql.Select(quotient.Column("worker", SqlTypes.NullableInt32)).From(quotient).Node);
     Emit("division-empty", Sql.Select(emptyDivision.Column("worker", SqlTypes.NullableInt32)).From(emptyDivision).Node);
+    Emit("division-with-predicates", Sql.Select(layeredDivision.Column("worker", SqlTypes.NullableInt32)).From(layeredDivision).Node);
     Emit("division-impossible", Sql.Select(impossible.Column("worker", SqlTypes.NullableInt32)).From(impossible).Node);
     var inner = Sql.Select(z).From(c).AsTable("ci");
     var correlated = Sql.Select(z).From(c).Where(z.Eq(x)).AsTable("cc");
     var profile = new Fixture(family).Profile;
+    var capabilities = ExpansionCatalog.Describe(profile);
+    foreach (var id in new[] { "join.divide-start", "join.model-hint.read", "join.model-partition.read-right",
+        "join.kind-metadata.correlated", "join.inverse-key.copied-fields", "join.using-column-pair" })
+    {
+        var operation = capabilities.Require(id, "default");
+        if (operation.State != SqlCapabilityState.Native || !operation.RequiredCodecIds.IsEmpty)
+            throw new InvalidOperationException("A typed JOIN model operation acquired an execution requirement: " + id);
+    }
     var fragments = Sql.Select(x).From(a).InnerJoin(profile, "jb", "raw_side", Sql.Project<int>(y).Shape)
         .On(profile, "{0} = raw_side.id", SqlTemplatePart.From(x));
     Emit("fragment", fragments.Node);
@@ -262,11 +281,11 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     Emit("model-using", Sql.Select(x).From(changed.WithUsing([Sql.JoinColumns(x,y)])).Node);
     var unhinted = a.Join(b).On(x.Eq(y));
     var hinted = unhinted.WithHint(JoinHint.Hash);
-    var restored = hinted.WithHint(null);
-    if (hinted.GetHint() != JoinHint.Hash || unhinted.GetHint() is not null || restored.GetHint() is not null ||
+    var withoutHint = hinted.WithHint(null);
+    if (hinted.GetHint() != JoinHint.Hash || unhinted.GetHint() is not null || withoutHint.GetHint() is not null ||
         partitioned.GetPartitionBy2() is not [var stored] || !ReferenceEquals(stored.AsField(SqlTypes.Int32).Node, y.Node))
         throw new InvalidOperationException("A profile changed a structural join role or mutated its original model.");
-    Emit("model-cleared", Sql.Select(x).From(restored).Node);
+    Emit("model-cleared", Sql.Select(x).From(withoutHint).Node);
     Reject("KORM-DIALECT-001", () => Emit("model-hinted", Sql.Select(x).From(hinted).Node));
     Reject("KORM-DIALECT-001", () => Emit("partition", Sql.Select(x).From(partitioned).Node));
     Reject("KORM-DIALECT-001", () => Emit("algorithm", Sql.Select(x).From(a.Join(b, JoinKind.Inner, JoinHint.Hash).On(x.Eq(y))).Node));

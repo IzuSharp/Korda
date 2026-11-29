@@ -32,7 +32,7 @@ expected = {
     "apply-table": ["1", "2"], "apply-independent": ["1", "2"],
     "fragment": ["1", "2"], "right": ["1|NULL", "2|2"], "natural-right": ["1", "2"], "natural-left": ["1", "2"],
     "key-path": ["1", "2"], "key-fields": ["1", "2"], "model-using": ["1", "2"],
-    "division": ["1"], "division-empty": ["1", "2", "3", "NULL"], "division-impossible": [],
+    "division": ["1"], "division-with-predicates": ["1"], "division-empty": ["1", "2", "3", "NULL"], "division-impossible": [],
     "root-semi": ["2"], "right-semi": ["1|NULL", "2|2"], "right-anti": ["1|1", "2|NULL"], "natural-semi": ["2"],
     "natural": ["1", "2"], "filtered": ["1", "2"]
 }
