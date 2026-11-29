@@ -51,8 +51,10 @@ static class LoweringTests
         Expect(ExpansionSqlWriter.TryWrite(Sql.Fragment(Pg, "1").AsField(SqlTypes.Int32).Node, templateWriter,
             0, ExpansionCatalog.Describe(Pg)) && templateWriter.Text == "(1)", "Trusted fragment dispatch failed.");
         WindowFrameSql();
+        WindowModels();
         WindowAndDistinct();
         JoinsAndLocks();
+        LockModel();
         ValuesAndJoins();
         TableFunctions();
         StarAndPaging();
@@ -76,6 +78,64 @@ static class LoweringTests
     }
 
     static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
+
+    static void LockModel()
+    {
+        var source = Sql.Select(Id).From(Book);
+        var locked = source.Of(Book).NoWait().SetForShare(true);
+        var changed = locked.Of(new[] { Id, Price }.Cast<IField>()).SetForKeyShare(true);
+        var clause = ((SelectNode)changed.Node).LockClause!;
+        Expect(clause.Of.SequenceEqual([Book.Id]) && clause.Wait == LockWait.NoWait && clause.Strength == LockStrength.KeyShare,
+            "Replacing only lock targets or strength must preserve the other lock operands.");
+        Expect(((SelectNode)changed.SetForNoKeyUpdate(false).Node).LockClause is null &&
+            ((SelectNode)source.Of(Id).Node).LockClause?.Strength == LockStrength.Update &&
+            ((SelectNode)changed.Of().Node).LockClause!.Of.IsEmpty, "Lock enable/disable/default rules.");
+        Reject(() => locked.Of(AuthorTable), "KORM-QUERY-002");
+        Reject(() => locked.Of(Sql.Literal(1)), "KORM-QUERY-002");
+        var writer = new LockWriter(Pg);
+        ExpansionSqlWriter.WriteLock((SelectNode)changed.Node, writer);
+        Expect(writer.Text.Contains("FOR KEY SHARE", StringComparison.Ordinal) && writer.Text.EndsWith(" NOWAIT", StringComparison.Ordinal),
+            "The PostgreSQL lock did not retain the replacement strength and wait mode.");
+    }
+
+    static void WindowModels()
+    {
+        var old = Sql.Value(7, SqlTypes.Int32);
+        var replacement = Sql.Value(8, SqlTypes.Int32);
+        var offset = Sql.Value(2L, SqlTypes.Int64);
+        var parent = Sql.Window().PartitionBy(old).As("parent");
+        var child = Sql.Window(parent).OrderBy(Id.Asc()).RowsBetween(WindowBound.Preceding(offset), WindowBound.CurrentRow);
+        var change = child.WithFrameStart(WindowBound.Preceding(1)).WithFrameEnd(WindowBound.Following(1))
+            .WithFrameUnits(WindowFrameUnit.Groups).WithExclude(WindowExclusion.Ties).WithExclude(null);
+        Expect(ReferenceEquals(change.GetWindowDefinition(), parent) && parent.GetName().Segments[0] == "parent" &&
+            parent.GetSpecification().GetPartitionBy()[0].AsField(SqlTypes.Int32).Node == old.Node &&
+            change.GetFrameUnits() == WindowFrameUnit.Groups && change.GetFrameStart()?.Offset == 1 &&
+            change.GetFrameEnd()?.Kind == WindowBoundKind.Following && change.GetExclude() is null &&
+            change.GetOrderBy()[0].AsSort(SqlTypes.Int32).Direction == SortDirection.Ascending,
+            "The declared parent, operands and frame edits must survive without stale offsets.");
+        ParameterOccurrence Use(ParameterNode p) => new(p.Slot, -1, 0, "p", p.Type);
+        change.Captured.ValidateBinding([], [Use((ParameterNode)old.Node)]);
+        Reject(() => change.Captured.ValidateBinding([], [Use((ParameterNode)offset.Node)]), "KORM-BIND-001");
+        Expect(change.WithFrameUnits(null).GetFrameStart() is null, "Removing a frame removes both bounds.");
+        Reject(() => child.WithFrameStart(WindowBound.UnboundedFollowing), "KORM-QUERY-004");
+        var baseQuery = Sql.Select(replacement);
+        var windows = baseQuery.WithWindows([child.As("child"), parent]);
+        var rehydrated = windows.GetWindows();
+        Expect(rehydrated[0].GetName().Segments[0] == "child" && ReferenceEquals(rehydrated[0].GetSpecification().GetWindowDefinition(), rehydrated[1]),
+            "Window inspection must preserve declaration order and parent identity.");
+        var cleared = windows.WithWindows([]);
+        cleared.Captured.ValidateBinding([], [Use((ParameterNode)replacement.Node)]);
+        Reject(() => cleared.Captured.ValidateBinding([], [Use((ParameterNode)old.Node)]), "KORM-BIND-001");
+        QueryValidator.Validate(Sql.Select(Sql.RowNumber().Over("p")).Window(Sql.Window().As("p")).Node);
+        QueryValidator.Validate(Sql.Select(Sql.RowNumber().Over()).Node);
+        var staged = Sql.RowNumber().Over().PartitionBy(Author).OrderBy(Id.Desc());
+        var stagedSpec = staged.GetWindowSpecification()!;
+        Expect(stagedSpec.GetPartitionBy().Length == 1 && stagedSpec.GetOrderBy()[0].Direction == SortDirection.Descending,
+            "Staged OVER ordering must target the inline window.");
+        QueryValidator.Validate(Sql.Select(staged).From(Book).Node);
+        Reject(() => Sql.RowNumber().Over(new SqlName(["schema", "p"])), "KORM-QUERY-004");
+        Reject(() => baseQuery.WithWindows([child.As("x")]), "KORM-SCOPE-001");
+    }
 
     static void WindowFrameSql()
     {

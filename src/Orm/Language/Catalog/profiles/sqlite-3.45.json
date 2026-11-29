@@ -18456,6 +18456,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "query.lock-configuration",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "lock.local-table",
+        "lock.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "query.offset",
       "AvailabilityId": "default",
       "State": "Native",
@@ -23604,6 +23618,20 @@
       "State": "Native",
       "ValidatorIds": [
         "window.function-arguments"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "window.specification-model",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
