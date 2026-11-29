@@ -71,7 +71,8 @@ jobs:
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
           global-json-file: global.json
-          cache: true
+          # This fixture restores and removes its own per-invocation NuGet caches.
+          cache: ${{ inputs.scope != 'orm-packaging-tests' }}
           cache-dependency-path: |
             global.json
             **/packages*.lock.json
