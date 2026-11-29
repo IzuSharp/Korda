@@ -10510,6 +10510,1558 @@
       "Fixtures": [
         "LANGX-11"
       ]
+    },
+    {
+      "OperationId": "model.d07.check.GetCondition",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetCondition",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.check.GetCondition",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Check",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.check.GetEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.check.GetEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Check",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.check.GetName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.check.GetName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Check",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.check.WithCondition",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithCondition",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.check.WithCondition",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Check",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.check.WithEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.check.WithEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Check",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.check.WithName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.check.WithName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Check",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.GetDeleteRule",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetDeleteRule",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.GetDeleteRule",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetDeleteRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.GetEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.GetEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.GetFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.GetFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.GetName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.GetName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.GetReferencesFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetReferencesFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.GetReferencesFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetReferencesFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.GetReferencesTable",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetReferencesTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.GetReferencesTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetReferencesTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.GetUpdateRule",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetUpdateRule",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.GetUpdateRule",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetUpdateRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.WithDeleteRule",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithDeleteRule",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.WithDeleteRule",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithDeleteRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rule",
+              "Type": "System.Nullable`1<Korda.Orm.ReferentialAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.WithEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.WithEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.WithFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.WithFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.WithName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.WithName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.WithReferencesFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithReferencesFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.WithReferencesFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithReferencesFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.WithReferencesTable",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithReferencesTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.WithReferencesTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithReferencesTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.foreignkey.WithUpdateRule",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithUpdateRule",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.foreignkey.WithUpdateRule",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ForeignKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithUpdateRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rule",
+              "Type": "System.Nullable`1<Korda.Orm.ReferentialAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.primarykey.GetEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.primarykey.GetEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.PrimaryKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.primarykey.GetFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.primarykey.GetFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.PrimaryKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.primarykey.GetName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.primarykey.GetName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.PrimaryKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.primarykey.WithEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.primarykey.WithEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.PrimaryKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.primarykey.WithFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.primarykey.WithFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.PrimaryKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.primarykey.WithName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.primarykey.WithName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.PrimaryKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.uniquekey.GetEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.uniquekey.GetEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.UniqueKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.uniquekey.GetFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.uniquekey.GetFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.UniqueKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.uniquekey.GetName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.uniquekey.GetName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.UniqueKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.uniquekey.WithEnforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.uniquekey.WithEnforced",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.UniqueKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.uniquekey.WithFields",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithFields",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.uniquekey.WithFields",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.UniqueKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d07.uniquekey.WithName",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithName",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d07.uniquekey.WithName",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.UniqueKey",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "D07-CONSTRAINT-MODEL"
+      ]
     }
   ],
   "Signatures": [
@@ -25806,8 +27358,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Check",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Check $condition(Condition newCondition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.check.WithCondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25816,8 +27392,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Check",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $condition()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.check.GetCondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25826,8 +27419,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Check",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $enforced(boolean newEnforced)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.check.WithEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25836,8 +27453,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Check",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $enforced()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.check.GetEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25846,8 +27480,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Check",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $name(Name newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.check.WithName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25856,8 +27514,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Check",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $name()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.check.GetName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25866,8 +27541,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ForeignKey $deleteRule(ForeignKeyRule newDeleteRule)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.WithDeleteRule",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithDeleteRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rule",
+              "Type": "System.Nullable`1<Korda.Orm.ReferentialAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25876,8 +27575,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ForeignKeyRule $deleteRule()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.GetDeleteRule",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetDeleteRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25886,8 +27602,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $enforced(boolean newEnforced)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.WithEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25896,8 +27636,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $enforced()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.GetEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25906,8 +27663,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ForeignKey $fields(UnmodifiableList<? extends Field<?>> newFields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.WithFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25916,8 +27697,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.GetFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25926,8 +27724,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $name(Name newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.WithName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25936,8 +27758,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $name()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.GetName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25946,8 +27785,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $referencesFields()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.GetReferencesFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetReferencesFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25956,8 +27812,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ForeignKey $referencesFields(UnmodifiableList<? extends Field<?>> newReferencesFields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.WithReferencesFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithReferencesFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25966,8 +27846,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ForeignKey $referencesTable(Table<?> newReferencesTable)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.WithReferencesTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithReferencesTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25976,8 +27880,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $referencesTable()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.GetReferencesTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetReferencesTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25986,8 +27907,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ForeignKey $updateRule(ForeignKeyRule newDeleteRule)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.WithUpdateRule",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithUpdateRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rule",
+              "Type": "System.Nullable`1<Korda.Orm.ReferentialAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -25996,8 +27941,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ForeignKeyRule $updateRule()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.foreignkey.GetUpdateRule",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetUpdateRule",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26006,8 +27968,32 @@
       "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $enforced(boolean newEnforced)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.primarykey.WithEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26016,8 +28002,25 @@
       "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $enforced()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.primarykey.GetEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26026,8 +28029,25 @@
       "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.primarykey.GetFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26036,8 +28056,32 @@
       "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "PrimaryKey $fields(UnmodifiableList<? extends Field<?>> newFields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.primarykey.WithFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26046,8 +28090,32 @@
       "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $name(Name newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.primarykey.WithName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26056,8 +28124,25 @@
       "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $name()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.primarykey.GetName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26066,8 +28151,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $enforced(boolean newEnforced)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.uniquekey.WithEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforced",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26076,8 +28185,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $enforced()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.uniquekey.GetEnforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26086,8 +28212,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UniqueKey $fields(UnmodifiableList<? extends Field<?>> newFields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.uniquekey.WithFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlKeyColumn>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26096,8 +28246,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.uniquekey.GetFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFields",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26106,8 +28273,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Constraint $name(Name newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.uniquekey.WithName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -26116,8 +28307,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $name()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d07.uniquekey.GetName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

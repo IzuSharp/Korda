@@ -571,7 +571,7 @@ internal static partial class SqlSemanticBuilder
         if (columns.IsDefaultOrEmpty || columns.Any(c => c.Relation != columns[0].Relation))
             throw DdlOperations.Invalid("A foreign key requires ordered columns from one relation.");
         var key = DdlOperations.Key(DdlConstraintKind.ForeignKey, columns.Select(c => c.Name).ToArray());
-        return key.Node with { Name = name, SourceRelation = columns[0].Relation, ColumnTypes = columns.Select(c => c.Type).ToImmutableArray() };
+        return key.Node with { Name = name, SourceRelation = columns[0].Relation, SourceFields = [.. columns], ColumnTypes = columns.Select(c => c.Type).ToImmutableArray() };
     }
 
     internal static DdlConstraint ForeignKeyTarget(DdlConstraint key, TableNode table, ImmutableArray<ColumnNode> referenced)
@@ -591,6 +591,6 @@ internal static partial class SqlSemanticBuilder
         if (names.Select(n => n.Segments[0]).Distinct(StringComparer.Ordinal).Count() != names.Length)
             throw DdlOperations.Invalid("Referenced columns must be distinct.");
         return key with { ReferencedTable = table.Name, ReferencedColumns = names, ReferencedRelation = table.Relation,
-            ReferencedTypes = referenced.Select(c => c.Type).ToImmutableArray() };
+            TargetFields = [.. referenced], ReferencedTypes = referenced.Select(c => c.Type).ToImmutableArray() };
     }
 }

@@ -84,6 +84,28 @@ internal static class RenderCases
 
     internal static void Run()
     {
+        var tableA = Table.Define(N("a"));
+        var tableB = Table.Define(N("b"));
+        var source = tableA.Column("id", SqlTypes.Int32, "source.i32");
+        var target = tableB.Column("id", SqlTypes.Int32);
+        var foreign = Sql.ForeignKey(source).References(tableB, target).WithName(N("fk"));
+        if (foreign.GetFields()[0].Field?.ConversionId != "source.i32" || foreign.GetReferencesFields()[0].Field?.Type != SqlTypes.Int32.Descriptor ||
+            foreign.GetReferencesTable()?.Segments[0] != "b" || !foreign.GetEnforced() || foreign.GetName()?.Segments[0] != "fk")
+            throw new InvalidOperationException("Constraint declaration facts lost.");
+        var renamed = foreign.WithEnforced(false).WithName(null).WithDeleteRule(ReferentialAction.Cascade).WithUpdateRule(ReferentialAction.SetNull);
+        if (renamed.GetEnforced() || renamed.GetName() is not null || foreign.GetDeleteRule() is not null ||
+            renamed.GetDeleteRule() != ReferentialAction.Cascade || renamed.WithUpdateRule(null).GetUpdateRule() is not null)
+            throw new InvalidOperationException("Constraint replacement changed its source.");
+        RejectQuery(() => foreign.WithReferencesTable(tableA), "KORM-SCOPE-001");
+        RejectQuery(() => foreign.WithReferencesFields([SqlKeyColumn.From(tableB.Column("wrong", SqlTypes.Text))]), "KORM-QUERY-002");
+        var byName = Sql.PrimaryKey(N("id")).WithFields([SqlKeyColumn.From(N("new"))]);
+        if (byName.GetFields()[0].Name.Segments[0] != "new" || byName.GetFields()[0].Field is not null)
+            throw new InvalidOperationException("An untyped name acquired a field descriptor.");
+        var check = Sql.Check(Sql.Value(1L).Gt(Sql.Literal(0L)));
+        var newCondition = Sql.Literal(7L).Gt(Sql.Literal(1L));
+        if (!ReferenceEquals(check.WithCondition(newCondition).GetCondition().Node, newCondition.Node) ||
+            !ReferenceEquals(check.WithCondition(newCondition).Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("Old check capture was retained.");
         var original = Sql.Grant(SqlPrivilege.Select).On(N("t")).ToPublic();
         var changedGrant = original.WithTo(Sql.Role(N("reader"))).WithGrantOption(true).WithPrivileges([SqlPrivilege.Update, SqlPrivilege.Select]);
         if (!changedGrant.GetToPublic() || changedGrant.GetTo()?.Name.Segments[0] != "reader" || original.GetTo() is not null ||
@@ -219,6 +241,14 @@ internal static class RenderCases
                     [Sql.CreateSequence(sequence).StartWith(3).IncrementBy(Sql.Literal((short)2)).ToCommand().Node,
                      Sql.AlterSequence(sequence).RestartWith(Sql.Literal((short)9)).ToCommand().Node], family);
             }
+            var parent = Table.Define(N("ddl_parent"));
+            var child = Table.Define(N("ddl_child"));
+            var fk = Sql.ForeignKey(child.Column("pid", SqlTypes.Int64)).References(parent, parent.Column("id", SqlTypes.Int64))
+                .WithName(N("ddl_parent_fk")).WithDeleteRule(ReferentialAction.Cascade);
+            WriteOperations(directory, family + ".foreign.sql",
+                [Sql.CreateTable(parent).Column("id", SqlTypes.Int64).PrimaryKey(N("id")).ToCommand().Node,
+                 Sql.CreateTable(child).Column("pid", SqlTypes.Int64).Constraint(fk).ToCommand().Node,
+                 Sql.DropTable(child).ToCommand().Node, Sql.DropTable(parent).ToCommand().Node], family);
             var projection = Sql.Project<long>(Sql.Value(19L).As("n"));
             var declaredView = Sql.CreateView("ddl_raw_view").As(new Writer(family).Profile,
                 "SELECT {0} AS n UNION ALL SELECT {0} AS n", projection, SqlTemplatePart.From(Sql.Literal(7L))).ToCommand();

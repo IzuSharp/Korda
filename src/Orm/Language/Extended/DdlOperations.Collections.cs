@@ -115,7 +115,7 @@ public static partial class DdlOperations
         Require(!columns.IsEmpty && columns.All(column => column.Relation == columns[0].Relation),
             "A key requires columns from one table.");
         var key = Key(kind, columns.Select(column => column.Name).ToArray());
-        return new(key.Node with { SourceRelation = columns[0].Relation, ColumnTypes = [.. columns.Select(column => column.Type)] },
+        return new(key.Node with { SourceRelation = columns[0].Relation, SourceFields = [.. columns], ColumnTypes = [.. columns.Select(column => column.Type)] },
             ParameterValues.Empty);
     }
 
