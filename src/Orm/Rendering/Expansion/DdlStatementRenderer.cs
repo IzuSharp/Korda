@@ -19,6 +19,8 @@ internal sealed class DdlStatementRenderer
 
     internal static bool TryWrite(SqlNode node, ISqlWriter writer)
     {
+        if (node is DomainValueNode)
+            throw new KordaOrmException("KORM-SCOPE-001", "DDL.Domain", "VALUE requires a validated enclosing domain CHECK.");
         if (node is not (DdlCommandNode or ControlStatementNode or StatementBlockNode)) return false;
         var renderer = new DdlStatementRenderer(writer);
         var profile = writer.Profile;
@@ -84,6 +86,7 @@ internal sealed class DdlStatementRenderer
     {
         // Durable object definitions cannot contain request parameters in place of stored SQL text.
         static bool HasSlot(SqlNode n) => n is ParameterNode or InNode || QueryExpressions.Children(n).Any(HasSlot);
+        SqlFragmentWriter.ValidateProfiles(node, writer.Profile);
         Need(!HasSlot(node), "ddl.stored-expression.parameter");
         parts.Add((null, node));
     }
@@ -165,7 +168,7 @@ internal sealed class DdlStatementRenderer
             case DefineDomain dom:
                 Text(" AS "); TypeName(dom.BaseType!);
                 if (dom.Default is { } def) { Text(" DEFAULT "); Child(def); }
-                foreach (var constraint in dom.Constraints) { Text(" "); Constraint(constraint); }
+                foreach (var constraint in dom.Constraints) { Text(" "); Constraint(constraint, dom.BaseType); }
                 break;
             case DefineEnum e:
                 Text(" AS ENUM ("); Items(e.Labels, Literal); Text(")"); break;
@@ -270,14 +273,27 @@ internal sealed class DdlStatementRenderer
         Text(sql!);
     }
 
-    private void Constraint(DdlConstraint c)
+    // Domain VALUE has already been scope- and type-checked by CompleteDdl. Only this
+    // stored CHECK gets a keyword; all other children keep using the active scalar writer.
+    private sealed class DomainCheckTokens(SqlProfile profile) : ExpansionTree
+    {
+        protected override SqlNode RewriteNode(SqlNode node) => node is DomainValueNode value
+            ? new SqlFragmentNode(profile, ["VALUE"], [], [], value.Type)
+            : base.RewriteNode(node);
+    }
+
+    private void Constraint(DdlConstraint c, SqlTypeDescriptor? domainBaseType = null)
     {
         if (c.Name is not null) { Words("CONSTRAINT ", c.Name); Text(" "); }
         switch (c.Kind)
         {
             case DdlConstraintKind.PrimaryKey: Text("PRIMARY KEY "); Names(c.Columns); break;
             case DdlConstraintKind.Unique: Text("UNIQUE "); Names(c.Columns); break;
-            case DdlConstraintKind.Check: Text("CHECK ("); Child(c.Check!); Text(")"); break;
+            case DdlConstraintKind.Check:
+                Text("CHECK (");
+                Child(domainBaseType is null ? c.Check! : new DomainCheckTokens(writer.Profile).Visit(c.Check!));
+                Text(")");
+                break;
             case DdlConstraintKind.ForeignKey:
                 Text("FOREIGN KEY "); Names(c.Columns); Words(" REFERENCES ", c.ReferencedTable!);
                 if (!c.ReferencedColumns.IsEmpty) Names(c.ReferencedColumns);
@@ -387,7 +403,9 @@ internal sealed class DdlStatementRenderer
         var a = d.Actions[0];
         if (Lite) Need(d.Object == DdlObject.Table && a is RenameObject or RenameColumn or AddColumn or DropColumn,
             "sqlite.alter.action");
-        if (Mysql && d.Object != DdlObject.Table) Missing("mysql.alter.object");
+        if (d.Object == DdlObject.Domain) Need(Pg, "alter.domain");
+        if (Mysql && d.Object != DdlObject.Table && !(family == DatabaseFamily.MariaDb && d.Object == DdlObject.Sequence))
+            Missing("mysql.alter.object");
         if (d.Existence != DdlExistence.Default)
         {
             if (!Pg) Missing("alter.if-exists");
@@ -400,10 +418,10 @@ internal sealed class DdlStatementRenderer
             Need(!Lite, "sqlite.alter.multiple-actions");
             Text(" "); Items(list.Actions, input => AlterAction(input, d.Object));
         }
-        else { Text(" "); AlterAction(a, d.Object); }
+        else { Text(" "); AlterAction(a, d.Object, d.DeclaredDomainBaseType); }
     }
 
-    private void AlterAction(DdlAction a, DdlObject kind)
+    private void AlterAction(DdlAction a, DdlObject kind, SqlTypeDescriptor? domainBaseType = null)
     {
         if (a.IfColumnExists) Missing("alter.column.if-exists");
         switch (a)
@@ -429,7 +447,7 @@ internal sealed class DdlStatementRenderer
                 if (c.Existence == DdlExistence.IfExists) { Need(Pg || family == DatabaseFamily.MariaDb, "alter.drop.if-exists"); Text("IF EXISTS "); }
                 Name(c.Column); Dependency(c.Dependencies); break;
             case AddConstraint c:
-                Text("ADD "); Constraint(c.Constraint);
+                Text("ADD "); Constraint(c.Constraint, domainBaseType);
                 if (c.Validation == DdlValidation.NoValidate) { Need(Pg, "alter.not-valid"); Text(" NOT VALID"); }
                 break;
             case DropConstraint c:
@@ -481,7 +499,15 @@ internal sealed class DdlStatementRenderer
         Text("COMMENT ON "); Text(target); Words(" ", d.Name!);
         if (c.Target is DdlTargetKind.Function or DdlTargetKind.Procedure && c.ParametersSpecified)
         {
-            Text("("); Items(c.ParameterTypes, TypeName); Text(")");
+            Text("(");
+            if (c.RoutineParameters.IsEmpty) Items(c.ParameterTypes, TypeName);
+            else Items(c.RoutineParameters, parameter =>
+            {
+                Text(parameter.Mode switch { DdlParameterMode.Input => "IN ", DdlParameterMode.Output => "OUT ",
+                    DdlParameterMode.InputOutput => "INOUT ", _ => throw DdlOperations.Invalid("Unknown routine parameter mode.") });
+                TypeName(parameter.Type);
+            });
+            Text(")");
         }
         Text(" IS "); if (c.Comment is null) Text("NULL"); else Literal(c.Comment);
     }

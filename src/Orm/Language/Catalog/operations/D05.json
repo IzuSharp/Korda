@@ -778,6 +778,52 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
         }
       ],
       "Fixtures": [
@@ -997,6 +1043,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
         }
       ],
       "Fixtures": [
@@ -1140,6 +1209,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateMaterializedViewIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
         }
       ],
       "Fixtures": [
@@ -1279,6 +1371,29 @@
               "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateOrReplaceMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -1564,6 +1679,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateOrReplaceView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
         }
       ],
       "Fixtures": [
@@ -1845,6 +1983,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
         }
       ],
       "Fixtures": [
@@ -2122,6 +2283,29 @@
               "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateViewIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -3053,8 +3237,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterViewStep alterView(Table<?> view, Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.alter-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3079,6 +3287,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
         }
       ],
       "Disposition": "required-planned"
@@ -3088,8 +3319,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterViewStep alterView(Table<?> view, Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.alter-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3267,8 +3522,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateViewAsStep<Record> createMaterializedView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-materialized-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3375,8 +3654,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateViewAsStep<Record> createMaterializedViewIfNotExists(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-materialized-view-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateMaterializedViewIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3714,8 +4017,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateViewAsStep<Record> createOrReplaceMaterializedView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-or-replace-materialized-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateOrReplaceMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4020,8 +4347,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateViewAsStep<Record> createOrReplaceView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-or-replace-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateOrReplaceView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4392,8 +4743,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateViewAsStep<Record> createView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4566,8 +4941,32 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateViewAsStep<Record> createViewIfNotExists(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateViewIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5408,6 +5807,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
         }
       ],
       "Disposition": "required-planned"
@@ -5417,8 +5839,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterViewStep alterView(Table<?> view, Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.alter-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5426,8 +5872,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterViewStep alterView(Table<?> view, Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.alter-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5664,8 +6134,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-materialized-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5772,8 +6266,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedViewIfNotExists(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-materialized-view-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateMaterializedViewIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6012,8 +6530,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceMaterializedView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-or-replace-materialized-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateOrReplaceMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.MaterializedView>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6252,8 +6794,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-or-replace-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateOrReplaceView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6459,8 +7025,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateViewAsStep<Record> createView(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6864,8 +7454,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateViewAsStep<Record> createViewIfNotExists(String view, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateViewIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "view",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

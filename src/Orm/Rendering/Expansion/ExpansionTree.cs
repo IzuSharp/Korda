@@ -108,11 +108,12 @@ internal class ExpansionTree
 
     internal SqlNode Children(SqlNode node) => node switch
     {
-        QualifiedAsteriskNode or NoConditionNode => node,
+        QualifiedAsteriskNode or NoConditionNode or DomainValueNode => node,
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
         CollatedNode n => RewriteCollated(n),
         SqlFragmentTableNode n => RewriteFragmentTable(n),
+        SqlFragmentQueryNode n => RewriteFragmentQuery(n),
         SqlFragmentNode n => RewriteFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
         AliasNode n => RewriteAliasNode(n),
@@ -200,6 +201,12 @@ internal class ExpansionTree
     {
         var value = Visit(node.Value);
         return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
+
+    private SqlFragmentQueryNode RewriteFragmentQuery(SqlFragmentQueryNode node)
+    {
+        var fragment = (SqlFragmentNode)Visit(node.Fragment);
+        return ReferenceEquals(fragment, node.Fragment) ? node : node with { Fragment = fragment };
     }
 
     private SqlFragmentTableNode RewriteFragmentTable(SqlFragmentTableNode node)

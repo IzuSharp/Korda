@@ -146,10 +146,13 @@ internal sealed record TruncateTables(ImmutableArray<SqlName> Tables, DdlIdentit
 {
     public ImmutableArray<SqlName> Tables { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Tables);
 }
+internal enum DdlParameterMode { Input, Output, InputOutput }
+internal sealed record DdlRoutineParameter(SqlName? Name, SqlTypeDescriptor Type, DdlParameterMode Mode, bool IsDefaulted, bool IsUnnamed);
 internal sealed record CommentOn(DdlTargetKind Target, ImmutableArray<SqlTypeDescriptor> ParameterTypes,
     bool HasValue, string? Comment) : DdlAction
 {
     public bool ParametersSpecified { get; init; }
+    internal ImmutableArray<DdlRoutineParameter> RoutineParameters { get; init => field = Frozen.Copy(value); } = [];
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
 }
 internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, DdlTargetKind Target,
@@ -161,8 +164,12 @@ internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, Dd
 internal sealed record DdlCommandNode(DdlVerb Verb, DdlObject Object, SqlName? Name, DdlExistence Existence,
     ImmutableArray<DdlAction> Actions, DdlCommandRequirement Requirement) : SqlNode(NodeKind.DdlCommand)
 {
+    internal SqlTypeDescriptor? DeclaredDomainBaseType { get; init; }
+    internal SqlTypeDescriptor? DeclaredSequenceType { get; init; }
     public ImmutableArray<DdlAction> Actions { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Actions);
 }
+internal sealed record DomainValueNode(SqlTypeDescriptor Type) : SqlNode(NodeKind.DomainValue);
+
 internal sealed record StatementSequenceNode(ImmutableArray<SqlNode> Statements, StatementResultEffect Result,
     StatementTransactionEffect Transaction, StatementPlanKind PlanKind) : SqlNode(NodeKind.StatementSequence)
 {

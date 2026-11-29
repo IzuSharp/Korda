@@ -183,8 +183,7 @@ internal static class KeyedMergeSemantics
 
     internal static ImmutableArray<ProjectionItem> Output(QueryNode query)
     {
-        while (query is SetNode set) query = set.Left;
-        return ((SelectNode)query).Projection;
+        return SqlSemanticBuilder.QueryOutputs(query);
     }
 }
 

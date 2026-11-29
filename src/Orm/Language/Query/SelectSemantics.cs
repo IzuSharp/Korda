@@ -50,10 +50,9 @@ internal static partial class SqlSemanticBuilder
     internal static QueryNode OrderBy(QueryNode query, ImmutableArray<SortNode> fields)
     {
         if (query is SelectNode select) return select with { OrderBy = fields };
-        var set = (SetNode)query;
-        var left = set.Left;
-        while (left is SetNode nested) left = nested.Left;
-        var output = ((SelectNode)left).Projection;
+        if (query is not SetNode set)
+            throw new KordaOrmException("KORM-QUERY-001", "OrderBy", "Order a declared query through an outer SELECT.");
+        var output = QueryOutputs(set.Left);
         var order = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         foreach (var field in fields)
         {
