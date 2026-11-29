@@ -9,6 +9,14 @@ internal static partial class Program
         var second = Sql.Value(7L, SqlTypes.Int64);
         var replacement = Sql.Value(9L, SqlTypes.Int64);
         var command = Sql.InsertInto(Books).Columns(Id, Sku).Values(first, second).AsInsert();
+        Check(command.GetWith() is null);
+        var declaration = Sql.Cte("sample", Sql.Select(replacement));
+        var with = Sql.WithRecursive(declaration).InsertInto(Books).Columns(Id).Values(first).AsInsert();
+        var prefix = with.GetWith()!;
+        Check(prefix.GetRecursive() && prefix.GetCommonTableExpressions().Length == 1);
+        var replay = prefix.InsertInto(Books).Columns(Id).Values(second).AsInsert();
+        Check(replay.Captured.GetCaptured(Slot(replacement)).Value == 9);
+        Fail("KORM-BIND-001", () => replay.Captured.GetCaptured(Slot(first)));
         var columns = command.GetColumns();
         var reordered = command.WithColumns([columns[1], columns[0]]);
         var cells = reordered.GetValues()[0].Fields;

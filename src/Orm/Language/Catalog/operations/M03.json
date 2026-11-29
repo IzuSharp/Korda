@@ -872,6 +872,745 @@
       ]
     },
     {
+      "OperationId": "delete.model-delete-get-from",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Read the immutable Delete component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetFrom",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-get-from",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-get-limit",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "row-limit"
+      ],
+      "BuilderTransition": "Read the immutable Delete component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetLimit",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-get-limit",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationField"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-get-order-by",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "ordered-sort-keys"
+      ],
+      "BuilderTransition": "Read the immutable Delete component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetOrderBy",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-get-order-by",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationSort>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-get-using",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "relation-sources"
+      ],
+      "BuilderTransition": "Read the immutable Delete component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetUsing",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-get-using",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableLike>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-get-where",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Read the immutable Delete component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWhere",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-get-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-get-with",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "ordered-ctes"
+      ],
+      "BuilderTransition": "Read the immutable Delete component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWith",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-get-with",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-returning-get-delete",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "mutation-body"
+      ],
+      "BuilderTransition": "Read the immutable DeleteReturning component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetDelete",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-returning-get-delete",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.DeleteReturning.$delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetDelete",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-returning-get-returning",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "returning-projection"
+      ],
+      "BuilderTransition": "Read the immutable DeleteReturning component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetReturning",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-returning-get-returning",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.DeleteReturning.$returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetReturning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Projection`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-returning-with-delete",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "mutation-body"
+      ],
+      "BuilderTransition": "Replace the DeleteReturning component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithDelete",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-returning-with-delete",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.DeleteReturning.$delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithDelete",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "body",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-returning-with-returning",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "returning-projection"
+      ],
+      "BuilderTransition": "Replace the DeleteReturning component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithReturning",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-returning-with-returning",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.DeleteReturning.$returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithReturning",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-with-from",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Replace the Delete component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithFrom",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-with-from",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-with-limit",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "row-limit"
+      ],
+      "BuilderTransition": "Replace the Delete component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithLimit",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-with-limit",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "limit",
+              "Type": "Korda.Orm.MutationField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-with-order-by",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "ordered-sort-keys"
+      ],
+      "BuilderTransition": "Replace the Delete component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithOrderBy",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-with-order-by",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "terms",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationSort>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-with-using",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "relation-sources"
+      ],
+      "BuilderTransition": "Replace the Delete component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithUsing",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-with-using",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sources",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "delete.model-delete-with-where",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Replace the Delete component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithWhere",
+      "Renderer": "Core.Delete",
+      "AvailabilityId": "delete.model-delete-with-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Delete.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
       "OperationId": "delete.or",
       "FamilyId": "M03",
       "NodeKind": "Delete",
@@ -4771,8 +5510,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Delete<?> $from(Table<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-with-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4781,8 +5544,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<R> $from()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-get-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4791,8 +5571,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $limit()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-get-limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationField"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4801,8 +5598,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Delete<R> $limit(Field<? extends Number> limit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-with-limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "limit",
+              "Type": "Korda.Orm.MutationField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4811,8 +5632,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends SortField<?>> $orderBy()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-get-order-by",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationSort>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4821,8 +5659,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Delete<R> $orderBy(Collection<? extends SortField<?>> orderBy)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-with-order-by",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "terms",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationSort>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4831,8 +5693,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Delete<R> $using(Collection<? extends Table<?>> using)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-with-using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sources",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4841,8 +5727,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Table<?>> $using()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-get-using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableLike>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4851,8 +5754,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $where()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-get-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4861,8 +5781,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Delete<R> $where(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-with-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4871,8 +5815,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Delete",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "With $with()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-get-with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4881,8 +5842,25 @@
       "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Delete<?> $delete()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-returning-get-delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetDelete",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4891,8 +5869,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DeleteReturning<R> $delete(Delete<?> delete)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-returning-with-delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithDelete",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "body",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4901,8 +5903,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DeleteReturning<?> $returning(Collection<? extends SelectFieldOrAsterisk> returning)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-returning-with-returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithReturning",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4911,8 +5937,25 @@
       "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends SelectFieldOrAsterisk> $returning()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.model-delete-returning-get-returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetReturning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Projection`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

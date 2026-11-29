@@ -16983,6 +16983,1402 @@
       ]
     },
     {
+      "OperationId": "merge.model-merge-get-into",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Read the immutable Merge component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetInto",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-get-into",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-get-on",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "join-predicate"
+      ],
+      "BuilderTransition": "Read the immutable Merge component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetOn",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-get-on",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetOn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-get-using",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "relation-sources"
+      ],
+      "BuilderTransition": "Read the immutable Merge component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetUsing",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-get-using",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-get-when-matched",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-matched-clauses"
+      ],
+      "BuilderTransition": "Read the immutable Merge component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWhenMatched",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-get-when-matched",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$whenMatched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhenMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-get-when-not-matched",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-absent-target-clauses"
+      ],
+      "BuilderTransition": "Read the immutable Merge component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWhenNotMatched",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-get-when-not-matched",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhenNotMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-get-when-not-matched-by-source",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-absent-source-clauses"
+      ],
+      "BuilderTransition": "Read the immutable Merge component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWhenNotMatchedBySource",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-get-when-not-matched-by-source",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatchedBySource",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhenNotMatchedBySource",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-get-with",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-ctes"
+      ],
+      "BuilderTransition": "Read the immutable Merge component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWith",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-get-with",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-matched-get-delete",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "match-action"
+      ],
+      "BuilderTransition": "Read the immutable MergeMatched component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetDelete",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-matched-get-delete",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeMatched.$delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetDelete",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-matched-get-update-set",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Read the immutable MergeMatched component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetUpdateSet",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-matched-get-update-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeMatched.$updateSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-matched-get-where",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Read the immutable MergeMatched component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetWhere",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-matched-get-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeMatched.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-matched-with-delete",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "match-action"
+      ],
+      "BuilderTransition": "Replace the MergeMatched component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithDelete",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-matched-with-delete",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeMatched.$delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithDelete",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "delete",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-matched-with-update-set",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Replace the MergeMatched component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithUpdateSet",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-matched-with-update-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeMatched.$updateSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "assignments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-matched-with-where",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Replace the MergeMatched component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithWhere",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-matched-with-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeMatched.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-by-source-get-delete",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "match-action"
+      ],
+      "BuilderTransition": "Read the immutable MergeNotMatchedBySource component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetDelete",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-by-source-get-delete",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetDelete",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-by-source-get-update-set",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Read the immutable MergeNotMatchedBySource component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetUpdateSet",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-by-source-get-update-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$updateSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-by-source-get-where",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Read the immutable MergeNotMatchedBySource component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetWhere",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-by-source-get-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-by-source-with-delete",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "match-action"
+      ],
+      "BuilderTransition": "Replace the MergeNotMatchedBySource component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithDelete",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-by-source-with-delete",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithDelete",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "delete",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-by-source-with-update-set",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Replace the MergeNotMatchedBySource component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithUpdateSet",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-by-source-with-update-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$updateSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "assignments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-by-source-with-where",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Replace the MergeNotMatchedBySource component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithWhere",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-by-source-with-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-get-columns",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "target-columns"
+      ],
+      "BuilderTransition": "Read the immutable MergeNotMatched component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetColumns",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-get-columns",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetColumns",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-get-values",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-rows"
+      ],
+      "BuilderTransition": "Read the immutable MergeNotMatched component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetValues",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-get-values",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetValues",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationRow>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-get-where",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Read the immutable MergeNotMatched component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.GetWhere",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-get-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-with-columns",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "target-columns"
+      ],
+      "BuilderTransition": "Replace the MergeNotMatched component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithColumns",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-with-columns",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithColumns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-with-values",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-rows"
+      ],
+      "BuilderTransition": "Replace the MergeNotMatched component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithValues",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-with-values",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationRow>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-not-matched-with-where",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Replace the MergeNotMatched component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MergeModelAction.WithWhere",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-not-matched-with-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-with-into",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Replace the Merge component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithInto",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-with-into",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-with-on",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "join-predicate"
+      ],
+      "BuilderTransition": "Replace the Merge component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithOn",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-with-on",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithOn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-with-using",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "relation-sources"
+      ],
+      "BuilderTransition": "Replace the Merge component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithUsing",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-with-using",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-with-when-matched",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-matched-clauses"
+      ],
+      "BuilderTransition": "Replace the Merge component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithWhenMatched",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-with-when-matched",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$whenMatched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhenMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "clauses",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MergeModelAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-with-when-not-matched",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-absent-target-clauses"
+      ],
+      "BuilderTransition": "Replace the Merge component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithWhenNotMatched",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-with-when-not-matched",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhenNotMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "clauses",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MergeModelAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "merge.model-merge-with-when-not-matched-by-source",
+      "FamilyId": "M04",
+      "NodeKind": "Merge",
+      "OrderedChildRoles": [
+        "ordered-absent-source-clauses"
+      ],
+      "BuilderTransition": "Replace the Merge component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithWhenNotMatchedBySource",
+      "Renderer": "Core.Merge",
+      "AvailabilityId": "merge.model-merge-with-when-not-matched-by-source",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatchedBySource",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhenNotMatchedBySource",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "clauses",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MergeModelAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
       "OperationId": "merge.new-insert",
       "FamilyId": "M04",
       "NodeKind": "Merge",
@@ -50481,8 +51877,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<R> $into()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-get-into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50491,8 +51904,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Merge<?> $into(Table<?> into)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-with-into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50501,8 +51938,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Merge<R> $on(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-with-on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithOn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50511,8 +51972,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $on()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-get-on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetOn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50521,8 +51999,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Merge<R> $using(TableLike<?> into)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-with-using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50531,8 +52033,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "TableLike<?> $using()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-get-using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50541,8 +52060,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Merge<R> $whenMatched(Collection<? extends MergeMatched> whenMatched)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-with-when-matched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhenMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "clauses",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MergeModelAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50551,8 +52094,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends MergeMatched> $whenMatched()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-get-when-matched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhenMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50561,8 +52121,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Merge<R> $whenNotMatched(Collection<? extends MergeNotMatched> whenNotMatched)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-with-when-not-matched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhenNotMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "clauses",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MergeModelAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50571,8 +52155,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends MergeNotMatched> $whenNotMatched()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-get-when-not-matched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhenNotMatched",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50581,8 +52182,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Merge<R> $whenNotMatchedBySource(Collection<? extends MergeNotMatchedBySource> whenNotMatchedBySource)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-with-when-not-matched-by-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhenNotMatchedBySource",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "clauses",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MergeModelAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50591,8 +52216,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends MergeNotMatchedBySource> $whenNotMatchedBySource()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-get-when-not-matched-by-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhenNotMatchedBySource",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cmd",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50601,8 +52243,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Merge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "With $with()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-get-with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50611,8 +52270,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeMatched $delete(boolean delete)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-matched-with-delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithDelete",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "delete",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50621,8 +52297,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $delete()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-matched-get-delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetDelete",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50631,8 +52316,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeMatched $updateSet(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> updateSet)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-matched-with-update-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "assignments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50641,8 +52343,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $updateSet()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-matched-get-update-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50651,8 +52362,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $where()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-matched-get-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50661,8 +52381,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeMatched $where(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-matched-with-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50671,8 +52408,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $columns()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-get-columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetColumns",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50681,8 +52427,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeNotMatched $columns(Collection<? extends Field<?>> columns)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-with-columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithColumns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50691,8 +52454,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Row> $values()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-get-values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetValues",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationRow>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50701,8 +52473,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeNotMatched $values(Collection<? extends Row> values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-with-values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationRow>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50711,8 +52500,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeNotMatched $where(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-with-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50721,8 +52527,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $where()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-get-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50731,8 +52546,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeMatched $delete(boolean delete)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-by-source-with-delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithDelete",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "delete",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50741,8 +52573,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $delete()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-by-source-get-delete",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetDelete",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50751,8 +52592,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeMatched $updateSet(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> updateSet)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-by-source-with-update-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "assignments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50761,8 +52619,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $updateSet()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-by-source-get-update-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50771,8 +52638,17 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $where()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-by-source-get-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -50781,8 +52657,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "MergeMatched $where(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "merge.model-merge-not-matched-by-source-with-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeModelAction",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeModelAction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

@@ -2720,6 +2720,1333 @@
       ]
     },
     {
+      "OperationId": "insert.model-excluded-get-field",
+      "FamilyId": "M01",
+      "NodeKind": "Excluded",
+      "OrderedChildRoles": [
+        "target-column"
+      ],
+      "BuilderTransition": "Read the immutable Excluded component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetExcludedField",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-excluded-get-field",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Excluded.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetExcludedField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-excluded-with-field",
+      "FamilyId": "M01",
+      "NodeKind": "Excluded",
+      "OrderedChildRoles": [
+        "target-column"
+      ],
+      "BuilderTransition": "Replace the Excluded component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithExcludedField",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-excluded-with-field",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Excluded.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithExcludedField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-columns",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "target-columns"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetColumns",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-columns",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetColumns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-default-values",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "default-source"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertSourceOptions.GetDefaultValues",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-default-values",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$defaultValues",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSourceOptions",
+          "MethodName": "GetDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-into",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetInto",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-into",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-on-conflict",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "arbiter-columns"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.GetOnConflict",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-on-conflict",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onConflict",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnConflict",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-on-conflict-where",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "index-predicate"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.GetOnConflictWhere",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-on-conflict-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onConflictWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnConflictWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-on-duplicate-key-ignore",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "conflict-action"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.GetOnDuplicateKeyIgnore",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-on-duplicate-key-ignore",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onDuplicateKeyIgnore",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnDuplicateKeyIgnore",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-on-duplicate-key-update",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "conflict-action"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.GetOnDuplicateKeyUpdate",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-on-duplicate-key-update",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onDuplicateKeyUpdate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnDuplicateKeyUpdate",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-select",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "source-query"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetSelect",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-select",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetSelect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationSelect"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-update-set",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.GetUpdateSet",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-update-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$updateSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-update-where",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "action-predicate"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.GetUpdateWhere",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-update-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$updateWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetUpdateWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-values",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "ordered-rows"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetValues",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-values",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationRow>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-get-with",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "ordered-ctes"
+      ],
+      "BuilderTransition": "Read the immutable Insert component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWith",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-get-with",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-returning-get-insert",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "mutation-body"
+      ],
+      "BuilderTransition": "Read the immutable InsertReturning component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetInsert",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-returning-get-insert",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.InsertReturning.$insert",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetInsert",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-returning-get-returning",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "returning-projection"
+      ],
+      "BuilderTransition": "Read the immutable InsertReturning component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetReturning",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-returning-get-returning",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.InsertReturning.$returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetReturning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Projection`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-returning-with-insert",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "mutation-body"
+      ],
+      "BuilderTransition": "Replace the InsertReturning component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithInsert",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-returning-with-insert",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.InsertReturning.$insert",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithInsert",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "body",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-returning-with-returning",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "returning-projection"
+      ],
+      "BuilderTransition": "Replace the InsertReturning component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithReturning",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-returning-with-returning",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.InsertReturning.$returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithReturning",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-columns",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "target-columns"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithColumns",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-columns",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithColumns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-default-values",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "default-source"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertSourceOptions.WithDefaultValues",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-default-values",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$defaultValues",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSourceOptions",
+          "MethodName": "WithDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertSourceOptions"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-into",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithInto",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-into",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-on-conflict",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "arbiter-columns"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.WithOnConflict",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-on-conflict",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onConflict",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithOnConflict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-on-conflict-where",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "index-predicate"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.WithOnConflictWhere",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-on-conflict-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onConflictWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithOnConflictWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-on-duplicate-key-ignore",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "conflict-action"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-on-duplicate-key-ignore",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onDuplicateKeyIgnore",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "OnDuplicateKeyIgnore",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "flag",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-on-duplicate-key-update",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "conflict-action"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-on-duplicate-key-update",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$onDuplicateKeyUpdate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "OnDuplicateKeyUpdate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "flag",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-select",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "source-query"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithSelect",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-select",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithSelect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.MutationSelect",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-update-set",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.WithUpdateSet",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-update-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$updateSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-update-where",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "action-predicate"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.WithUpdateWhere",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-update-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$updateWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithUpdateWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "where",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "insert.model-insert-with-values",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "ordered-rows"
+      ],
+      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithValues",
+      "Renderer": "Core.Insert",
+      "AvailabilityId": "insert.model-insert-with-values",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Insert.$values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rows",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationRow>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
       "OperationId": "insert.option-flags",
       "FamilyId": "M01",
       "NodeKind": "Insert",
@@ -30395,8 +31722,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Excluded",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-excluded-get-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetExcludedField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30405,8 +31749,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Excluded",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Excluded<T> $field(Field<T> newField)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-excluded-with-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithExcludedField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30415,8 +31783,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $columns()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetColumns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30425,8 +31810,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $columns(Collection<? extends Field<?>> columns)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithColumns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30435,8 +31844,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $defaultValues()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-default-values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSourceOptions",
+          "MethodName": "GetDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30445,8 +31863,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $defaultValues(boolean defaultValues)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-default-values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSourceOptions",
+          "MethodName": "WithDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertSourceOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30455,8 +31890,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<R> $into()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30465,8 +31917,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $into(Table<?> into)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-into",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30475,8 +31951,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $onConflict()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-on-conflict",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnConflict",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30485,8 +31970,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $onConflict(Collection<? extends Field<?>> onConflictFields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-on-conflict",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithOnConflict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30495,8 +31997,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $onConflictWhere(Condition where)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-on-conflict-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithOnConflictWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30505,8 +32024,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $onConflictWhere()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-on-conflict-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnConflictWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30515,8 +32043,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $onDuplicateKeyIgnore(boolean onDuplicateKeyIgnore)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-on-duplicate-key-ignore",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "OnDuplicateKeyIgnore",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "flag",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30525,8 +32070,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $onDuplicateKeyIgnore()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-on-duplicate-key-ignore",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnDuplicateKeyIgnore",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30535,8 +32089,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $onDuplicateKeyUpdate()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-on-duplicate-key-update",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetOnDuplicateKeyUpdate",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30545,8 +32108,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $onDuplicateKeyUpdate(boolean onDuplicateKeyUpdate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-on-duplicate-key-update",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "OnDuplicateKeyUpdate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "flag",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30555,8 +32135,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Select<?> $select()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetSelect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationSelect"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30565,8 +32162,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $select(Select<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithSelect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.MutationSelect",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30575,8 +32196,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $updateSet()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-update-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30585,8 +32215,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $updateSet(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> updateSet)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-update-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithUpdateSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30595,8 +32242,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $updateWhere(Condition where)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-update-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "WithUpdateWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "where",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30605,8 +32269,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $updateWhere()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-update-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "GetUpdateWhere",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30615,8 +32288,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Row> $values()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationRow>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30625,8 +32315,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $values(Collection<? extends Row> values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-with-values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rows",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationRow>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30635,8 +32349,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Insert",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "With $with()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-get-with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30645,8 +32376,25 @@
       "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Insert<?> $insert()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-returning-get-insert",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetInsert",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30655,8 +32403,32 @@
       "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "InsertReturning<R> $insert(Insert<?> insert)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-returning-with-insert",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithInsert",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "body",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30665,8 +32437,32 @@
       "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "InsertReturning<?> $returning(Collection<? extends SelectFieldOrAsterisk> returning)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-returning-with-returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithReturning",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -30675,8 +32471,25 @@
       "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends SelectFieldOrAsterisk> $returning()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "insert.model-insert-returning-get-returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetReturning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Projection`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },

@@ -125,9 +125,16 @@ public static partial class MutationModel
         return new Source(id, node, Captures(node, captured));
     }
 
-    /// <summary>Gets the ordered WITH declarations and only their owned inputs.</summary>
-    public static ImmutableArray<Cte> GetWith(this Mutation command) =>
-        [.. DmlValidator.Ctes(command.Node).Select(n => (Cte)new Definition(n, Captures(n, command.Captured)))];
+    /// <summary>Gets the WITH prefix and the values owned by its declarations, or null for a statement without WITH.</summary>
+    public static WithClause? GetWith(this Mutation command)
+    {
+        var nodes = DmlValidator.Ctes(command.Node);
+        if (nodes.IsEmpty) return null;
+        var handles = nodes.Select(n => (Cte)new Definition(n, Captures(n, command.Captured))).ToImmutableArray();
+        var values = ParameterValues.Empty;
+        foreach (var cte in handles) values = ParameterValues.MergeCaptured(values, cte.Captured);
+        return new WithClause(nodes[0].ExplicitRecursiveKeyword, handles, nodes, values);
+    }
 
     private static Condition? Predicate(SqlNode? n, ParameterValues v) => n is null ? null : new(n, Captures(n, v));
     private static DmlNode WithoutReturning(DmlNode node) => node switch
