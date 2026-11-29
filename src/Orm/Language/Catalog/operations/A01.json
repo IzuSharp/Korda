@@ -16178,7 +16178,7 @@
       "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
       "ScopeRule": "Resolve qualified identifiers before unqualified column fallbacks; scalar subqueries retain the original lexical scope.",
       "ResultShapeRule": "Preserve record degree, field order and duplicate names. Scalar SELECT-as-field requires exactly one result of the declared nullable carrier.",
-      "SemanticConstructor": "Korda.Orm.QueryFieldMetadata.AsField",
+      "SemanticConstructor": "Korda.Orm.QueryFieldMetadata.AsField | Korda.Orm.QueryFieldMetadata.AsReferenceField",
       "Renderer": "Core scalar subquery and field alias renderers",
       "AvailabilityId": "metadata.fieldlike.asfield",
       "ValidatorIds": [
@@ -16660,7 +16660,7 @@
       "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
       "ScopeRule": "Resolve declared fields and relationships by physical relation identity. Reject mismatched field types or conversion witnesses and ambiguous referenced keys.",
       "ResultShapeRule": "Retain primary-before-ordinary key order, foreign column registration order, index key direction, and original typed predicates.",
-      "SemanticConstructor": "Korda.Orm.SqlConstraintMetadata.GetInverseKey",
+      "SemanticConstructor": "Korda.Orm.JoinOperations.Inverse",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.foreignkey.getinversekey",
       "ValidatorIds": [
@@ -17590,7 +17590,7 @@
       "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
       "ScopeRule": "Match names using their owning declaration, exact identifier segments, and the per-signature fallback.",
       "ResultShapeRule": "Retain the declared field order and degree, including empty records and repeated names where valid.",
-      "SemanticConstructor": "Korda.Orm.SqlNamedDeclaration.GetCommentPart",
+      "SemanticConstructor": "Korda.Orm.SqlNamedDeclaration.get_Comment",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.named.getcommentpart",
       "ValidatorIds": [
@@ -17672,7 +17672,7 @@
       "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
       "ScopeRule": "Match names using their owning declaration, exact identifier segments, and the per-signature fallback.",
       "ResultShapeRule": "Retain the declared field order and degree, including empty records and repeated names where valid.",
-      "SemanticConstructor": "Korda.Orm.SqlNamedDeclaration.GetQualifiedName",
+      "SemanticConstructor": "Korda.Orm.SqlNamedDeclaration.get_Name",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.named.getqualifiedname",
       "ValidatorIds": [

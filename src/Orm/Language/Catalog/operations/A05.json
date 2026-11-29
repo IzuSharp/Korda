@@ -279,7 +279,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.Between",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Between | Korda.Orm.ExtendedRowOperations.Between",
       "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.between",
       "ValidatorIds": [
@@ -1561,7 +1561,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.In",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.In | Korda.Orm.Compilation.CompiledSqlValues.In",
       "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.in",
       "ValidatorIds": [
@@ -2690,7 +2690,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.NotBetween",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.NotBetween | Korda.Orm.ExtendedRowOperations.NotBetween",
       "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.notBetween",
       "ValidatorIds": [
@@ -3005,7 +3005,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.NotIn",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.NotIn | Korda.Orm.Compilation.CompiledSqlValues.NotIn",
       "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.notIn",
       "ValidatorIds": [
