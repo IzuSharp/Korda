@@ -6,7 +6,7 @@ namespace Korda.Orm;
 // Static grammar from jOOQ 3.21.10 Create*Impl, Alter*Impl, Drop*Impl, CommentOnImpl,
 // GrantImpl, RevokeImpl, SetSchema and StartTransaction (3c58109e7ab69772de75e640852935ee7e284177).
 // Each SQL operand is visited by the active writer; identifiers keep their original segment boundaries.
-internal sealed class DdlStatementRenderer
+internal sealed partial class DdlStatementRenderer
 {
     private readonly ISqlWriter writer;
     private readonly DatabaseFamily family;
@@ -674,16 +674,4 @@ internal sealed class DdlStatementRenderer
         }
     }
 
-    private void Block(StatementBlockNode block)
-    {
-        if (Lite) Need(false, "sqlite.anonymous-block");
-        if (!Pg) Missing("anonymous-block.profile");
-        // The no-op case needs no embedded SQL, delimiter substitution or binding.
-        // Other block bodies require the profile's statement nesting and escaping policy.
-        if (block.Statements.Any(s => s is not ControlStatementNode { Operation: ControlStatementKind.NullStatement }))
-            Missing("anonymous-block.statement-body");
-        Text("DO $$ BEGIN ");
-        foreach (var _ in block.Statements) Text("NULL; ");
-        Text("END $$");
-    }
 }
