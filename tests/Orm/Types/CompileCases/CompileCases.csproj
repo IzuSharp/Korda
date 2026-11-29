@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Orm/Types/Korda.Orm.Types.csproj" />
+    <ProjectReference Include="../../Contracts/Surface.Reference/Language/Language.Reference.csproj" />
+    <Compile Include="Valid.cs" />
+    <Compile Include="$(Negative).cs" Condition="'$(Negative)' != ''" />
+  </ItemGroup>
+</Project>
