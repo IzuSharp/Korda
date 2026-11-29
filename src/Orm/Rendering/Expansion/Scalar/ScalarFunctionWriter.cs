@@ -48,6 +48,8 @@ internal static class ScalarFunctionWriter
                 node.Function is FunctionId.Cot or FunctionId.Sign or FunctionId.WidthBucket))
             throw Unimplemented();
 
+        if (TemporalScalarWriter.TryWrite(node, writer)) return true;
+
         switch (node.Function)
         {
             case FunctionId.Acos: Call("ACOS"); break;
@@ -271,8 +273,10 @@ internal static class ScalarFunctionWriter
             case FunctionId.BinaryMd5 when mysql:
                 Sql("UNHEX("); Call("MD5"); Sql(")"); break;
             case FunctionId.DateAdd:
+            case FunctionId.LocalDateAdd:
             case FunctionId.DateSub:
-                bool add = node.Function == FunctionId.DateAdd;
+            case FunctionId.LocalDateSub:
+                bool add = node.Function is FunctionId.DateAdd or FunctionId.LocalDateAdd;
                 if (postgres) Binary(add ? " + " : " - ");
                 else if (sqlite)
                 {
