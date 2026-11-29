@@ -9,6 +9,8 @@ import re
 import subprocess
 import tempfile
 
+from control_profiles import verify_controls
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -75,7 +77,7 @@ def sqlite_cases(statements, controls, raw_view, foreign, index_model, table_mod
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view, foreign, index_model, domain_types, table_model, view_model):
+def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view, foreign, index_model, domain_types, table_model, view_model, fixture_directory):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -99,6 +101,7 @@ def server_cases(family, client, statements, controls, domain_statements, routin
         scope = "DATABASE()"
         kind = "bigint"
     try:
+        verify_controls(family, fixture_directory, namespace, execute, prefix)
         metadata = ("SELECT concat(column_name, '/', lower(data_type), '/', is_nullable) "
                     f"FROM information_schema.columns WHERE table_schema={scope} AND table_name='ddl_book' ORDER BY ordinal_position;")
         sql = [prefix, *(stmt + ";" for stmt in statements[:3]), metadata, indexes,
@@ -221,7 +224,7 @@ def main():
                              (directory / (family + ".index-model.sql")).read_text().splitlines(),
                              (directory / "PostgreSql.domain-type-model.sql").read_text().splitlines() if family == "PostgreSql" else [],
                              (directory / (family + ".table-model.sql")).read_text().splitlines(),
-                             (directory / (family + ".view-model.sql")).read_text().splitlines())
+                             (directory / (family + ".view-model.sql")).read_text().splitlines(), directory)
 
 
 if __name__ == "__main__":

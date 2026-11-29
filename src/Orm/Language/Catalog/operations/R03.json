@@ -14,9 +14,9 @@
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
       "ScopeRule": "Only completed nonquery statements and nested static blocks are admitted.",
-      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
       "SemanticConstructor": "Korda.Orm.SqlBlock.get_Statements",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "r03.block.statements",
       "ValidatorIds": [
         "ddl.r03.shape",

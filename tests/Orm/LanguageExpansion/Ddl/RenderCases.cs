@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Text;
 using Korda.Orm;
 
-internal static class RenderCases
+internal static partial class RenderCases
 {
     private static SqlName N(string x) => new([x]);
     private static void DeclaredQueryCases()
@@ -513,6 +513,7 @@ internal static class RenderCases
     internal static void WriteDatabaseFixtures(string directory)
     {
         Directory.CreateDirectory(directory);
+        WriteControlProfileFixtures(directory);
         WriteOperations(directory, "PostgreSql.domain-type-model.sql", DomainTypeModel(), DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
@@ -640,7 +641,8 @@ internal static class RenderCases
         {
             if (!allowParameters) throw new InvalidOperationException("Unexpected DDL parameter.");
             Occurrences.Add(slot);
-            return "$" + Occurrences.Count.ToString(CultureInfo.InvariantCulture);
+            return Profile.Family is DatabaseFamily.MariaDb or DatabaseFamily.MySql ? "?" :
+                "$" + Occurrences.Count.ToString(CultureInfo.InvariantCulture);
         }
     }
 }
