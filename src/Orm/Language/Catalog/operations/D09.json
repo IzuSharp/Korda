@@ -1758,6 +1758,40 @@
       ]
     },
     {
+      "OperationId": "public.d09.principal.get-is-role",
+      "FamilyId": "D09",
+      "NodeKind": "SqlPrincipal",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read whether this principal was explicitly declared as a role or user.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Read whether this principal was explicitly declared as a role or user.",
+      "SemanticConstructor": "Korda.Orm.SqlPrincipal.get_Kind",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d09.principal.get-is-role",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlPrincipal",
+          "MethodName": "get_IsRole",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
       "OperationId": "public.d09.principal.get-name",
       "FamilyId": "D09",
       "NodeKind": "SqlPrincipal",

@@ -71,6 +71,108 @@
       ]
     },
     {
+      "OperationId": "public.r01.typed-routine-parameter.get-metadata",
+      "FamilyId": "R01",
+      "NodeKind": "RoutineParameter`1",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the original immutable descriptor covering identity, mode and source flags.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Return the original immutable descriptor covering identity, mode and source flags.",
+      "SemanticConstructor": "Korda.Orm.RoutineParameter`1.get_Metadata",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-metadata",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineParameter`1",
+          "MethodName": "get_Metadata",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.RoutineParameterMetadata"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
+      "OperationId": "public.r01.typed-routine-parameter.get-name",
+      "FamilyId": "R01",
+      "NodeKind": "RoutineParameter`1",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the declared SQL parameter identifier.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Read the declared SQL parameter identifier.",
+      "SemanticConstructor": "Korda.Orm.RoutineParameter`1.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-name",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineParameter`1",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
+      "OperationId": "public.r01.typed-routine-parameter.get-type",
+      "FamilyId": "R01",
+      "NodeKind": "RoutineParameter`1",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the originally supplied closed SqlType<T> witness.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Return the originally supplied closed SqlType<T> witness.",
+      "SemanticConstructor": "Korda.Orm.RoutineParameter`1.get_Type",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-type",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineParameter`1",
+          "MethodName": "get_Type",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlType`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
       "OperationId": "r01.entry.in",
       "FamilyId": "R01",
       "NodeKind": "RoutineParameter",

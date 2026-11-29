@@ -11104,6 +11104,108 @@
       ]
     },
     {
+      "OperationId": "public.d01.column-definition.get-data-type",
+      "FamilyId": "D01",
+      "NodeKind": "SqlColumnDefinition",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the declared column SQL descriptor with all type facets and nullability.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Read the declared column SQL descriptor with all type facets and nullability.",
+      "SemanticConstructor": "Korda.Orm.DdlColumn.get_Type",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column-definition.get-data-type",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlColumnDefinition",
+          "MethodName": "get_DataType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column-definition.get-name",
+      "FamilyId": "D01",
+      "NodeKind": "SqlColumnDefinition",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the unqualified column identifier.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Read the unqualified column identifier.",
+      "SemanticConstructor": "Korda.Orm.DdlColumn.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column-definition.get-name",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlColumnDefinition",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column-definition.get-source-field",
+      "FamilyId": "D01",
+      "NodeKind": "SqlColumnDefinition",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Recover the original physical field, exact relation, SQL type and conversion when declared. A name-only column has no source witness.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Recover the original physical field, exact relation, SQL type and conversion when declared. A name-only column has no source witness.",
+      "SemanticConstructor": "Korda.Orm.DdlColumn.get_SourceField",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column-definition.get-source-field",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlColumnDefinition",
+          "MethodName": "get_SourceField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
       "OperationId": "public.d01.column.declare",
       "FamilyId": "D01",
       "NodeKind": "DdlColumn",
