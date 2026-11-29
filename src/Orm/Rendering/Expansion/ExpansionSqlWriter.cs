@@ -6,6 +6,11 @@ internal static class ExpansionSqlWriter
 {
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence)
     {
+        if (node is SqlFragmentNode fragment)
+        {
+            SqlFragmentWriter.Write(fragment, writer);
+            return true;
+        }
         if (node is MergeNode merge)
         {
             MergeRenderer.Write(merge, writer);
