@@ -176,6 +176,29 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Variable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [

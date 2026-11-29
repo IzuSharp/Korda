@@ -23,7 +23,19 @@ def compile_cases():
             lines.extend([f"        _ = RowOperations.{op}(row, row);", f"        _ = RowOperations.{op}(row, values);"])
         lines.extend(["        _ = row.IsNull();", "        _ = row.IsNotNull();",
                       "        _ = row.In(query);", "        _ = row.NotIn(query);", "    }"])
-    return "\n".join([*lines, "}", ""])
+    lines.extend(["}", "static partial class RowAliasChecks", "{", "    static partial void Exercise()", "    {",
+                  "        var field = Sql.Literal(7, SqlTypes.Int32);"])
+    for degree in range(1, 23):
+        fields = ", ".join(["field"] * degree)
+        types = ", ".join(["int"] * degree)
+        values = ", ".join(str(v) for v in range(1, degree + 1))
+        lines.extend(["        {", f"            var row = Sql.Row({fields});",
+                      f"            var record = row.Record(new Row<{types}>({values}));",
+                      f"            Check(row.In(), row.NotIn(), record.ValuesRow.Node, {degree});", "        }"])
+    lines.extend(["        var dynamic = Sql.Row(new IField[] { field });",
+                  "        var value = new DynamicRecord(Sql.Project<int>(field).Shape, [DynamicCells.Create(SqlTypes.Int32, 1)]);",
+                  "        Check(dynamic.In(), dynamic.NotIn(), dynamic.Record(value).ValuesRow.Node, 1);", "    }", "}"])
+    return "\n".join([*lines, ""])
 
 
 def main():

@@ -4476,6 +4476,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithAsStep"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "With",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "definitions",
+              "Type": "Korda.Orm.Cte[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -5279,6 +5302,52 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithClause`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Cte",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Cte`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Cte",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -6082,6 +6151,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithClause`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "Materialize",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "materialization",
+              "Type": "Korda.Orm.CteMaterialization",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -6885,6 +6977,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithClause`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "Materialize",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "materialization",
+              "Type": "Korda.Orm.CteMaterialization",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -11516,6 +11631,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.CteQueryBody`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteQueryBody`1",
+          "MethodName": "get_Select",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteQueryBody`1",
+          "MethodName": "get_Returning",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!0>"
         }
       ],
       "Fixtures": [
@@ -16273,6 +16404,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithAsStep"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RecursiveCte",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "build",
+              "Type": "System.Func`2<Korda.Orm.CteReference`1<!!0>,Korda.Orm.Query`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
       "Fixtures": [
