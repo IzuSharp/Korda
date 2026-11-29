@@ -107,6 +107,15 @@ internal static partial class Program
         Sqlite("last-hour", Sql.Hour(endOfDay));
         Sqlite("last-minute", Sql.Minute(endOfDay));
         Sqlite("last-second", Sql.Second(endOfDay));
+        Sqlite("shift-month-boundary", Sql.DateAdd(new DateOnly(2024, 1, 31), 1, SqlDatePart.Month));
+        Sqlite("shift-year-boundary", Sql.LocalDateAdd(leapDay, 1, SqlDatePart.Year));
+        Sqlite("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month));
+        Sqlite("shift-below-midnight", Sql.LocalDateSub(leapDay, 1, SqlDatePart.Hour));
+        var precise = leapDay.ToDateTime(endOfDay);
+        Sqlite("shift-ts-second", Sql.TimestampAdd(precise, 1, SqlDatePart.Second));
+        Sqlite("shift-ts-day", Sql.LocalDateTimeSub(precise, 1));
+        Sqlite("shift-ts-leap", Sql.TimestampSub(precise, 1, SqlDatePart.Year));
+        Sqlite("shift-ts-null", Sql.LocalDateTimeAddNullable(precise, (int?)null, SqlDatePart.Month));
         Sqlite("trunc-leap-month", Sql.Trunc(leapDay, SqlDatePart.Month));
         Sqlite("trunc-timestamp-year", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Year));
         Sqlite("trunc-timestamp-second", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Second));

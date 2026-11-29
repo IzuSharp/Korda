@@ -56,6 +56,18 @@ internal static class TemporalParts
         return new(value.Type, node, value.Captured);
     }
 
+    internal static Field<TResult> Shift<TDate, TNumber, TResult>(FunctionId operation, Field<TDate> value, Field<TNumber> amount,
+        SqlDatePart part, SqlType<TResult> result)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(amount);
+        var node = SqlSemanticBuilder.TemporalShift(operation, value.Node, value.TypeDescriptor, amount.Node, amount.TypeDescriptor, part, result.Descriptor);
+        return new(result, node, ParameterValues.MergeCaptured(value.Captured, amount.Captured));
+    }
+
+    internal static bool IsShift(FunctionId id) => id is FunctionId.DateAdd or FunctionId.DateSub or FunctionId.LocalDateAdd
+        or FunctionId.LocalDateSub or FunctionId.TimestampAdd or FunctionId.TimestampSub or FunctionId.LocalDateTimeAdd or FunctionId.LocalDateTimeSub;
+
     internal static bool Truncatable(SqlDatePart part) => part is SqlDatePart.Year or SqlDatePart.Month or
         SqlDatePart.Day or SqlDatePart.Hour or SqlDatePart.Minute or SqlDatePart.Second;
 
@@ -66,6 +78,22 @@ internal static class TemporalParts
 internal static partial class SqlSemanticBuilder
 {
     internal static T UnaryPlus<T>(T value) where T : class => value ?? throw new ArgumentNullException(nameof(value));
+
+    internal static FunctionNode TemporalShift(FunctionId operation, SqlNode value, SqlTypeDescriptor type,
+        SqlNode amount, SqlTypeDescriptor amountType, SqlDatePart part, SqlTypeDescriptor result)
+    {
+        if (!TemporalParts.IsShift(operation) || !TemporalParts.Truncatable(part))
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalShift", "Unsupported temporal shift operation or structural unit.");
+        bool date = operation is FunctionId.DateAdd or FunctionId.DateSub or FunctionId.LocalDateAdd or FunctionId.LocalDateSub;
+        var family = date ? ScalarType.Date : ScalarType.Timestamp;
+        var expected = ScalarFunctions.Descriptor(family, type.Nullability == SqlNullability.Nullable);
+        if (type.Id != expected.Id || type.ClrIdentity != expected.ClrIdentity ||
+            type.Facets.Domain is not null || type.Facets.ElementType is not null ||
+            amountType != ScalarFunctions.Descriptor(ScalarType.Int32, amountType.Nullability == SqlNullability.Nullable) ||
+            result != ScalarFunctions.Descriptor(family, true))
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalShift", "Invalid SQL operand or result descriptor.");
+        return Function(operation, [value, amount, TemporalParts.StructuralUnit(part)], result, null, false);
+    }
 
     internal static FunctionNode TemporalTrunc(SqlNode value, SqlTypeDescriptor type, SqlDatePart part)
     {
