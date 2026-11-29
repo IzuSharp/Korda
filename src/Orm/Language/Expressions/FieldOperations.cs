@@ -1,3 +1,5 @@
+// SQL reference: jOOQ 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177), Apache-2.0.
+// Field, CompareCondition, Eq. Independently implemented for immutable C# handles and frozen parameters.
 namespace Korda.Orm;
 
 /// <summary>Builds typed SQL predicates, casts and field modifiers.</summary>
