@@ -192,6 +192,106 @@
       ]
     },
     {
+      "OperationId": "join.on-key",
+      "FamilyId": "Q02",
+      "NodeKind": "Join",
+      "OrderedChildRoles": [
+        "left",
+        "right",
+        "ordered-foreign-columns",
+        "ordered-reference-columns"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.JoinOnKey",
+      "TypeRule": "Require a single matching typed foreign-key declaration, preserve its declared column order, identities and compatible SQL storage types.",
+      "NullRule": "Ordinary SQL equality joins nullable foreign/reference components using three-valued logic.",
+      "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
+      "ScopeRule": "Sources bind fresh relation identities; left, right and nested lexical scopes remain distinct.",
+      "ResultShapeRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.JoinOnKey",
+      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Structural key metadata only. Keep the actual columns bound to the original lexical identities.",
+      "Upstream": "org.jooq.impl.JoinTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinOnKey",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "candidates",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinOnKey",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "candidates",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "JOIN-KEY",
+        "JOIN-AMBIGUOUS",
+        "JOIN-KEY-DEGREE"
+      ]
+    },
+    {
       "OperationId": "join.using",
       "FamilyId": "Q02",
       "NodeKind": "Join",
@@ -2102,8 +2202,76 @@
       "DeclaringType": "org.jooq.SelectOnStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
       "Signature": "SelectOnConditionStep<R> onKey(ForeignKey<?, ?> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.on-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinOnKey",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "candidates",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinOnKey",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "candidates",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

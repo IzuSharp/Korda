@@ -202,6 +202,26 @@ static class LoweringTests
         var output = new JoinWriter(Pg);
         Expect(ExpansionSqlWriter.TryWrite(part, output, 0, ExpansionCatalog.Describe(Pg)) &&
             output.Text == " LEFT JOIN \"Author\" USING (\"Id\")", "USING must use structural common names.");
+        var foreign = Sql.ForeignKey(Author).References(AuthorTable, AuthorId);
+        var keyed = select.JoinOnKey(AuthorTable, foreign);
+        QueryValidator.Validate(keyed.Node);
+        var resolved = ((SelectNode)keyed.Node).Joins.Single();
+        var keyWriter = new JoinWriter(Pg);
+        JoinClauseWriter.Write(resolved, keyWriter);
+        Expect(keyWriter.Text == " JOIN \"Author\" ON (\"Book\".\"AuthorId\" = \"Author\".\"Id\")" &&
+            resolved.Constraint is { Constraint: RelationJoinConstraint.Key, Keys.Length: 1 },
+            "Foreign-key metadata must resolve both relation identities and generate the correct ON predicate.");
+        QueryValidator.Validate(Sql.Select(AuthorId).From(AuthorTable).JoinOnKey(Book, foreign).Node);
+        Reject(() => select.JoinOnKey(AuthorTable), "KORM-QUERY-002");
+        Reject(() => select.JoinOnKey(AuthorTable, foreign, foreign), "KORM-QUERY-002");
+        Reject(() => select.JoinOnKey(AuthorTable.As("unbound"), foreign), "KORM-QUERY-002");
+        var multiple = Sql.ForeignKey(Author, Id).References(AuthorTable, AuthorId, AuthorTable.Column("BookId", SqlTypes.Int32));
+        var compound = ((SelectNode)select.JoinOnKey(AuthorTable, multiple).Node).Joins.Single().Constraint!;
+        Expect(compound.Keys.Length == 2 && compound.Predicate is JunctionNode { Operation: BooleanKind.And },
+            "Compound ON KEY must preserve declared key order and every equality.");
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_KEY_SQL") is { } keyPath)
+            File.WriteAllText(keyPath, "WITH \"Book\"(\"AuthorId\") AS (VALUES (1), (2)), \"Author\"(\"Id\") AS (VALUES (2), (2)) " +
+                "SELECT COUNT(*) FROM \"Book\"" + keyWriter.Text + ";");
         Reject(() => select.JoinUsing(AuthorTable, JoinKind.Left, pair, pair), "KORM-QUERY-002");
         Reject(() => Sql.JoinColumns(Price, AuthorId), "KORM-QUERY-002");
         Reject(() => Sql.Select(AuthorId).From(AuthorTable).JoinUsing(Book, JoinKind.Inner, pair), "KORM-SCOPE-001");
@@ -229,7 +249,19 @@ static class LoweringTests
         public SqlProfile Profile => profile;
         public void Write(string value) => text.Append(value);
         public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
-        public void Visit(SqlNode child, int precedence) => Write(Quote(((TableNode)child).Name));
+        public void Visit(SqlNode child, int precedence)
+        {
+            switch (child)
+            {
+                case TableNode table: Write(Quote(table.Name)); break;
+                case ColumnNode column:
+                    Write(Quote(column.Relation == Book.Id ? Book.Node.Name : AuthorTable.Node.Name));
+                    Write("."); Write(Quote(column.Name)); break;
+                case CompareNode { Comparison: ComparisonKind.Eq } eq:
+                    Write("("); Visit(eq.Left, 0); Write(" = "); Visit(eq.Right, 0); Write(")"); break;
+                default: throw new InvalidOperationException();
+            }
+        }
         public void VisitCore(SqlNode child, int precedence) => Visit(child, precedence);
         public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) => throw new InvalidOperationException();
     }

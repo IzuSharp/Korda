@@ -31,6 +31,12 @@ internal static class ExpansionSqlWriter
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
                 return true;
+            case InsertNode insert:
+                InsertStatementRenderer.Write(insert, writer);
+                return true;
+            case ExcludedNode excluded:
+                InsertStatementRenderer.WriteExcluded(excluded, writer);
+                return true;
             case UpdateNode or DeleteNode:
                 MutationStatementRenderer.Write((DmlNode)node, writer);
                 return true;
@@ -63,7 +69,7 @@ internal static class ExpansionSqlWriter
             SqlFragmentWriter.Write(fragment, writer);
             return true;
         }
-        if (DdlStatementRenderer.TryWrite(node, writer) || AtomSqlWriter.TryWrite(node, writer)) return true;
+        if (DdlStatementRenderer.TryWrite(node, writer) || AtomSqlWriter.TryWrite(node, writer) || RowPredicatesWriter.TryWrite(node, writer)) return true;
         if (node is KeyedMergeNode keyed)
         {
             KeyedMergeRenderer.Write(keyed, writer);
