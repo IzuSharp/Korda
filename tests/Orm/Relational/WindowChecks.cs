@@ -73,6 +73,22 @@ internal static partial class Program
         QueryValidator.Validate(Sql.Select(Sql.Sum(Sql.Count(id)).Over(simple)).From(table).GroupBy(id, group).Node);
         Reject("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(Sql.Sum(Sql.Count(id))).From(table).Node));
 
+        var firstValue = SqlSemanticBuilder.Function(FunctionId.FirstValue, [id.Node], id.TypeDescriptor, null, false);
+        var pending = new WindowCallNode(firstValue, null, null, NullTreatment.IgnoreNulls, WindowValueOrigin.Last,
+            null, null, id.TypeDescriptor, null);
+        var modified = new Field<int>(id.Type, pending, ParameterValues.Empty);
+        var completed = modified.Over(rows);
+        Require(completed.Node is WindowCallNode { InlineWindow.Frame.Unit: WindowFrameUnit.Rows,
+            NullTreatment: NullTreatment.IgnoreNulls, Origin: WindowValueOrigin.Last }, "OVER must retain value-function modifiers.");
+        QueryValidator.Validate(Sql.Select(completed).From(table).Node);
+        Reject("KORM-QUERY-004", () => completed.Over(simple));
+        Reject("KORM-QUERY-004", () => QueryValidator.Validate(Sql.Select(modified).From(table).Node));
+        var lead = pending with { Function = firstValue with { Function = FunctionId.Lead }, Default = Number(9).Node };
+        Reject("KORM-QUERY-004", () => new Field<int>(id.Type, lead, ParameterValues.Empty).Over(rows));
+        var namedLead = new Field<int>(id.Type, lead, ParameterValues.Empty).Over(named);
+        Require(namedLead.Node is WindowCallNode { WindowName: "parent", InlineWindow: null, Default: not null },
+            "Named OVER must retain an offset/default payload.");
+
         var parameter = Sql.Param("offset", SqlTypes.Int64);
         var bound = WindowBound.Preceding(parameter);
         Require(!bound.IsLiteralOffset && bound.OffsetExpression is ParameterNode p && p.Slot == parameter.Id,
