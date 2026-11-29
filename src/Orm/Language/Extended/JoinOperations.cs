@@ -34,7 +34,7 @@ public static partial class ExtendedRelationalOperations
         ArgumentNullException.ThrowIfNull(query);
         ArgumentNullException.ThrowIfNull(right);
         ArgumentNullException.ThrowIfNull(columns);
-        return QueryOperations.Replace(query, SqlSemanticBuilder.JoinUsing(query.Node, right, kind, columns), right.Captured);
+        return QueryOperations.OmitJoin(query, right) ?? QueryOperations.Replace(query, SqlSemanticBuilder.JoinUsing(query.Node, right, kind, columns), right.Captured);
     }
 
     /// <summary>Joins using the single declared foreign-key relationship between the visible left input and new right relation.</summary>
@@ -47,7 +47,7 @@ public static partial class ExtendedRelationalOperations
         ArgumentNullException.ThrowIfNull(query);
         ArgumentNullException.ThrowIfNull(right);
         ArgumentNullException.ThrowIfNull(candidates);
-        return QueryOperations.Replace(query, SqlSemanticBuilder.JoinOnKey(query.Node, right.Node, kind, candidates), right.Captured);
+        return QueryOperations.OmitJoin(query, right) ?? QueryOperations.Replace(query, SqlSemanticBuilder.JoinOnKey(query.Node, right.Node, kind, candidates), right.Captured);
     }
 
     /// <summary>Joins on every common column defined by the database relation shapes.</summary>
@@ -57,7 +57,7 @@ public static partial class ExtendedRelationalOperations
         ArgumentNullException.ThrowIfNull(right);
         if (!SqlSemanticBuilder.NaturalJoinKind(kind))
             throw new KordaOrmException("KORM-QUERY-002", "NaturalJoin", "Choose a natural inner, left, right or full join.");
-        return QueryOperations.Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, right.Node, kind, null), right.Captured);
+        return QueryOperations.OmitJoin(query, right) ?? QueryOperations.Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, right.Node, kind, null), right.Captured);
     }
 
     /// <summary>Retains each left row for which at least one right row satisfies the predicate.</summary>

@@ -5,7 +5,12 @@ namespace Korda.Orm;
 /// <summary>A parenthesized join whose unaliased inputs retain their lexical column identities.</summary>
 public sealed class JoinedTable : TableLike
 {
-    internal JoinedRelationNode Group => (JoinedRelationNode)Node;
+    internal bool OmittedJoinCondition { get; }
+    internal JoinedRelationNode Group => !OmittedJoinCondition && Node is JoinedRelationNode group ? group :
+        throw new KordaOrmException("KORM-QUERY-002", "Join.Model", "A relation remaining after optional join omission has no join model.");
+
+    internal JoinedTable(TableLike remaining) : base(remaining.Id, remaining.Node, remaining.Captured) =>
+        OmittedJoinCondition = true;
 
     internal JoinedTable(JoinedRelationNode group, ParameterValues captured) : base(RelationId.Allocate(), group, captured) { }
 
@@ -22,13 +27,16 @@ public sealed class JoinOnStep<TResult>
     private readonly Func<SelectNode, ParameterValues, TResult> complete;
     private readonly ImmutableArray<SqlConstraint> keys;
     private readonly JoinHint? hint;
+    private readonly Func<TResult>? omitted;
 
     internal JoinOnStep(SelectNode prefix, TableLike right, JoinKind kind,
-        Func<SelectNode, ParameterValues, TResult> complete, ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null)
+        Func<SelectNode, ParameterValues, TResult> complete, ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null,
+        Func<TResult>? omitted = null)
     {
         ArgumentNullException.ThrowIfNull(right);
         JoinModel.ValidateHint(hint);
         this.hint = hint;
+        this.omitted = omitted;
         (this.prefix, this.right, this.kind, this.complete) = (prefix, right, kind, complete);
         this.keys = keys.IsDefault ? [] : keys;
     }
@@ -40,21 +48,22 @@ public sealed class JoinOnStep<TResult>
     }
 
     /// <summary>Completes an optional qualification using the declared key, APPLY policy, or unconditional match.</summary>
-    public TResult Complete() => kind.Correlated() ? On(Sql.True()) : !kind.Qualified() ? Unqualified() :
+    public TResult Complete() => omitted is not null ? omitted() : kind.Correlated() ? On(Sql.True()) : !kind.Qualified() ? Unqualified() :
         keys.IsEmpty ? On(Sql.True()) : OnKey();
 
-    internal TResult Unqualified() => Finish(SqlSemanticBuilder.AppendJoin(prefix, right.Node, kind, null), right.Captured);
+    internal TResult Unqualified() => omitted is not null ? omitted() : Finish(SqlSemanticBuilder.AppendJoin(prefix, right.Node, kind, null), right.Captured);
 
     /// <summary>Completes the join with a predicate in the combined left and right scopes.</summary>
     public TResult On(Condition predicate)
     {
+        if (omitted is not null) return omitted();
         ArgumentNullException.ThrowIfNull(predicate);
         return Finish(SqlSemanticBuilder.AppendJoin(prefix, right.Node, kind, predicate.Node),
             ParameterValues.MergeCaptured(right.Captured, predicate.Captured));
     }
 
     /// <summary>Conjoins the conditions in their declared order.</summary>
-    public TResult On(params Condition[] predicates) => On(Sql.And(predicates));
+    public TResult On(params Condition[] predicates) => omitted is not null ? omitted() : On(Sql.And(predicates));
 
     /// <summary>Uses a Boolean field as the join predicate.</summary>
     public TResult On(Field<bool> predicate) => On(Sql.Condition(predicate));
@@ -71,14 +80,15 @@ public sealed class JoinOnStep<TResult>
 
     /// <summary>Uses an ordered list of corresponding columns from the two operands.</summary>
     public TResult Using(params JoinColumnPair[] columns) =>
-        Finish(SqlSemanticBuilder.JoinUsing(prefix, right, kind, columns), right.Captured);
+        omitted is not null ? omitted() : Finish(SqlSemanticBuilder.JoinUsing(prefix, right, kind, columns), right.Captured);
 
     /// <summary>Freezes the ordered collection of corresponding columns.</summary>
-    public TResult Using(IEnumerable<JoinColumnPair> columns) => Using(columns.ToArray());
+    public TResult Using(IEnumerable<JoinColumnPair> columns) => omitted is not null ? omitted() : Using(columns.ToArray());
 
     /// <summary>Resolves exactly one declared foreign key between the operands.</summary>
     public TResult OnKey(params SqlConstraint[] candidates)
     {
+        if (omitted is not null) return omitted();
         if (right.Node is not TableNode table)
             throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "Key resolution requires a physical right table.");
         return Finish(SqlSemanticBuilder.JoinOnKey(prefix, table, kind, [.. keys, .. candidates]), right.Captured);
@@ -87,6 +97,7 @@ public sealed class JoinOnStep<TResult>
     /// <summary>Resolves a declared key by its foreign-key column identities.</summary>
     public TResult OnKeyFields(params IField[] columns)
     {
+        if (omitted is not null) return omitted();
         var fields = columns.Select(AsteriskOperations.Column).ToArray();
         if (fields.Length == 0 || fields.Select(f => (f.Relation, f.Name.Segments[^1])).Distinct().Count() != fields.Length)
             throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "Supply distinct foreign-key columns.");
@@ -128,20 +139,29 @@ public sealed class JoinPath
 public static partial class JoinOperations
 {
     private static JoinOnStep<Query<T>> Step<T>(Query<T> query, TableLike right, JoinKind kind,
-        ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null) => new(QueryOperations.RequireSelect(query.Node, "Join"), right, kind,
-            (node, added) => QueryOperations.Replace(query, node, added), keys, hint);
+        ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null)
+    {
+        var omitted = QueryOperations.OmitJoin(query, right);
+        return new(QueryOperations.RequireSelect(query.Node, "Join"), right, kind,
+            (node, added) => QueryOperations.Replace(query, node, added), keys, hint,
+            omitted is null ? null : () => omitted);
+    }
 
     private static JoinOnStep<JoinedTable> Step(TableLike left, TableLike right, JoinKind kind,
         ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null)
     {
         ArgumentNullException.ThrowIfNull(left);
+        ArgumentNullException.ThrowIfNull(right);
+        var remaining = left.Node is NoTableNode ? right : right.Node is NoTableNode ? left : null;
         var prefix = SqlSemanticBuilder.Select([], left.Node, [], null, [], null, [], null, [], null, null, new(SelectDistinctKind.All, []), [], null);
         return new(prefix, right, kind, (node, added) =>
-            new(new(left.Node, node.Joins[^1]), ParameterValues.MergeCaptured(left.Captured, added)), keys, hint);
+            new(new(left.Node, node.Joins[^1]), ParameterValues.MergeCaptured(left.Captured, added)), keys, hint,
+            remaining is null ? null : () => new JoinedTable(remaining));
     }
 
     private static Query<T> Append<T>(Query<T> query, Condition predicate, bool disjoin)
     {
+        if (query.OmittedJoinCondition) return query;
         var select = QueryOperations.RequireSelect(query.Node, "Join.On");
         if (select.Joins.IsEmpty) throw MissingPredicate();
         return QueryOperations.Replace(query, select with
@@ -151,7 +171,7 @@ public static partial class JoinOperations
     }
 
     private static JoinedTable Append(JoinedTable table, Condition predicate, bool disjoin) =>
-        new(table.Group with { Join = Extend(table.Group.Join, predicate, disjoin) },
+        table.OmittedJoinCondition ? table : new(table.Group with { Join = Extend(table.Group.Join, predicate, disjoin) },
             ParameterValues.MergeCaptured(table.Captured, predicate.Captured));
 
     private static JoinNode Extend(JoinNode join, Condition predicate, bool disjoin)

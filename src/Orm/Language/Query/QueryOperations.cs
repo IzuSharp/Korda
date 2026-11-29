@@ -17,6 +17,17 @@ public static partial class QueryOperations
         return new(query.Projection, node, values);
     }
 
+    internal static Query<T>? OmitJoin<T>(Query<T> query, TableLike right)
+    {
+        ArgumentNullException.ThrowIfNull(right);
+        var select = RequireSelect(query.Node, "Join");
+        if (right.Node is NoTableNode)
+            return new(query.Projection, select, query.Captured) { OmittedJoinCondition = true };
+        if (!select.OmittedFrom || select.From is not null) return null;
+        return new(query.Projection, select with { From = right.Node, OmittedFrom = false },
+            ParameterValues.MergeCaptured(query.Captured, right.Captured)) { OmittedJoinCondition = true };
+    }
+
     internal static SelectNode RequireSelect(QueryNode node, string operation) => node as SelectNode
         ?? throw new KordaOrmException("KORM-QUERY-001", operation, "This clause requires a SELECT; apply it to an outer query.");
 
@@ -36,13 +47,13 @@ public static partial class QueryOperations
     {
         ArgumentNullException.ThrowIfNull(table);
         ArgumentNullException.ThrowIfNull(on);
-        return Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, kind, on.Node),
+        return OmitJoin(query, table) ?? Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, kind, on.Node),
             ParameterValues.MergeCaptured(table.Captured, on.Captured));
     }
 
     /// <summary>Appends an unqualified Cartesian join.</summary>
     public static Query<T> CrossJoin<T>(this Query<T> query, TableLike table) =>
-        Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, JoinKind.Cross, null), table.Captured);
+        OmitJoin(query, table) ?? Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, JoinKind.Cross, null), table.Captured);
 
     /// <summary>Replaces the grouping expressions.</summary>
     public static Query<TRow> GroupBy<TRow>(this Query<TRow> query, params IField[] fields)

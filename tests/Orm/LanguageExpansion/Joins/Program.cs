@@ -26,6 +26,30 @@ Reject("KORM-SCOPE-002", () => QueryValidator.Validate(Sql.Select(x).From(a.Inne
 Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(x).From(a.LeftJoin(b.InnerJoin(c).On(x.Eq(z))).On(Sql.True())).Node));
 Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(y).From(a.LeftSemiJoin(b).On(x.Eq(y))).Node));
 var joined = Sql.Select(x).From(a).InnerJoin(b).On(x.Eq(y));
+TableLike absent = Sql.NoPath();
+var dropped = x.Eq(Sql.Value(91));
+var missingOn = joined.LeftJoin(absent).On(dropped).And(dropped).Or(dropped);
+var missingKey = Sql.Select(x).From(a).Join(absent).OnKey();
+var missingUsing = Sql.Select(x).From(absent).InnerJoin(a).Using();
+var keptGroup = a.Join(b).On(x.Eq(y));
+var missingGroup = keptGroup.LeftJoin(absent).OnKeyFields().WithPartitionBy2([Sql.Value(7)]).And(dropped);
+var presentAgain = Sql.Select(x).From(missingGroup).InnerJoin(c).On(x.Eq(z));
+var emptyPair = Sql.Select(Sql.Literal(9)).From(absent.Join(Sql.NoTable()).Using().Or(dropped));
+var mixedFrom = Sql.Select(x).From(new List<TableLike> { absent, a, Sql.NoTable() });
+var direct = joined.Join(absent, dropped).And(dropped);
+var withCaptured = Sql.Select(Sql.Value(15).As("n")).AsTable("values_side");
+var remaining = absent.LeftJoin(withCaptured).On(dropped);
+if (!ReferenceEquals(remaining.Node, withCaptured.Node) || remaining.Id != withCaptured.Id ||
+    !ReferenceEquals(remaining.Captured, withCaptured.Captured) ||
+    !ReferenceEquals(missingGroup.Node, keptGroup.Node) ||
+    !ReferenceEquals(missingOn.Node, joined.Node) || !ReferenceEquals(direct.Node, joined.Node) ||
+    missingOn.Captured != ParameterValues.Empty || missingGroup.Captured != ParameterValues.Empty ||
+    missingKey.Node is not SelectNode { From: TableNode, Joins.Length: 0 } ||
+    missingUsing.Node is not SelectNode { From: TableNode, Joins.Length: 0 } ||
+    emptyPair.Node is not SelectNode { From: null, Joins.Length: 0 })
+    throw new InvalidOperationException("Optional path leaked qualifications, ignored a real source or changed its identity.");
+Reject("KORM-QUERY-002", () => missingGroup.GetTable1());
+Reject("KORM-QUERY-002", () => Sql.Select(x).From(a).InnerJoin(c).OnKey());
 var extended = joined.AndNot(x.Eq(Sql.Literal(2))).OrExists(Sql.Select(Sql.Literal(1)).Where(Sql.False()));
 Reject("KORM-QUERY-002", () => Sql.Select(x).From(a).Join(bc).Using(Sql.JoinColumns(x, y)));
 var common = b.Join(c).Using(Sql.JoinColumns(y, z));
@@ -128,6 +152,12 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     var dependent = Sql.Select(x.As("x"), correlated.Column("id", SqlTypes.Int32).As("z")).From(a).OuterApply(correlated);
     if (family is DatabaseFamily.PostgreSql or DatabaseFamily.MySql) Emit("lateral-correlated", dependent.Node);
     else Reject("KORM-DIALECT-001", () => Emit("lateral-correlated", dependent.Node));
+    Emit("path-omitted-join", missingOn.Node);
+    Emit("path-omitted-group", presentAgain.Node);
+    Emit("path-omitted-using", missingUsing.Node);
+    Emit("path-omitted-key", missingKey.Node);
+    Emit("path-omitted-empty", emptyPair.Node);
+    Emit("path-omitted-from-list", mixedFrom.Node);
     Emit("key-path", byPath.Node);
     Emit("key-fields", byKeyFields.Node);
     Emit("model-using", Sql.Select(x).From(changed.WithUsing([Sql.JoinColumns(x,y)])).Node);

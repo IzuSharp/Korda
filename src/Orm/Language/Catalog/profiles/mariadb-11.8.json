@@ -27097,6 +27097,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.no-path",
+      "AvailabilityId": "relation.no-path",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.optional-path"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.rows-from",
       "AvailabilityId": "default",
       "State": "Unsupported",

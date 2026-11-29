@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "e3f3141769e735fbcae95860af36b5d28247c5b1e9589b4dbdf6934e46f86134";
+    internal const string Hash = "a4f9ddb71fb357a5442e14438ff9fa9f95b58cf7139465ef3381fc2cdfb18e45";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -3897,6 +3897,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.index-hint", "default", SqlCapabilityState.Unsupported,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "table.index-hint", [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.rows-from", "default", SqlCapabilityState.Native,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.sample", "default", SqlCapabilityState.Native,
@@ -8438,6 +8440,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], "sqlite.series-recursive", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("relation.index-hint", "default", SqlCapabilityState.Unsupported,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "table.index-hint", [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.rows-from", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "relation.rows-from", [], CommandTransportRequirement.Any),
         new("relation.sample", "default", SqlCapabilityState.Unsupported,
@@ -13034,6 +13038,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "relation.recursive-or-ordinality", [], CommandTransportRequirement.Any),
         new("relation.index-hint", "default", SqlCapabilityState.Native,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.rows-from", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "relation.rows-from", [], CommandTransportRequirement.Any),
         new("relation.sample", "default", SqlCapabilityState.Unsupported,
@@ -17583,6 +17589,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "relation.recursive-or-ordinality", [], CommandTransportRequirement.Any),
         new("relation.index-hint", "default", SqlCapabilityState.Native,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.rows-from", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "relation.rows-from", [], CommandTransportRequirement.Any),
         new("relation.sample", "default", SqlCapabilityState.Unsupported,

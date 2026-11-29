@@ -11,6 +11,9 @@ public static partial class Sql
     /// <summary>Supplies an optional relation that disappears from FROM and join composition.</summary>
     public static TableLike NoTable() => new AbsentTable();
 
+    /// <summary>Supplies an optional join path with no endpoint.</summary>
+    public static TableLike NoPath() => NoTable();
+
     /// <summary>Declares a physical SQL table and optional descriptive comment.</summary>
     public static Table NamedTable(SqlName name, string? comment = null) =>
         new(Korda.Orm.Table.Define(name).Node with { DeclaredComment = comment });
