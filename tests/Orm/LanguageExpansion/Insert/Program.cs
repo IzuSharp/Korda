@@ -45,11 +45,55 @@ internal static partial class Program
         var foreign = Sql.InsertInto(Books).Columns(Id).Values(SourceId);
         Fail("KORM-SCOPE-001", () => DmlValidator.Validate(foreign.Node, [], "Insert"));
 
+        var sparseTable = Table.Define(new(["sparse_table"]));
+        var sparseId = sparseTable.Column("id", SqlTypes.Int64);
+        var optional = sparseTable.Column("optional_value", SqlTypes.NullableInt64);
+        var added = Sql.InsertInto(sparseTable).Set(sparseId, Lit(99)).Set(sparseId, Lit(1));
+        var sparse = added.NewRecord().NewRecord().Set(new InsertRecord(Sql.Set(sparseId, Lit(2)),
+            Sql.Set(optional, Sql.Literal((long?)5, SqlTypes.NullableInt64)))).NewRecord().AsInsert();
+        var cells = (ValuesSource)((InsertNode)sparse.Node).Source!;
+        Check(cells.Rows.Length == 2 && cells.Rows[0][1] is LiteralNode { Value: TypedLiteral.NullValue });
+        Check(((InsertNode)added.AsInsert().Node).Columns.Length == 1);
+        var missing = Sql.InsertInto(sparseTable).SetNull(optional).AddRecord(new InsertRecord(Sql.Set(sparseId, Lit(2))));
+        Fail("KORM-QUERY-002", () => missing.AsInsert());
+        Fail("KORM-QUERY-002", () => added.Set(SourceId, Lit(3)));
+        Fail("KORM-QUERY-002", () => added.Set(sparseTable.Column("id", SqlTypes.Text), "inconsistent"));
+        var update = input.Values(Lit(1), Lit(10), Lit(7)).OnConflict(Id).BeginUpdate();
+        Check(Assigned(update.SetNonKeyToExcluded()).SequenceEqual(["price"]));
+        Check(Assigned(update.SetNonPrimaryKeyToExcluded()).SequenceEqual(["sku", "price"]));
+        Check(Assigned(update.SetNonConflictingKeyToExcluded()).SequenceEqual(["sku", "price"]));
+        Check(Assigned(update.SetAllToExcluded()).SequenceEqual(["id", "sku", "price"]));
+        Fail("KORM-QUERY-002", () => update.AsInsert());
+        var options = input.Values(Lit(1), Lit(10), Lit(5)).OnConflict(Id).ConflictOptions()
+            .AddValueForUpdate(Price, Lit(11)).OnDuplicateKeyUpdate(true).AddConditions(Sql.False());
+        Check(((InsertNode)options.OnDuplicateKeyUpdate(false).AsInsert().Node).Conflict is null);
+        Check(((InsertNode)options.OnDuplicateKeyUpdate(false).OnDuplicateKeyUpdate(true).AsInsert().Node).Conflict!.UpdateWhere is TruthNode);
+        var ignored = options.OnDuplicateKeyIgnore(true);
+        Check(((InsertNode)ignored.AsInsert().Node).Conflict is { Action: ConflictAction.DoNothing, UpdateWhere: null });
+        Fail("KORM-QUERY-002", () => ignored.OnDuplicateKeyUpdate(true).AsInsert());
+        Check(((InsertNode)ignored.OnDuplicateKeyIgnore(false).AsInsert().Node).Conflict is null);
+        var named = new InsertUniqueConstraint(Books, new(["unique_book"]));
+        Check(input.AsInsert().OnConflictConstraint(named).Target.Constraint!.Segments[0] == "unique_book");
+        Fail("KORM-QUERY-002", () => Sql.InsertInto(Incoming).OnConflictConstraint(named));
+        var repeated = update.Set(Price, 5L).Set(Price, 7L).AsInsert();
+        Check(((InsertNode)repeated.Node).Conflict!.Assignments.Length == 1);
+        var overwritten = ((ParameterNode)((InsertNode)repeated.Node).Conflict!.Assignments[0].Value).Slot;
+        Check(repeated.Captured.GetCaptured(new Param<long>(overwritten, "p", SqlTypes.Int64)).Value == 7);
+        var text = Sql.Literal("abc", SqlTypes.Text);
+        var start = Sql.Literal(2, SqlTypes.Int32);
+        var length = Sql.Literal(1, SqlTypes.Int32);
+        var replacement = Sql.Literal("x", SqlTypes.Text);
+        Check(Sql.InsertText(text, start, length, replacement).Node is FunctionNode f &&
+            f.Arguments.SequenceEqual(new[] { text.Node, replacement.Node, start.Node, length.Node }));
+        static IEnumerable<string> Assigned(InsertConflictUpdate step) =>
+            ((InsertNode)step.AsInsert().Node).Conflict!.Assignments.Select(a => a.Target.Name.Segments[0]);
+
         foreach (var family in Enum.GetValues<DatabaseFamily>())
         {
             var folder = Path.Combine(args[0], family.ToString());
             Directory.CreateDirectory(folder);
             var isMysql = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            Emit("sparse", sparse);
             var batch = Emit("multi", multi);
             var rows = ((ValuesSource)((InsertNode)multi.Node).Source!).Rows;
             Check(batch.Layout.Select(p => p.Slot).SequenceEqual(rows.SelectMany(r => r).Cast<ParameterNode>().Select(n => n.Slot)));
@@ -57,7 +101,11 @@ internal static partial class Program
             template.Bind(multi.Captured);
             var existing = input.Values(Lit(1), Lit(10), Lit(7));
             var conflict = isMysql ? existing.OnAnyUniqueKey() : existing.OnConflict(Id);
-            var upsert = conflict.DoUpdate(Sql.Set(Price, Sql.Excluded(Price)));
+            var upsert = conflict.BeginUpdate().SetNonKeyToExcluded().AsInsert();
+            var guarded = existing.OnConflict(Id).Where(Sql.True()).BeginUpdate().Set(Price, Lit(999))
+                .Where(Sql.False()).AndNot(Sql.False());
+            if (isMysql) Fail("KORM-DIALECT-004", () => Emit("guarded", guarded));
+            else Emit("guarded", guarded);
             var writer = Emit("upsert", upsert);
             if (family == DatabaseFamily.MySql)
             {
@@ -143,7 +191,12 @@ internal static partial class Program
                 case ExcludedNode excluded: InsertStatementRenderer.WriteExcluded(excluded, this); break;
                 case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); break;
                 case ColumnNode c: Write(Quote(new([names[c.Relation]])) + "." + Quote(c.Name)); break;
-                case TruthNode truth: Write(truth.Value == true ? "1" : "0"); break;
+                case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", null => "NULL" }); break;
+                case JunctionNode j:
+                    Write("("); Visit(j.Left, 0); Write(j.Operation == BooleanKind.And ? " AND " : " OR "); Visit(j.Right, 0); Write(")");
+                    break;
+                case NotNode n: Write("NOT ("); Visit(n.Expression, 0); Write(")"); break;
+                case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
                 case LiteralNode { Value: TypedLiteral.IntegerValue n }: Write(n.Value.ToString(CultureInfo.InvariantCulture)); break;
                 case ReturningProjectionNode returning:
                     for (int i = 0; i < returning.Items.Length; i++)
