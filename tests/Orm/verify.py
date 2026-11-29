@@ -21,8 +21,9 @@ def run(*command):
 
 def verify(path, package=None):
     plan = json.loads(path.read_text())
-    if package and package not in plan["orm_jobs"] and package not in plan["module_packages"]:
-        raise ValueError(f"No selected ORM package named {package!r}")
+    if package and package not in plan["orm_jobs"]:
+        if not package.startswith("orm-package-") or package not in plan["module_packages"]:
+            raise ValueError(f"No selected ORM package named {package!r}")
     groups, modules = orm_checks(plan, package)
     print(f"Running {len(groups)} selected ORM action groups and {len(modules)} modules.", flush=True)
     for module in modules:

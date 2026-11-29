@@ -13,9 +13,9 @@ def orm_checks(plan, package=None):
 
 def assign_orm_checks(plan, catalog, selected):
     owners = defaultdict(set)
-    for package in sorted(catalog.packages):
-        if not package.startswith("orm-package-"):
-            continue
+    registered = {p for p in catalog.modules if p.startswith("orm-package-")}
+    active = registered & catalog.packages.keys()
+    for package in sorted(registered):
         todo = [package]
         while todo:
             module = todo.pop()
@@ -27,13 +27,13 @@ def assign_orm_checks(plan, catalog, selected):
         # External test modules declare the production modules they exercise.
         visited = set()
         level = set(modules)
-        while level and owners:
-            packages = level & catalog.packages.keys() & owners.keys()
+        while level and active:
+            packages = level & registered
             if not packages:
                 packages = {p for m in level for p in owners.get(m, ())}
             if packages:
                 # Shared checks execute once, preferring a package being built.
-                return min(packages, key=lambda p: (p not in plan["module_packages"], p))
+                return min(packages & active, key=lambda p: (p not in plan["module_packages"], p), default="orm")
             visited.update(level)
             level = {d for m in level for d in catalog.modules[m].get("depends", ())} - visited
         return "orm"

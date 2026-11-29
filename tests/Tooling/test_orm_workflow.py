@@ -98,6 +98,27 @@ class OrmWorkflowTests(unittest.TestCase):
         self.assertEqual(schedule["build_scopes"], ["postgresql", core, execution])
         self.assertEqual(schedule["build_packages"], [])
 
+    def test_partially_enabled_packages_preserve_dormant_product_boundaries(self):
+        core = "orm-package-core"
+        self.catalog.packages[core] = "Korda.Orm"
+        inactive = ["orm-execution-core", "orm-postgres-driver", "orm-generator"]
+        self.plan["modules"].extend(inactive)
+        self.plan["module_resources"].update({m: ["dotnet"] for m in inactive})
+        self.plan["module_resources"]["orm-postgres-driver"] = ["orm-postgres-server"]
+        self.assign()
+        schedule = workflow_plan(self.plan)
+        self.assertEqual(schedule["build_scopes"], ["orm", core])
+        self.assertEqual(entry.orm_checks(self.plan, "orm"), ([], inactive))
+        self.assertNotIn("orm-postgres-server", schedule["resources"][core])
+
+    def test_non_orm_package_is_rejected_at_the_test_entry_point(self):
+        self.plan["module_packages"] = ["unrelated"]
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "plan.json"
+            path.write_text(json.dumps(self.plan))
+            with self.assertRaisesRegex(ValueError, "No selected ORM package"):
+                entry.verify(path, "unrelated")
+
     def test_shared_internal_output_is_built_once_before_its_consumers(self):
         core, execution = "orm-package-core", "orm-package-execution"
         self.catalog.packages.update({core: "Korda.Orm", execution: "Korda.Orm.Execution"})
