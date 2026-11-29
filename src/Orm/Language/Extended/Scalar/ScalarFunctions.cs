@@ -44,9 +44,9 @@ internal static class ScalarFunctions
         [FunctionId.Substring] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Int32, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
         [FunctionId.Mid] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Int32, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
         [FunctionId.Replace] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.Immutable),
-        [FunctionId.Trim] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
-        [FunctionId.Ltrim] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
-        [FunctionId.Rtrim] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Trim] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Ltrim] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Rtrim] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text], 1, false, SqlVolatility.Immutable),
         [FunctionId.Reverse] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
         [FunctionId.BinaryLength] = new(ScalarType.Int32, [ScalarType.Binary], 1, false, SqlVolatility.Immutable),
         [FunctionId.BinaryOctetLength] = new(ScalarType.Int32, [ScalarType.Binary], 1, false, SqlVolatility.Immutable),
@@ -155,6 +155,7 @@ internal static class ScalarFunctions
         [FunctionId.ToTimestamp] = new(ScalarType.Timestamp, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.StablePerStatement),
         [FunctionId.ToLocalDateTime] = new(ScalarType.Timestamp, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.StablePerStatement),
         [FunctionId.ToChar] = new(ScalarType.Text, [ScalarType.Date, ScalarType.Text], 1, false, SqlVolatility.StablePerStatement),
+        [FunctionId.Digits] = new(ScalarType.Text, [ScalarType.Int32], 1, false, SqlVolatility.Immutable),
     }.ToFrozenDictionary();
 
     internal static ScalarFunctionSignature? Signature(FunctionId operation) => Signatures.GetValueOrDefault(operation);

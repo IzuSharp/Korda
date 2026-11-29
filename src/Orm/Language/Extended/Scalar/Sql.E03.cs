@@ -1803,4 +1803,164 @@ public static partial class Sql
     public static Field<string?> ToHexNullable(Field<int?> value) =>
         ScalarFunctions.Create(FunctionId.ToHex, SqlTypes.NullableText,
             value);
+
+    /// <summary>Constructs the SQL Trim operation.</summary>
+    public static Field<string> Trim(string value, string characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(characters, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL Trim operation.</summary>
+    public static Field<string> Trim(Field<string> value, string characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.Text,
+            value, ExpressionOperand.Capture(characters, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL Trim operation.</summary>
+    public static Field<string> Trim(string value, Field<string> characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text), characters);
+
+    /// <summary>Constructs the SQL Trim operation.</summary>
+    public static Field<string> Trim(Field<string> value, Field<string> characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.Text,
+            value, characters);
+
+    /// <summary>Constructs the SQL Trim operation for nullable operands.</summary>
+    public static Field<string?> TrimNullable(string? value, string? characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(characters, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL Trim operation for nullable operands.</summary>
+    public static Field<string?> TrimNullable(Field<string?> value, string? characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.NullableText,
+            value, ExpressionOperand.Capture(characters, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL Trim operation for nullable operands.</summary>
+    public static Field<string?> TrimNullable(string? value, Field<string?> characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), characters);
+
+    /// <summary>Constructs the SQL Trim operation for nullable operands.</summary>
+    public static Field<string?> TrimNullable(Field<string?> value, Field<string?> characters) =>
+        ScalarFunctions.Create(FunctionId.Trim, SqlTypes.NullableText,
+            value, characters);
+
+    /// <summary>Constructs the SQL Ltrim operation.</summary>
+    public static Field<string> Ltrim(string value, string characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(characters, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL Ltrim operation.</summary>
+    public static Field<string> Ltrim(Field<string> value, string characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.Text,
+            value, ExpressionOperand.Capture(characters, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL Ltrim operation.</summary>
+    public static Field<string> Ltrim(string value, Field<string> characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text), characters);
+
+    /// <summary>Constructs the SQL Ltrim operation.</summary>
+    public static Field<string> Ltrim(Field<string> value, Field<string> characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.Text,
+            value, characters);
+
+    /// <summary>Constructs the SQL Ltrim operation for nullable operands.</summary>
+    public static Field<string?> LtrimNullable(string? value, string? characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(characters, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL Ltrim operation for nullable operands.</summary>
+    public static Field<string?> LtrimNullable(Field<string?> value, string? characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.NullableText,
+            value, ExpressionOperand.Capture(characters, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL Ltrim operation for nullable operands.</summary>
+    public static Field<string?> LtrimNullable(string? value, Field<string?> characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), characters);
+
+    /// <summary>Constructs the SQL Ltrim operation for nullable operands.</summary>
+    public static Field<string?> LtrimNullable(Field<string?> value, Field<string?> characters) =>
+        ScalarFunctions.Create(FunctionId.Ltrim, SqlTypes.NullableText,
+            value, characters);
+
+    /// <summary>Constructs the SQL Rtrim operation.</summary>
+    public static Field<string> Rtrim(string value, string characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(characters, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL Rtrim operation.</summary>
+    public static Field<string> Rtrim(Field<string> value, string characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.Text,
+            value, ExpressionOperand.Capture(characters, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL Rtrim operation.</summary>
+    public static Field<string> Rtrim(string value, Field<string> characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text), characters);
+
+    /// <summary>Constructs the SQL Rtrim operation.</summary>
+    public static Field<string> Rtrim(Field<string> value, Field<string> characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.Text,
+            value, characters);
+
+    /// <summary>Constructs the SQL Rtrim operation for nullable operands.</summary>
+    public static Field<string?> RtrimNullable(string? value, string? characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(characters, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL Rtrim operation for nullable operands.</summary>
+    public static Field<string?> RtrimNullable(Field<string?> value, string? characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.NullableText,
+            value, ExpressionOperand.Capture(characters, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL Rtrim operation for nullable operands.</summary>
+    public static Field<string?> RtrimNullable(string? value, Field<string?> characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), characters);
+
+    /// <summary>Constructs the SQL Rtrim operation for nullable operands.</summary>
+    public static Field<string?> RtrimNullable(Field<string?> value, Field<string?> characters) =>
+        ScalarFunctions.Create(FunctionId.Rtrim, SqlTypes.NullableText,
+            value, characters);
+
+    /// <summary>Constructs the SQL Digits operation.</summary>
+    public static Field<string> Digits(int value) =>
+        ScalarFunctions.Create(FunctionId.Digits, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL Digits operation.</summary>
+    public static Field<string> Digits(Field<int> value) =>
+        ScalarFunctions.Create(FunctionId.Digits, SqlTypes.Text,
+            value);
+
+    /// <summary>Constructs the SQL Digits operation for nullable operands.</summary>
+    public static Field<string?> DigitsNullable(int? value) =>
+        ScalarFunctions.Create(FunctionId.Digits, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL Digits operation for nullable operands.</summary>
+    public static Field<string?> DigitsNullable(Field<int?> value) =>
+        ScalarFunctions.Create(FunctionId.Digits, SqlTypes.NullableText,
+            value);
+
+    /// <summary>Constructs the SQL Length operation.</summary>
+    public static Field<int> Length(string value) =>
+        ScalarFunctions.Create(FunctionId.CharLength, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL Length operation.</summary>
+    public static Field<int> Length(Field<string> value) =>
+        ScalarFunctions.Create(FunctionId.CharLength, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Length operation for nullable operands.</summary>
+    public static Field<int?> LengthNullable(string? value) =>
+        ScalarFunctions.Create(FunctionId.CharLength, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL Length operation for nullable operands.</summary>
+    public static Field<int?> LengthNullable(Field<string?> value) =>
+        ScalarFunctions.Create(FunctionId.CharLength, SqlTypes.NullableInt32,
+            value);
 }

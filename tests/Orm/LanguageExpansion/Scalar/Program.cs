@@ -47,6 +47,13 @@ internal static partial class Program
         Sqlite("substring", Sql.Substring("a😀cd", 2, 2));
         Sqlite("substring-zero", Sql.Substring("a😀cd", 2, 0));
         Sqlite("replace", Sql.Replace("aabb", "a", "z"));
+        Sqlite("digits", Sql.Digits(-43));
+        Sqlite("digits-null", Sql.DigitsNullable((int?)null));
+        Sqlite("digits-min", Sql.Digits(int.MinValue));
+        Sqlite("length-alias", Sql.Length("a😀c"));
+        Sqlite("trim-chars", Sql.Trim("a.b.inner.ab", "ab."));
+        Sqlite("ltrim-chars", Sql.Ltrim("..inner..", "."));
+        Sqlite("rtrim-chars", Sql.Rtrim("..inner..", "."));
         Sqlite("remove", Sql.Replace("aabb", "a"));
         Sqlite("bytes", Sql.OctetLength("😀"));
         byte[] bytes = [0, 65, 255];
