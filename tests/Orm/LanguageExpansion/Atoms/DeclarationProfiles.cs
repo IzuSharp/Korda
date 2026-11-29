@@ -25,6 +25,12 @@ internal static class DeclarationProfiles
             && projected.DataTypes().SequenceEqual([integer.Descriptor, integer.Descriptor])
             && projected.Field("a") == first && projected.IndexOf(second) == 1 && projected.FieldsRow().Degree == 2
             && projected.FieldStream().SequenceEqual([first, second]) && Sql.Field(first) == first);
+        Check(projected.Fields().SequenceEqual([first, second])
+            && projected.Fields(1, 0, 1).SequenceEqual([second, first, second])
+            && projected.Fields("b", "a").SequenceEqual([second, first])
+            && projected.Fields(Sql.Name("b"), Sql.Name("a")).SequenceEqual([second, first])
+            && projected.Fields(second, first).SequenceEqual([second, first])
+            && SqlTypes.Text.Length(4).Length() == 4);
         var qualified = Sql.Name("first").Append("MiXeD").Append(Sql.Name("end"));
         Check(qualified.Qualified() && qualified.QualifierQualified() && qualified.Qualifier() == Sql.Name("first","MiXeD")
             && qualified.UnqualifiedName() == Sql.Name("end") && qualified.PartsCount() == 3
@@ -115,6 +121,16 @@ internal static class DeclarationProfiles
         {
             var writer = new FixtureWriter(family);
             var collation = Sql.Collation(family switch { DatabaseFamily.PostgreSql => "C", DatabaseFamily.Sqlite => "BINARY", _ => "utf8mb4_bin" });
+            if (family is DatabaseFamily.Sqlite or DatabaseFamily.PostgreSql)
+            {
+                var effectful = Sql.Fragment(writer.Profile, "probe()").AsField(SqlTypes.Int32);
+                try
+                {
+                    writer.Render(Sql.Field(effectful, needle, needle).Node);
+                    throw new InvalidOperationException("The field-position rewrite repeated an opaque input.");
+                }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "field.position.repeat") { }
+            }
             File.WriteAllLines(Path.Combine(directory, family + ".declaration-profiles.sql"),
                 [writer.Render(position.Node), writer.Render(single.Node), writer.Render(empty.Node),
                  writer.Render(Sql.Literal("ok").Collate(collation).Node), writer.Render(Sql.Field(Sql.True()).Node)]);
