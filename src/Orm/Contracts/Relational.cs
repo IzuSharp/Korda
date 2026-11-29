@@ -107,7 +107,9 @@ public sealed class WindowSpec
 {
     internal WindowNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal WindowSpec(WindowNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal NamedWindow? DeclaredParent { get; }
+    internal WindowSpec(WindowNode node, ParameterValues captured, NamedWindow? parent = null) =>
+        (Node, Captured, DeclaredParent) = (node, captured, parent);
 }
 
 /// <summary>A query-local name and its window definition.</summary>
@@ -115,7 +117,9 @@ public sealed class NamedWindow
 {
     internal NamedWindowNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal NamedWindow(NamedWindowNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal WindowSpec Specification { get; }
+    internal NamedWindow(NamedWindowNode node, ParameterValues captured, WindowSpec? specification = null) =>
+        (Node, Captured, Specification) = (node, captured, specification ?? new WindowSpec(node.Definition, captured));
 }
 
 /// <summary>One inclusive boundary of a SQL window frame.</summary>

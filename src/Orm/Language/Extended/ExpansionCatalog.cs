@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "433d338aece04fa389689ec33db8b41b8e6da09653243df20bf4323191dca6eb";
+    internal const string Hash = "eddb7b6cb1bf359b9d00175ee8a658e0e137a7cf63fd6abe4fe08d768b90fa7e";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2701,6 +2701,8 @@ internal static class ExpansionCatalog
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.rowNumber", "window.rowNumber", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("window.specification-model", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
     ];
 
     private static bool IsSqlite(SqlProfile profile) =>
@@ -5382,6 +5384,8 @@ internal static class ExpansionCatalog
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.rowNumber", "window.rowNumber", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("window.specification-model", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
     ];
 
     private static bool IsMySql(SqlProfile profile) =>
@@ -8068,6 +8072,8 @@ internal static class ExpansionCatalog
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.rowNumber", "window.rowNumber", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("window.specification-model", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
     ];
 
     private static bool IsMariaDb(SqlProfile profile) =>
@@ -10757,5 +10763,7 @@ internal static class ExpansionCatalog
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.rowNumber", "window.rowNumber", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("window.specification-model", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
     ];
 }
