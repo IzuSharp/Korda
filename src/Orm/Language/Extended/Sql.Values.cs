@@ -98,13 +98,13 @@ public static partial class Sql
     /// <summary>Constructs an inline relation from rows with a fixed runtime descriptor vector.</summary>
     public static DerivedTable<DynamicRecord> Values(params RowExpressionN[] rows) => ValuesRelation<DynamicRecord>(rows);
 
-    private static DerivedTable<T> ValuesRelation<T>(IRowPayload[] rows)
+    private static DerivedTable<T> ValuesRelation<T>(IRowPayload[] rows, ImmutableArray<ResultColumn>? declaration = null)
     {
         ArgumentNullException.ThrowIfNull(rows);
         if (rows.Length == 0 || rows[0] is null)
             throw new KordaOrmException("KORM-QUERY-002", "Values", "At least one typed row is required.");
         var first = rows[0].Node.RequireDegree();
-        var columns = first.Types.Select((type, index) =>
+        var columns = declaration ?? first.Types.Select((type, index) =>
             new ResultColumn(index, "c" + (index + 1).ToString(CultureInfo.InvariantCulture), type, first.ConversionIds[index])).ToImmutableArray();
         var shape = ResultShape.Flat(columns);
         var captures = ParameterValues.Empty;
