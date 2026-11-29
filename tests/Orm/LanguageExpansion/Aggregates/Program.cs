@@ -94,6 +94,7 @@ ProfileCases.Write(output);
 ProductCases.Write(output);
 CheckedConcatCases.Write(output);
 OrderedGroupCases.Write(output);
+WindowStatisticCases.Write(output + ".window-stats");
 Console.WriteLine("Aggregate shapes, profile guards and window checks passed.");
 
 static void Check(bool condition, string message)
@@ -109,7 +110,8 @@ static void Expect(string code, Action op)
 
 // The product emitter handles every aggregate and window. The outer fixture owns only
 // its known column, literal, comparison and window-order leaves.
-internal sealed partial class LeafWriter(DatabaseFamily family, bool allowBindings = false) : ISqlWriter
+internal sealed partial class LeafWriter(DatabaseFamily family,
+    Func<SlotId, int, SqlTypeDescriptor, ParameterValueConstraint, string>? bind = null) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
     public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered,
@@ -118,10 +120,11 @@ internal sealed partial class LeafWriter(DatabaseFamily family, bool allowBindin
     public void Write(string text) => sql.Append(text);
     public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
     public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
-        allowBindings ? "?" : throw new Exception("A literal-only test unexpectedly emitted a bind.");
+        bind?.Invoke(slot, elementIndex, type, constraint) ?? throw new Exception("A literal-only test unexpectedly emitted a bind.");
     public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
     public void Visit(SqlNode node, int parentPrecedence)
     {
+        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, this, parentPrecedence)) return;
         if (ProductSqlWriter.TryWrite(node, this, parentPrecedence) || ProductQueryCore(node)) return;
         if (AggregateSqlWriter.TryWrite(node, this)) return;
         switch (node)

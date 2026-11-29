@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "7733346545a686cf73617cdaac78e1ba9705b3261138c30952ddc3fa9c9ca5b1";
+    internal const string Hash = "eed5827a43319ccf52f8f5baec4b64153003fc4da0f6858c99f62f13ef722e7a";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -6446,12 +6446,20 @@ internal static class ExpansionCatalog
             ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.stddevPop", "aggregate.stddevPop", SqlCapabilityState.Emulated,
             ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-group", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("aggregate.stddevPopOver.alias", "aggregate.stddevPopOver.alias", SqlCapabilityState.Unimplemented,
-            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("aggregate.stddevPopOver.alias", "aggregate.stddevPopOver.alias", SqlCapabilityState.Emulated,
+            ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-frame", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("aggregate.stddevPopOver.alias", "sqlite.coordinate-scope", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-scope", [], CommandTransportRequirement.Any),
+        new("aggregate.stddevPopOver.alias", "sqlite.non-integer-coordinate", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-transport", [], CommandTransportRequirement.Any),
         new("aggregate.stddevSamp", "aggregate.stddevSamp", SqlCapabilityState.Emulated,
             ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-group", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("aggregate.stddevSampOver.alias", "aggregate.stddevSampOver.alias", SqlCapabilityState.Unimplemented,
-            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("aggregate.stddevSampOver.alias", "aggregate.stddevSampOver.alias", SqlCapabilityState.Emulated,
+            ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-frame", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("aggregate.stddevSampOver.alias", "sqlite.coordinate-scope", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-scope", [], CommandTransportRequirement.Any),
+        new("aggregate.stddevSampOver.alias", "sqlite.non-integer-coordinate", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-transport", [], CommandTransportRequirement.Any),
         new("aggregate.stringAgg", "aggregate.stringAgg", SqlCapabilityState.Native,
             ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.stringAggDistinct", "aggregate.stringAggDistinct", SqlCapabilityState.Native,
@@ -6464,12 +6472,20 @@ internal static class ExpansionCatalog
             ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.varPop", "aggregate.varPop", SqlCapabilityState.Emulated,
             ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-group", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("aggregate.varPopOver.alias", "aggregate.varPopOver.alias", SqlCapabilityState.Unimplemented,
-            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("aggregate.varPopOver.alias", "aggregate.varPopOver.alias", SqlCapabilityState.Emulated,
+            ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-frame", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("aggregate.varPopOver.alias", "sqlite.coordinate-scope", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-scope", [], CommandTransportRequirement.Any),
+        new("aggregate.varPopOver.alias", "sqlite.non-integer-coordinate", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-transport", [], CommandTransportRequirement.Any),
         new("aggregate.varSamp", "aggregate.varSamp", SqlCapabilityState.Emulated,
             ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-group", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("aggregate.varSampOver.alias", "aggregate.varSampOver.alias", SqlCapabilityState.Unimplemented,
-            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("aggregate.varSampOver.alias", "aggregate.varSampOver.alias", SqlCapabilityState.Emulated,
+            ["aggregate.operand-type", "aggregate.modifier"], "statistics.sqlite-centered-frame", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("aggregate.varSampOver.alias", "sqlite.coordinate-scope", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-scope", [], CommandTransportRequirement.Any),
+        new("aggregate.varSampOver.alias", "sqlite.non-integer-coordinate", SqlCapabilityState.Unsupported,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "statistics.sqlite-coordinate-transport", [], CommandTransportRequirement.Any),
         new("aggregate.withinGroupOrderBy.deferred", "combined-aggregate", SqlCapabilityState.Emulated,
             ["aggregate.modifier"], "ordered-set.sqlite-integral-group", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("arithmetic.abs", "arithmetic.abs", SqlCapabilityState.Native,

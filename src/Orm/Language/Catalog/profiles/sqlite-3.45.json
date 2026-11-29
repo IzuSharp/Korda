@@ -1286,14 +1286,42 @@
     {
       "OperationId": "aggregate.stddevPopOver.alias",
       "AvailabilityId": "aggregate.stddevPopOver.alias",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "statistics.sqlite-centered-frame",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stddevPopOver.alias",
+      "AvailabilityId": "sqlite.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "statistics.sqlite-coordinate-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stddevPopOver.alias",
+      "AvailabilityId": "sqlite.non-integer-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "statistics.sqlite-coordinate-transport",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1314,14 +1342,42 @@
     {
       "OperationId": "aggregate.stddevSampOver.alias",
       "AvailabilityId": "aggregate.stddevSampOver.alias",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "statistics.sqlite-centered-frame",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stddevSampOver.alias",
+      "AvailabilityId": "sqlite.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "statistics.sqlite-coordinate-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stddevSampOver.alias",
+      "AvailabilityId": "sqlite.non-integer-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "statistics.sqlite-coordinate-transport",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1412,14 +1468,42 @@
     {
       "OperationId": "aggregate.varPopOver.alias",
       "AvailabilityId": "aggregate.varPopOver.alias",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "statistics.sqlite-centered-frame",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.varPopOver.alias",
+      "AvailabilityId": "sqlite.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "statistics.sqlite-coordinate-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.varPopOver.alias",
+      "AvailabilityId": "sqlite.non-integer-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "statistics.sqlite-coordinate-transport",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1440,14 +1524,42 @@
     {
       "OperationId": "aggregate.varSampOver.alias",
       "AvailabilityId": "aggregate.varSampOver.alias",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "statistics.sqlite-centered-frame",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.varSampOver.alias",
+      "AvailabilityId": "sqlite.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "statistics.sqlite-coordinate-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.varSampOver.alias",
+      "AvailabilityId": "sqlite.non-integer-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "statistics.sqlite-coordinate-transport",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

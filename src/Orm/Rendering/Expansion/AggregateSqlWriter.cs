@@ -6,8 +6,9 @@ namespace Korda.Orm;
 // ListAgg, ArrayAgg, Mode and MaxBy/MinBy families (3c58109e7ab69772de75e640852935ee7e284177).
 internal static class AggregateSqlWriter
 {
-    internal static bool TryWrite(SqlNode node, ISqlWriter writer)
+    internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence = 0)
     {
+        if (SqliteWindowStatistics.TryWrite(node, writer, parentPrecedence)) return true;
         if (ProductSqlWriter.Match(node) is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "product.requires-owning-select");
         if (node is AggregateCallNode a && a.Operation is not (AggregateId.Aggregate or AggregateId.AggregateDistinct

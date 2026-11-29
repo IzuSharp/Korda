@@ -11,7 +11,7 @@ internal static class OrderedGroupCases
         var k = table.Column("k",SqlTypes.NullableInt32);
         foreach (var f in new[]{ DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
-            var w = new LeafWriter(f, allowBindings: true);
+            var w = new LeafWriter(f, (_, _, _, _) => "?");
             var p = Sql.Param("fraction",0.75m);
             var quantile = Sql.PercentileCont(p).WithinGroupOrderBy(v.Asc());
             var mode = Sql.Mode().WithinGroupOrderBy(v);

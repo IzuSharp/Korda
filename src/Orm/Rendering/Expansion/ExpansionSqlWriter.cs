@@ -49,6 +49,7 @@ internal static class ExpansionSqlWriter
 
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
+        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, writer, parentPrecedence)) return true;
         if (ProductSqlWriter.TryWrite(node, writer, parentPrecedence)) return true;
         if (SelectComparisonWriter.TryWrite(node, writer)) return true;
         if (PhysicalLocatorWriter.TryWriteHeapPredicate(node, writer, capabilities)) return true;

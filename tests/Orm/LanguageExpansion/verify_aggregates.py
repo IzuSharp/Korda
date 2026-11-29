@@ -2,12 +2,47 @@
 
 from pathlib import Path
 import sqlite3
+from statistics import pvariance, variance
+from math import isclose, sqrt
 import sys
 import subprocess
 import tempfile
 
 
 HERE = Path(__file__).resolve().parent
+
+
+def verify_window_statistics(path):
+    # Keep coordinates as Python integers so the oracle retains all 64 bits.
+    rows = [(1,0,2**63-6), (2,1,2**63-4), (3,0,None), (4,1,2**63-3),
+            (5,0,2**63-5), (6,1,None), (7,0,None), (8,1,None)]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE statistics_samples(id INTEGER, bucket INTEGER, value INTEGER)")
+        db.executemany("INSERT INTO statistics_samples VALUES(?,?,?)", rows)
+        # SQLite 3.45 JSON text collapses distinct adjacent binary64 values.
+        assert db.execute("SELECT json_group_array(x) FROM (SELECT 1.0 AS x UNION ALL SELECT 1.0000000000000002)").fetchone() == ("[1.0,1.0]",)
+        for line in path.read_text().splitlines():
+            name, query = line.split("\t")
+            observed = db.execute(query, (1,) * 4 if name == "bound" else ()).fetchall()
+            assert len(observed) == len(rows), (name, observed)
+            for i, (row_id, bucket, _) in enumerate(rows):
+                if name == "partitioned":
+                    frame = [r for r in rows[:i+1] if r[1] == bucket][-2:]
+                elif name == "previous":
+                    frame = rows[max(0,i-2):i]
+                elif name == "running":
+                    frame = rows[:i+1]
+                else:
+                    assert name in ("sliding", "bound")
+                    frame = rows[max(0,i-1):i+1]
+                xs = [x for _, _, x in frame if x is not None]
+                pop = pvariance(xs) if xs else None
+                sample = variance(xs) if len(xs)>1 else None
+                want = (pop, sample, None if pop is None else sqrt(pop), None if sample is None else sqrt(sample))
+                assert observed[i][0] == row_id
+                assert all((a is None and b is None) or (a is not None and b is not None and isclose(a,b,rel_tol=1e-12))
+                           for a,b in zip(observed[i][1:],want,strict=True)), (name,row_id,observed[i],want)
+    print("SQLite checked 160 moving variance/deviation outputs against exact integer frame coordinates.")
 
 
 def main():
@@ -18,6 +53,7 @@ def main():
                         "-p:PublishAot=true", "-o", out], check=True)
         sql = out / "fragments"
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
+        verify_window_statistics(Path(str(sql) + ".window-stats"))
         subprocess.run([sys.executable, HERE / "Aggregates" / "profile_cases.py", sql], check=True)
         subprocess.run([sys.executable, HERE / "Aggregates" / "product_cases.py", str(sql) + ".product"], check=True)
         subprocess.run([sys.executable, HERE / "Aggregates" / "checked_concat.py", sql], check=True)

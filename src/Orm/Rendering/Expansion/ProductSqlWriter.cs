@@ -14,10 +14,10 @@ internal static class ProductSqlWriter
         _ => null
     };
 
-    internal static bool Contains(SqlNode? node) => node is not (null or QueryNode or ProductCollection or ProductFold or MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey) &&
+    internal static bool Contains(SqlNode? node) => node is not (null or QueryNode or SqliteStatisticPart or ProductCollection or ProductFold or MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey) &&
         (Match(node) is not null || QueryExpressions.Children(node).Any(Contains));
 
-    internal static bool ContainsWindow(SqlNode node) => node is not (QueryNode or ProductFold or ProductCollection or
+    internal static bool ContainsWindow(SqlNode node) => node is not (QueryNode or SqliteStatisticPart or ProductFold or ProductCollection or
         MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey) &&
         (QueryExpressions.IsWindow(node) || QueryExpressions.Children(node).Any(ContainsWindow));
 
@@ -26,7 +26,7 @@ internal static class ProductSqlWriter
 
     private static bool NeedsWindowInput(SqlNode node)
     {
-        if (node is QueryNode or ProductFold or ProductCollection or MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey) return false;
+        if (node is QueryNode or SqliteStatisticPart or ProductFold or ProductCollection or MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey) return false;
         if (node is OverNode over)
         {
             if (over.Function is AggregateCallNode { Operation: AggregateId.Product } product &&

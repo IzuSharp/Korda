@@ -44,6 +44,12 @@ internal static class SqliteStatisticsWriter
         else writer.Visit(call.Arguments[0], 0);
         writer.Write(")");
         AggregateSqlWriter.Filter(call, writer);
+        Fold(call.Operation, paired, writer);
+        return true;
+    }
+
+    internal static void Fold(AggregateId operation, bool paired, ISqlWriter writer)
+    {
         writer.Write("), __k_stats_xy(x,y) AS MATERIALIZED (SELECT ");
         if (paired)
             writer.Write("json_extract(e.value,'$[0]'),json_extract(e.value,'$[1]') FROM __k_stats_data d, json_each(d.v) e " +
@@ -58,7 +64,7 @@ internal static class SqliteStatisticsWriter
             "__k_stats_m(n,xx,xy,yy) AS (SELECT count(*),sum((dx-mx)*(dx-mx)),sum((dx-mx)*(dy-my)),sum((dy-my)*(dy-my)) " +
             "FROM __k_stats_delta,__k_stats_mean)");
 
-        string? radicand = call.Operation switch
+        string? radicand = operation switch
         {
             AggregateId.Corr => "xx*yy",
             AggregateId.StddevPop => "xx/nullif(n,0)",
@@ -70,7 +76,7 @@ internal static class SqliteStatisticsWriter
                 "(SELECT " + radicand + " AS v FROM __k_stats_m) UNION ALL SELECT i+1,v,0.5*(z+v/z) FROM __k_stats_root " +
                 "WHERE i<220 AND z>0 AND 0.5*(z+v/z)<z)");
         const string root = "__k_stats_answer.z";
-        string result = call.Operation switch
+        string result = operation switch
         {
             AggregateId.Corr => "xy/nullif(" + root + ",0)",
             AggregateId.StddevPop or AggregateId.StddevSamp => root,
@@ -84,15 +90,14 @@ internal static class SqliteStatisticsWriter
             AggregateId.RegrR2 => "CASE WHEN xx=0 THEN NULL WHEN yy=0 THEN 1.0 ELSE (xy/xx)*(xy/yy) END",
             AggregateId.RegrSlope => "xy/nullif(xx,0)",
             AggregateId.RegrIntercept => "oy+my-(xy/nullif(xx,0))*(ox+mx)",
-            _ => throw new ArgumentOutOfRangeException(nameof(call))
+            _ => throw new ArgumentOutOfRangeException(nameof(operation))
         };
         writer.Write(" SELECT " + result + " FROM __k_stats_m");
         if (radicand is not null)
             writer.Write(" CROSS JOIN (SELECT z FROM __k_stats_root ORDER BY i DESC LIMIT 1) AS __k_stats_answer");
-        if (call.Operation == AggregateId.RegrIntercept)
+        if (operation == AggregateId.RegrIntercept)
             writer.Write(" LEFT JOIN __k_stats_origin ON TRUE CROSS JOIN __k_stats_mean");
         writer.Write(")");
-        return true;
     }
 
     private static void ConstantGroup(AggregateCallNode call, ISqlWriter writer)

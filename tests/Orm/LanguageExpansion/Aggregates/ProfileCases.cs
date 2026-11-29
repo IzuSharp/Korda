@@ -25,6 +25,13 @@ internal static class ProfileCases
             {
                 try
                 {
+                    if (family == DatabaseFamily.Sqlite && SqliteWindowStatistics.Match(QueryProjection.Payload(field).Node))
+                    {
+                        var fullQuery = Sql.SelectDynamic(field).From(table).OrderBy(id.Asc());
+                        var rendered = writer.Render(fullQuery.Node);
+                        report.WriteLine($"{operation}\tquery\t{expected}\t{rendered} LIMIT 1");
+                        return;
+                    }
                     var sql = writer.Render(QueryProjection.Payload(field).Node);
                     report.WriteLine($"{operation}\t{(isWindow ? "window" : "group")}\t{expected}\t{sql}");
                 }

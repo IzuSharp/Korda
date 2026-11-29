@@ -28,7 +28,7 @@ def expected_guard(family, operation):
     if name in {"arrayAgg", "arrayAggDistinct"}:
         return "aggregate.grammar"
     if family == "Sqlite":
-        if name in {"stddevPopOver.alias", "stddevSampOver.alias", "varPopOver.alias", "varSampOver.alias", "proof.regr-window"}:
+        if name == "proof.regr-window":
             return "statistics.window-materialization"
         if name in {"countDistinct.row", "countLargeDistinct.row"}:
             return "count.distinct-tuple"
@@ -72,7 +72,7 @@ def check(family, path, container):
         assert reason is None, (family, operation, "missing guard", reason)
         if expected.startswith(("hex:", "hex-any:")):
             payload = f"encode(({payload}), 'hex')" if family == "PostgreSql" else f"hex(({payload}))"
-        query = f"SELECT {payload} FROM samples"
+        query = payload if kind == "query" else f"SELECT {payload} FROM samples"
         if kind == "window":
             query += " ORDER BY id LIMIT 1"
         cases.append((operation, expected, query + ";"))

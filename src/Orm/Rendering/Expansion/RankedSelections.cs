@@ -88,6 +88,16 @@ internal static class RankedSelections
         return outer with { From = new DerivedTableNode(inner, layers.InnerId, layers.Names.Take("__korda_products")) };
     }
 
+    internal static SelectNode Statistics(SelectNode source, SqlProfile profile)
+    {
+        RequireMovable(source, profile);
+        if (source.Qualify is not null)
+            throw ExpansionSelect.Unsupported(profile, "statistics.qualify-requires-prior-lowering");
+        var layers = new Layers(source, profile, statistics: true);
+        var outer = layers.Final(layers.InnerId);
+        return outer with { From = new DerivedTableNode(layers.Inner(), layers.InnerId, layers.Names.Take("__korda_statistics")) };
+    }
+
     internal static SelectNode ProductWindowInputs(SelectNode source, SqlProfile profile)
     {
         RequireMovable(source,profile);
@@ -100,10 +110,11 @@ internal static class RankedSelections
         return outer with { From=new DerivedTableNode(inner,layers.InnerId,layers.Names.Take("__korda_window_input")) };
     }
 
-    private sealed class Layers(SelectNode source, SqlProfile profile, bool product = false, bool windowInputs = false)
+    private sealed class Layers(SelectNode source, SqlProfile profile, bool product = false, bool windowInputs = false, bool statistics = false)
     {
         internal readonly SqlProfile Profile = profile;
         internal readonly bool Product = product;
+        internal readonly bool Statistics = statistics;
         internal readonly bool WindowInputs = windowInputs;
         internal readonly WindowResolver? WindowDefinitions = windowInputs ? new(source.Windows) : null;
         internal readonly ProjectionItem[] Visible = [.. source.Projection];
@@ -113,11 +124,12 @@ internal static class RankedSelections
         private readonly Dictionary<SqlNode, ProjectionItem> byOccurrence = new(ReferenceEqualityComparer.Instance);
         private readonly ImmutableHashSet<RelationId> local = ExpansionSelect.Locals(source);
 
-        internal ProjectionItem Add(SqlNode node, SqlTypeDescriptor type, string stem)
+        internal ProjectionItem Add(SqlNode node, SqlTypeDescriptor type, string stem, SqlNode? occurrence = null)
         {
-            if (byOccurrence.TryGetValue(node, out var item)) return item;
+            var key = occurrence ?? node;
+            if (byOccurrence.TryGetValue(key, out var item)) return item;
             item = new ProjectionItem(node, Names.Take(stem), type);
-            byOccurrence.Add(node, item);
+            byOccurrence.Add(key, item);
             Items.Add(item);
             return item;
         }
@@ -178,6 +190,13 @@ internal static class RankedSelections
                     return wc with { Function=Children(wc.Function),InlineWindow=Window(wc.InlineWindow,wc.WindowName),
                         WindowName=null,DeclaredWindow=null,Offset=wc.Offset is null ? null : Visit(wc.Offset),
                         Default=wc.Default is null ? null : Visit(wc.Default) };
+                if (phase && layers.Statistics && node is OverNode { Function: AggregateCallNode stat } window && SqliteWindowStatistics.Match(window))
+                {
+                    var item = layers.Add(new SqliteStatisticFrame(window, stat), SqlTypes.Text.Descriptor, "__korda_coordinates", window);
+                    return new SqliteStatisticResult(ExpansionSelect.Column(into, item), stat.Operation);
+                }
+                if (phase && layers.Statistics && node is AliasNode alias && SqliteWindowStatistics.Contains(alias.Expression))
+                    return Visit(alias.Expression);
                 if (phase && layers.Product && ProductSqlWriter.Match(node) is { } product)
                 {
                     var collect = new ProductCollection(product, node as OverNode);
