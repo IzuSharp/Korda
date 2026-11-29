@@ -20,19 +20,31 @@ internal static class SqlTypeRules
         var facets = descriptor.Facets;
         if (facets.Length is <= 0 || facets.Scale is not null && facets.Precision is null)
             throw Invalid(nameof(descriptor));
-        if (descriptor.Id.Value == "array" && facets.ElementType is null)
-            throw Invalid(nameof(descriptor));
-
-        // Custom/domain identities may use the storage facets of their underlying type.
-        if (descriptor.Id.Value is "time" or "timestamp" or "timestamptz")
+        switch (descriptor.Id.Value)
         {
-            if (facets.Precision is < 0 or > 6 || facets.Scale is not null || facets.Length is not null)
+            case "array" when facets.ElementType is null:
                 throw Invalid(nameof(descriptor));
-        }
-        else if (descriptor.Id.Value == "decimal" || facets.Scale.HasValue)
-        {
-            if (facets.Precision is < 1 or > 38 || facets.Length is not null || facets.Scale > facets.Precision)
-                throw Invalid(nameof(descriptor));
+            case "time" or "timestamp" or "timestamptz":
+                if (facets.Precision is < 0 or > 6 || facets.Scale is not null || facets.Length is not null)
+                    throw Invalid(nameof(descriptor));
+                break;
+            case "decimal":
+                if (facets.Precision is < 1 or > 38 || facets.Length is not null)
+                    throw Invalid(nameof(descriptor));
+                break;
+            case "binary" or "text":
+                if (facets.Precision is not null || facets.Scale is not null)
+                    throw Invalid(nameof(descriptor));
+                break;
+            case "int16" or "int32" or "int64" or "uint64" or "boolean" or "float32" or "float64" or "uuid" or "date":
+                if (facets.Precision is not null || facets.Scale is not null || facets.Length is not null)
+                    throw Invalid(nameof(descriptor));
+                break;
+            default:
+                // A custom/domain can retain its underlying type's facets.
+                if (facets.Scale.HasValue && (facets.Precision is < 1 or > 38 || facets.Length is not null))
+                    throw Invalid(nameof(descriptor));
+                break;
         }
         return descriptor;
     }
