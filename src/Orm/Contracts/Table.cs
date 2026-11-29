@@ -47,7 +47,7 @@ public sealed class Table : TableLike
         return new(id, name, alias is null ? null : SqlName.Segment(alias), keys);
     }
 
-    private Table(TableNode node) : base(node.Relation, node, ParameterValues.Empty) { }
+    internal Table(TableNode node) : base(node.Relation, node, ParameterValues.Empty) { }
 
     /// <summary>Declares a table without querying the database.</summary>
     public static Table Define(SqlName name) => Define(name, []);
