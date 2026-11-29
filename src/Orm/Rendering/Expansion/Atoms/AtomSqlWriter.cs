@@ -7,7 +7,7 @@ internal static partial class AtomSqlWriter
     internal static bool TryWrite(SqlNode node, ISqlWriter w)
     {
         if (node is LiteralNode literal && (IntegerLiteralWriter.TryWrite(literal, w) || DocumentLiteralWriter.TryWrite(literal, w) || TemporalLiteralWriter.TryWrite(literal, w))) return true;
-        if (WriteFunction(node, w) || WriteRange(node, w)) return true;
+        if (ScalarPredicateWriter.TryWrite(node, w) || WriteFunction(node, w) || WriteRange(node, w)) return true;
         if (node is NoConditionNode) { w.Write("TRUE"); return true; }
         if (node is CollatedNode collation)
         {

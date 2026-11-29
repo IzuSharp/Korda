@@ -3292,9 +3292,49 @@
     {
       "OperationId": "atom.a05.all",
       "AvailabilityId": "atom.a05.all",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.all",
+      "AvailabilityId": "atom.a05.all.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.all",
+      "AvailabilityId": "atom.a05.all.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.and.upper",
+      "AvailabilityId": "atom.a05.and.upper",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3304,13 +3344,13 @@
     },
     {
       "OperationId": "atom.a05.and.upper",
-      "AvailabilityId": "atom.a05.and.upper",
-      "State": "Unimplemented",
+      "AvailabilityId": "atom.a05.and.upper.symmetric",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "comparison.symmetric-ranges",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3318,12 +3358,39 @@
     {
       "OperationId": "atom.a05.any",
       "AvailabilityId": "atom.a05.any",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": "array.physical-storage",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.any",
+      "AvailabilityId": "atom.a05.any.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.any",
+      "AvailabilityId": "atom.a05.any.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3331,9 +3398,9 @@
     {
       "OperationId": "atom.a05.between",
       "AvailabilityId": "atom.a05.between",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3344,12 +3411,13 @@
     {
       "OperationId": "atom.a05.betweenSymmetric",
       "AvailabilityId": "atom.a05.betweenSymmetric",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "comparison.symmetric-ranges",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3357,9 +3425,9 @@
     {
       "OperationId": "atom.a05.compare",
       "AvailabilityId": "atom.a05.compare",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3370,12 +3438,13 @@
     {
       "OperationId": "atom.a05.compare.quantified",
       "AvailabilityId": "atom.a05.compare.quantified",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3383,9 +3452,10 @@
     {
       "OperationId": "atom.a05.compare.subquery",
       "AvailabilityId": "atom.a05.compare.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3396,9 +3466,9 @@
     {
       "OperationId": "atom.a05.eq",
       "AvailabilityId": "atom.a05.eq",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3409,12 +3479,13 @@
     {
       "OperationId": "atom.a05.eq.quantified",
       "AvailabilityId": "atom.a05.eq.quantified",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3422,9 +3493,10 @@
     {
       "OperationId": "atom.a05.eq.subquery",
       "AvailabilityId": "atom.a05.eq.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3435,9 +3507,9 @@
     {
       "OperationId": "atom.a05.exists",
       "AvailabilityId": "atom.a05.exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3448,9 +3520,9 @@
     {
       "OperationId": "atom.a05.ge",
       "AvailabilityId": "atom.a05.ge",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3461,12 +3533,13 @@
     {
       "OperationId": "atom.a05.ge.quantified",
       "AvailabilityId": "atom.a05.ge.quantified",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3474,9 +3547,10 @@
     {
       "OperationId": "atom.a05.ge.subquery",
       "AvailabilityId": "atom.a05.ge.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3487,9 +3561,9 @@
     {
       "OperationId": "atom.a05.gt",
       "AvailabilityId": "atom.a05.gt",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3500,12 +3574,13 @@
     {
       "OperationId": "atom.a05.gt.quantified",
       "AvailabilityId": "atom.a05.gt.quantified",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3513,9 +3588,10 @@
     {
       "OperationId": "atom.a05.gt.subquery",
       "AvailabilityId": "atom.a05.gt.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3526,9 +3602,10 @@
     {
       "OperationId": "atom.a05.in",
       "AvailabilityId": "atom.a05.in",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "comparison.expanded-list-shape"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3539,9 +3616,9 @@
     {
       "OperationId": "atom.a05.in.fields",
       "AvailabilityId": "atom.a05.in.fields",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3552,9 +3629,9 @@
     {
       "OperationId": "atom.a05.in.subquery",
       "AvailabilityId": "atom.a05.in.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3565,9 +3642,9 @@
     {
       "OperationId": "atom.a05.isDistinctFrom",
       "AvailabilityId": "atom.a05.isDistinctFrom",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3578,9 +3655,10 @@
     {
       "OperationId": "atom.a05.isDistinctFrom.subquery",
       "AvailabilityId": "atom.a05.isDistinctFrom.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3591,9 +3669,9 @@
     {
       "OperationId": "atom.a05.isNotDistinctFrom",
       "AvailabilityId": "atom.a05.isNotDistinctFrom",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3604,9 +3682,10 @@
     {
       "OperationId": "atom.a05.isNotDistinctFrom.subquery",
       "AvailabilityId": "atom.a05.isNotDistinctFrom.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3617,9 +3696,9 @@
     {
       "OperationId": "atom.a05.isNotNull",
       "AvailabilityId": "atom.a05.isNotNull",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3630,9 +3709,9 @@
     {
       "OperationId": "atom.a05.isNull",
       "AvailabilityId": "atom.a05.isNull",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3643,9 +3722,9 @@
     {
       "OperationId": "atom.a05.le",
       "AvailabilityId": "atom.a05.le",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3656,12 +3735,13 @@
     {
       "OperationId": "atom.a05.le.quantified",
       "AvailabilityId": "atom.a05.le.quantified",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3669,9 +3749,10 @@
     {
       "OperationId": "atom.a05.le.subquery",
       "AvailabilityId": "atom.a05.le.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3682,9 +3763,9 @@
     {
       "OperationId": "atom.a05.lt",
       "AvailabilityId": "atom.a05.lt",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3695,12 +3776,13 @@
     {
       "OperationId": "atom.a05.lt.quantified",
       "AvailabilityId": "atom.a05.lt.quantified",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3708,9 +3790,10 @@
     {
       "OperationId": "atom.a05.lt.subquery",
       "AvailabilityId": "atom.a05.lt.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3721,9 +3804,9 @@
     {
       "OperationId": "atom.a05.ne",
       "AvailabilityId": "atom.a05.ne",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3734,12 +3817,13 @@
     {
       "OperationId": "atom.a05.ne.quantified",
       "AvailabilityId": "atom.a05.ne.quantified",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3747,9 +3831,10 @@
     {
       "OperationId": "atom.a05.ne.subquery",
       "AvailabilityId": "atom.a05.ne.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "scalar.at-most-one"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3760,9 +3845,9 @@
     {
       "OperationId": "atom.a05.notBetween",
       "AvailabilityId": "atom.a05.notBetween",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3773,12 +3858,13 @@
     {
       "OperationId": "atom.a05.notBetweenSymmetric",
       "AvailabilityId": "atom.a05.notBetweenSymmetric",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "sql.stability.duplicate"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "comparison.symmetric-ranges",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3786,9 +3872,9 @@
     {
       "OperationId": "atom.a05.notExists",
       "AvailabilityId": "atom.a05.notExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3799,9 +3885,10 @@
     {
       "OperationId": "atom.a05.notIn",
       "AvailabilityId": "atom.a05.notIn",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope",
+        "comparison.expanded-list-shape"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3812,9 +3899,9 @@
     {
       "OperationId": "atom.a05.notIn.fields",
       "AvailabilityId": "atom.a05.notIn.fields",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3825,9 +3912,9 @@
     {
       "OperationId": "atom.a05.notIn.subquery",
       "AvailabilityId": "atom.a05.notIn.subquery",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -3838,12 +3925,12 @@
     {
       "OperationId": "atom.a05.notUnique",
       "AvailabilityId": "atom.a05.notUnique",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "comparison.complete-row-duplicates",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3851,12 +3938,12 @@
     {
       "OperationId": "atom.a05.unique",
       "AvailabilityId": "atom.a05.unique",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "comparison.complete-row-duplicates",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
