@@ -7,7 +7,11 @@ internal static class StatementCases
     internal static void Run(SqlProfile postgres, SqlProfile mysql)
     {
         var first = new RoutineParameterMetadata(new(["a"]), SqlTypes.Int32.Descriptor, RoutineParameterMode.Input, true, false);
+        var input = Sql.In(new SqlName(["a"]), SqlTypes.Int32);
+        var output = Sql.Out("out", SqlTypes.Int32);
         var both = Sql.InOut("b", SqlTypes.Text);
+        Check(input.Mode == RoutineParameterMode.Input && output.Mode == RoutineParameterMode.Output &&
+            both.Mode == RoutineParameterMode.InputOutput && output.Type == SqlTypes.Int32);
         var unnamed = new RoutineParameterMetadata(null, SqlTypes.NullableText.Descriptor, RoutineParameterMode.Input, false, true);
         var result = new RoutineParameterMetadata(new(["r"]), SqlTypes.Int64.Descriptor, RoutineParameterMode.Input, false, false);
         var items = new[] { first, both.Metadata, unnamed, result };
