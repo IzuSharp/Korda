@@ -15,6 +15,7 @@ internal static class JoinClauseWriter
 
     internal static void WriteGroup(JoinedRelationNode group, ISqlWriter writer)
     {
+        if (group.Filter is not null) throw ExpansionSelect.Unsupported(writer.Profile, "table.filter.requires-derived-scope");
         writer.Write("(");
         writer.Visit(group.Left, 0);
         writer.Visit(group.Join, 0);

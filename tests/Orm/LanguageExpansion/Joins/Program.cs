@@ -105,6 +105,42 @@ var renamed = inventory.As(Sql.Name("ignored", "people"), prefix);
 prefix[0] = Sql.Name("changed");
 var namedJoin = a.LeftJoin(c).On(x.Eq(z)).AsTable("ac", "left_id", "right_id");
 Reject("KORM-QUERY-002", () => namedJoin.Column("right_id", SqlTypes.Int32));
+var originalTable = Table.Define(Sql.Name("ja"), [new TableKeyDefinition(["id"], true, true)]);
+var earlyAlias = originalTable.As("early");
+var lateDeclaration = earlyAlias.WithColumns(earlyAlias.Column("id", SqlTypes.Int32)).WithFinalRowImage(true, false);
+var secondAlias = lateDeclaration.AsTable("later", "renamed").AsTable("latest", "again");
+if (secondAlias.GetAliased() is not Table restored || restored.Id != originalTable.Id ||
+    restored.Node.DeclaredColumns is not [{ Name.Segments: ["id"] } col] || col.Relation != originalTable.Id ||
+    restored.Node.Keys.Length != 1 || !restored.Node.InsertImageIsFinal || !originalTable.Node.DeclaredColumns.IsEmpty)
+    throw new InvalidOperationException("Aliasing lost the updated physical declaration or mutated the original snapshot.");
+Reject("KORM-QUERY-002", () => earlyAlias.AsTable("unchanged", "name"));
+var filteredGroup = a.LeftJoin(c).On(x.Eq(z)).Where(z.IsNull()).Where(x.Eq(Sql.Literal(1)));
+var afterFilter = Sql.Select(x.As("left_id"), z.Nullable().As("right_id")).From(filteredGroup);
+var outerFilter = Sql.Select(y.As("id"), x.Nullable().As("left_id"), z.Nullable().As("right_id"))
+    .From(b).LeftJoin(filteredGroup).On(y.Eq(x));
+var namedFiltered = filteredGroup.AsTable("filtered", "left_id", "right_id");
+var filteredAlias = Sql.Select(namedFiltered.Column("left_id", SqlTypes.Int32),
+    namedFiltered.Column("right_id", SqlTypes.NullableInt32)).From(namedFiltered);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(x).From(a.InnerJoin(c).On(x.Eq(z)).Where(y.Eq(1))).Node));
+Reject("KORM-QUERY-002", () => filteredGroup.Column("id", SqlTypes.Int32));
+var uniqueFiltered = a.LeftJoin(inventory).On(x.Nullable().Eq(workerId)).Where(x.Eq(Sql.Literal(2)));
+_ = uniqueFiltered.Column("id", SqlTypes.Int32);
+_ = uniqueFiltered.Column("skill", SqlTypes.NullableInt32);
+var runtimeTypes = new SqlTypeDescriptor[] { Sql.JsonType.Descriptor, Sql.JsonbType.Descriptor, Sql.ArrayType(SqlTypes.Int32).Type.Descriptor,
+    Sql.ArrayType(Sql.JsonType).Type.Descriptor, SqlXml.Type.Descriptor,
+    new(new("pg.tid"), typeof(SqlTupleId), SqlNullability.NonNull, new()), SqlTypes.Binary.Descriptor };
+foreach (var type in runtimeTypes)
+{
+    var metadata = SqlTypeDescriptor.FromMetadata(type.Id, type.ClrIdentity, type.Nullability, type.Facets);
+    if (SqlSemanticBuilder.OuterJoinColumn(type) != SqlSemanticBuilder.OuterJoinColumn(metadata))
+        throw new InvalidOperationException("The runtime and compiler outer join carrier must match for " + type.Id.Value);
+}
+var openLeft = Table.Define(Sql.Name("ja"));
+var openRight = Table.Define(Sql.Name("jc"));
+var openX = openLeft.Column("id", SqlTypes.Int32);
+var openZ = openRight.Column("id", SqlTypes.Int32);
+var openGroup = openLeft.LeftJoin(openRight).On(openX.Eq(openZ)).Where(openZ.IsNull());
+var openResult = Sql.Select(openX.As("left_id"), openZ.Nullable().As("right_id")).From(openGroup);
 var observed = new List<string>();
 var remapped = renamed.AsTable("again", (column, index) =>
 {
@@ -151,6 +187,11 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     var rightSemi = Sql.Select(x.As("x"), y.As("y")).From(a.LeftJoin(semi).On(x.Eq(y)));
     var rightAnti = Sql.Select(x.As("x"), y.As("y")).From(a).LeftJoin(anti).On(x.Eq(y));
     Emit("alias-join", Sql.Select(namedJoin.Column("left_id", SqlTypes.Int32), namedJoin.Column("right_id", SqlTypes.NullableInt32)).From(namedJoin).Node);
+    Emit("late-physical-alias", Sql.Select(secondAlias.Column("again", SqlTypes.Int32)).From(secondAlias).Node);
+    Emit("open-group-filter", openResult.Node);
+    Emit("group-local-where", afterFilter.Node);
+    Emit("group-where-null-extension", outerFilter.Node);
+    Emit("group-where-alias", filteredAlias.Node);
     Emit("alias-prefix", Sql.Select(renamed.Column("person", SqlTypes.NullableInt32), renamed.Column("skill", SqlTypes.NullableInt32)).From(renamed).Node);
     Emit("alias-selector", Sql.Select(remapped.Column("col_0", SqlTypes.NullableInt32), remapped.Column("col_1", SqlTypes.NullableInt32)).From(remapped).Node);
     Emit("alias-reset", Sql.Select(originalNames.Column("worker", SqlTypes.NullableInt32), originalNames.Column("skill", SqlTypes.NullableInt32)).From(originalNames).Node);
@@ -234,7 +275,7 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     {
         QueryValidator.Validate(query);
         var writer = new Fixture(family);
-        query = MembershipJoins.Lower((SelectNode)query, writer.Profile);
+        query = (QueryNode)ExpansionLowering.BeforeDialect(query, writer.Profile, ExpansionCatalog.Describe(writer.Profile));
         QueryValidator.Validate(query);
         writer.BindNames(query);
         writer.Visit(query, 0);
@@ -253,7 +294,7 @@ sealed class Fixture(DatabaseFamily family) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
     private readonly Dictionary<RelationId,string> aliases = [];
-    public SqlProfile Profile { get; } = new(family, new(1,0), new(2,0), PlaceholderStyle.Named, ImmutableDictionary<string,string>.Empty);
+    public SqlProfile Profile { get; } = ExpansionFixtureProfiles.For(family);
     public void Write(string value) => sql.Append(value);
     public override string ToString() => sql.ToString();
     public void BindNames(SqlNode node)

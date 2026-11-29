@@ -102,7 +102,11 @@ internal sealed record SelectNode(
 internal sealed record TableProjectionNode(SqlNode Source, SqlNode? Predicate) : QueryNode(NodeKind.TableProjection);
 
 // A parenthesized table expression exports the names of its unaliased constituents.
-internal sealed record JoinedRelationNode(SqlNode Left, JoinNode Join) : SqlNode(NodeKind.JoinedRelation);
+internal sealed record JoinedRelationNode(SqlNode Left, JoinNode Join) : SqlNode(NodeKind.JoinedRelation)
+{
+    // Applied to the completed group before it joins a surrounding relation.
+    internal SqlNode? Filter { get; init; }
+}
 
 internal sealed record JoinNode(JoinKind JoinKind, SqlNode Right, SqlNode? On)
     : SqlNode(NodeKind.Join)

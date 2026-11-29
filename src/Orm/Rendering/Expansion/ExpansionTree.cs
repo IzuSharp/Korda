@@ -735,8 +735,9 @@ internal class ExpansionTree
     {
         var left = Visit(node.Left);
         var join = (JoinNode)Visit(node.Join);
-        return ReferenceEquals(left, node.Left) && ReferenceEquals(join, node.Join)
-            ? node : node with { Left = left, Join = join };
+        var filter = Optional(node.Filter);
+        return ReferenceEquals(left, node.Left) && ReferenceEquals(join, node.Join) && ReferenceEquals(filter, node.Filter)
+            ? node : node with { Left = left, Join = join, Filter = filter };
     }
 
     private JoinNode RewriteJoinNode(JoinNode n)
