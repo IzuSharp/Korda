@@ -116,6 +116,9 @@ internal class ExpansionTree
         SqlFragmentTableNode n => RewriteFragmentTable(n),
         SqlFragmentQueryNode n => RewriteFragmentQuery(n),
         SqlFragmentNode n => RewriteFragment(n),
+        SqlPartListNode n => RewriteParts(n),
+        SqlFragmentCommandNode n => RewriteCommandFragment(n),
+        SqlFragmentStorageNode n => RewriteStorageFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
         AliasNode n => RewriteAliasNode(n),
         ArithmeticNode n => RewriteArithmeticNode(n),
@@ -220,6 +223,24 @@ internal class ExpansionTree
     {
         var fragment = (SqlFragmentNode)Visit(node.Fragment);
         return ReferenceEquals(fragment, node.Fragment) ? node : node with { Fragment = fragment };
+    }
+
+    private SqlFragmentCommandNode RewriteCommandFragment(SqlFragmentCommandNode node)
+    {
+        var fragment = (SqlFragmentNode)Visit(node.Fragment);
+        return ReferenceEquals(fragment,node.Fragment) ? node : node with { Fragment = fragment };
+    }
+
+    private SqlFragmentStorageNode RewriteStorageFragment(SqlFragmentStorageNode node)
+    {
+        var fragment = (SqlFragmentNode)Visit(node.Fragment);
+        return ReferenceEquals(fragment,node.Fragment) ? node : node with { Fragment = fragment };
+    }
+
+    private SqlPartListNode RewriteParts(SqlPartListNode node)
+    {
+        var items = Map(node.Parts, item => Visit(item));
+        return items == node.Parts ? node : node with { Parts = items };
     }
 
     private SqlFragmentNode RewriteFragment(SqlFragmentNode node)
@@ -531,9 +552,10 @@ internal class ExpansionTree
     {
         var newElements = Map(n.Elements, item => Rewrite(item));
         var newAs = Optional(n.As);
-        if (newElements == n.Elements &&
+        var storage = (SqlFragmentStorageNode?)Optional(n.Storage);
+        if (newElements == n.Elements && ReferenceEquals(storage,n.Storage) &&
             ReferenceEquals(newAs, n.As)) return n;
-        return n with { Elements = newElements, As = newAs };
+        return n with { Elements = newElements, As = newAs, Storage = storage };
     }
 
     private DefineView RewriteDefineView(DefineView n)

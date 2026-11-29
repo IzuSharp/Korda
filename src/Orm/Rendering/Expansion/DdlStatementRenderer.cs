@@ -223,6 +223,12 @@ internal sealed class DdlStatementRenderer
             if (!Mysql) Missing("table.inline-comment-separate-statement");
             Text(" COMMENT "); Literal(t.Comment);
         }
+        if (t.Storage is { } storage)
+        {
+            Need(t.As is null && t.OnCommit == DdlCommitMode.Default && t.Comment is null, "table.storage-combination");
+            Text(" ");
+            Child(storage);
+        }
         if (t.As is not null) { Text(" AS "); Child(t.As); }
         if (t.Data != DdlDataMode.Default)
         {

@@ -3,6 +3,121 @@
   "FamilyId": "X01",
   "Operations": [
     {
+      "OperationId": "declared.command",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragmentCommand",
+      "OrderedChildRoles": [
+        "profile",
+        "nonreturning-role",
+        "ordered-template-occurrences"
+      ],
+      "BuilderTransition": "Declarative SQL fragment -> zero-rowset command",
+      "TypeRule": "Require a single bare INSERT, UPDATE or DELETE. UPDATE and DELETE require outer WHERE or explicit all-row intent.",
+      "NullRule": "Preserve typed SQL nullability and three-valued conditions.",
+      "ConversionRule": "Retain the read conversions of typed children and the declared or recoverable result.",
+      "ScopeRule": "Validate typed children against the scope of their declared role; command and durable storage holes have no enclosing relation.",
+      "ResultShapeRule": "Commands and storage produce no rowset; scalar fields require declared or recoverable physical metadata.",
+      "SemanticConstructor": "Korda.Orm.SqlFragment.AsCommand",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.WriteComplete",
+      "AvailabilityId": "declared.command",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "ValuePolicy": "Keep frozen inputs outside the tree. Allocate every physical occurrence in lexical order.",
+      "Upstream": "DSL.query, DefaultDSLContext.query and SQLQuery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCommand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "allowAllRows",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Fixtures": [
+        "X01-ROLES",
+        "Templates.RoleCases"
+      ]
+    },
+    {
       "OperationId": "declared.condition",
       "FamilyId": "X01",
       "NodeKind": "SqlFragment",
@@ -156,6 +271,185 @@
       ]
     },
     {
+      "OperationId": "declared.inferred-field",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragment",
+      "OrderedChildRoles": [
+        "profile",
+        "single-typed-scalar-hole"
+      ],
+      "BuilderTransition": "One typed scalar hole -> field with original closed carrier",
+      "TypeRule": "Recover only one scalar hole surrounded by whitespace. Other text requires a declared SQL descriptor.",
+      "NullRule": "Preserve typed SQL nullability and three-valued conditions.",
+      "ConversionRule": "Retain the read conversions of typed children and the declared or recoverable result.",
+      "ScopeRule": "Validate typed children against the scope of their declared role; command and durable storage holes have no enclosing relation.",
+      "ResultShapeRule": "Commands and storage produce no rowset; scalar fields require declared or recoverable physical metadata.",
+      "SemanticConstructor": "Korda.Orm.SqlFragment.AsField",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.Write",
+      "AvailabilityId": "declared.inferred-field",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "ValuePolicy": "Keep frozen inputs outside the tree. Allocate every physical occurrence in lexical order.",
+      "Upstream": "DSL.field and SQLField.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "X01-ROLES",
+        "Templates.RoleCases"
+      ]
+    },
+    {
+      "OperationId": "declared.list",
+      "FamilyId": "X01",
+      "NodeKind": "SqlPartList",
+      "OrderedChildRoles": [
+        "ordered-children"
+      ],
+      "BuilderTransition": "Typed SQL parts -> one comma-separated part",
+      "TypeRule": "Each immediate rendering child supplies its own typed role. The list has no scalar result descriptor.",
+      "NullRule": "Preserve typed SQL nullability and three-valued conditions.",
+      "ConversionRule": "Retain the read conversions of typed children and the declared or recoverable result.",
+      "ScopeRule": "Validate typed children against the scope of their declared role; command and durable storage holes have no enclosing relation.",
+      "ResultShapeRule": "Commands and storage produce no rowset; scalar fields require declared or recoverable physical metadata.",
+      "SemanticConstructor": "Korda.Orm.SqlTemplatePart.List",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.WriteParts",
+      "AvailabilityId": "declared.list",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "ValuePolicy": "Keep frozen inputs outside the tree. Allocate every physical occurrence in lexical order.",
+      "Upstream": "DSL.list and QueryPartCollectionView.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "List",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "parts",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTemplatePart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "List",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        }
+      ],
+      "Fixtures": [
+        "X01-ROLES",
+        "Templates.RoleCases"
+      ]
+    },
+    {
+      "OperationId": "declared.raw",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragment",
+      "OrderedChildRoles": [
+        "profile",
+        "literal-text"
+      ],
+      "BuilderTransition": "Trusted fixed text -> literal-only SQL part",
+      "TypeRule": "Preserve literal punctuation and reject unaccounted markers. A separate explicit role supplies a result contract when required.",
+      "NullRule": "Preserve typed SQL nullability and three-valued conditions.",
+      "ConversionRule": "Retain the read conversions of typed children and the declared or recoverable result.",
+      "ScopeRule": "Validate typed children against the scope of their declared role; command and durable storage holes have no enclosing relation.",
+      "ResultShapeRule": "Commands and storage produce no rowset; scalar fields require declared or recoverable physical metadata.",
+      "SemanticConstructor": "Korda.Orm.Sql.Raw",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.Write",
+      "AvailabilityId": "declared.raw",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "ValuePolicy": "Keep frozen inputs outside the tree. Allocate every physical occurrence in lexical order.",
+      "Upstream": "DSL.raw and SQLImpl.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Raw",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
+      "Fixtures": [
+        "X01-ROLES",
+        "Templates.RoleCases"
+      ]
+    },
+    {
       "OperationId": "declared.result-query",
       "FamilyId": "X01",
       "NodeKind": "SqlFragmentQuery",
@@ -267,6 +561,143 @@
       ]
     },
     {
+      "OperationId": "declared.storage",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragmentStorage",
+      "OrderedChildRoles": [
+        "table-definition",
+        "profile",
+        "storage-clause",
+        "ordered-children"
+      ],
+      "BuilderTransition": "CREATE TABLE definition -> declaration with checked storage",
+      "TypeRule": "Check the verified fixed storage grammar, structural integer type, range, exact profile and absence of stored physical parameters.",
+      "NullRule": "Preserve typed SQL nullability and three-valued conditions.",
+      "ConversionRule": "Retain the read conversions of typed children and the declared or recoverable result.",
+      "ScopeRule": "Validate typed children against the scope of their declared role; command and durable storage holes have no enclosing relation.",
+      "ResultShapeRule": "Commands and storage produce no rowset; scalar fields require declared or recoverable physical metadata.",
+      "SemanticConstructor": "Korda.Orm.SqlFragment.TableStorage",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.WriteComplete",
+      "AvailabilityId": "declared.storage",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "ValuePolicy": "Keep frozen inputs outside the tree. Allocate every physical occurrence in lexical order.",
+      "Upstream": "CreateTableImpl.storage and CreateTableImpl.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Storage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Storage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Storage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "storage",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "X01-ROLES",
+        "Templates.RoleCases"
+      ]
+    },
+    {
       "OperationId": "declared.table",
       "FamilyId": "X01",
       "NodeKind": "SqlFragmentTable",
@@ -331,72 +762,342 @@
       "DeclaringType": "org.jooq.CreateTableStorageStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTableStorageStep.java",
       "Signature": "CreateTableFinalStep storage(String storage, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.storage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Storage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
     },
     {
       "Id": "org.jooq.CreateTableStorageStep.storage.300b2bf220e47dc3fc7550e2",
       "DeclaringType": "org.jooq.CreateTableStorageStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTableStorageStep.java",
       "Signature": "CreateTableFinalStep storage(String storage, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.storage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Storage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
     },
     {
       "Id": "org.jooq.CreateTableStorageStep.storage.597c4ea9e043f010b82f532f",
       "DeclaringType": "org.jooq.CreateTableStorageStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTableStorageStep.java",
       "Signature": "CreateTableFinalStep storage(SQL storage)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.storage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Storage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "storage",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
     },
     {
       "Id": "org.jooq.CreateTableStorageStep.storage.ed2c235e52a18c89472da3a3",
       "DeclaringType": "org.jooq.CreateTableStorageStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTableStorageStep.java",
       "Signature": "CreateTableFinalStep storage(String storage)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.storage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Storage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
     },
     {
       "Id": "org.jooq.DSLContext.query.447283f52070be4f0c2534f3",
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RowCountQuery query(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.DSLContext.query.7276614a63ad4ca5957f2ac2",
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RowCountQuery query(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.DSLContext.query.92bff4223f1bf86c24a26bb5",
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RowCountQuery query(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCommand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "allowAllRows",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.DSLContext.query.bf9b435c556c292b5886c655",
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RowCountQuery query(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.DSLContext.resultQuery.259bf07b5dc81bea2570aa0d",
@@ -649,18 +1350,54 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Object> field(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
       "Id": "org.jooq.impl.DSL.field.3f7507a1c3e291c4bff89410",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(SQL sql, Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.6835c259a322b20dbd401e50",
@@ -693,9 +1430,35 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(String sql, Class<T> type, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.7346b45490b1fe6ed3b6e5a7",
@@ -728,27 +1491,73 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Object> field(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
       "Id": "org.jooq.impl.DSL.field.777185b7d81010da77e163b8",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Object> field(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
       "Id": "org.jooq.impl.DSL.field.b8b1efb500916f32861bce0a",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(String sql, Class<T> type, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.bde8ca7fb57877268ae70e42",
@@ -807,81 +1616,299 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(String sql, Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.e9066a251447942f9828f354",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Object> field(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.inferred-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
       "Id": "org.jooq.impl.DSL.list.188e0e9b38f4afa12cdba3a8",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "QueryPart list(Collection<? extends QueryPart> parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.list",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "List",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "parts",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTemplatePart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Ordered verified scalar, predicate and nested-list part API; parts with additional unimplemented language roles stay pending."
     },
     {
       "Id": "org.jooq.impl.DSL.list.4c2f4919091c6b59b90aab09",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "QueryPart list(QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.list",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "List",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Ordered verified scalar, predicate and nested-list part API; parts with additional unimplemented language roles stay pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.447283f52070be4f0c2534f3",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "RowCountQuery query(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.7276614a63ad4ca5957f2ac2",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "RowCountQuery query(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.92bff4223f1bf86c24a26bb5",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "RowCountQuery query(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCommand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "allowAllRows",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.bf9b435c556c292b5886c655",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "RowCountQuery query(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.command",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Command",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeclaredSqlCommand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.raw.d40ad2566896675fcd9d1a14",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "SQL raw(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "declared.raw",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Raw",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Fixed literal-only SQL preserves text, quotes and operators in the declared profile. Unknown physical bindings and unrestricted dynamic SQL remain outside strict composition."
     },
     {
       "Id": "org.jooq.impl.DSL.resultQuery.259bf07b5dc81bea2570aa0d",
