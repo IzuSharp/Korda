@@ -41,7 +41,7 @@ internal static class MergeRenderer
                     writer.Write("UPDATE SET ");
                     Separated(update.Assignments, assignment =>
                     {
-                        writer.Write(writer.Quote(assignment.Target.Name));
+                        writer.Write(writer.Identifier(assignment.Target.Name));
                         writer.Write(" = ");
                         writer.Visit(assignment.Value, 0);
                     });
@@ -51,7 +51,7 @@ internal static class MergeRenderer
                     break;
                 case MergeInsert insert:
                     writer.Write("INSERT (");
-                    Separated(insert.Columns, column => writer.Write(writer.Quote(column.Name)));
+                    Separated(insert.Columns, column => writer.Write(writer.Identifier(column.Name)));
                     writer.Write(")");
                     writer.Write(insert.Override switch
                     {

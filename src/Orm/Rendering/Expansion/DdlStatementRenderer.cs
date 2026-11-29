@@ -58,7 +58,7 @@ internal sealed partial class DdlStatementRenderer
     }
 
     private void Text(string sql) => parts.Add((sql, null));
-    private void Name(SqlName name) => Text(writer.Quote(name));
+    private void Name(SqlName name) => Text(writer.Identifier(name));
     private void Words(string keyword, SqlName name) { Text(keyword); Name(name); }
     private void Need(bool permitted, string operation)
     {

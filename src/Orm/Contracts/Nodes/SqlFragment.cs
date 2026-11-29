@@ -35,3 +35,6 @@ internal enum DeclaredDmlKind { Insert, Update, Delete }
 internal sealed record SqlFragmentCommandNode(SqlFragmentNode Fragment, DeclaredDmlKind Command, bool AllowAllRows)
     : SqlNode(NodeKind.SqlFragmentCommand);
 internal sealed record SqlFragmentStorageNode(SqlFragmentNode Fragment) : SqlNode(NodeKind.SqlFragmentStorage);
+
+internal sealed record IdentifierPartNode(SqlName Name) : SqlNode(NodeKind.IdentifierPart);
+internal sealed record KeywordPartNode(string Text) : SqlNode(NodeKind.KeywordPart);

@@ -36,20 +36,20 @@ public static partial class TableAliases
 
     /// <summary>Renames a prefix of the declared columns in order.</summary>
     public static TableView As(this TableLike source, SqlName alias, IEnumerable<SqlName> columns) =>
-        CreateAlias(source, alias.Segments[^1], [.. columns.Select(name => name.Segments[^1])], null);
+        CreateAlias(source, NameOperations.QuotedAlias(alias), [.. columns.Select(name => NameOperations.QuotedAlias(name))], null);
 
     /// <summary>Evaluates the column-name selector once per declared column in source order.</summary>
     public static TableView As(this TableLike source, SqlName alias, Func<ResultColumn, SqlName> mapper)
     {
         ArgumentNullException.ThrowIfNull(mapper);
-        return CreateAlias(source, alias.Segments[^1], [], (column, _) => mapper(column).Segments[^1]);
+        return CreateAlias(source, NameOperations.QuotedAlias(alias), [], (column, _) => NameOperations.QuotedAlias(mapper(column)));
     }
 
     /// <summary>Evaluates the column-name selector once per declared column in source order.</summary>
     public static TableView As(this TableLike source, SqlName alias, Func<ResultColumn, int, SqlName> mapper)
     {
         ArgumentNullException.ThrowIfNull(mapper);
-        return CreateAlias(source, alias.Segments[^1], [], (column, index) => mapper(column, index).Segments[^1]);
+        return CreateAlias(source, NameOperations.QuotedAlias(alias), [], (column, index) => NameOperations.QuotedAlias(mapper(column, index)));
     }
 
     /// <summary>Introduces a fresh relation alias with the original column names.</summary>
@@ -105,7 +105,7 @@ public static partial class TableAliases
 
     /// <summary>Renames a prefix of the declared columns in order.</summary>
     public static TableView AsTable(this TableLike source, SqlName alias, IEnumerable<SqlName> columns) =>
-        CreateAlias(source, alias.Segments[^1], [.. columns.Select(name => name.Segments[^1])], null);
+        CreateAlias(source, NameOperations.QuotedAlias(alias), [.. columns.Select(name => NameOperations.QuotedAlias(name))], null);
 
     /// <summary>Renames a prefix of the declared columns in order.</summary>
     public static TableView AsTable(this TableLike source, TableLike alias, params IField[] columns) =>

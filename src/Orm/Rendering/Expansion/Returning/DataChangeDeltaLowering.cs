@@ -126,7 +126,7 @@ internal sealed class DataChangeDeltaLowering(SqlProfile profile, ExpansionNames
             if (i != 0) writer.Write(", ");
             if (output.Items[i].Expression is not ColumnNode column || column.Relation != output.Target)
                 throw DmlValidator.Invalid("Delta", "An image must select a physical target column.");
-            writer.Write(alias + "." + writer.Quote(column.Name) + " AS " + writer.Quote(new([output.Items[i].Alias])));
+            writer.Write(alias + "." + writer.Identifier(column.Name) + " AS " + writer.Quote(new([output.Items[i].Alias])));
         }
         if (output.MergeActionAlias is { } action)
             writer.Write(", merge_action() AS " + writer.Quote(new([action])));

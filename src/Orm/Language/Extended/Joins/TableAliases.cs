@@ -39,7 +39,7 @@ public static partial class TableAliases
     public static TableView AsTable(this TableLike source, string alias) => CreateAlias(source, alias, [], null);
 
     /// <summary>Introduces an alias using the last segment of the given SQL name.</summary>
-    public static TableView AsTable(this TableLike source, SqlName alias) => source.AsTable(alias.Segments[^1]);
+    public static TableView AsTable(this TableLike source, SqlName alias) => source.AsTable(NameOperations.QuotedAlias(alias));
 
     /// <summary>Introduces an alias using another relation's unqualified name.</summary>
     public static TableView AsTable(this TableLike source, TableLike alias) => source.AsTable(RelationName(alias));

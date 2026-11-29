@@ -56,5 +56,8 @@ public static class PreferenceSort
     private static SortField Omitted<T>(Field<T> field) => field.SortDefault() with { Omit = true };
 
     internal static SortField[] Present(SortField[] terms) =>
-        Array.Exists(terms, s => s is { Omit: true }) ? terms.Where(s => s is not { Omit: true }).ToArray() : terms;
+        Array.Exists(terms, Omitted) ? terms.Where(s => !Omitted(s)).ToArray() : terms;
+
+    private static bool Omitted(SortField? term) => term is { Omit: true } or
+        { Field: IFieldPayload { Node: LiteralNode { IsOmittedField: true } } };
 }

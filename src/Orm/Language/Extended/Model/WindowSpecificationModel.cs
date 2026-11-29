@@ -114,7 +114,7 @@ public static class WindowSpecificationModel
     {
         ArgumentNullException.ThrowIfNull(name);
         if (name.Segments.Length != 1) throw SqlSemanticBuilder.InvalidWindow("A window name must be unqualified.");
-        var node = SqlSemanticBuilder.ApplyWindow(function.Node, Sql.Window().Node, name.Segments[0], function.TypeDescriptor);
+        var node = SqlSemanticBuilder.ApplyWindow(function.Node, Sql.Window().Node, NameOperations.QuotedAlias(name), function.TypeDescriptor);
         return new(function.Type, node, function.Captured);
     }
 

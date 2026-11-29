@@ -12583,6 +12583,123 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "identifier.keyword",
+      "AvailabilityId": "identifier.keyword",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.keyword-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.keyword-part",
+      "AvailabilityId": "identifier.keyword-part",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.keyword-part-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.named-field",
+      "AvailabilityId": "identifier.named-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.named-field-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.no-field",
+      "AvailabilityId": "identifier.no-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.no-field-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.quoted",
+      "AvailabilityId": "identifier.quoted",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.quoted-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.quoting",
+      "AvailabilityId": "identifier.quoting",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.quoting-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.system",
+      "AvailabilityId": "identifier.system",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.system-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.template-part",
+      "AvailabilityId": "identifier.template-part",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.template-part-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "identifier.unquoted",
+      "AvailabilityId": "identifier.unquoted",
+      "State": "Native",
+      "ValidatorIds": [
+        "identifier.unquoted-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "insert.add-record",
       "AvailabilityId": "insert.add-record",
       "State": "Native",

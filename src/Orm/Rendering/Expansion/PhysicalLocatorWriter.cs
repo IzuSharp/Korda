@@ -19,7 +19,7 @@ internal static class PhysicalLocatorWriter
         if (!postgres) PhysicalRowLocators.RequireSqlite(node.Table, node.Column.Name.Segments[0]);
         if (node.Locator == PhysicalLocatorKind.SqliteUnqualified)
         {
-            writer.Write(writer.Quote(node.Column.Name));
+            writer.Write(writer.Identifier(node.Column.Name));
             return;
         }
         if (node.Locator == PhysicalLocatorKind.PostgresOid) writer.Write("CAST(");

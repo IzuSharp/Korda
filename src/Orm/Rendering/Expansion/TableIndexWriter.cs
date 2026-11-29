@@ -22,7 +22,7 @@ internal static class TableIndexWriter
             for (int i = 0; i < hint.Indexes.Length; i++)
             {
                 if (i > 0) writer.Write(", ");
-                writer.Write(writer.Quote(hint.Indexes[i]));
+                writer.Write(writer.Identifier(hint.Indexes[i]));
             }
             writer.Write(")");
         }

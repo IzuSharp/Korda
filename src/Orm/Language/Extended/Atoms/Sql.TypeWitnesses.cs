@@ -78,7 +78,7 @@ public static partial class Sql
     public static Field<TResult> Coerce<T,TResult>(T value, Field<TResult> target) => Coerce(value, target.Type);
 
     /// <summary>Returns a quoted identifier, preserving dots inside each supplied segment.</summary>
-    public static SqlName QuotedName(params string[] segments) => Name(segments);
+    public static SqlName QuotedName(params string[] segments) => QuotedName((IEnumerable<string>)segments);
 
     /// <summary>Declares a collation as a validated SQL identifier.</summary>
     public static Collation Collation(SqlName name) => new(name);
@@ -101,7 +101,7 @@ public static partial class FieldOperations
     public static Field<T> As<T>(this Field<T> value, SqlName alias)
     {
         if (alias.Segments.Length != 1) throw new KordaOrmException("KORM-SCOPE-002", "Alias", "A field alias requires one identifier segment.");
-        return value.As(alias.Segments[0]);
+        return value.As(NameOperations.QuotedAlias(alias));
     }
 
     /// <summary>Aliases a field using another field's declared output alias or column name.</summary>

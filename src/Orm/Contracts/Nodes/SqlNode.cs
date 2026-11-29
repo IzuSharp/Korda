@@ -22,7 +22,10 @@ internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlN
 
     public override int GetHashCode() => HashCode.Combine(Slot, Type, Constraint);
 }
-internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal);
+internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal)
+{
+    internal bool IsOmittedField { get; init; }
+}
 internal sealed record AliasNode(SqlNode Expression, string Alias) : SqlNode(NodeKind.Alias);
 internal sealed record NoTableNode() : SqlNode(NodeKind.NoTable)
 {

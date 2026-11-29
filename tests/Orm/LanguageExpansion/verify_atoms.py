@@ -77,6 +77,12 @@ def main():
                 expected = ["3\t7\tok", "1"] if family == "PostgreSql" else ["3\t7\tok"]
                 if result != expected:
                     raise AssertionError((family, "column metadata", result))
+            identifiers = (out / (family + ".identifiers.sql")).read_text()
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    assert connection.execute(identifiers).fetchall() == [(17, 1, 29)]
+            elif container:
+                assert server_query(container, client, identifiers) == (["17\tt\t29"] if family == "PostgreSql" else ["17\t1\t29"])
             expressions = (out / (family + ".nested-atoms.sql")).read_text().splitlines()
             sql = "SELECT " + ", ".join(expressions) + ";"
             if family == "Sqlite":

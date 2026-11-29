@@ -62,6 +62,7 @@ public static class QueryOrderModel
 
     private static Query<T> SetPage<T>(Query<T> query, IField? count, bool offset)
     {
+        if (count is IFieldPayload { Node: LiteralNode { IsOmittedField: true } }) count = null;
         var field = count is null ? null : QueryProjection.Payload(count);
         var node = field is not null ? SqlSemanticBuilder.Page(query.Node, field.Node, offset) : query.Node switch
         {

@@ -26,7 +26,7 @@ internal static class InsertStatementRenderer
         writer.Write("INSERT INTO "); writer.Visit(command.Target, 0);
         if (!command.Columns.IsEmpty)
         {
-            writer.Write(" ("); List(command.Columns, column => writer.Write(writer.Quote(column.Name))); writer.Write(")");
+            writer.Write(" ("); List(command.Columns, column => writer.Write(writer.Identifier(column.Name))); writer.Write(")");
         }
         switch (command.Source)
         {
@@ -66,10 +66,10 @@ internal static class InsertStatementRenderer
                 switch (conflict.Target.Kind)
                 {
                     case ConflictTargetKind.Columns:
-                        writer.Write(" ("); List(conflict.Target.Columns, column => writer.Write(writer.Quote(column.Name))); writer.Write(")");
+                        writer.Write(" ("); List(conflict.Target.Columns, column => writer.Write(writer.Identifier(column.Name))); writer.Write(")");
                         break;
                     case ConflictTargetKind.Constraint:
-                        writer.Write(" ON CONSTRAINT " + writer.Quote(conflict.Target.Constraint!)); break;
+                        writer.Write(" ON CONSTRAINT " + writer.Identifier(conflict.Target.Constraint!)); break;
                 }
                 if (conflict.Target.Predicate is { } index) { writer.Write(" WHERE "); writer.Visit(index, 0); }
                 writer.Write(conflict.Action == ConflictAction.DoNothing ? " DO NOTHING" : " DO UPDATE SET ");
@@ -79,7 +79,7 @@ internal static class InsertStatementRenderer
                 var lower = alias is null ? null : new IncomingRow(command.Target.Relation, alias);
                 List(conflict.Assignments, assignment =>
                 {
-                    writer.Write(writer.Quote(assignment.Target.Name) + " = ");
+                    writer.Write(writer.Identifier(assignment.Target.Name) + " = ");
                     writer.Visit(lower?.Visit(assignment.Value) ?? assignment.Value, 0);
                 });
                 if (conflict.UpdateWhere is { } predicate) { writer.Write(" WHERE "); writer.Visit(predicate, 0); }
@@ -99,7 +99,7 @@ internal static class InsertStatementRenderer
 
     internal static void WriteExcluded(ExcludedNode excluded, ISqlWriter writer)
     {
-        string column = writer.Quote(excluded.Column);
+        string column = writer.Identifier(excluded.Column);
         writer.Write(writer.Profile.Family switch
         {
             DatabaseFamily.MariaDb => "VALUES(" + column + ")",

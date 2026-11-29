@@ -24,7 +24,7 @@ internal static class KeyedMergeRenderer
         writer.Write("INSERT INTO ");
         writer.Visit(command.Target, 0);
         writer.Write(" (");
-        WriteItems(command.Columns.Length, i => writer.Write(writer.Quote(command.Columns[i].Name)));
+        WriteItems(command.Columns.Length, i => writer.Write(writer.Identifier(command.Columns[i].Name)));
         writer.Write(") VALUES (");
         WriteItems(values.Length, i => writer.Visit(values[i], 0));
         writer.Write(") ON CONFLICT (");
@@ -32,7 +32,7 @@ internal static class KeyedMergeRenderer
         writer.Write(") DO UPDATE SET ");
         WriteItems(command.Columns.Length, i =>
         {
-            writer.Write(writer.Quote(command.Columns[i].Name));
+            writer.Write(writer.Identifier(command.Columns[i].Name));
             writer.Write(" = ");
             // The pin re-emits original values; BEFORE INSERT may have changed the EXCLUDED image.
             writer.Visit(values[i], 0);

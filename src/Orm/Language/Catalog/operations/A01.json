@@ -8451,6 +8451,689 @@
       ]
     },
     {
+      "OperationId": "identifier.keyword",
+      "FamilyId": "A01",
+      "NodeKind": "KeywordPart",
+      "OrderedChildRoles": [
+        "token"
+      ],
+      "BuilderTransition": "Preserve a single SQL grammar token or a pinned compound keyword in a typed template hole.",
+      "TypeRule": "Preserve a single SQL grammar token or a pinned compound keyword in a typed template hole.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.Sql.Keyword",
+      "Renderer": "Korda.Orm.ExpansionSqlWriter.TryWrite",
+      "AvailabilityId": "identifier.keyword",
+      "ValidatorIds": [
+        "identifier.keyword-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.impl.DSL.keyword",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Keyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.keyword-part",
+      "FamilyId": "A01",
+      "NodeKind": "KeywordPart",
+      "OrderedChildRoles": [
+        "token"
+      ],
+      "BuilderTransition": "Compose a validated token as a typed, capture-free template operand.",
+      "TypeRule": "Compose a validated token as a typed, capture-free template operand.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.SqlTemplatePart.From",
+      "Renderer": "Korda.Orm.ExpansionSqlWriter.TryWrite",
+      "AvailabilityId": "identifier.keyword-part",
+      "ValidatorIds": [
+        "identifier.keyword-part-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.impl.DSL.keyword typed template operand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "keyword",
+              "Type": "Korda.Orm.SqlKeyword",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.named-field",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "field",
+        "scope"
+      ],
+      "BuilderTransition": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type.",
+      "TypeRule": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.Sql.Field",
+      "Renderer": "Korda.Orm.Sql.Field",
+      "AvailabilityId": "identifier.named-field",
+      "ValidatorIds": [
+        "identifier.named-field-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.impl.DSL.field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "Korda.Orm.SqlComment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.no-field",
+      "FamilyId": "A01",
+      "NodeKind": "Literal",
+      "OrderedChildRoles": [
+        "typeWitness"
+      ],
+      "BuilderTransition": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles.",
+      "TypeRule": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.Sql.NoField|Korda.Orm.Sql.NoFieldReference",
+      "Renderer": "Korda.Orm.Sql.Omitted",
+      "AvailabilityId": "identifier.no-field",
+      "ValidatorIds": [
+        "identifier.no-field-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.impl.DSL.noField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoFieldReference",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoFieldReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoFieldReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.quoted",
+      "FamilyId": "A01",
+      "NodeKind": "IdentifierPart",
+      "OrderedChildRoles": [
+        "name",
+        "segments"
+      ],
+      "BuilderTransition": "Retain segment text and order and mark every segment explicitly quoted.",
+      "TypeRule": "Retain segment text and order and mark every segment explicitly quoted.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.NameOperations.QuotedName",
+      "Renderer": "Korda.Orm.ISqlWriter.Identifier",
+      "AvailabilityId": "identifier.quoted",
+      "ValidatorIds": [
+        "identifier.quoted-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.Name.quotedName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NameOperations",
+          "MethodName": "QuotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.quoting",
+      "FamilyId": "A01",
+      "NodeKind": "IdentifierPart",
+      "OrderedChildRoles": [
+        "name",
+        "segments"
+      ],
+      "BuilderTransition": "Read the common per-segment quoting instruction, returning Mixed for different instructions.",
+      "TypeRule": "Read the common per-segment quoting instruction, returning Mixed for different instructions.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.NameOperations.Quoted",
+      "Renderer": "Korda.Orm.NameOperations.Quoted",
+      "AvailabilityId": "identifier.quoting",
+      "ValidatorIds": [
+        "identifier.quoting-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.Name.quoted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NameOperations",
+          "MethodName": "Quoted",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlNameQuoting"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.system",
+      "FamilyId": "A01",
+      "NodeKind": "IdentifierPart",
+      "OrderedChildRoles": [
+        "name",
+        "segments"
+      ],
+      "BuilderTransition": "Retain mandatory bare spelling for each validated system-name segment.",
+      "TypeRule": "Retain mandatory bare spelling for each validated system-name segment.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.Sql.SystemName",
+      "Renderer": "Korda.Orm.ISqlWriter.Identifier",
+      "AvailabilityId": "identifier.system",
+      "ValidatorIds": [
+        "identifier.system-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.impl.DSL.systemName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SystemName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SystemName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SystemName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.template-part",
+      "FamilyId": "A01",
+      "NodeKind": "IdentifierPart",
+      "OrderedChildRoles": [
+        "name",
+        "segments"
+      ],
+      "BuilderTransition": "Compose a structured identifier as a typed, capture-free template operand.",
+      "TypeRule": "Compose a structured identifier as a typed, capture-free template operand.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.SqlTemplatePart.From",
+      "Renderer": "Korda.Orm.ExpansionSqlWriter.TryWrite",
+      "AvailabilityId": "identifier.template-part",
+      "ValidatorIds": [
+        "identifier.template-part-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.Name typed template operand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
+      "OperationId": "identifier.unquoted",
+      "FamilyId": "A01",
+      "NodeKind": "IdentifierPart",
+      "OrderedChildRoles": [
+        "name",
+        "segments"
+      ],
+      "BuilderTransition": "Validate each complete bare identifier token and preserve its exact text and segment order.",
+      "TypeRule": "Validate each complete bare identifier token and preserve its exact text and segment order.",
+      "NullRule": "The omitted projection has a nullable carrier. Identifiers and tokens are structural and cannot be NULL.",
+      "ConversionRule": "Retain any conversion on a resolved field; name and grammar operands have no SQL data conversion.",
+      "ScopeRule": "Keep the exact qualifier and bound relation. Diagnose ambiguous or missing scope, nonportable bare tokens, and unsupported bare aliases before SQL is emitted.",
+      "ResultShapeRule": "A resolved field preserves its descriptor. An omitted projection has exactly one nullable slot.",
+      "SemanticConstructor": "Korda.Orm.NameOperations.UnquotedName|Korda.Orm.Sql.UnquotedName",
+      "Renderer": "Korda.Orm.ISqlWriter.Identifier",
+      "AvailabilityId": "identifier.unquoted",
+      "ValidatorIds": [
+        "identifier.unquoted-context"
+      ],
+      "ValuePolicy": "Freeze text and segment instructions. The optional field captures no data from the type witness.",
+      "Upstream": "org.jooq.Name.unquotedName, org.jooq.impl.DSL.unquotedName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NameOperations",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/IdentifierCases.cs",
+        "verify_atoms.py"
+      ]
+    },
+    {
       "OperationId": "metadata.a01.alias.getalias",
       "FamilyId": "A01",
       "NodeKind": "Column",
@@ -31966,18 +32649,54 @@
       "DeclaringType": "org.jooq.Name",
       "File": "jOOQ/src/main/java/org/jooq/Name.java",
       "Signature": "Quoted quoted()",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.quoting",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NameOperations",
+          "MethodName": "Quoted",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlNameQuoting"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Read the common per-segment quoting instruction, returning Mixed for different instructions."
     },
     {
       "Id": "org.jooq.Name.quotedName.3be6ddd10571105e8f0d954f",
       "DeclaringType": "org.jooq.Name",
       "File": "jOOQ/src/main/java/org/jooq/Name.java",
       "Signature": "Name quotedName()",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.quoted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NameOperations",
+          "MethodName": "QuotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain segment text and order and mark every segment explicitly quoted."
     },
     {
       "Id": "org.jooq.Name.unqualifiedName.a14f74f97298e5a8adbc2e23",
@@ -32010,9 +32729,27 @@
       "DeclaringType": "org.jooq.Name",
       "File": "jOOQ/src/main/java/org/jooq/Name.java",
       "Signature": "Name unquotedName()",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.unquoted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NameOperations",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
       "Id": "org.jooq.Named.$name.6e30b0924d2517490e1e3182",
@@ -32512,8 +33249,8 @@
       "Signature": "Object value()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Physical row identifier carrier and profile-specific identity."
+      "Disposition": "non-language",
+      "DispositionReason": "A materialized JDBC carrier accessor. DefaultBinding.get0 reads ResultSet or CallableStatement.getObject before constructing RowIdImpl(Object value). Korda materializes the declared SQLite Int64 or PostgreSQL SqlTupleId; physical row locator SQL belongs to Q03."
     },
     {
       "Id": "org.jooq.Schema.domainStream.52062c2248ee2d033e46cc44",
@@ -34394,27 +35131,123 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(Name name, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.named-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
       "Id": "org.jooq.impl.DSL.field.731d5f10772dfc78395d5e3f",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(Name name, DataType<T> type, Comment comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.named-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "Korda.Orm.SqlComment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
       "Id": "org.jooq.impl.DSL.field.97804a767c5a554ba49ab433",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Object> field(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.named-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
       "Id": "org.jooq.impl.DSL.field.9bfc493474c174b594472355",
@@ -34447,9 +35280,34 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(Name name, Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.named-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
       "Id": "org.jooq.impl.DSL.field.d259f602df292552d0254932",
@@ -34533,9 +35391,27 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Keyword keyword(String keyword)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.keyword",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Keyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Preserve a single SQL grammar token or a pinned compound keyword in a typed template hole."
     },
     {
       "Id": "org.jooq.impl.DSL.name.3e7e7eb65c51ec268dab678e",
@@ -34653,36 +35529,164 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> noField(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.no-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoFieldReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
       "Id": "org.jooq.impl.DSL.noField.0b6566a1fc03b5a68b733191",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<?> noField()",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.no-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
       "Id": "org.jooq.impl.DSL.noField.83c9e817c49310d428ff409f",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> noField(Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.no-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoFieldReference",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
       "Id": "org.jooq.impl.DSL.noField.b3e85025e0b7d5200cd4bdd4",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> noField(DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.no-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoFieldReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
       "Id": "org.jooq.impl.DSL.noPath.09a11d2b3478cfa2fb92e621",
@@ -37789,27 +38793,81 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Name systemName(Collection<String> qualifiedName)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.system",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SystemName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain mandatory bare spelling for each validated system-name segment."
     },
     {
       "Id": "org.jooq.impl.DSL.systemName.6b61d71bbfbc48ea03c7559f",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Name systemName(String... qualifiedName)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.system",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SystemName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain mandatory bare spelling for each validated system-name segment."
     },
     {
       "Id": "org.jooq.impl.DSL.systemName.f8395b7dd1c34b534c85fef3",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Name systemName(String unqualifiedName)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.system",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SystemName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Retain mandatory bare spelling for each validated system-name segment."
     },
     {
       "Id": "org.jooq.impl.DSL.type.32a0a39b473392406f161a85",
@@ -37934,27 +38992,81 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Name unquotedName(String... qualifiedName)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.unquoted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
       "Id": "org.jooq.impl.DSL.unquotedName.a30b231da3b64273c17e746b",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Name unquotedName(Collection<String> qualifiedName)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.unquoted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segments",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
       "Id": "org.jooq.impl.DSL.unquotedName.cb6ad786ab5fabb1c9e8c7c1",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Name unquotedName(String unqualifiedName)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "identifier.unquoted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnquotedName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "segment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
       "Id": "org.jooq.impl.QOM.Aliasable.$alias.c860af3afe8789ff5034c055",

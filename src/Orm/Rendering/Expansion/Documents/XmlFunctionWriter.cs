@@ -29,14 +29,14 @@ internal static class XmlFunctionWriter
                 writer.Write(node.Operation == XmlConstruction.Document ? "XMLPARSE(DOCUMENT " : "XMLPARSE(CONTENT ");
                 writer.Visit(node.Arguments[0], 0); break;
             case XmlConstruction.Element:
-                writer.Write("XMLELEMENT(NAME "); writer.Write(writer.Quote(node.Name!));
+                writer.Write("XMLELEMENT(NAME "); writer.Write(writer.Identifier(node.Name!));
                 if (!node.Members.IsEmpty) { writer.Write(", XMLATTRIBUTES("); Members(); writer.Write(")"); }
                 foreach (var item in node.Arguments) { writer.Write(", "); writer.Visit(item, 0); }
                 break;
             case XmlConstruction.Forest:
                 writer.Write("XMLFOREST("); Members(); break;
             case XmlConstruction.Pi:
-                writer.Write("XMLPI(NAME "); writer.Write(writer.Quote(node.Name!));
+                writer.Write("XMLPI(NAME "); writer.Write(writer.Identifier(node.Name!));
                 if (!node.Arguments.IsEmpty) { writer.Write(", "); writer.Visit(node.Arguments[0], 0); }
                 break;
             case XmlConstruction.SerializeDocument:
