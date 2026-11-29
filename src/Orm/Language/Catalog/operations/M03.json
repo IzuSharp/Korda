@@ -1,15 +1,1846 @@
 {
   "FormatVersion": 1,
   "FamilyId": "M03",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "delete.and",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.and-exists",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.AndExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.and-not",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.AndNot",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.and-not-exists",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.AndNotExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.append-conditions",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "connective",
+        "ordered-conditions"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.append-source",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "sources"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlValidator.Sources",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.or",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.or-exists",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OrExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.or-not",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OrNot",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.or-not-exists",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OrNotExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.source",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "sources"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlValidator.Sources",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.target",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Table -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Delete",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DeleteFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.where",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.where-exists",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.WhereExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "delete.where-not-exists",
+      "FamilyId": "M03",
+      "NodeKind": "Delete",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "DeleteBuilder -> DeleteBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.WhereNotExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "delete.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.DeleteImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.DSLContext.delete.c40ec408de70d5aeb5a9dc68",
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<R extends Record> DeleteUsingStep<R> delete(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DeleteFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +1848,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<R extends Record> DeleteUsingStep<R> deleteFrom(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DeleteFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -26,8 +1874,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<R extends Record> DeleteQuery<R> deleteQuery(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DeleteFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -35,8 +1900,32 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> and(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -44,8 +1933,32 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> and(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -53,8 +1966,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> and(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -62,8 +2022,53 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> and(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -71,8 +2076,46 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> and(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +2123,46 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> and(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -89,8 +2170,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> andExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,8 +2226,32 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> andNot(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -107,8 +2259,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> andNot(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -116,8 +2315,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> andNotExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.and-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -125,8 +2371,32 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> or(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -134,8 +2404,46 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> or(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -143,8 +2451,46 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> or(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -152,8 +2498,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> or(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -161,8 +2554,53 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> or(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -170,8 +2608,32 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> or(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -179,8 +2641,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> orExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -188,8 +2697,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> orNot(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -197,8 +2753,32 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> orNot(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -206,8 +2786,55 @@
       "DeclaringType": "org.jooq.DeleteConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
       "Signature": "DeleteConditionStep<R> orNotExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.or-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -260,8 +2887,39 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addConditions(Operator operator, Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -269,8 +2927,32 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addConditions(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -278,8 +2960,32 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addConditions(Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -287,8 +2993,32 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addConditions(Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -296,8 +3026,39 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addConditions(Operator operator, Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -305,8 +3066,39 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addConditions(Operator operator, Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -350,8 +3142,32 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addUsing(TableLike<?>... tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -359,8 +3175,32 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addUsing(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -368,8 +3208,32 @@
       "DeclaringType": "org.jooq.DeleteQuery",
       "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
       "Signature": "void addUsing(Collection<? extends TableLike<?>> tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.append-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -395,8 +3259,32 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(Collection<? extends TableLike<?>> tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -404,8 +3292,60 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -413,8 +3353,32 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(TableLike<?>... tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -422,8 +3386,60 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -431,8 +3447,32 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -440,8 +3480,32 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -449,8 +3513,67 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -458,8 +3581,46 @@
       "DeclaringType": "org.jooq.DeleteUsingStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
       "Signature": "DeleteWhereStep<R> using(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -467,8 +3628,32 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -476,8 +3661,32 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -485,8 +3694,32 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -494,8 +3727,53 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -503,8 +3781,32 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -512,8 +3814,55 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -521,8 +3870,46 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -530,8 +3917,46 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> where(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -539,8 +3964,55 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> whereExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -548,8 +4020,55 @@
       "DeclaringType": "org.jooq.DeleteWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
       "Signature": "DeleteConditionStep<R> whereNotExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.where-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -557,8 +4076,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> DeleteUsingStep<R> delete(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DeleteFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -566,8 +4102,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> DeleteUsingStep<R> deleteFrom(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "delete.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DeleteFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

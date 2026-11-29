@@ -3,6 +3,1408 @@
   "FamilyId": "M02",
   "Operations": [
     {
+      "OperationId": "update.and",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.and-exists",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.AndExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.and-not",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.AndNot",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.and-not-exists",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.AndNotExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.append-conditions",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "connective",
+        "ordered-conditions"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.append-source",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "sources"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlValidator.Sources",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.or",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.or-exists",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OrExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.or-not",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OrNot",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.or-not-exists",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OrNotExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.set",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "target-columns",
+        "values"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Require the ordered typed assignment descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendAssignment",
+      "Renderer": "Korda.Orm.UpdateAssignmentRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "assignments",
+              "Type": "Korda.Orm.Assignment[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "SetReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.set-null",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "target-columns",
+        "values"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Require the ordered typed assignment descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendAssignment",
+      "Renderer": "Korda.Orm.UpdateAssignmentRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "SetNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
       "OperationId": "update.set-row-query",
       "FamilyId": "M02",
       "NodeKind": "Update",
@@ -1447,6 +2849,698 @@
         "LANGX-14",
         "UpdateRows"
       ]
+    },
+    {
+      "OperationId": "update.source",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "sources"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlValidator.Sources",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.target",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Table -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Update",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Update",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.where",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.where-exists",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.WhereExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.where-not-exists",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Preserve fixed relation and Boolean child descriptors.",
+      "NullRule": "Use SQL three-valued predicates and declared assignment nullability.",
+      "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
+      "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
+      "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.WhereNotExists",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.structure",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Preserve input order and typed parameter sidecars; empty condition collections cannot grant implicit all-row writes.",
+      "Upstream": "org.jooq.impl.UpdateImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationFilters"
+      ]
     }
   ],
   "Signatures": [
@@ -1455,8 +3549,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<R extends Record> UpdateSetFirstStep<R> update(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Update",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1464,8 +3575,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<R extends Record> UpdateQuery<R> updateQuery(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Update",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1473,8 +3601,32 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> and(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1482,8 +3634,53 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> and(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1491,8 +3688,46 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> and(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1500,8 +3735,46 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> and(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1509,8 +3782,32 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> and(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1518,8 +3815,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> and(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1527,8 +3871,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> andExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1536,8 +3927,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> andNot(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1545,8 +3983,32 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> andNot(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1554,8 +4016,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> andNotExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.and-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AndNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1563,8 +4072,32 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> or(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1572,8 +4105,32 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> or(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1581,8 +4138,46 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> or(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1590,8 +4185,46 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> or(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1599,8 +4232,53 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> or(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1608,8 +4286,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> or(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1617,8 +4342,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> orExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1626,8 +4398,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> orNot(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1635,8 +4454,32 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> orNot(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or-not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNot",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1644,8 +4487,55 @@
       "DeclaringType": "org.jooq.UpdateConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
       "Signature": "UpdateConditionStep<R> orNotExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.or-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1653,8 +4543,67 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1662,8 +4611,32 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1671,8 +4644,60 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1680,8 +4705,46 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1689,8 +4752,32 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1698,8 +4785,32 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(Collection<? extends TableLike<?>> tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1707,8 +4818,32 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(TableLike<?>... table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1716,8 +4851,60 @@
       "DeclaringType": "org.jooq.UpdateFromStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
       "Signature": "UpdateWhereStep<R> from(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1770,8 +4957,39 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addConditions(Operator operator, Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1779,8 +4997,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addConditions(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1788,8 +5030,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addConditions(Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1797,8 +5063,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addConditions(Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1806,8 +5096,39 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addConditions(Operator operator, Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1815,8 +5136,39 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addConditions(Operator operator, Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-conditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1824,8 +5176,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addFrom(TableLike<?>... from)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1833,8 +5209,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addFrom(Collection<? extends TableLike<?>> from)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1842,8 +5242,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addFrom(TableLike<?> from)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.append-source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5585,8 +9009,32 @@
       "DeclaringType": "org.jooq.UpdateSetStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateSetStep.java",
       "Signature": "UpdateSetMoreStep<R> set(Record record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "assignments",
+              "Type": "Korda.Orm.Assignment[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5594,8 +9042,39 @@
       "DeclaringType": "org.jooq.UpdateSetStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateSetStep.java",
       "Signature": "<T> UpdateSetMoreStep<R> set(Field<T> field, Field<T> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5603,8 +9082,39 @@
       "DeclaringType": "org.jooq.UpdateSetStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateSetStep.java",
       "Signature": "<T> UpdateSetMoreStep<R> set(Field<T> field, T value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5612,8 +9122,99 @@
       "DeclaringType": "org.jooq.UpdateSetStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateSetStep.java",
       "Signature": "<T> UpdateSetMoreStep<R> set(Field<T> field, Select<? extends Record1<T>> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "SetReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5621,8 +9222,32 @@
       "DeclaringType": "org.jooq.UpdateSetStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateSetStep.java",
       "Signature": "UpdateSetMoreStep<R> set(Map<?, ?> map)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Set",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5630,8 +9255,32 @@
       "DeclaringType": "org.jooq.UpdateSetStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateSetStep.java",
       "Signature": "<T> UpdateSetMoreStep<R> setNull(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.set-null",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "SetNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5639,8 +9288,32 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5648,8 +9321,53 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5657,8 +9375,46 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5666,8 +9422,55 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5675,8 +9478,32 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5684,8 +9511,32 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5693,8 +9544,46 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5702,8 +9591,32 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> where(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5711,8 +9624,55 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> whereExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5720,8 +9680,55 @@
       "DeclaringType": "org.jooq.UpdateWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
       "Signature": "UpdateConditionStep<R> whereNotExists(TableLike<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.where-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "WhereNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5729,8 +9736,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> UpdateSetFirstStep<R> update(Table<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Update",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

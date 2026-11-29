@@ -52,6 +52,12 @@ def sqlite(sql):
         db.execute("INSERT INTO incoming VALUES (1,101,102)")
         db.execute(read("multi"))
         assert db.execute("SELECT a,b FROM books ORDER BY id").fetchall() == [(41, 42), (41, 42)]
+        db.execute(read("filter-update"))
+        assert db.execute("SELECT id,c FROM books ORDER BY id").fetchall() == [(1, 89), (2, 0)]
+        db.execute(read("filter-delete"))
+        assert db.execute("SELECT id FROM books").fetchall() == [(1,)]
+        db.execute(read("source-update"))
+        assert db.execute("SELECT c FROM books").fetchall() == [(99,)]
     print("SQLite", sqlite3.sqlite_version, "verified old-row swap, positional binds, empty and multi-row subqueries.")
 
 
@@ -80,6 +86,16 @@ def postgres(sql, psql):
         EXCEPTION WHEN cardinality_violation THEN NULL; END $$;
     DO $$ BEGIN IF EXISTS(SELECT FROM books WHERE id=2 AND (a IS NOT NULL OR b IS NOT NULL))
         THEN RAISE EXCEPTION 'non-atomic cardinality failure'; END IF; END $$;
+    {read("filter-update")};
+    DO $$ BEGIN IF (SELECT c FROM books WHERE id=1) <> 89 OR (SELECT c FROM books WHERE id=2) <> 0
+        THEN RAISE EXCEPTION 'mutation predicate scope'; END IF; END $$;
+    {read("filter-delete")};
+    DO $$ BEGIN IF (SELECT array_agg(id ORDER BY id) FROM books) IS DISTINCT FROM ARRAY[1]
+        THEN RAISE EXCEPTION 'mutation delete rows'; END IF; END $$;
+    {read("source-update")};
+    DO $$ BEGIN IF (SELECT c FROM books) IS DISTINCT FROM 99 THEN RAISE EXCEPTION 'declared source update'; END IF; END $$;
+    {read("source-delete")};
+    DO $$ BEGIN IF EXISTS(SELECT FROM books) THEN RAISE EXCEPTION 'declared source delete'; END IF; END $$;
     """
     subprocess.run([*psql, "-Xq", "-v", "ON_ERROR_STOP=1"], input=sqltext, text=True, check=True)
     print("PostgreSQL verified old-row and empty-row semantics, ordered bind slots, and SQLSTATE 21000.")
@@ -103,10 +119,18 @@ def mysql_family(sql, family, container):
     SELECT GROUP_CONCAT(CONCAT(a, ',', b) ORDER BY id) FROM books;
     {read("scalar")};
     SELECT id, IFNULL(a,-1), b FROM books ORDER BY id;
+    {read("filter-update")};
+    SELECT id,c FROM books ORDER BY id;
+    {read("filter-delete")};
+    SELECT id FROM books;
+    {read("source-update")};
+    SELECT c FROM books;
+    {read("source-delete")};
+    SELECT COUNT(*) FROM books;
     """
     result = subprocess.check_output(["docker", "exec", "-i", container, client, "-uroot", "-BN", "mysql"],
                                      input=statements, text=True)
-    assert result.splitlines() == ["7,8,7,8", "3,4,3,4", "1\t41\t4", "2\t-1\t4"], result
+    assert result.splitlines() == ["7,8,7,8", "3,4,3,4", "1\t41\t4", "2\t-1\t4", "1\t89", "2\t0", "1", "99", "0"], result
     print(f"{family} verified safe scalar lowering, source cardinality, zero rows and named slots.")
 
 
