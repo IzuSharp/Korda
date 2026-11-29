@@ -6,6 +6,17 @@ internal static class MergeInputRows
 {
     internal static IField CaptureValue(IField column, object? input) => DeclaredFieldInputs.Capture(column, input);
 
+    internal static IField[] Capture(IReadOnlyList<IField> columns, DynamicRecord record)
+    {
+        ArgumentNullException.ThrowIfNull(record);
+        SqlSemanticBuilder.RequireFlat(record.Shape, columns.Count);
+        var fields = new IField[columns.Count];
+        for (int i = 0; i < columns.Count; i++)
+            fields[i] = DeclaredFieldInputs.Capture(columns[i], record, i);
+        return fields;
+    }
+
+    // Only explicitly runtime-degree or collection overloads enter here. Enumerate the caller's collection once.
     internal static IField[] Capture(IReadOnlyList<IField> columns, IEnumerable inputs)
     {
         ArgumentNullException.ThrowIfNull(inputs);
@@ -13,11 +24,11 @@ internal static class MergeInputRows
         int index = 0;
         foreach (var input in inputs)
         {
-            if (index == fields.Length) throw DmlValidator.Invalid("MergeValues", "The source contains too many values.");
+            if (index == fields.Length) throw DmlValidator.Invalid("Values", "The source contains too many values.");
             fields[index] = CaptureValue(columns[index], input);
             index++;
         }
-        if (index != fields.Length) throw DmlValidator.Invalid("MergeValues", "The source contains too few values.");
+        if (index != fields.Length) throw DmlValidator.Invalid("Values", "The source contains too few values.");
         return fields;
     }
 }
