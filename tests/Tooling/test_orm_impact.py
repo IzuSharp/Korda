@@ -414,6 +414,23 @@ class OrmImpactTests(unittest.TestCase):
                 file.write_text(json.dumps(family))
                 suites = {a for a in actions(self.plan(path)) if a.startswith("orm.language.tables.")}
                 self.assertEqual(suites, {"orm.language.tables." + family for family in ("mysql", "mariadb", "postgres")} if expected else set())
+    def test_only_physically_replayed_atom_declarations_select_servers(self):
+        path = "src/Orm/Language/Catalog/operations/A01.json"
+        target = self.repo / path
+        for operation, expected in [
+            ("metadata.collation.getname", set()),
+            ("atom.a01.field.position", {"atoms.mysql", "atoms.mariadb", "atoms.postgres"}),
+        ]:
+            with self.subTest(operation=operation):
+                self.setUp()
+                document = json.loads(target.read_text())
+                next(row for row in document["Operations"] if row["OperationId"] == operation)["TypeRule"] += " changed"
+                target.write_text(json.dumps(document))
+                plan = self.plan(path)
+                servers = {a.removeprefix("orm.language.") for a in actions(plan)
+                           if a.startswith("orm.language.") and a.count(".") == 3}
+                self.assertEqual(servers, expected)
+
     def test_field_position_capability_runs_only_its_server(self):
         path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"
         target = self.repo / path

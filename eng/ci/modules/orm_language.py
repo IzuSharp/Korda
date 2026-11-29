@@ -102,7 +102,7 @@ def profile_suites(path, entries, old_entries):
                              for op, key in changed):
         suites.add("tables." + engine)
     remaining = {operation for operation, _ in changed}
-    if atoms and remaining.intersection(ATOM_DECLARATIONS):
+    if engine and remaining.intersection(ATOM_DECLARATIONS):
         suites.add("atoms." + engine)
     for tree in (entries, old_entries):
         for family in FAMILIES:
