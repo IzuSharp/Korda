@@ -4,7 +4,7 @@ import json
 import subprocess
 
 
-def verify(client, run, directory):
+def verify(client, run, directory, env=None):
     def expr(name):
         return (directory / ("maria-" + name + ".sql")).read_text()
 
@@ -13,7 +13,7 @@ def verify(client, run, directory):
 
     def cardinality(sql):
         result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], text=True,
-                                capture_output=True, input=sql)
+                                capture_output=True, input=sql, env=env)
         assert result.returncode and "ERROR 1242 (21000)" in result.stderr, (result.returncode, result.stdout, result.stderr)
 
     pair = "SELECT 'a', REPEAT('a',18) UNION ALL SELECT 'b', REPEAT('b',18)"
@@ -81,11 +81,9 @@ def verify(client, run, directory):
     for name in ("array", "object"):
         cardinality(query(1024, invalid, "SELECT " + expr(name) + " FROM matrix_json"))
 
-    volatile = ("CREATE DATABASE IF NOT EXISTS korda_e15_fixture; " +
-                "CREATE FUNCTION IF NOT EXISTS korda_e15_fixture.tick() RETURNS INT NOT DETERMINISTIC NO SQL RETURN (@korda_ticks := @korda_ticks+1); " +
-                "SET @korda_ticks=0; " +
+    volatile = ("DO LAST_INSERT_ID(0); " +
                 query(1024, "SELECT 1,NULL UNION ALL SELECT 2,NULL UNION ALL SELECT 3,NULL", "SELECT " + expr("volatile")) +
-                "; SELECT @korda_ticks;")
+                "; SELECT LAST_INSERT_ID();")
     rows, count = run(volatile).splitlines()
     assert sorted(json.loads(rows)) == [1, 2, 3] and count == "3", (rows, count)
     cardinality("SELECT (SELECT 1 UNION ALL SELECT 2)")
