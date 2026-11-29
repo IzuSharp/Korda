@@ -1,3 +1,4 @@
+using System.Numerics;
 // SQL type semantics reference: jOOQ 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177),
 // org.jooq.DataType and impl.{SQLDataType,DefaultDataType,AbstractDataType} (Apache-2.0).
 // Independent CLR implementation: SQL identity and facets are explicit; the provider owns all transport.
@@ -6,6 +7,31 @@ namespace Korda.Orm;
 /// <summary>Defines provider-independent SQL types and the policies for capturing their values.</summary>
 public static class SqlTypes
 {
+    /// <summary>The required SQL int8 type.</summary>
+    public static SqlType<sbyte> Int8 { get; } = BuiltIn<sbyte>("int8");
+    /// <summary>The nullable SQL int8 type.</summary>
+    public static SqlType<sbyte?> NullableInt8 { get; } = Nullable(Int8);
+
+    /// <summary>The required SQL uint8 type.</summary>
+    public static SqlType<byte> UInt8 { get; } = BuiltIn<byte>("uint8");
+    /// <summary>The nullable SQL uint8 type.</summary>
+    public static SqlType<byte?> NullableUInt8 { get; } = Nullable(UInt8);
+
+    /// <summary>The required SQL uint16 type.</summary>
+    public static SqlType<ushort> UInt16 { get; } = BuiltIn<ushort>("uint16");
+    /// <summary>The nullable SQL uint16 type.</summary>
+    public static SqlType<ushort?> NullableUInt16 { get; } = Nullable(UInt16);
+
+    /// <summary>The required SQL uint32 type.</summary>
+    public static SqlType<uint> UInt32 { get; } = BuiltIn<uint>("uint32");
+    /// <summary>The nullable SQL uint32 type.</summary>
+    public static SqlType<uint?> NullableUInt32 { get; } = Nullable(UInt32);
+
+    /// <summary>The required arbitrary-precision SQL integer type.</summary>
+    public static SqlType<BigInteger> DecimalInteger { get; } = BuiltIn<BigInteger>("decimal-integer");
+    /// <summary>The nullable arbitrary-precision SQL integer type.</summary>
+    public static SqlType<BigInteger?> NullableDecimalInteger { get; } = Nullable(DecimalInteger);
+
     /// <summary>The required SQL int16 type.</summary>
     public static SqlType<short> Int16 { get; } = BuiltIn<short>("int16");
     /// <summary>The nullable SQL int16 type.</summary>
@@ -55,6 +81,11 @@ public static class SqlTypes
     public static SqlType<byte[]> Binary { get; } = BuiltIn<byte[]>("binary");
     /// <summary>The nullable SQL binary type.</summary>
     public static SqlType<byte[]?> NullableBinary { get; } = NullableReference(Binary);
+
+    /// <summary>The required PostgreSQL physical tuple location.</summary>
+    public static SqlType<SqlTupleId> TupleId { get; } = BuiltIn<SqlTupleId>("postgresql.tid");
+    /// <summary>The nullable PostgreSQL physical tuple location.</summary>
+    public static SqlType<SqlTupleId?> NullableTupleId { get; } = Nullable(TupleId);
 
     /// <summary>The required SQL uuid type.</summary>
     public static SqlType<Guid> Uuid { get; } = BuiltIn<Guid>("uuid");

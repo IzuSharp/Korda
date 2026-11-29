@@ -1,3 +1,4 @@
+using System.Numerics;
 // Capture semantics reference: jOOQ 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177),
 // org.jooq.impl.{Val,AbstractParam} (Apache-2.0). Korda independently freezes closed values at capture
 // and does not expose upstream's mutable parameter API. Types.Tests exercises both scalar and list ownership.
@@ -27,6 +28,12 @@ public static class ValueSnapshots
             return (Func<T, T>)(object)(Func<byte[], byte[]>)(static bytes => (byte[])bytes.Clone());
 
         if (type == typeof(string) ||
+            type == typeof(sbyte) || type == typeof(sbyte?) ||
+            type == typeof(byte) || type == typeof(byte?) ||
+            type == typeof(ushort) || type == typeof(ushort?) ||
+            type == typeof(uint) || type == typeof(uint?) ||
+            type == typeof(SqlTupleId) || type == typeof(SqlTupleId?) ||
+            type == typeof(BigInteger) || type == typeof(BigInteger?) ||
             type == typeof(short) || type == typeof(short?) ||
             type == typeof(int) || type == typeof(int?) ||
             type == typeof(long) || type == typeof(long?) ||

@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -16,6 +17,8 @@ internal static class Program
         Descriptors();
         OffsetTimes();
         DayToSecondIntervals();
+        IntegerCarriers();
+        TupleLocations();
         Snapshots();
         Conversions();
         Literals();
@@ -175,6 +178,87 @@ internal static class Program
         Require(Bytes(TimeSpan.Zero, type) == "0c0000000000000000" &&
             Bytes(TimeSpan.FromTicks(-1), ticksType) == "0cffffffffffffffff" && Bytes(null, nullable) == "00",
             "Little-endian tag 12 distinguishes signed ticks, zero and NULL");
+    }
+
+    private static void IntegerCarriers()
+    {
+        static void Check<T>(string id, SqlType<T> required, SqlType<T?> nullable, T min, T max) where T : struct, IEquatable<T>
+        {
+            Require(required.Descriptor.Id.Value == id && required.Descriptor.ClrType == typeof(T) &&
+                required.Descriptor.Nullability == SqlNullability.NonNull && required.Descriptor.Facets == new TypeFacets() &&
+                nullable.Descriptor.Id == required.Descriptor.Id && nullable.Descriptor.ClrType == typeof(T?) &&
+                nullable.Descriptor.Nullability == SqlNullability.Nullable, "Exact integer descriptor and nullable lift: " + id);
+            var slot = new Param<T>("value", required);
+            var first = ParameterValues.Empty.With(slot, min);
+            var next = first.With(slot, max);
+            Require(first.GetCaptured(slot).Value.Equals(min) && next.GetCaptured(slot).Value.Equals(max) &&
+                ParameterCapture.Capture(nullable, max).Value.Equals(max) &&
+                ParameterCapture.Capture(nullable, null).Value is null, "Frozen exact integer endpoints and SQL NULL: " + id);
+            Require(LiteralValue.Create<T?>(null, nullable) is TypedLiteral.NullValue, "Nullable literal: " + id);
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<T>(required.Descriptor with { Facets = new(Precision: 3) }));
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<T>(required.Descriptor with { Facets = new(Length: 16) }));
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<T>(required.Descriptor with { Facets = new(Domain: "other") }));
+        }
+
+        Check("int8", SqlTypes.Int8, SqlTypes.NullableInt8, sbyte.MinValue, sbyte.MaxValue);
+        Check("uint8", SqlTypes.UInt8, SqlTypes.NullableUInt8, byte.MinValue, byte.MaxValue);
+        Check("uint16", SqlTypes.UInt16, SqlTypes.NullableUInt16, ushort.MinValue, ushort.MaxValue);
+        Check("uint32", SqlTypes.UInt32, SqlTypes.NullableUInt32, uint.MinValue, uint.MaxValue);
+        var wide = BigInteger.One << 128;
+        Check("decimal-integer", SqlTypes.DecimalInteger, SqlTypes.NullableDecimalInteger, -wide, wide);
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<byte>(SqlTypes.UInt8.Descriptor with { Id = SqlTypes.Int8.Descriptor.Id }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<decimal>(SqlTypes.Decimal.Descriptor with { Id = SqlTypes.DecimalInteger.Descriptor.Id }));
+        Require(LiteralValue.Create(sbyte.MinValue, SqlTypes.Int8) == new TypedLiteral.IntegerValue(-128) &&
+            LiteralValue.Create(byte.MaxValue, SqlTypes.UInt8) == new TypedLiteral.UnsignedValue(255) &&
+            LiteralValue.Create(ushort.MaxValue, SqlTypes.UInt16) == new TypedLiteral.UnsignedValue(65535) &&
+            LiteralValue.Create(uint.MaxValue, SqlTypes.UInt32) == new TypedLiteral.UnsignedValue(4294967295),
+            "Small integer structural payloads preserve width in the containing descriptor and sign in their tag.");
+        static string Bytes(BigInteger value) => Convert.ToHexStringLower(
+            LiteralValue.CanonicalBytes(LiteralValue.Create(value, SqlTypes.DecimalInteger)));
+        Require(Bytes(0) == "100100000000" && Bytes(-1) == "1001000000ff" && Bytes(127) == "10010000007f" &&
+            Bytes(128) == "10020000008000" && Bytes(-128) == "100100000080" && Bytes(-129) == "10020000007fff" &&
+            Bytes(255) == "1002000000ff00" && Bytes(256) == "10020000000001", "Shortest signed binary integer encodings.");
+        Require(Bytes(wide) == "1011000000" + new string('0', 32) + "01" &&
+            Bytes(-wide) == "1011000000" + new string('0', 32) + "ff" &&
+            Bytes(BigInteger.Parse("000128", System.Globalization.CultureInfo.InvariantCulture)) == Bytes(128),
+            "Canonical signed integers beyond 96 bits.");
+        var nominal = SqlTypes.Define<BigInteger>(SqlTypes.DecimalInteger.Descriptor with { Id = new("custom-integer") });
+        Fails("KORM-TYPE-005", () => LiteralValue.Create(wide, nominal));
+    }
+
+    private static void TupleLocations()
+    {
+        var type = SqlTypes.TupleId;
+        var nullable = SqlTypes.NullableTupleId;
+        var descriptor = type.Descriptor;
+        Require(descriptor.Id.Value == "postgresql.tid" && descriptor.ClrType == typeof(SqlTupleId) &&
+            descriptor.Nullability == SqlNullability.NonNull && descriptor.Facets == new TypeFacets() &&
+            nullable.Descriptor.Id == descriptor.Id && nullable.Descriptor.Nullability == SqlNullability.Nullable &&
+            nullable.Descriptor.ClrType == typeof(SqlTupleId?), "Exact tuple location descriptors.");
+        var zero = new SqlTupleId(0, 0);
+        var mixed = new SqlTupleId(65_537, 258);
+        var max = new SqlTupleId(uint.MaxValue, ushort.MaxValue);
+        var slot = new Param<SqlTupleId>("location", type);
+        var list = new ListParam<SqlTupleId?>("locations", nullable);
+        SqlTupleId?[] inputs = [null, zero, mixed, max];
+        var parameters = ParameterValues.Empty.With(slot, mixed).WithList(list, inputs);
+        inputs[2] = zero;
+        Require(parameters.GetCaptured(slot).Value == mixed && parameters.GetCapturedElement(list, 4, 0).Value is null &&
+            parameters.GetCapturedElement(list, 4, 1).Value == zero && parameters.GetCapturedElement(list, 4, 2).Value == mixed &&
+            parameters.GetCapturedElement(list, 4, 3).Value == max, "Tuple scalar/list snapshots and present zero.");
+        foreach (var facets in new TypeFacets[] { new(Length: 6), new(Precision: 6), new(Precision: 6, Scale: 0),
+                     new(ElementType: new("int16")), new(Domain: "other") })
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<SqlTupleId>(descriptor with { Facets = facets }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<ulong>(SqlTypes.UInt64.Descriptor with { Id = descriptor.Id }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<SqlTupleId>(descriptor with { Nullability = SqlNullability.Nullable }));
+        var foreign = SqlTypes.Define<SqlTupleId>(descriptor with { Id = new("custom-tuple-domain") });
+        var foreignSlot = new Param<SqlTupleId>(slot.Id, "location", foreign);
+        Fails("KORM-BIND-002", () => parameters.GetCaptured(foreignSlot));
+        Fails("KORM-TYPE-005", () => LiteralValue.Create(mixed, foreign));
+        static string Bytes<T>(T value, SqlType<T> t) => Convert.ToHexStringLower(LiteralValue.CanonicalBytes(LiteralValue.Create(value, t)));
+        Require(Bytes<SqlTupleId?>(null, nullable) == "00" && Bytes(zero, type) == "11000000000000" &&
+            Bytes(new SqlTupleId(1, 1), type) == "11010000000100" && Bytes(mixed, type) == "11010001000201" &&
+            Bytes<SqlTupleId?>(max, nullable) == "11ffffffffffff", "Canonical little-endian tuple values and NULL.");
     }
 
     private static void Snapshots()
