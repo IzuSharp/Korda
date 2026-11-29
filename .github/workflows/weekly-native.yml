@@ -32,7 +32,7 @@ jobs:
           key: postgres-full-ubuntu24-x64-${{ steps.pg.outputs.key }}
           path: artifacts/postgres-tools/install
       - run: bash eng/postgres-tools.sh
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
         with:
           languages: c-cpp
           build-mode: manual
@@ -43,7 +43,7 @@ jobs:
           cmake --build --preset linux-x64-release
       - name: Run clang-tidy
         run: python3 eng/check_native.py tidy
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
         if: ${{ !cancelled() && steps.native.outcome == 'success' }}
         with:
           category: korda/weekly-cpp
