@@ -52,6 +52,8 @@ internal sealed record NamedFunctionNode(SqlName Name, FunctionCategory Category
     ImmutableArray<SqlNode> Arguments, SqlVolatility Volatility, string CapabilityId)
     : SqlNode(NodeKind.NamedFunction)
 {
+    // DISTINCT applies to a declared aggregate call as a whole, including multi-column input.
+    internal bool Distinct { get; init; }
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
 }
