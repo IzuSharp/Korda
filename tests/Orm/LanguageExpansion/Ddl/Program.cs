@@ -48,7 +48,35 @@ internal static class Program
         Reject(() => index.On(book, id).Include(book.As("other").Column("Price", SqlTypes.NullableInt64)));
         Check(Sql.DropIndexIfExists("ix").On(N("Book")).Cascade().ToCommand().Node.Actions is [DropObject { OnTable: not null, Dependencies: DdlDependencyMode.Cascade }], "Drop index qualification");
 
+        var extra = Sql.Column(N("extra"), SqlTypes.Int64);
+        SqlTableElement key = Sql.PrimaryKey(N("extra"));
+        var typedAlter = Sql.AlterTable(book);
+        Check(typedAlter.Add((SqlTableElement)extra).First().ToCommand().Node.Actions is
+            [AddColumn { Position.Kind: DdlPositionKind.First }], "Single table element keeps position transitions.");
+        Check(typedAlter.Add(new SqlColumnDefinition[] { extra }).First().ToCommand().Node.Actions is [AddColumn],
+            "Single column array uses the single-add branch.");
+        Check(typedAlter.Add(new SqlTableElement[] { extra, key }).ToCommand().Node.Actions is
+            [AlterTableActions { Actions: [AddColumn, AddConstraint] }], "Mixed ordered table elements.");
+        Reject(() => typedAlter.Add(Array.Empty<SqlTableElement>()));
+        Check(typedAlter.ChangeColumn(id, price).Set(SqlTypes.NullableInt64).ToCommand().Node.Actions is [ChangeColumnDefinition],
+            "Declared replacement carrier.");
+        Reject(() => typedAlter.ChangeColumn(id, price).Set(SqlTypes.Text));
+        Check(typedAlter.AlterColumn(id).SetDefault(5L).ToCommand().Node.Actions is [ChangeDefault { DefaultValue: LiteralNode }],
+            "Selected column literal descriptor.");
+        Check(Sql.CreateView("v", (string[])["declared"]).As(query).ToCommand().Node.Actions is
+            [DefineView { OutputNames: [{ Segments: ["declared"] }] }], "String view output array.");
+        Check(Sql.AlterView(book, new IField[] { price }).As(query).ToCommand().Node.Actions is
+            [DefineView { OutputNames: [{ Segments: ["Price"] }] }], "ALTER VIEW AS output names.");
+        Check(Sql.AlterView(book, new IField[] { price }).RenameTo(N("v")).ToCommand().Node.Actions is
+            [RenameObject], "A view rename does not consume replacement output columns.");
+        Reject(() => Sql.AlterView(book, id, price).As(query).ToCommand());
         var domain = Sql.CreateDomain("amount");
+        Check(domain.As<long>().Default(5L).ToCommand().Node.Actions is [DefineDomain { Default: LiteralNode }],
+            "CLR type witness and domain default.");
+        Check(Sql.AlterDomain(N("amount"), SqlTypes.Int64).SetDefault(5L).ToCommand().Node.Actions is [ChangeDefault],
+            "Declared ALTER DOMAIN default.");
+        Reject(() => Sql.AlterDomain(N("amount"), SqlTypes.Int64).SetDefault(Sql.Literal(5)));
+
         var value = Sql.Value<long>();
         Check(value.Node is DomainValueNode { Type.Id.Value: "int64" } &&
             ReferenceEquals(value.Captured, ParameterValues.Empty), "CLR domain VALUE is a typed slot-free field.");

@@ -77,7 +77,8 @@ public static partial class DdlOperations
     private static DdlBuilder<D.Alter, O> AlterAction<O>(DdlBuilder<D.Alter, O> builder, DdlAction action,
         ParameterValues? captures = null)
     {
-        Require(builder.Node.Actions.IsEmpty, "A single-action ALTER already has a selected action.");
+        Require(builder.Node.Actions.IsEmpty || builder.Node.Object == DdlObject.View &&
+            builder.Node.Actions is [DefineView { As: null }], "A single-action ALTER already has a selected action.");
         return With(builder, action, captures);
     }
 
