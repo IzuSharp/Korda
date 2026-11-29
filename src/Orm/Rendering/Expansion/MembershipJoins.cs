@@ -9,6 +9,7 @@ internal static class MembershipJoins
 {
     internal static SelectNode Lower(SelectNode select, SqlProfile profile)
     {
+        select = GroupedMembership.Prepare(select, profile);
         var joins = ImmutableArray.CreateBuilder<JoinNode>();
         SqlNode? condition = null;
         SqlNode? from = select.From;

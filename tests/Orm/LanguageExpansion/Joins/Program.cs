@@ -37,6 +37,14 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
 {
     var dir = Path.Combine(args[0], family.ToString());
     Directory.CreateDirectory(dir);
+    var semi = b.LeftSemiJoin(c).On(y.Eq(z));
+    var anti = b.LeftAntiJoin(c).On(y.Eq(z));
+    var rightSemi = Sql.Select(x.As("x"), y.As("y")).From(a.LeftJoin(semi).On(x.Eq(y)));
+    var rightAnti = Sql.Select(x.As("x"), y.As("y")).From(a).LeftJoin(anti).On(x.Eq(y));
+    Emit("root-semi", Sql.Select(y).From(semi).Node);
+    Emit("right-semi", rightSemi.Node);
+    Emit("right-anti", rightAnti.Node);
+    Emit("natural-semi", Sql.Select(x).From(a.NaturalJoin(semi)).Node);
     Emit("grouped", grouped.Node);
     Emit("flat", flat.Node);
     Emit("aliased", scoped.Node);
@@ -51,6 +59,8 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     {
         QueryValidator.Validate(query);
         var writer = new Fixture(family);
+        query = MembershipJoins.Lower((SelectNode)query, writer.Profile);
+        QueryValidator.Validate(query);
         writer.BindNames(query);
         writer.Visit(query, 0);
         File.WriteAllText(Path.Combine(dir, name + ".sql"), writer.ToString());
