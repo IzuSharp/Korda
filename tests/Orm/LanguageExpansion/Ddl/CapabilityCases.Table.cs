@@ -3,6 +3,14 @@ using Korda.Orm;
 
 internal static partial class RenderCases
 {
+    internal static void WritePostgresTableFixtures(string directory)
+    {
+        Directory.CreateDirectory(directory);
+        WriteTableCapabilities(directory, DatabaseFamily.PostgreSql);
+        WritePostgresColumnBoundaries(directory);
+        RequireConstraintOwner(Sql.CommentOnConstraint(N("requires_table")).Is("constraint").ToCommand().Node);
+    }
+
     private static void WritePostgresColumnBoundaries(string directory)
     {
         var absent = new SqlName(["korda_ddl_absent_schema", "matrix_t"]);
@@ -24,7 +32,7 @@ internal static partial class RenderCases
             DatabaseFamily.PostgreSql);
     }
 
-    private static void WriteTableCapabilities(string directory)
+    private static void WriteTableCapabilities(string directory, DatabaseFamily? selected = null)
     {
         using var stream = File.Create(Path.Combine(directory, "table-capabilities.json"));
         using var trace = new Utf8JsonWriter(stream);
@@ -45,6 +53,7 @@ internal static partial class RenderCases
         var trunc = Sql.TruncateTable(t);
         foreach (var family in Enum.GetValues<DatabaseFamily>())
         {
+            if (selected is not null && family != selected) continue;
             group = "d01";
             Case("entry.create-table create-table-element-list.column", create);
             Case("entry.create-table-if-not-exists", Sql.CreateTableIfNotExists(t).Column(a, SqlTypes.Int32));

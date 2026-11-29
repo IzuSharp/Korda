@@ -19,6 +19,11 @@ internal static class Program
     private static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Expected Native AOT.");
+        if (args is ["--postgres-table-rules", var directory])
+        {
+            RenderCases.WritePostgresTableFixtures(directory);
+            return;
+        }
         var book = Table.Define(N("Book"));
         var id = book.Column("Id", SqlTypes.Int64);
         var price = book.Column("Price", SqlTypes.NullableInt64);

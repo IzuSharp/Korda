@@ -471,6 +471,10 @@ class OrmImpactTests(unittest.TestCase):
     def test_dedicated_language_fixtures_start_only_their_servers(self):
         user = "tests/Orm/LanguageExpansion/"
         for paths, jobs in [
+            ([user+"Ddl/server_cases.py"], {"ddl.postgres"}),
+            ([user+"Ddl/CapabilityCases.Table.cs"], {"ddl", "ddl.postgres"}),
+            (["src/Orm/Rendering/Expansion/DdlStatementRenderer.TableBlocks.cs"], {"ddl", "ddl.postgres"}),
+            ([user+"Ddl/GetterProfileCases.cs"], {"ddl"}),
             ([user+"Documents/maria_json.py"], {"documents.mariadb"}),
             ([user+"Scalar/ServerCases.cs", user+"Scalar/server_checks.py"],
              {"scalar.postgres", "scalar.mysql", "scalar.mariadb"}),

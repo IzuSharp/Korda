@@ -19,23 +19,7 @@ def verify_public_adapters(family, directory, execute=None, prefix=None, namespa
             assert db.execute("SELECT id FROM ddl_deferred").fetchone() == (3,)
         return
 
-    # Constraint names are scoped to a table or domain; a single name can refer to all three objects.
-    rows = execute(prefix + """
-        CREATE TABLE parent_a(i int CONSTRAINT shared_check CHECK(i>0));
-        CREATE TABLE parent_b(i int CONSTRAINT shared_check CHECK(i>=0));
-        CREATE DOMAIN parent_d AS int CONSTRAINT shared_check CHECK(VALUE<10);
-        DO $probe$ BEGIN
-            BEGIN EXECUTE 'COMMENT ON CONSTRAINT shared_check IS NULL'; RAISE EXCEPTION 'unexpected nameless owner';
-            EXCEPTION WHEN syntax_error THEN NULL; END;
-        END $probe$;
-        COMMENT ON CONSTRAINT shared_check ON parent_a IS 'first';
-        COMMENT ON CONSTRAINT shared_check ON parent_b IS 'second';
-        COMMENT ON CONSTRAINT shared_check ON DOMAIN parent_d IS 'domain';
-        SELECT string_agg(obj_description(oid,'pg_constraint'),',' ORDER BY obj_description(oid,'pg_constraint'))
-        FROM pg_constraint WHERE connamespace=current_schema()::regnamespace AND conname='shared_check';
-        ROLLBACK;
-    """)
-    assert rows == ["domain,first,second"], rows
+    verify_constraint_owners(execute, prefix)
 
     owned_schema, seq, with_data, no_data, database, schema, *objects = (directory / (family + ".public.sql")).read_text().splitlines()
     # Commenting on the server's existing database would alter shared fixtures.
@@ -68,3 +52,23 @@ def verify_public_adapters(family, directory, execute=None, prefix=None, namespa
                         "schema", "domain", "type", "index", "sequence", "function", "procedure"], rows
     finally:
         execute("DROP DATABASE " + temporary_database + ";")
+
+
+def verify_constraint_owners(execute, prefix):
+    # Constraint names are scoped to a table or domain; a single name can refer to all three objects.
+    rows = execute(prefix + """
+        CREATE TABLE parent_a(i int CONSTRAINT shared_check CHECK(i>0));
+        CREATE TABLE parent_b(i int CONSTRAINT shared_check CHECK(i>=0));
+        CREATE DOMAIN parent_d AS int CONSTRAINT shared_check CHECK(VALUE<10);
+        DO $probe$ BEGIN
+            BEGIN EXECUTE 'COMMENT ON CONSTRAINT shared_check IS NULL'; RAISE EXCEPTION 'unexpected nameless owner';
+            EXCEPTION WHEN syntax_error THEN NULL; END;
+        END $probe$;
+        COMMENT ON CONSTRAINT shared_check ON parent_a IS 'first';
+        COMMENT ON CONSTRAINT shared_check ON parent_b IS 'second';
+        COMMENT ON CONSTRAINT shared_check ON DOMAIN parent_d IS 'domain';
+        SELECT string_agg(obj_description(oid,'pg_constraint'),',' ORDER BY obj_description(oid,'pg_constraint'))
+        FROM pg_constraint WHERE connamespace=current_schema()::regnamespace AND conname='shared_check';
+        ROLLBACK;
+    """)
+    assert rows == ["domain,first,second"], rows

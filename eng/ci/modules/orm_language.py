@@ -101,6 +101,12 @@ def profile_suites(path, entries, old_entries):
     if engine and any(op == "relation.values" and key in {"int16", "int32", "integral"}
                              for op, key in changed):
         suites.add("tables." + engine)
+    if engine == "postgres" and any(
+        operation.startswith(("d01.alter-table.change", "d01.alter-table-change.set", "d01.create-table-comment",
+                              "d01.create-table-element-list.index")) or operation == "public.d08.comment.constraint"
+        for operation, _ in changed
+    ):
+        suites.add("ddl.postgres")
     remaining = {operation for operation, _ in changed}
     if engine and remaining.intersection(ATOM_DECLARATIONS):
         suites.add("atoms." + engine)

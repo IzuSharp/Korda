@@ -103,6 +103,7 @@
       "orm.language.atoms.postgres",
       "orm.language.compounds",
       "orm.language.ddl",
+      "orm.language.ddl.postgres",
       "orm.language.documents",
       "orm.language.documents.mariadb",
       "orm.language.documents.mysql",

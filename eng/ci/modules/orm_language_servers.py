@@ -8,6 +8,7 @@ NESTED_SERVERS = ("nested.mysql", "nested.mariadb")
 TABLE_SERVERS = ("tables.postgres", "tables.mysql", "tables.mariadb")
 
 SERVER_SUITES = {
+    "ddl.postgres": "postgres",
     **{suite: suite.partition(".")[2] for suite in (*TABLE_SERVERS, *AGGREGATE_SERVERS, *ATOM_SERVERS)},
     **{suite: suite.partition(".")[2] for suite in NESTED_SERVERS},
     "documents.mariadb": "mariadb",
@@ -21,6 +22,13 @@ _SCALAR = ("scalar.postgres", "scalar.mysql", "scalar.mariadb")
 _DOCUMENTS = ("documents.mysql", "documents.mariadb")
 
 _FIXTURES = {
+    "Ddl/server_cases.py": ("ddl.postgres",),
+    **{"Ddl/" + name: ("ddl", "ddl.postgres") for name in (
+        "Program.cs", "RenderCases.cs", "PublicProfileCases.cs", "CapabilityCases.Table.cs", "Korda.Orm.Ddl.Tests.csproj",
+        "packages.linux-x64.aot.lock.json",
+    )},
+    "table_profile_checks.py": ("ddl", "ddl.postgres"),
+    "ddl_public_profiles.py": ("ddl", "ddl.postgres"),
     **{"Tables/" + name: ("tables", *TABLE_SERVERS) for name in (
         "Program.cs", "Tables.csproj", "packages.linux-x64.aot.lock.json",
         "NarrowValuesCases.cs", "narrow_values.py",
@@ -72,6 +80,10 @@ def fixture_suites(path):
 _RENDER = "src/Orm/Rendering/Expansion/"
 _LANG = "src/Orm/Language/Extended/"
 _SOURCES = {
+    **{_RENDER + file: ("ddl.postgres",) for file in (
+        "DdlStatementRenderer.cs", "DdlStatementRenderer.Block.cs", "DdlStatementRenderer.TableBlocks.cs",
+        "DdlStatementRenderer.Tables.cs",
+    )},
     _LANG + "Sql.Values.cs": TABLE_SERVERS,
     _RENDER + "ValuesSqlWriter.cs": TABLE_SERVERS,
     _RENDER + "ExpansionSqlWriter.cs": tuple(SERVER_SUITES),

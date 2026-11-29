@@ -25,16 +25,10 @@ internal static partial class RenderCases
         {
             if (family == DatabaseFamily.PostgreSql)
             {
-                var writer = new Writer(family);
-                try { DdlStatementRenderer.TryWrite(constraint, writer); }
-                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Profile == writer.Profile &&
-                    e.Operation == "comment.constraint-owner" && writer.Sql == "")
-                {
-                    WriteOperations(directory, family + ".public.sql", [owner.Node, owned.Node, data.Node, noData.Node, .. comments], family);
-                    WriteOperations(directory, family + ".deferred.sql", [deferrable.Node], family);
-                    continue;
-                }
-                throw new InvalidOperationException("A constraint comment accepted an ambiguous unqualified owner.");
+                RequireConstraintOwner(constraint);
+                WriteOperations(directory, family + ".public.sql", [owner.Node, owned.Node, data.Node, noData.Node, .. comments], family);
+                WriteOperations(directory, family + ".deferred.sql", [deferrable.Node], family);
+                continue;
             }
             foreach (var command in comments.Concat([constraint, owner.Node, owned.Node, data.Node, noData.Node])) Reject(family, command);
             if (family == DatabaseFamily.Sqlite)
@@ -42,4 +36,13 @@ internal static partial class RenderCases
             else Reject(family, deferrable.Node);
         }
     }
+    private static void RequireConstraintOwner(SqlNode constraint)
+    {
+        var writer = new Writer(DatabaseFamily.PostgreSql);
+        try { DdlStatementRenderer.TryWrite(constraint, writer); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Profile == writer.Profile &&
+            e.Operation == "comment.constraint-owner" && writer.Sql == "") { return; }
+        throw new InvalidOperationException("A constraint comment accepted an ambiguous unqualified owner.");
+    }
+
 }
