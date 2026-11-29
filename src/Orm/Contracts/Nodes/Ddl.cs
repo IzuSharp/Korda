@@ -36,6 +36,8 @@ internal sealed record DdlConstraint(SqlName? Name, DdlConstraintKind Kind, Immu
     SqlNode? Check, SqlName? ReferencedTable, ImmutableArray<SqlName> ReferencedColumns,
     DdlReferenceAction OnUpdate, DdlReferenceAction OnDelete)
 {
+    internal ImmutableArray<ColumnNode> ForeignFields { get; init => field = Frozen.Copy(value); } = [];
+    internal ImmutableArray<ColumnNode> ReferencedFields { get; init => field = Frozen.Copy(value); } = [];
     internal ImmutableArray<SqlTypeDescriptor> ColumnTypes { get; init => field = Frozen.Copy(value); } = [];
     internal ImmutableArray<SqlTypeDescriptor> ReferencedTypes { get; init => field = Frozen.Copy(value); } = [];
     internal RelationId? SourceRelation { get; init; }

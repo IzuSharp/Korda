@@ -31,9 +31,9 @@ internal static class ExpansionSelect
     internal static ImmutableHashSet<RelationId> Locals(SelectNode query)
     {
         var ids = ImmutableHashSet.CreateBuilder<RelationId>();
-        if (query.From is not null) ids.Add(Relation(query.From));
+        if (query.From is not null) ids.UnionWith(SqlSemanticBuilder.SourceRelations(query.From));
         foreach (var join in query.Joins)
-            ids.Add(Relation(join.Right));
+            ids.UnionWith(SqlSemanticBuilder.SourceRelations(join.Right));
         return ids.ToImmutable();
     }
 

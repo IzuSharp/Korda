@@ -162,8 +162,8 @@ internal static partial class DmlValidator
         relations.Add(target.Relation);
         var names = new HashSet<string>(StringComparer.Ordinal) { target.Alias ?? target.Name.Segments[^1] };
         foreach (var source in sources)
+        foreach (var binding in QueryValidator.ValidateSourceBindings(source, [], ctes, path + ".Source"))
         {
-            var binding = QueryValidator.ValidateSource(source, [], ctes, path + ".Source");
             if (!relations.Add(binding.Relation) || !names.Add(binding.Alias))
                 throw new KordaOrmException("KORM-SCOPE-002", "Mutation", "Source identity or alias occurs twice.")
                     { ExpressionPath = path + ".Source" };
