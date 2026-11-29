@@ -5162,7 +5162,7 @@
     {
       "OperationId": "d01.alter-table-add.after",
       "AvailabilityId": "d01.alter-table-add.after",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5176,21 +5176,21 @@
     {
       "OperationId": "d01.alter-table-add.before",
       "AvailabilityId": "d01.alter-table-add.before",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.add.position",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-add.first",
       "AvailabilityId": "d01.alter-table-add.first",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5204,10 +5204,11 @@
     {
       "OperationId": "d01.alter-table-alter-constraint.enforced",
       "AvailabilityId": "d01.alter-table-alter-constraint.enforced",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
+        "ddl.d01.scope",
         "ddl.d01.shape",
-        "ddl.d01.scope"
+        "ddl.enforcement.check"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -5218,10 +5219,11 @@
     {
       "OperationId": "d01.alter-table-alter-constraint.not-enforced",
       "AvailabilityId": "d01.alter-table-alter-constraint.not-enforced",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
+        "ddl.d01.scope",
         "ddl.d01.shape",
-        "ddl.d01.scope"
+        "ddl.enforcement.check"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -5232,7 +5234,7 @@
     {
       "OperationId": "d01.alter-table-alter.default",
       "AvailabilityId": "d01.alter-table-alter.default",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5246,7 +5248,7 @@
     {
       "OperationId": "d01.alter-table-alter.default-value",
       "AvailabilityId": "d01.alter-table-alter.default-value",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5260,7 +5262,7 @@
     {
       "OperationId": "d01.alter-table-alter.drop-default",
       "AvailabilityId": "d01.alter-table-alter.drop-default",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5274,14 +5276,14 @@
     {
       "OperationId": "d01.alter-table-alter.drop-generated",
       "AvailabilityId": "d01.alter-table-alter.drop-generated",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.generated-expression",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -5295,28 +5297,28 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.identity.complete-column-and-key",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-alter.drop-not-null",
       "AvailabilityId": "d01.alter-table-alter.drop-not-null",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.nullability",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-alter.set",
       "AvailabilityId": "d01.alter-table-alter.set",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5330,7 +5332,7 @@
     {
       "OperationId": "d01.alter-table-alter.set-default",
       "AvailabilityId": "d01.alter-table-alter.set-default",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5344,14 +5346,14 @@
     {
       "OperationId": "d01.alter-table-alter.set-generated-always-as",
       "AvailabilityId": "d01.alter-table-alter.set-generated-always-as",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.generated-expression",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -5365,7 +5367,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.identity.complete-column-and-key",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -5379,28 +5381,28 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.identity.complete-column-and-key",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-alter.set-not-null",
       "AvailabilityId": "d01.alter-table-alter.set-not-null",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.nullability",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-change.set",
       "AvailabilityId": "d01.alter-table-change.set",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5414,35 +5416,35 @@
     {
       "OperationId": "d01.alter-table-drop.cascade",
       "AvailabilityId": "d01.alter-table-drop.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-drop.restrict",
       "AvailabilityId": "d01.alter-table-drop.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-rename-column-to.to",
       "AvailabilityId": "d01.alter-table-rename-column-to.to",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5456,21 +5458,21 @@
     {
       "OperationId": "d01.alter-table-rename-constraint-to.to",
       "AvailabilityId": "d01.alter-table-rename-constraint-to.to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.rename-constraint",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table-rename-index-to.to",
       "AvailabilityId": "d01.alter-table-rename-index-to.to",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5484,7 +5486,35 @@
     {
       "OperationId": "d01.alter-table.add",
       "AvailabilityId": "d01.alter-table.add",
-      "State": "Unimplemented",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.add",
+      "AvailabilityId": "d01.alter-table.add.constraint",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.add",
+      "AvailabilityId": "d01.alter-table.add.multiple",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5498,7 +5528,7 @@
     {
       "OperationId": "d01.alter-table.add-column",
       "AvailabilityId": "d01.alter-table.add-column",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5512,21 +5542,35 @@
     {
       "OperationId": "d01.alter-table.add-column-if-not-exists",
       "AvailabilityId": "d01.alter-table.add-column-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.add.if-not-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.add-if-not-exists",
       "AvailabilityId": "d01.alter-table.add-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "alter.add.if-not-exists",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.alter",
+      "AvailabilityId": "d01.alter-table.alter",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5539,11 +5583,12 @@
     },
     {
       "OperationId": "d01.alter-table.alter",
-      "AvailabilityId": "d01.alter-table.alter",
-      "State": "Unimplemented",
+      "AvailabilityId": "d01.alter-table.alter.constraint",
+      "State": "Native",
       "ValidatorIds": [
+        "ddl.d01.scope",
         "ddl.d01.shape",
-        "ddl.d01.scope"
+        "ddl.enforcement.check"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -5554,7 +5599,7 @@
     {
       "OperationId": "d01.alter-table.alter-column",
       "AvailabilityId": "d01.alter-table.alter-column",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5568,24 +5613,25 @@
     {
       "OperationId": "d01.alter-table.alter-column-if-exists",
       "AvailabilityId": "d01.alter-table.alter-column-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.column.if-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.alter-constraint",
       "AvailabilityId": "d01.alter-table.alter-constraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
+        "ddl.d01.scope",
         "ddl.d01.shape",
-        "ddl.d01.scope"
+        "ddl.enforcement.check"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -5596,21 +5642,21 @@
     {
       "OperationId": "d01.alter-table.alter-if-exists",
       "AvailabilityId": "d01.alter-table.alter-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.column.if-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.change",
       "AvailabilityId": "d01.alter-table.change",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5624,7 +5670,7 @@
     {
       "OperationId": "d01.alter-table.change-column",
       "AvailabilityId": "d01.alter-table.change-column",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5638,35 +5684,35 @@
     {
       "OperationId": "d01.alter-table.change-column-if-exists",
       "AvailabilityId": "d01.alter-table.change-column-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.change-column.if-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.change-if-exists",
       "AvailabilityId": "d01.alter-table.change-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.change-column.if-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.comment",
       "AvailabilityId": "d01.alter-table.comment",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5680,7 +5726,35 @@
     {
       "OperationId": "d01.alter-table.drop",
       "AvailabilityId": "d01.alter-table.drop",
-      "State": "Unimplemented",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.drop",
+      "AvailabilityId": "d01.alter-table.drop.constraint",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.drop",
+      "AvailabilityId": "d01.alter-table.drop.multiple",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5694,7 +5768,7 @@
     {
       "OperationId": "d01.alter-table.drop-column",
       "AvailabilityId": "d01.alter-table.drop-column",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5708,21 +5782,21 @@
     {
       "OperationId": "d01.alter-table.drop-column-if-exists",
       "AvailabilityId": "d01.alter-table.drop-column-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.drop.if-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.drop-columns",
       "AvailabilityId": "d01.alter-table.drop-columns",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5736,7 +5810,7 @@
     {
       "OperationId": "d01.alter-table.drop-constraint",
       "AvailabilityId": "d01.alter-table.drop-constraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5750,21 +5824,21 @@
     {
       "OperationId": "d01.alter-table.drop-constraint-if-exists",
       "AvailabilityId": "d01.alter-table.drop-constraint-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.drop-constraint",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.drop-foreign-key",
       "AvailabilityId": "d01.alter-table.drop-foreign-key",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5778,7 +5852,35 @@
     {
       "OperationId": "d01.alter-table.drop-if-exists",
       "AvailabilityId": "d01.alter-table.drop-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "alter.drop.if-exists",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.drop-if-exists",
+      "AvailabilityId": "d01.alter-table.drop-if-exists.constraint",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "alter.drop-constraint",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.drop-primary-key",
+      "AvailabilityId": "d01.alter-table.drop-primary-key",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5791,8 +5893,8 @@
     },
     {
       "OperationId": "d01.alter-table.drop-primary-key",
-      "AvailabilityId": "d01.alter-table.drop-primary-key",
-      "State": "Unimplemented",
+      "AvailabilityId": "d01.alter-table.drop-primary-key.named",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5806,7 +5908,7 @@
     {
       "OperationId": "d01.alter-table.drop-unique",
       "AvailabilityId": "d01.alter-table.drop-unique",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5820,7 +5922,7 @@
     {
       "OperationId": "d01.alter-table.rename-column",
       "AvailabilityId": "d01.alter-table.rename-column",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5834,35 +5936,35 @@
     {
       "OperationId": "d01.alter-table.rename-column-if-exists",
       "AvailabilityId": "d01.alter-table.rename-column-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.column.if-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.rename-constraint",
       "AvailabilityId": "d01.alter-table.rename-constraint",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.rename-constraint",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.rename-index",
       "AvailabilityId": "d01.alter-table.rename-index",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5876,7 +5978,7 @@
     {
       "OperationId": "d01.alter-table.rename-to",
       "AvailabilityId": "d01.alter-table.rename-to",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5890,7 +5992,7 @@
     {
       "OperationId": "d01.create-table-as.as",
       "AvailabilityId": "d01.create-table-as.as",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5904,7 +6006,7 @@
     {
       "OperationId": "d01.create-table-comment.comment",
       "AvailabilityId": "d01.create-table-comment.comment",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5918,7 +6020,7 @@
     {
       "OperationId": "d01.create-table-element-list.check",
       "AvailabilityId": "d01.create-table-element-list.check",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5932,7 +6034,7 @@
     {
       "OperationId": "d01.create-table-element-list.column",
       "AvailabilityId": "d01.create-table-element-list.column",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5946,13 +6048,41 @@
     {
       "OperationId": "d01.create-table-element-list.columns",
       "AvailabilityId": "d01.create-table-element-list.columns",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "d01.create-table-element-list.columns.mysql",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.create-table-element-list.columns",
+      "AvailabilityId": "d01.create-table-element-list.columns.no-data",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": "d01.create-table-element-list.columns.no-data.mysql",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.create-table-element-list.columns",
+      "AvailabilityId": "d01.create-table-element-list.columns.source-name",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": "d01.create-table-element-list.columns.source-name.mysql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -5960,7 +6090,7 @@
     {
       "OperationId": "d01.create-table-element-list.constraint",
       "AvailabilityId": "d01.create-table-element-list.constraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5974,7 +6104,7 @@
     {
       "OperationId": "d01.create-table-element-list.constraints",
       "AvailabilityId": "d01.create-table-element-list.constraints",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -5988,7 +6118,7 @@
     {
       "OperationId": "d01.create-table-element-list.index",
       "AvailabilityId": "d01.create-table-element-list.index",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6002,7 +6132,7 @@
     {
       "OperationId": "d01.create-table-element-list.indexes",
       "AvailabilityId": "d01.create-table-element-list.indexes",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6016,7 +6146,7 @@
     {
       "OperationId": "d01.create-table-element-list.primary-key",
       "AvailabilityId": "d01.create-table-element-list.primary-key",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6030,7 +6160,35 @@
     {
       "OperationId": "d01.create-table-element-list.table-elements",
       "AvailabilityId": "d01.create-table-element-list.table-elements",
-      "State": "Unimplemented",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.create-table-element-list.table-elements",
+      "AvailabilityId": "d01.create-table-element-list.table-elements.constraint",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.create-table-element-list.table-elements",
+      "AvailabilityId": "d01.create-table-element-list.table-elements.index",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6044,7 +6202,7 @@
     {
       "OperationId": "d01.create-table-element-list.unique",
       "AvailabilityId": "d01.create-table-element-list.unique",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6058,55 +6216,55 @@
     {
       "OperationId": "d01.create-table-on-commit.on-commit-delete-rows",
       "AvailabilityId": "d01.create-table-on-commit.on-commit-delete-rows",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "table.on-commit",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.create-table-on-commit.on-commit-drop",
       "AvailabilityId": "d01.create-table-on-commit.on-commit-drop",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "table.on-commit",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.create-table-on-commit.on-commit-preserve-rows",
       "AvailabilityId": "d01.create-table-on-commit.on-commit-preserve-rows",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "table.on-commit",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.create-table-with-data.with-data",
       "AvailabilityId": "d01.create-table-with-data.with-data",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "d01.create-table-with-data.with-data.mysql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -6114,13 +6272,13 @@
     {
       "OperationId": "d01.create-table-with-data.with-no-data",
       "AvailabilityId": "d01.create-table-with-data.with-no-data",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "d01.create-table-with-data.with-no-data.mysql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -6128,35 +6286,35 @@
     {
       "OperationId": "d01.drop-table.cascade",
       "AvailabilityId": "d01.drop-table.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.drop-table.restrict",
       "AvailabilityId": "d01.drop-table.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.alter-table",
       "AvailabilityId": "d01.entry.alter-table",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6177,70 +6335,70 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.if-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.create-global-temporary-table",
       "AvailabilityId": "d01.entry.create-global-temporary-table",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.temporary.scope",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.create-global-temporary-table-if-not-exists",
       "AvailabilityId": "d01.entry.create-global-temporary-table-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.temporary.scope",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.create-local-temporary-table",
       "AvailabilityId": "d01.entry.create-local-temporary-table",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.temporary.scope",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.create-local-temporary-table-if-not-exists",
       "AvailabilityId": "d01.entry.create-local-temporary-table-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.temporary.scope",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.create-table",
       "AvailabilityId": "d01.entry.create-table",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6254,7 +6412,7 @@
     {
       "OperationId": "d01.entry.create-table-if-not-exists",
       "AvailabilityId": "d01.entry.create-table-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6268,7 +6426,7 @@
     {
       "OperationId": "d01.entry.create-temporary-table",
       "AvailabilityId": "d01.entry.create-temporary-table",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6282,7 +6440,7 @@
     {
       "OperationId": "d01.entry.create-temporary-table-if-not-exists",
       "AvailabilityId": "d01.entry.create-temporary-table-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6296,63 +6454,63 @@
     {
       "OperationId": "d01.entry.drop-global-temporary-table",
       "AvailabilityId": "d01.entry.drop-global-temporary-table",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "drop.temporary-only",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.drop-global-temporary-table-if-exists",
       "AvailabilityId": "d01.entry.drop-global-temporary-table-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "drop.temporary-only",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.drop-local-temporary-table",
       "AvailabilityId": "d01.entry.drop-local-temporary-table",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "drop.temporary-only",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.drop-local-temporary-table-if-exists",
       "AvailabilityId": "d01.entry.drop-local-temporary-table-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "drop.temporary-only",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.entry.drop-table",
       "AvailabilityId": "d01.entry.drop-table",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6366,7 +6524,7 @@
     {
       "OperationId": "d01.entry.drop-table-if-exists",
       "AvailabilityId": "d01.entry.drop-table-if-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6380,7 +6538,7 @@
     {
       "OperationId": "d01.entry.drop-temporary-table",
       "AvailabilityId": "d01.entry.drop-temporary-table",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6394,7 +6552,21 @@
     {
       "OperationId": "d01.entry.drop-temporary-table-if-exists",
       "AvailabilityId": "d01.entry.drop-temporary-table-if-exists",
-      "State": "Unimplemented",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.entry.drop-temporary-table-if-exists",
+      "AvailabilityId": "d01.entry.drop-temporary-table-if-exists.no-temp",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6408,7 +6580,35 @@
     {
       "OperationId": "d01.entry.truncate",
       "AvailabilityId": "d01.entry.truncate",
-      "State": "Unimplemented",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.entry.truncate",
+      "AvailabilityId": "d01.entry.truncate.multi",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "truncate.options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.entry.truncate-table",
+      "AvailabilityId": "d01.entry.truncate-table",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -6421,190 +6621,190 @@
     },
     {
       "OperationId": "d01.entry.truncate-table",
-      "AvailabilityId": "d01.entry.truncate-table",
-      "State": "Unimplemented",
+      "AvailabilityId": "d01.entry.truncate-table.multi",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "truncate.options",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.truncate-cascade.cascade",
       "AvailabilityId": "d01.truncate-cascade.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "truncate.options",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.truncate-cascade.restrict",
       "AvailabilityId": "d01.truncate-cascade.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "truncate.options",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.truncate-identity.continue-identity",
       "AvailabilityId": "d01.truncate-identity.continue-identity",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "truncate.options",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.truncate-identity.restart-identity",
       "AvailabilityId": "d01.truncate-identity.restart-identity",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "truncate.options",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.alter-database.rename-to",
       "AvailabilityId": "d02.alter-database.rename-to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.namespace.rename",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.alter-schema.rename-to",
       "AvailabilityId": "d02.alter-schema.rename-to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.namespace.rename",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.drop-schema.cascade",
       "AvailabilityId": "d02.drop-schema.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.drop-schema.restrict",
       "AvailabilityId": "d02.drop-schema.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.entry.alter-database",
       "AvailabilityId": "d02.entry.alter-database",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.namespace.rename",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.entry.alter-database-if-exists",
       "AvailabilityId": "d02.entry.alter-database-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.namespace.rename",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.entry.alter-schema",
       "AvailabilityId": "d02.entry.alter-schema",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.namespace.rename",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.entry.alter-schema-if-exists",
       "AvailabilityId": "d02.entry.alter-schema-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.namespace.rename",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d02.entry.create-database",
       "AvailabilityId": "d02.entry.create-database",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6618,7 +6818,7 @@
     {
       "OperationId": "d02.entry.create-database-if-not-exists",
       "AvailabilityId": "d02.entry.create-database-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6632,7 +6832,7 @@
     {
       "OperationId": "d02.entry.create-schema",
       "AvailabilityId": "d02.entry.create-schema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6646,7 +6846,7 @@
     {
       "OperationId": "d02.entry.create-schema-if-not-exists",
       "AvailabilityId": "d02.entry.create-schema-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6660,7 +6860,7 @@
     {
       "OperationId": "d02.entry.drop-database",
       "AvailabilityId": "d02.entry.drop-database",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6674,7 +6874,7 @@
     {
       "OperationId": "d02.entry.drop-database-if-exists",
       "AvailabilityId": "d02.entry.drop-database-if-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6688,7 +6888,7 @@
     {
       "OperationId": "d02.entry.drop-schema",
       "AvailabilityId": "d02.entry.drop-schema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6702,7 +6902,7 @@
     {
       "OperationId": "d02.entry.drop-schema-if-exists",
       "AvailabilityId": "d02.entry.drop-schema-if-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d02.shape",
         "ddl.d02.scope"
@@ -6716,559 +6916,573 @@
     {
       "OperationId": "d03.alter-domain-drop-constraint-cascade.cascade",
       "AvailabilityId": "d03.alter-domain-drop-constraint-cascade.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain-drop-constraint-cascade.restrict",
       "AvailabilityId": "d03.alter-domain-drop-constraint-cascade.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain-rename-constraint.to",
       "AvailabilityId": "d03.alter-domain-rename-constraint.to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.add",
       "AvailabilityId": "d03.alter-domain.add",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.drop-constraint",
       "AvailabilityId": "d03.alter-domain.drop-constraint",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.drop-constraint-if-exists",
       "AvailabilityId": "d03.alter-domain.drop-constraint-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.drop-default",
       "AvailabilityId": "d03.alter-domain.drop-default",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.drop-not-null",
       "AvailabilityId": "d03.alter-domain.drop-not-null",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.rename-constraint",
       "AvailabilityId": "d03.alter-domain.rename-constraint",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.rename-constraint-if-exists",
       "AvailabilityId": "d03.alter-domain.rename-constraint-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.rename-to",
       "AvailabilityId": "d03.alter-domain.rename-to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.set-default",
       "AvailabilityId": "d03.alter-domain.set-default",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-domain.set-not-null",
       "AvailabilityId": "d03.alter-domain.set-not-null",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-type-rename-value-to.to",
       "AvailabilityId": "d03.alter-type-rename-value-to.to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.standalone-type",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-type.add-value",
       "AvailabilityId": "d03.alter-type.add-value",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.standalone-type",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-type.rename-to",
       "AvailabilityId": "d03.alter-type.rename-to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.standalone-type",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-type.rename-value",
       "AvailabilityId": "d03.alter-type.rename-value",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.standalone-type",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.alter-type.set-schema",
       "AvailabilityId": "d03.alter-type.set-schema",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.standalone-type",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.create-domain-as.as",
       "AvailabilityId": "d03.create-domain-as.as",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.create-domain-constraint.constraints",
       "AvailabilityId": "d03.create-domain-constraint.constraints",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.create-domain-default.default",
       "AvailabilityId": "d03.create-domain-default.default",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.create-type.as",
       "AvailabilityId": "d03.create-type.as",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.create-type.as-enum",
       "AvailabilityId": "d03.create-type.as-enum",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.drop-domain-cascade.cascade",
       "AvailabilityId": "d03.drop-domain-cascade.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.drop-domain-cascade.restrict",
       "AvailabilityId": "d03.drop-domain-cascade.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.drop-type.cascade",
       "AvailabilityId": "d03.drop-type.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.drop-type.restrict",
       "AvailabilityId": "d03.drop-type.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.alter-domain",
       "AvailabilityId": "d03.entry.alter-domain",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.alter-domain-if-exists",
       "AvailabilityId": "d03.entry.alter-domain-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.domain",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.alter-type",
       "AvailabilityId": "d03.entry.alter-type",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.standalone-type",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.alter-type-if-exists",
       "AvailabilityId": "d03.entry.alter-type-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.standalone-type",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.create-domain",
       "AvailabilityId": "d03.entry.create-domain",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.create-domain-if-not-exists",
       "AvailabilityId": "d03.entry.create-domain-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.create-type",
       "AvailabilityId": "d03.entry.create-type",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.create-type-if-not-exists",
       "AvailabilityId": "d03.entry.create-type-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.drop-domain",
       "AvailabilityId": "d03.entry.drop-domain",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.drop-domain-if-exists",
       "AvailabilityId": "d03.entry.drop-domain-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.drop-type",
       "AvailabilityId": "d03.entry.drop-type",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d03.entry.drop-type-if-exists",
       "AvailabilityId": "d03.entry.drop-type-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d03.shape",
         "ddl.d03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.alter-index-on.on",
       "AvailabilityId": "d04.alter-index-on.on",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "d04.alter-index-on.on.mysql",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.alter-index-on.on",
+      "AvailabilityId": "d04.alter-index-on.on.after-rename",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": "d04.alter-index-on.on.after-rename.mysql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -7276,13 +7490,27 @@
     {
       "OperationId": "d04.alter-index.rename-to",
       "AvailabilityId": "d04.alter-index.rename-to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": "alter.index.missing-owner",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.alter-index.rename-to",
+      "AvailabilityId": "d04.alter-index.rename-to.on-table",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": "d04.alter-index.rename-to.on-table.mysql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -7290,35 +7518,64 @@
     {
       "OperationId": "d04.create-index-include.include",
       "AvailabilityId": "d04.create-index-include.include",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "ddl.d04.scope",
+        "ddl.d04.shape",
+        "ddl.index.nonunique-covering-keys"
+      ],
+      "LoweringRuleId": "d04.create-index-include.include.mysql",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.create-index-include.include",
+      "AvailabilityId": "d04.create-index-include.include.unique",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "index.unique-include",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.create-index-where.exclude-null-keys",
       "AvailabilityId": "d04.create-index-where.exclude-null-keys",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "index.exclude-null-keys",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.create-index-where.where",
       "AvailabilityId": "d04.create-index-where.where",
-      "State": "Unimplemented",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "index.predicate",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.create-index.on",
+      "AvailabilityId": "d04.create-index.on",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
@@ -7331,36 +7588,78 @@
     },
     {
       "OperationId": "d04.create-index.on",
-      "AvailabilityId": "d04.create-index.on",
-      "State": "Unimplemented",
+      "AvailabilityId": "d04.create-index.on.anonymous",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": "d04.create-index.on.anonymous.mysql",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.create-index.on",
+      "AvailabilityId": "d04.create-index.on.expression",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "index.expression-key",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.create-index.on",
+      "AvailabilityId": "d04.create-index.on.null-order",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "index.null-order",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.drop-index-cascade.cascade",
       "AvailabilityId": "d04.drop-index-cascade.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.index-target",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.drop-index-cascade.restrict",
       "AvailabilityId": "d04.drop-index-cascade.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.drop.index-target",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.drop-index-on.on",
+      "AvailabilityId": "d04.drop-index-on.on",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
@@ -7373,28 +7672,42 @@
     },
     {
       "OperationId": "d04.drop-index-on.on",
-      "AvailabilityId": "d04.drop-index-on.on",
-      "State": "Unimplemented",
+      "AvailabilityId": "d04.drop-index-on.on.conditional",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.index-target",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.entry.alter-index",
       "AvailabilityId": "d04.entry.alter-index",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": "alter.index.missing-owner",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.entry.alter-index",
+      "AvailabilityId": "d04.entry.alter-index.on-table",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": "d04.entry.alter-index.on-table.mysql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -7402,21 +7715,21 @@
     {
       "OperationId": "d04.entry.alter-index-if-exists",
       "AvailabilityId": "d04.entry.alter-index-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.index.missing-owner",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.entry.create-index",
       "AvailabilityId": "d04.entry.create-index",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
@@ -7430,21 +7743,21 @@
     {
       "OperationId": "d04.entry.create-index-if-not-exists",
       "AvailabilityId": "d04.entry.create-index-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.if-not-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.entry.create-unique-index",
       "AvailabilityId": "d04.entry.create-unique-index",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
@@ -7458,21 +7771,35 @@
     {
       "OperationId": "d04.entry.create-unique-index-if-not-exists",
       "AvailabilityId": "d04.entry.create-unique-index-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.if-not-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.entry.drop-index",
       "AvailabilityId": "d04.entry.drop-index",
-      "State": "Unimplemented",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.drop.index-target",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.entry.drop-index",
+      "AvailabilityId": "d04.entry.drop-index.on-table",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
@@ -7486,21 +7813,35 @@
     {
       "OperationId": "d04.entry.drop-index-if-exists",
       "AvailabilityId": "d04.entry.drop-index-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.index-target",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d04.entry.drop-index-if-exists",
+      "AvailabilityId": "d04.entry.drop-index-if-exists.on-table",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.drop.index-target",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d04.entry.index",
       "AvailabilityId": "d04.entry.index",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d04.shape",
         "ddl.d04.scope"
@@ -16407,7 +16748,7 @@
     {
       "OperationId": "model.d01.createtable.GetComment",
       "AvailabilityId": "model.d01.createtable.GetComment",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16421,7 +16762,7 @@
     {
       "OperationId": "model.d01.createtable.GetIfNotExists",
       "AvailabilityId": "model.d01.createtable.GetIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16435,7 +16776,7 @@
     {
       "OperationId": "model.d01.createtable.GetOnCommit",
       "AvailabilityId": "model.d01.createtable.GetOnCommit",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16449,7 +16790,7 @@
     {
       "OperationId": "model.d01.createtable.GetSelect",
       "AvailabilityId": "model.d01.createtable.GetSelect",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16463,7 +16804,7 @@
     {
       "OperationId": "model.d01.createtable.GetStorage",
       "AvailabilityId": "model.d01.createtable.GetStorage",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16477,7 +16818,7 @@
     {
       "OperationId": "model.d01.createtable.GetTable",
       "AvailabilityId": "model.d01.createtable.GetTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16491,7 +16832,7 @@
     {
       "OperationId": "model.d01.createtable.GetTableElements",
       "AvailabilityId": "model.d01.createtable.GetTableElements",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16505,7 +16846,7 @@
     {
       "OperationId": "model.d01.createtable.GetTableScope",
       "AvailabilityId": "model.d01.createtable.GetTableScope",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16519,7 +16860,7 @@
     {
       "OperationId": "model.d01.createtable.GetTemporary",
       "AvailabilityId": "model.d01.createtable.GetTemporary",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16533,7 +16874,7 @@
     {
       "OperationId": "model.d01.createtable.GetWithData",
       "AvailabilityId": "model.d01.createtable.GetWithData",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16547,7 +16888,7 @@
     {
       "OperationId": "model.d01.createtable.WithComment",
       "AvailabilityId": "model.d01.createtable.WithComment",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16561,7 +16902,7 @@
     {
       "OperationId": "model.d01.createtable.WithDataMode",
       "AvailabilityId": "model.d01.createtable.WithDataMode",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16575,7 +16916,7 @@
     {
       "OperationId": "model.d01.createtable.WithIfNotExists",
       "AvailabilityId": "model.d01.createtable.WithIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16589,7 +16930,7 @@
     {
       "OperationId": "model.d01.createtable.WithOnCommit",
       "AvailabilityId": "model.d01.createtable.WithOnCommit",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16603,7 +16944,7 @@
     {
       "OperationId": "model.d01.createtable.WithSelect",
       "AvailabilityId": "model.d01.createtable.WithSelect",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16617,7 +16958,7 @@
     {
       "OperationId": "model.d01.createtable.WithStorage",
       "AvailabilityId": "model.d01.createtable.WithStorage",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16631,7 +16972,7 @@
     {
       "OperationId": "model.d01.createtable.WithTable",
       "AvailabilityId": "model.d01.createtable.WithTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16645,7 +16986,7 @@
     {
       "OperationId": "model.d01.createtable.WithTableElements",
       "AvailabilityId": "model.d01.createtable.WithTableElements",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16659,7 +17000,7 @@
     {
       "OperationId": "model.d01.createtable.WithTableScope",
       "AvailabilityId": "model.d01.createtable.WithTableScope",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16673,7 +17014,7 @@
     {
       "OperationId": "model.d01.createtable.WithTemporary",
       "AvailabilityId": "model.d01.createtable.WithTemporary",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16687,7 +17028,7 @@
     {
       "OperationId": "model.d01.droptable.GetCascade",
       "AvailabilityId": "model.d01.droptable.GetCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16701,7 +17042,7 @@
     {
       "OperationId": "model.d01.droptable.GetIfExists",
       "AvailabilityId": "model.d01.droptable.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16715,7 +17056,7 @@
     {
       "OperationId": "model.d01.droptable.GetTable",
       "AvailabilityId": "model.d01.droptable.GetTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16729,7 +17070,7 @@
     {
       "OperationId": "model.d01.droptable.GetTableScope",
       "AvailabilityId": "model.d01.droptable.GetTableScope",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16743,7 +17084,7 @@
     {
       "OperationId": "model.d01.droptable.GetTemporary",
       "AvailabilityId": "model.d01.droptable.GetTemporary",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16757,7 +17098,7 @@
     {
       "OperationId": "model.d01.droptable.WithCascade",
       "AvailabilityId": "model.d01.droptable.WithCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16771,7 +17112,7 @@
     {
       "OperationId": "model.d01.droptable.WithIfExists",
       "AvailabilityId": "model.d01.droptable.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16785,7 +17126,7 @@
     {
       "OperationId": "model.d01.droptable.WithTable",
       "AvailabilityId": "model.d01.droptable.WithTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16799,7 +17140,7 @@
     {
       "OperationId": "model.d01.droptable.WithTableScope",
       "AvailabilityId": "model.d01.droptable.WithTableScope",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -16813,7 +17154,7 @@
     {
       "OperationId": "model.d01.droptable.WithTemporary",
       "AvailabilityId": "model.d01.droptable.WithTemporary",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17107,7 +17448,7 @@
     {
       "OperationId": "model.d01.truncate.GetCascade",
       "AvailabilityId": "model.d01.truncate.GetCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17121,7 +17462,7 @@
     {
       "OperationId": "model.d01.truncate.GetRestartIdentity",
       "AvailabilityId": "model.d01.truncate.GetRestartIdentity",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17135,7 +17476,7 @@
     {
       "OperationId": "model.d01.truncate.GetTable",
       "AvailabilityId": "model.d01.truncate.GetTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17149,7 +17490,7 @@
     {
       "OperationId": "model.d01.truncate.WithCascade",
       "AvailabilityId": "model.d01.truncate.WithCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17163,7 +17504,7 @@
     {
       "OperationId": "model.d01.truncate.WithRestartIdentity",
       "AvailabilityId": "model.d01.truncate.WithRestartIdentity",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17177,7 +17518,7 @@
     {
       "OperationId": "model.d01.truncate.WithTable",
       "AvailabilityId": "model.d01.truncate.WithTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17191,7 +17532,7 @@
     {
       "OperationId": "model.d02.alterdatabase.GetDatabase",
       "AvailabilityId": "model.d02.alterdatabase.GetDatabase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17205,7 +17546,7 @@
     {
       "OperationId": "model.d02.alterdatabase.GetIfExists",
       "AvailabilityId": "model.d02.alterdatabase.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17219,7 +17560,7 @@
     {
       "OperationId": "model.d02.alterdatabase.GetRenameTo",
       "AvailabilityId": "model.d02.alterdatabase.GetRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17233,7 +17574,7 @@
     {
       "OperationId": "model.d02.alterdatabase.WithDatabase",
       "AvailabilityId": "model.d02.alterdatabase.WithDatabase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17247,7 +17588,7 @@
     {
       "OperationId": "model.d02.alterdatabase.WithIfExists",
       "AvailabilityId": "model.d02.alterdatabase.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17261,7 +17602,7 @@
     {
       "OperationId": "model.d02.alterdatabase.WithRenameTo",
       "AvailabilityId": "model.d02.alterdatabase.WithRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17275,7 +17616,7 @@
     {
       "OperationId": "model.d02.alterschema.GetIfExists",
       "AvailabilityId": "model.d02.alterschema.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17289,7 +17630,7 @@
     {
       "OperationId": "model.d02.alterschema.GetRenameTo",
       "AvailabilityId": "model.d02.alterschema.GetRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17303,7 +17644,7 @@
     {
       "OperationId": "model.d02.alterschema.GetSchema",
       "AvailabilityId": "model.d02.alterschema.GetSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17317,7 +17658,7 @@
     {
       "OperationId": "model.d02.alterschema.WithIfExists",
       "AvailabilityId": "model.d02.alterschema.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17331,7 +17672,7 @@
     {
       "OperationId": "model.d02.alterschema.WithRenameTo",
       "AvailabilityId": "model.d02.alterschema.WithRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17345,7 +17686,7 @@
     {
       "OperationId": "model.d02.alterschema.WithSchema",
       "AvailabilityId": "model.d02.alterschema.WithSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17359,7 +17700,7 @@
     {
       "OperationId": "model.d02.createdatabase.GetDatabase",
       "AvailabilityId": "model.d02.createdatabase.GetDatabase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17373,7 +17714,7 @@
     {
       "OperationId": "model.d02.createdatabase.GetIfNotExists",
       "AvailabilityId": "model.d02.createdatabase.GetIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17387,7 +17728,7 @@
     {
       "OperationId": "model.d02.createdatabase.WithDatabase",
       "AvailabilityId": "model.d02.createdatabase.WithDatabase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17401,7 +17742,7 @@
     {
       "OperationId": "model.d02.createdatabase.WithIfNotExists",
       "AvailabilityId": "model.d02.createdatabase.WithIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17415,7 +17756,7 @@
     {
       "OperationId": "model.d02.createschema.GetIfNotExists",
       "AvailabilityId": "model.d02.createschema.GetIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17429,7 +17770,7 @@
     {
       "OperationId": "model.d02.createschema.GetSchema",
       "AvailabilityId": "model.d02.createschema.GetSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17443,7 +17784,7 @@
     {
       "OperationId": "model.d02.createschema.WithIfNotExists",
       "AvailabilityId": "model.d02.createschema.WithIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17457,7 +17798,7 @@
     {
       "OperationId": "model.d02.createschema.WithSchema",
       "AvailabilityId": "model.d02.createschema.WithSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17471,7 +17812,7 @@
     {
       "OperationId": "model.d02.dropdatabase.GetDatabase",
       "AvailabilityId": "model.d02.dropdatabase.GetDatabase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17485,7 +17826,7 @@
     {
       "OperationId": "model.d02.dropdatabase.GetIfExists",
       "AvailabilityId": "model.d02.dropdatabase.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17499,7 +17840,7 @@
     {
       "OperationId": "model.d02.dropdatabase.WithDatabase",
       "AvailabilityId": "model.d02.dropdatabase.WithDatabase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17513,7 +17854,7 @@
     {
       "OperationId": "model.d02.dropdatabase.WithIfExists",
       "AvailabilityId": "model.d02.dropdatabase.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17527,7 +17868,7 @@
     {
       "OperationId": "model.d02.dropschema.GetCascade",
       "AvailabilityId": "model.d02.dropschema.GetCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17541,7 +17882,7 @@
     {
       "OperationId": "model.d02.dropschema.GetIfExists",
       "AvailabilityId": "model.d02.dropschema.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17555,7 +17896,7 @@
     {
       "OperationId": "model.d02.dropschema.GetSchema",
       "AvailabilityId": "model.d02.dropschema.GetSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17569,7 +17910,7 @@
     {
       "OperationId": "model.d02.dropschema.WithCascade",
       "AvailabilityId": "model.d02.dropschema.WithCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17583,7 +17924,7 @@
     {
       "OperationId": "model.d02.dropschema.WithIfExists",
       "AvailabilityId": "model.d02.dropschema.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17597,7 +17938,7 @@
     {
       "OperationId": "model.d02.dropschema.WithSchema",
       "AvailabilityId": "model.d02.dropschema.WithSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17611,7 +17952,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetAddConstraint",
       "AvailabilityId": "model.d03.alterdomain.GetAddConstraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17625,7 +17966,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetCascade",
       "AvailabilityId": "model.d03.alterdomain.GetCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17639,7 +17980,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetDomain",
       "AvailabilityId": "model.d03.alterdomain.GetDomain",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17653,7 +17994,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetDropConstraint",
       "AvailabilityId": "model.d03.alterdomain.GetDropConstraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17667,7 +18008,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetDropConstraintIfExists",
       "AvailabilityId": "model.d03.alterdomain.GetDropConstraintIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17681,7 +18022,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetDropDefault",
       "AvailabilityId": "model.d03.alterdomain.GetDropDefault",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17695,7 +18036,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetDropNotNull",
       "AvailabilityId": "model.d03.alterdomain.GetDropNotNull",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17709,7 +18050,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetIfExists",
       "AvailabilityId": "model.d03.alterdomain.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17723,7 +18064,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetRenameConstraint",
       "AvailabilityId": "model.d03.alterdomain.GetRenameConstraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17737,7 +18078,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetRenameConstraintIfExists",
       "AvailabilityId": "model.d03.alterdomain.GetRenameConstraintIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17751,7 +18092,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetRenameConstraintTo",
       "AvailabilityId": "model.d03.alterdomain.GetRenameConstraintTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17765,7 +18106,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetRenameTo",
       "AvailabilityId": "model.d03.alterdomain.GetRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17779,7 +18120,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetSetDefault",
       "AvailabilityId": "model.d03.alterdomain.GetSetDefault",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17793,7 +18134,7 @@
     {
       "OperationId": "model.d03.alterdomain.GetSetNotNull",
       "AvailabilityId": "model.d03.alterdomain.GetSetNotNull",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17807,7 +18148,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithAddConstraint",
       "AvailabilityId": "model.d03.alterdomain.WithAddConstraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17821,7 +18162,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithCascade",
       "AvailabilityId": "model.d03.alterdomain.WithCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17835,7 +18176,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithDomain",
       "AvailabilityId": "model.d03.alterdomain.WithDomain",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17849,7 +18190,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithDropConstraint",
       "AvailabilityId": "model.d03.alterdomain.WithDropConstraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17863,7 +18204,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithDropConstraintIfExists",
       "AvailabilityId": "model.d03.alterdomain.WithDropConstraintIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17877,7 +18218,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithDropDefault",
       "AvailabilityId": "model.d03.alterdomain.WithDropDefault",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17891,7 +18232,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithDropNotNull",
       "AvailabilityId": "model.d03.alterdomain.WithDropNotNull",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17905,7 +18246,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithIfExists",
       "AvailabilityId": "model.d03.alterdomain.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17919,7 +18260,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithRenameConstraint",
       "AvailabilityId": "model.d03.alterdomain.WithRenameConstraint",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17933,7 +18274,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithRenameConstraintIfExists",
       "AvailabilityId": "model.d03.alterdomain.WithRenameConstraintIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17947,7 +18288,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithRenameConstraintTo",
       "AvailabilityId": "model.d03.alterdomain.WithRenameConstraintTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17961,7 +18302,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithRenameTo",
       "AvailabilityId": "model.d03.alterdomain.WithRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17975,7 +18316,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithSetDefault",
       "AvailabilityId": "model.d03.alterdomain.WithSetDefault",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -17989,7 +18330,7 @@
     {
       "OperationId": "model.d03.alterdomain.WithSetNotNull",
       "AvailabilityId": "model.d03.alterdomain.WithSetNotNull",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18003,7 +18344,7 @@
     {
       "OperationId": "model.d03.altertype.GetAddValue",
       "AvailabilityId": "model.d03.altertype.GetAddValue",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18017,7 +18358,7 @@
     {
       "OperationId": "model.d03.altertype.GetIfExists",
       "AvailabilityId": "model.d03.altertype.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18031,7 +18372,7 @@
     {
       "OperationId": "model.d03.altertype.GetNamedType",
       "AvailabilityId": "model.d03.altertype.GetNamedType",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18045,7 +18386,7 @@
     {
       "OperationId": "model.d03.altertype.GetRenameTo",
       "AvailabilityId": "model.d03.altertype.GetRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18059,7 +18400,7 @@
     {
       "OperationId": "model.d03.altertype.GetRenameValue",
       "AvailabilityId": "model.d03.altertype.GetRenameValue",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18073,7 +18414,7 @@
     {
       "OperationId": "model.d03.altertype.GetRenameValueTo",
       "AvailabilityId": "model.d03.altertype.GetRenameValueTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18087,7 +18428,7 @@
     {
       "OperationId": "model.d03.altertype.GetSetSchema",
       "AvailabilityId": "model.d03.altertype.GetSetSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18101,7 +18442,7 @@
     {
       "OperationId": "model.d03.altertype.WithAddValue",
       "AvailabilityId": "model.d03.altertype.WithAddValue",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18115,7 +18456,7 @@
     {
       "OperationId": "model.d03.altertype.WithIfExists",
       "AvailabilityId": "model.d03.altertype.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18129,7 +18470,7 @@
     {
       "OperationId": "model.d03.altertype.WithRenameTo",
       "AvailabilityId": "model.d03.altertype.WithRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18143,7 +18484,7 @@
     {
       "OperationId": "model.d03.altertype.WithRenameValue",
       "AvailabilityId": "model.d03.altertype.WithRenameValue",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18157,7 +18498,7 @@
     {
       "OperationId": "model.d03.altertype.WithRenameValueTo",
       "AvailabilityId": "model.d03.altertype.WithRenameValueTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18171,7 +18512,7 @@
     {
       "OperationId": "model.d03.altertype.WithSetSchema",
       "AvailabilityId": "model.d03.altertype.WithSetSchema",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18185,7 +18526,7 @@
     {
       "OperationId": "model.d03.altertype.WithType",
       "AvailabilityId": "model.d03.altertype.WithType",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18199,7 +18540,7 @@
     {
       "OperationId": "model.d03.createdomain.GetConstraints",
       "AvailabilityId": "model.d03.createdomain.GetConstraints",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18213,7 +18554,7 @@
     {
       "OperationId": "model.d03.createdomain.GetDataType",
       "AvailabilityId": "model.d03.createdomain.GetDataType",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18227,7 +18568,7 @@
     {
       "OperationId": "model.d03.createdomain.GetDefault",
       "AvailabilityId": "model.d03.createdomain.GetDefault",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18241,7 +18582,7 @@
     {
       "OperationId": "model.d03.createdomain.GetDomain",
       "AvailabilityId": "model.d03.createdomain.GetDomain",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18255,7 +18596,7 @@
     {
       "OperationId": "model.d03.createdomain.GetIfNotExists",
       "AvailabilityId": "model.d03.createdomain.GetIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18269,7 +18610,7 @@
     {
       "OperationId": "model.d03.createdomain.WithConstraints",
       "AvailabilityId": "model.d03.createdomain.WithConstraints",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18283,7 +18624,7 @@
     {
       "OperationId": "model.d03.createdomain.WithDataType",
       "AvailabilityId": "model.d03.createdomain.WithDataType",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18297,7 +18638,7 @@
     {
       "OperationId": "model.d03.createdomain.WithDefault",
       "AvailabilityId": "model.d03.createdomain.WithDefault",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18311,7 +18652,7 @@
     {
       "OperationId": "model.d03.createdomain.WithDomain",
       "AvailabilityId": "model.d03.createdomain.WithDomain",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18325,7 +18666,7 @@
     {
       "OperationId": "model.d03.createdomain.WithIfNotExists",
       "AvailabilityId": "model.d03.createdomain.WithIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18339,7 +18680,7 @@
     {
       "OperationId": "model.d03.createtype.GetAttributes",
       "AvailabilityId": "model.d03.createtype.GetAttributes",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18353,7 +18694,7 @@
     {
       "OperationId": "model.d03.createtype.GetIfNotExists",
       "AvailabilityId": "model.d03.createtype.GetIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18367,7 +18708,7 @@
     {
       "OperationId": "model.d03.createtype.GetNamedType",
       "AvailabilityId": "model.d03.createtype.GetNamedType",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18381,7 +18722,7 @@
     {
       "OperationId": "model.d03.createtype.GetValues",
       "AvailabilityId": "model.d03.createtype.GetValues",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18395,7 +18736,7 @@
     {
       "OperationId": "model.d03.createtype.WithAttributes",
       "AvailabilityId": "model.d03.createtype.WithAttributes",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18409,7 +18750,7 @@
     {
       "OperationId": "model.d03.createtype.WithIfNotExists",
       "AvailabilityId": "model.d03.createtype.WithIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18423,7 +18764,7 @@
     {
       "OperationId": "model.d03.createtype.WithType",
       "AvailabilityId": "model.d03.createtype.WithType",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18437,7 +18778,7 @@
     {
       "OperationId": "model.d03.createtype.WithValues",
       "AvailabilityId": "model.d03.createtype.WithValues",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18451,7 +18792,7 @@
     {
       "OperationId": "model.d03.dropdomain.GetCascade",
       "AvailabilityId": "model.d03.dropdomain.GetCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18465,7 +18806,7 @@
     {
       "OperationId": "model.d03.dropdomain.GetDomain",
       "AvailabilityId": "model.d03.dropdomain.GetDomain",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18479,7 +18820,7 @@
     {
       "OperationId": "model.d03.dropdomain.GetIfExists",
       "AvailabilityId": "model.d03.dropdomain.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18493,7 +18834,7 @@
     {
       "OperationId": "model.d03.dropdomain.WithCascade",
       "AvailabilityId": "model.d03.dropdomain.WithCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18507,7 +18848,7 @@
     {
       "OperationId": "model.d03.dropdomain.WithDomain",
       "AvailabilityId": "model.d03.dropdomain.WithDomain",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18521,7 +18862,7 @@
     {
       "OperationId": "model.d03.dropdomain.WithIfExists",
       "AvailabilityId": "model.d03.dropdomain.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18535,7 +18876,7 @@
     {
       "OperationId": "model.d03.droptype.GetCascade",
       "AvailabilityId": "model.d03.droptype.GetCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18549,7 +18890,7 @@
     {
       "OperationId": "model.d03.droptype.GetIfExists",
       "AvailabilityId": "model.d03.droptype.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18563,7 +18904,7 @@
     {
       "OperationId": "model.d03.droptype.GetTypes",
       "AvailabilityId": "model.d03.droptype.GetTypes",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18577,7 +18918,7 @@
     {
       "OperationId": "model.d03.droptype.WithCascade",
       "AvailabilityId": "model.d03.droptype.WithCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18591,7 +18932,7 @@
     {
       "OperationId": "model.d03.droptype.WithIfExists",
       "AvailabilityId": "model.d03.droptype.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18605,7 +18946,7 @@
     {
       "OperationId": "model.d03.droptype.WithTypes",
       "AvailabilityId": "model.d03.droptype.WithTypes",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18619,7 +18960,7 @@
     {
       "OperationId": "model.d04.alterindex.GetIfExists",
       "AvailabilityId": "model.d04.alterindex.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18633,7 +18974,7 @@
     {
       "OperationId": "model.d04.alterindex.GetIndex",
       "AvailabilityId": "model.d04.alterindex.GetIndex",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18647,7 +18988,7 @@
     {
       "OperationId": "model.d04.alterindex.GetOn",
       "AvailabilityId": "model.d04.alterindex.GetOn",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18661,7 +19002,7 @@
     {
       "OperationId": "model.d04.alterindex.GetRenameTo",
       "AvailabilityId": "model.d04.alterindex.GetRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18675,7 +19016,7 @@
     {
       "OperationId": "model.d04.alterindex.WithIfExists",
       "AvailabilityId": "model.d04.alterindex.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18689,7 +19030,7 @@
     {
       "OperationId": "model.d04.alterindex.WithIndex",
       "AvailabilityId": "model.d04.alterindex.WithIndex",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18703,7 +19044,7 @@
     {
       "OperationId": "model.d04.alterindex.WithOn",
       "AvailabilityId": "model.d04.alterindex.WithOn",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18717,7 +19058,7 @@
     {
       "OperationId": "model.d04.alterindex.WithRenameTo",
       "AvailabilityId": "model.d04.alterindex.WithRenameTo",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18731,7 +19072,7 @@
     {
       "OperationId": "model.d04.createindex.GetExcludeNullKeys",
       "AvailabilityId": "model.d04.createindex.GetExcludeNullKeys",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18745,7 +19086,7 @@
     {
       "OperationId": "model.d04.createindex.GetIfNotExists",
       "AvailabilityId": "model.d04.createindex.GetIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18759,7 +19100,7 @@
     {
       "OperationId": "model.d04.createindex.GetInclude",
       "AvailabilityId": "model.d04.createindex.GetInclude",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18773,7 +19114,7 @@
     {
       "OperationId": "model.d04.createindex.GetIndex",
       "AvailabilityId": "model.d04.createindex.GetIndex",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18787,7 +19128,7 @@
     {
       "OperationId": "model.d04.createindex.GetOn",
       "AvailabilityId": "model.d04.createindex.GetOn",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18801,7 +19142,7 @@
     {
       "OperationId": "model.d04.createindex.GetTable",
       "AvailabilityId": "model.d04.createindex.GetTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18815,7 +19156,7 @@
     {
       "OperationId": "model.d04.createindex.GetUnique",
       "AvailabilityId": "model.d04.createindex.GetUnique",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18829,7 +19170,7 @@
     {
       "OperationId": "model.d04.createindex.GetWhere",
       "AvailabilityId": "model.d04.createindex.GetWhere",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18843,7 +19184,7 @@
     {
       "OperationId": "model.d04.createindex.WithExcludeNullKeys",
       "AvailabilityId": "model.d04.createindex.WithExcludeNullKeys",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18857,7 +19198,7 @@
     {
       "OperationId": "model.d04.createindex.WithIfNotExists",
       "AvailabilityId": "model.d04.createindex.WithIfNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18871,7 +19212,7 @@
     {
       "OperationId": "model.d04.createindex.WithInclude",
       "AvailabilityId": "model.d04.createindex.WithInclude",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18885,7 +19226,7 @@
     {
       "OperationId": "model.d04.createindex.WithIndex",
       "AvailabilityId": "model.d04.createindex.WithIndex",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18899,7 +19240,7 @@
     {
       "OperationId": "model.d04.createindex.WithOn",
       "AvailabilityId": "model.d04.createindex.WithOn",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18913,7 +19254,7 @@
     {
       "OperationId": "model.d04.createindex.WithTable",
       "AvailabilityId": "model.d04.createindex.WithTable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18927,7 +19268,7 @@
     {
       "OperationId": "model.d04.createindex.WithUnique",
       "AvailabilityId": "model.d04.createindex.WithUnique",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18941,7 +19282,7 @@
     {
       "OperationId": "model.d04.createindex.WithWhere",
       "AvailabilityId": "model.d04.createindex.WithWhere",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18955,7 +19296,7 @@
     {
       "OperationId": "model.d04.dropindex.GetCascade",
       "AvailabilityId": "model.d04.dropindex.GetCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18969,7 +19310,7 @@
     {
       "OperationId": "model.d04.dropindex.GetIfExists",
       "AvailabilityId": "model.d04.dropindex.GetIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18983,7 +19324,7 @@
     {
       "OperationId": "model.d04.dropindex.GetIndex",
       "AvailabilityId": "model.d04.dropindex.GetIndex",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -18997,7 +19338,7 @@
     {
       "OperationId": "model.d04.dropindex.GetOn",
       "AvailabilityId": "model.d04.dropindex.GetOn",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -19011,7 +19352,7 @@
     {
       "OperationId": "model.d04.dropindex.WithCascade",
       "AvailabilityId": "model.d04.dropindex.WithCascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -19025,7 +19366,7 @@
     {
       "OperationId": "model.d04.dropindex.WithIfExists",
       "AvailabilityId": "model.d04.dropindex.WithIfExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -19039,7 +19380,7 @@
     {
       "OperationId": "model.d04.dropindex.WithIndex",
       "AvailabilityId": "model.d04.dropindex.WithIndex",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"
@@ -19053,7 +19394,7 @@
     {
       "OperationId": "model.d04.dropindex.WithOn",
       "AvailabilityId": "model.d04.dropindex.WithOn",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
         "ddl.typed-operands"

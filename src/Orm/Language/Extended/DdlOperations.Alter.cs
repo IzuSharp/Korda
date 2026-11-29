@@ -131,7 +131,7 @@ public static partial class DdlOperations
     /// <summary>Qualifies an index rename with an owning table.</summary>
     public static DdlBuilder<D.Alter, D.Index> On(this DdlBuilder<D.Alter, D.Index> b, SqlName table)
     {
-        _ = State<RenameObject>(b.Node);
+        Require(b.GetOn() is null, "The index owner was already selected.");
         return DdlModel.WithOn(b, Table.Define(table));
     }
 
@@ -218,8 +218,11 @@ public static partial class DdlOperations
         AlterAction(b, new RenameObject(b.Node.Name!, name ?? throw new ArgumentNullException(nameof(name))));
 
     /// <summary>Applies the RenameTo transition.</summary>
-    public static DdlBuilder<D.Alter, D.Index> RenameTo(this DdlBuilder<D.Alter, D.Index> b, SqlName name) =>
-        AlterAction(b, new RenameObject(b.Node.Name!, name ?? throw new ArgumentNullException(nameof(name))));
+    public static DdlBuilder<D.Alter, D.Index> RenameTo(this DdlBuilder<D.Alter, D.Index> b, SqlName name)
+    {
+        Require(b.GetRenameTo() is null, "The index destination was already selected.");
+        return b.WithRenameTo(Sql.Index(name ?? throw new ArgumentNullException(nameof(name))));
+    }
 
     /// <summary>Applies the RenameTo transition.</summary>
     public static DdlBuilder<D.Alter, D.View> RenameTo(this DdlBuilder<D.Alter, D.View> b, SqlName name) =>

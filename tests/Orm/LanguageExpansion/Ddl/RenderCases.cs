@@ -370,6 +370,7 @@ internal static partial class RenderCases
 
     internal static void Run()
     {
+        CheckTableOperands();
         TableOptionDeclarations();
         TableModel();
         SequenceModel();
@@ -514,6 +515,7 @@ internal static partial class RenderCases
     {
         Directory.CreateDirectory(directory);
         WriteControlProfileFixtures(directory);
+        WriteTableCapabilities(directory);
         WriteOperations(directory, "PostgreSql.domain-type-model.sql", DomainTypeModel(), DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
@@ -620,6 +622,8 @@ internal static partial class RenderCases
         {
             switch (node)
             {
+                case SelectNode { From: TableNode table, Projection: [{ Expression: ColumnNode column }] }:
+                    Write("SELECT "); Write(Quote(column.Name)); Write(" FROM "); Write(Quote(table.Name)); break;
                 case SelectNode { From: null, Projection: [{ Expression: LiteralNode literal }] }:
                     Write("SELECT "); Visit(literal, 0); break;
                 case SqlFragmentQueryNode query: SqlFragmentWriter.WriteQuery(query, this); break;

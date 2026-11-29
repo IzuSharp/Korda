@@ -97,7 +97,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -195,7 +197,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -240,7 +244,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -285,7 +291,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -330,7 +338,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -405,7 +415,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -480,7 +492,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -525,7 +539,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -570,7 +586,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -615,7 +633,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -660,7 +680,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -712,7 +734,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -787,7 +811,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -862,7 +888,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -907,7 +935,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -952,7 +982,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -997,7 +1029,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1049,7 +1083,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1094,7 +1130,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1139,7 +1177,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1237,7 +1277,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1335,7 +1377,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1433,7 +1477,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1667,7 +1713,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1809,7 +1857,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1951,7 +2001,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2093,7 +2145,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2214,7 +2268,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2312,7 +2368,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2410,7 +2468,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2508,7 +2568,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2606,7 +2668,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2725,7 +2789,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2844,7 +2910,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2963,7 +3031,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3082,7 +3152,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3157,7 +3229,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3370,7 +3444,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3468,7 +3544,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3566,7 +3644,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3687,7 +3767,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3785,7 +3867,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3883,7 +3967,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -3981,7 +4067,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4102,7 +4190,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4200,7 +4290,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4298,7 +4390,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4396,7 +4490,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4494,7 +4590,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4592,7 +4690,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4690,7 +4790,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4788,7 +4890,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4840,7 +4944,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4915,7 +5021,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -4967,7 +5075,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5109,7 +5219,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5230,7 +5342,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5282,7 +5396,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5357,7 +5473,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5409,7 +5527,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5484,7 +5604,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5605,7 +5727,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5680,7 +5804,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5801,7 +5927,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5846,7 +5974,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5891,7 +6021,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5936,7 +6068,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -5981,7 +6115,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6026,7 +6162,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6071,7 +6209,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6116,7 +6256,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6193,7 +6335,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6270,7 +6414,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6347,7 +6493,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6424,7 +6572,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6501,7 +6651,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6578,7 +6730,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6655,7 +6809,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6732,7 +6888,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6809,7 +6967,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6886,7 +7046,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -6963,7 +7125,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7040,7 +7204,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7117,7 +7283,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7194,7 +7362,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7271,7 +7441,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7348,7 +7520,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7425,7 +7599,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7502,7 +7678,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7641,7 +7819,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7782,7 +7962,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7827,7 +8009,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7872,7 +8056,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7917,7 +8103,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7962,7 +8150,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -7980,7 +8170,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetComment",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetComment",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8007,7 +8197,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8025,7 +8216,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfNotExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetIfNotExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8052,7 +8243,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8070,7 +8262,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetOnCommit",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetOnCommit",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8097,7 +8289,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8115,7 +8308,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetSelect",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetSelect",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8142,7 +8335,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8160,7 +8354,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetStorage",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetStorage",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8187,7 +8381,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8205,7 +8400,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTable",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetTable",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8232,7 +8427,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8250,7 +8446,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTableElements",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetTableElements",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8277,7 +8473,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8295,7 +8492,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTableScope",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetTableScope",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8322,7 +8519,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8340,7 +8538,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTemporary",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetTemporary",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8367,7 +8565,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8385,7 +8584,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetWithData",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.GetWithData",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8412,7 +8611,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8430,7 +8630,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithComment",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithComment",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8464,7 +8664,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8482,7 +8683,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDataMode",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithDataMode",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8516,7 +8717,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8534,7 +8736,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfNotExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithIfNotExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8568,7 +8770,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8586,7 +8789,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithOnCommit",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithOnCommit",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8620,7 +8823,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8638,7 +8842,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithSelect",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithSelect",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8672,7 +8876,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8690,7 +8895,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithStorage",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithStorage",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8724,7 +8929,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8742,7 +8948,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTable",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithTable",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8776,7 +8982,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8794,7 +9001,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTableElements",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithTableElements",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8828,7 +9035,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8846,7 +9054,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTableScope",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithTableScope",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8880,7 +9088,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8898,7 +9107,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTemporary",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.createtable.WithTemporary",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8932,7 +9141,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8950,7 +9160,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.GetCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -8977,7 +9187,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -8995,7 +9206,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.GetIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9022,7 +9233,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9040,7 +9252,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTable",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.GetTable",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9067,7 +9279,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9085,7 +9298,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTableScope",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.GetTableScope",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9112,7 +9325,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9130,7 +9344,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTemporary",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.GetTemporary",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9157,7 +9371,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9175,7 +9390,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.WithCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9209,7 +9424,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9227,7 +9443,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.WithIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9261,7 +9477,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9279,7 +9496,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTable",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.WithTable",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9313,7 +9530,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9331,7 +9549,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTableScope",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.WithTableScope",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9365,7 +9583,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -9383,7 +9602,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTemporary",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.droptable.WithTemporary",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -9417,7 +9636,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -10339,7 +10559,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.truncate.GetCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -10366,7 +10586,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -10384,7 +10605,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRestartIdentity",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.truncate.GetRestartIdentity",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -10411,7 +10632,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -10429,7 +10651,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTable",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.truncate.GetTable",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -10456,7 +10678,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -10474,7 +10697,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.truncate.WithCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -10508,7 +10731,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -10526,7 +10750,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRestartIdentity",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.truncate.WithRestartIdentity",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -10560,7 +10784,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -10578,7 +10803,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTable",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.truncate.WithTable",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -10612,7 +10837,8 @@
         }
       ],
       "Fixtures": [
-        "D01-TABLE-MODEL"
+        "D01-TABLE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     }
   ],
