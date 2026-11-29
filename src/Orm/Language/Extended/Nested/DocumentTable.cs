@@ -10,6 +10,15 @@ public class SqlDocumentColumn
     internal SqlDocumentColumn(DocumentTableColumn node, ParameterValues captured) => (Node, Captured) = (node, captured);
 }
 
+/// <summary>A named document column whose declaration may be completed with FOR ORDINALITY.</summary>
+public sealed class SqlOrdinalityColumn
+{
+    private readonly string name;
+    internal SqlOrdinalityColumn(string name) => this.name = SqlName.Segment(name);
+    /// <summary>Declares the one-based SQL row ordinal.</summary>
+    public SqlDocumentColumn<long> ForOrdinality() => Sql.ForOrdinality(name);
+}
+
 /// <summary>A document-table column with a statically declared SQL and CLR type.</summary>
 public sealed class SqlDocumentColumn<T> : SqlDocumentColumn
 {
@@ -102,6 +111,30 @@ public static partial class Sql
         var absent = new DocumentOutcome(DocumentOnOutcome.Default, null);
         return new(type, new(SqlName.Segment(name), type.Descriptor, path is null ? null : SqlSemanticBuilder.DocumentPath(path), false, absent, absent), ParameterValues.Empty);
     }
+
+    /// <summary>Declares a typed document column using an unqualified identifier.</summary>
+    public static SqlDocumentColumn<T> DocumentColumn<T>(SqlName name, SqlType<T> type) => DocumentColumn(ColumnSegment(name), type);
+
+    /// <summary>Declares a typed document column using a field's static name.</summary>
+    public static SqlDocumentColumn<T> DocumentColumn<T>(IField field, SqlType<T> type) => DocumentColumn(ColumnName(field), type);
+
+    /// <summary>Inherits the static name and SQL type of a declared field.</summary>
+    public static SqlDocumentColumn<T> DocumentColumn<T>(Field<T> field) => DocumentColumn(ColumnName(field), field.Type);
+
+    /// <summary>Starts a named FOR ORDINALITY column declaration.</summary>
+    public static SqlOrdinalityColumn DocumentColumn(string name) => new(name);
+
+    /// <summary>Starts a FOR ORDINALITY declaration using an unqualified identifier.</summary>
+    public static SqlOrdinalityColumn DocumentColumn(SqlName name) => new(ColumnSegment(name));
+
+    private static string ColumnSegment(SqlName name) => name.Segments.Length == 1 ? name.Segments[0] :
+        throw SqlSemanticBuilder.DocumentTableError("A document column requires one unqualified identifier.");
+
+    private static string ColumnName(IField field) => QueryProjection.Payload(field).Node switch
+    {
+        ColumnNode c => c.Name.Segments[^1], AliasNode alias => alias.Alias,
+        _ => throw SqlSemanticBuilder.DocumentTableError("A document field declaration requires a named column or explicit alias.")
+    };
 
     /// <summary>Defines a 1-based row ordinality column.</summary>
     public static SqlDocumentColumn<long> ForOrdinality(string name)

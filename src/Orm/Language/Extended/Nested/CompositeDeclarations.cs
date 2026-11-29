@@ -84,6 +84,13 @@ public static partial class Sql
         return new(name, type, members);
     }
 
+    /// <summary>Looks up a database enum by its one-based declaration position in the generated label table.</summary>
+    public static TEnum? EnumType<TEnum>(IReadOnlyList<TEnum> labels, int index) where TEnum : struct, Enum
+    {
+        ArgumentNullException.ThrowIfNull(labels);
+        return index > 0 && index <= labels.Count ? labels[index - 1] : null;
+    }
+
     /// <summary>Declares an integer sequence without accessing the database.</summary>
     public static SqlSequence<T> Sequence<T>(SqlName name, SqlType<T> type)
     {

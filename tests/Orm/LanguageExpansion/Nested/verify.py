@@ -62,6 +62,7 @@ def main():
             actual = run((sql / (family + ".sql")).read_text())
             assert actual == ["1\t1", "2\t2", "-1\t3"], actual
             if family == "PostgreSql":
+                assert run((sql / "range.sql").read_text()) == ["f","t","f","","t"]
                 assert run((sql / "xml.sql").read_text()) == ["1\t1","2\t2"]
                 assert run((sql / "udt-sequence.sql").read_text()) == ["kept", "11", "11", "12"]
             print(f"{family} {prefix} verified document table values, ordinality and missing-path defaults.")
