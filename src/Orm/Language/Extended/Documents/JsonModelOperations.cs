@@ -319,7 +319,8 @@ public static partial class JsonModelOperations
         if (SqlSemanticBuilder.RelationalFieldType(node.Arguments[ordinal]) != value.TypeDescriptor)
             throw SqlSemanticBuilder.TypeMismatch("Json.Model.Operand");
         var updated = node with { Arguments = node.Arguments.SetItem(ordinal, value.Node) };
-        return (updated, ParameterValues.MergeCaptured(ModelCaptures.From(source, [updated]), value.Captured));
+        var retained = ModelCaptures.From(source, [node with { Arguments = node.Arguments.RemoveAt(ordinal) }]);
+        return (updated, ParameterValues.MergeCaptured(retained, value.Captured));
     }
 
     private static KordaOrmException Invalid() =>

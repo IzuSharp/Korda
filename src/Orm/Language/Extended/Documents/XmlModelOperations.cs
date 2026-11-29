@@ -107,7 +107,7 @@ public static class XmlModelOperations
         _ = model.GetXmlAggField();
         _ = Sql.XmlAgg(input, model.Type);
         var updated = ((AggregateCallNode)model.Node) with { Arguments = [input.Node] };
-        var captures = ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [updated]), input.Captured);
+        var captures = ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [updated with { Arguments = [] }]), input.Captured);
         return new(model.Type, updated, captures);
     }
     /// <summary>Reads the XML operand of a document test or its negation.</summary>

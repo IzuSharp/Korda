@@ -449,7 +449,7 @@ public static class ArrayModelOperations
             args = index == args.Length ? args.Add(value.Node) : args.SetItem(index, value.Node);
         }
         return (node with { Arguments = args },
-            ParameterValues.MergeCaptured(ModelCaptures.From(source, args), value?.Captured ?? ParameterValues.Empty));
+            ParameterValues.MergeCaptured(ModelCaptures.From(source, node.Arguments.Where((_, i) => i != index)), value?.Captured ?? ParameterValues.Empty));
     }
 
     private static (SqlNode, ParameterValues) SetLambda(SqlNode model, FunctionId id, SQLLambdaNode next, ParameterValues source, ParameterValues replacement)

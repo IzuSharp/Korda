@@ -79,7 +79,7 @@ public static partial class JsonModelOperations
     {
         var input = QueryProjection.Payload(value);
         var node = ArrayAgg(model.Node) with { Arguments = [input.Node] };
-        return new(model.Type, node, ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [node]), input.Captured));
+        return new(model.Type, node, ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [node with { Arguments = [] }]), input.Captured));
     }
     /// <summary>Reports whether a JSON array aggregate uses DISTINCT input.</summary>
     public static bool GetJsonArrayAggDistinct<T>(this Field<T> model) => ArrayAgg(model.Node).Distinct;
@@ -91,7 +91,7 @@ public static partial class JsonModelOperations
     {
         if (input.Member is not { } member) throw Invalid();
         var node = ObjectAgg(model.Node) with { Arguments = [member.Key, member.Value] };
-        return new(model.Type, node, ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [node]), input.Captured));
+        return new(model.Type, node, ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [node with { Arguments = [] }]), input.Captured));
     }
 
     /// <summary>Reads the explicit SQL NULL option of JSON constructors and aggregates.</summary>

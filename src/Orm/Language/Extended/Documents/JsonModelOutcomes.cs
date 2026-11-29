@@ -45,6 +45,6 @@ public static partial class JsonModelOperations
         if (value != null) SqlSemanticBuilder.RequireMatch(call.ResultType, value.TypeDescriptor, "Json.Default");
         var after = before with { DefaultValue = value?.Node };
         var updated = empty ? call with { OnEmpty = after } : call with { OnError = after };
-        return new(model.Type, updated, ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [updated]), value?.Captured ?? ParameterValues.Empty));
+        return new(model.Type, updated, ParameterValues.MergeCaptured(DocumentArguments.WithoutFallback(call, empty, model.Captured), value?.Captured ?? ParameterValues.Empty));
     }
 }
