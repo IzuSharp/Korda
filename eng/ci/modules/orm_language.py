@@ -92,7 +92,6 @@ POSTGRES_DDL_RULES = {
 
 def profile_suites(path, entries, old_entries):
     engine = {"mysql-8.4": "mysql", "mariadb-11.8": "mariadb", "postgresql-18": "postgres"}.get(PurePosixPath(path).stem)
-    mysql = engine == "mysql"
     shared = set(COMMANDS) | {suite for suite, family in SERVER_SUITES.items() if family == engine}
     if not old_entries or path not in old_entries or path not in entries:
         return shared
@@ -102,8 +101,11 @@ def profile_suites(path, entries, old_entries):
     left, right = records(old), records(new)
     changed = {key for key in left.keys() | right.keys() if left.get(key) != right.get(key)}
     suites = set()
-    if mysql and any(availability.startswith("mysql.json-value.") for _, availability in changed):
-        suites.add("documents.mysql")
+    path_operations = {"document.json-query", "document.json-value", "document.returning",
+                       "document.default-on-empty", "document.default-on-error", "document.null-on-empty",
+                       "document.null-on-error", "document.error-on-empty", "document.error-on-error"}
+    if engine in {"mysql", "mariadb"} and any(operation in path_operations for operation, _ in changed):
+        suites.add("documents." + engine)
     if engine in {"mysql", "mariadb"} and any(operation == "nested.multiset-agg-distinct" for operation, _ in changed):
         suites.add("nested." + engine)
     if engine and any(op == "relation.values" and key in {"int16", "int32", "integral"}

@@ -472,6 +472,22 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual(set(plan["resources"]["orm.language.documents.mysql"]), set(FAMILIES["mysql"][2]))
         self.assertEqual(plan["language_action_reasons"]["orm.language.documents.mysql"], [path])
 
+    def test_document_path_profile_routes_its_own_service(self):
+        for ruleset, engine in (("mysql-8.4", "mysql"), ("mariadb-11.8", "mariadb")):
+            with self.subTest(engine=engine):
+                path = f"src/Orm/Language/Catalog/profiles/{ruleset}.json"
+                target = self.repo / path
+                profile = json.loads(target.read_text())
+                row = next(r for r in profile["Entries"] if r["OperationId"] == "document.json-value" and
+                           r["AvailabilityId"] == "json-value.singular-path.scalar-json")
+                row["ValidatorIds"].append("changed-path-condition")
+                target.write_text(json.dumps(profile))
+                plan = self.plan(path)
+                group = "orm.language.documents." + engine
+                self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")}, {"orm.language.documents", group})
+                self.assertEqual(sum(group in job["groups"] for job in plan["orm_jobs"].values()), 1)
+                self.assertEqual(set(plan["resources"][group]), set(FAMILIES[engine][2]))
+
     def test_expansion_rename_runs_both_fixtures_across_commits(self):
         source = "tests/Orm/LanguageExpansion/Atoms/Program.cs"
         target = "tests/Orm/LanguageExpansion/Rows/RenamedCase.cs"
