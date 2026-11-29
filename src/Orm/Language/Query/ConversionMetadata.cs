@@ -8,6 +8,7 @@ internal static partial class SqlSemanticBuilder
         AliasNode node => EffectiveConversion(node.Expression),
         ColumnNode node => node.ConversionId,
         CastNode node => node.ConversionId,
+        TryCastNode node => node.ConversionId,
         NullabilityNode node => node.ConversionId,
         CaseNode node => node.ConversionId,
         ArithmeticNode node => node.ConversionId,

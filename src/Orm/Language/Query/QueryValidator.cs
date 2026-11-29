@@ -183,7 +183,7 @@ internal static partial class QueryValidator
     }
 
     internal static void ValidateExpression(SqlNode expression, ImmutableHashSet<RelationId> visibleRelations,
-        ImmutableHashSet<CteId> visibleCtes, string path, RelationId? excludedTarget = null)
+        ImmutableHashSet<CteId> visibleCtes, string path, RelationId? excludedTarget = null, bool allowRootDefault = false)
     {
         Visit(expression, path, ImmutableDictionary<SqlVariableId, SqlTypeDescriptor>.Empty);
 
@@ -191,6 +191,10 @@ internal static partial class QueryValidator
         {
             switch (node)
             {
+                case DefaultNode when allowRootDefault && ReferenceEquals(node, expression):
+                    return;
+                case DefaultNode:
+                    throw Failure("KORM-QUERY-001", location, "DEFAULT must be the complete value of a mutation column.");
                 case ColumnNode column when !visibleRelations.Contains(column.Relation):
                     throw Failure("KORM-SCOPE-001", location, "A column refers to an unbound relation.");
                 case ExcludedNode excluded when excluded.Target != excludedTarget:
