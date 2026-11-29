@@ -17,6 +17,9 @@ public sealed class SqlTableRow<T>
         row = Sql.Row(fields.Fields);
     }
 
+    /// <summary>Binds one result row using the ordinal SQL descriptors of this table declaration.</summary>
+    public SqlTableRecord<T> Record(DynamicRecord values) => new(table, row.Record(values));
+
     /// <summary>Compares table columns positionally under SQL NULL semantics.</summary>
     public Condition Eq(SqlTableRow<T> other) => row.Eq(other.row);
     /// <summary>Tests table inequality under SQL NULL semantics.</summary>

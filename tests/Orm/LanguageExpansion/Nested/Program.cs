@@ -56,6 +56,11 @@ Check(valuePath.TableField == rootColumn && valuePath.ParentField == path && val
     "UDT field qualifiers and root source identity");
 Reject("KORM-SCOPE-001", () => Sql.CompositePath(organization, Table.Define(Sql.Name("other")), rootColumn));
 var composite = pair.Construct(one, Sql.Literal("kept", SqlTypes.Text));
+IField[] arguments = [one, Sql.Literal("kept", SqlTypes.Text)];
+var constructor = pair.Constructor(arguments);
+arguments[0] = two;
+Check(constructor.Declaration == pair && constructor.Arguments[0] == one && constructor.Field.Node is UdtConstructorNode &&
+    constructor.Declaration.Package == null, "static composite qualifier and immutable constructor arguments");
 var label = pair.Member(composite, labelMember);
 Check(label.Node is UdtMemberNode { ConversionId: "fixture.label" } && pair.Type.Descriptor.Id.Value == "pg.composite|7:pg_temp|11:pair's type",
     "typed UDT and mapped attribute identity");
@@ -85,6 +90,7 @@ CollectionCases.Run(output);
 TypeCases.Run(output);
 RowCases.Run(output);
 OptionalCases.Run(output);
+LexicalCases.Run(args[1]);
 Console.WriteLine("Native document table shapes, scoped column access and unsupported paths passed.");
 
 static void Check(bool value, string role) { if (!value) throw new Exception(role); }
