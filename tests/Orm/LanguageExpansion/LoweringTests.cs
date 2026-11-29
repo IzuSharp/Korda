@@ -39,12 +39,12 @@ static class LoweringTests
         if (!test) throw new Exception(description);
     }
 
-    static void Reject(Action act, string code)
+    static void Reject(Action act, string code, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(act))] string expression = "")
     {
         try { act(); }
         catch (KordaOrmException e) when (e.Code == code) { return; }
         catch (ArgumentException e) when (e.Data["KordaCode"] as string == code) { return; }
-        throw new Exception($"Expected {code}");
+        throw new Exception($"Expected {code} for {expression}");
     }
 
     static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
@@ -244,7 +244,12 @@ static class LoweringTests
         QueryValidator.Validate(Sql.Select(AuthorId).From(AuthorTable).JoinOnKey(Book, foreign).Node);
         Reject(() => select.JoinOnKey(AuthorTable), "KORM-QUERY-002");
         Reject(() => select.JoinOnKey(AuthorTable, foreign, foreign), "KORM-QUERY-002");
-        Reject(() => select.JoinOnKey(AuthorTable.As("unbound"), foreign), "KORM-QUERY-002");
+        var authorAlias = AuthorTable.As("author_alias");
+        var aliasedJoin = (SelectNode)select.JoinOnKey(authorAlias, foreign).Node;
+        QueryValidator.Validate(aliasedJoin);
+        Expect(aliasedJoin.Joins[0].Constraint?.Predicate is CompareNode { Right: ColumnNode destination } &&
+            destination.Relation == authorAlias.Id, "A declared key must bind an aliased right input to its current relation.");
+        Reject(() => select.JoinOnKey(Table.Define(Sql.Name("Author")).As("unbound"), foreign), "KORM-QUERY-002");
         var multiple = Sql.ForeignKey(Author, Id).References(AuthorTable, AuthorId, AuthorTable.Column("BookId", SqlTypes.Int32));
         var compound = ((SelectNode)select.JoinOnKey(AuthorTable, multiple).Node).Joins.Single().Constraint!;
         Expect(compound.Keys.Length == 2 && compound.Predicate is JunctionNode { Operation: BooleanKind.And },
