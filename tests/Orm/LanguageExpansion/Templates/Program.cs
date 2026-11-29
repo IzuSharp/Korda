@@ -132,6 +132,7 @@ internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
     public void Visit(SqlNode node, int precedence)
     {
         if (node is ParameterNode p) Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
+        else if (node is SqlFragmentTableNode relation) SqlFragmentWriter.WriteTable(relation, this);
         else if (node is SqlFragmentNode fragment) SqlFragmentWriter.Write(fragment, this);
         else throw new InvalidOperationException("Unrecognised fixture node.");
     }
