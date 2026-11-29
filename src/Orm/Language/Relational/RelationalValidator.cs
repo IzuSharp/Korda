@@ -1,0 +1,136 @@
+// Independent SQL semantics informed by jOOQ 3.21.10 (Apache-2.0),
+// ScalarSubquery.accept and WindowSpecificationImpl.accept at 3c58109e7ab69772de75e640852935ee7e284177.
+namespace Korda.Orm;
+
+internal static partial class SqlSemanticBuilder
+{
+    internal static SqlTypeDescriptor? RelationalFieldType(SqlNode expression) => expression switch
+    {
+        AliasNode n => RelationalFieldType(n.Expression),
+        ColumnNode n => n.Type,
+        ParameterNode n => n.Type,
+        LiteralNode n => n.Type,
+        SqlVariableNode n => n.Type,
+        ExcludedNode n => n.Type,
+        CastNode n => n.ResultType,
+        NullabilityNode n => n.ResultType,
+        ArithmeticNode n => n.ResultType,
+        CaseNode n => n.ResultType,
+        FunctionNode n => n.ResultType,
+        NamedFunctionNode n => n.ResultType,
+        AggregateCallNode n => n.ResultType,
+        WindowCallNode n => n.ResultType,
+        OverNode n => n.ResultType,
+        ScalarSubqueryNode n => n.ResultType,
+        JsonValueNode n => n.ResultType,
+        JsonTextNode n => n.ResultType,
+        ArrayElementNode n => n.ResultType,
+        UdtMemberNode n => n.ResultType,
+        UdtConstructorNode n => n.ResultType,
+        JsonConstructionNode n => n.ResultType,
+        XmlConstructionNode n => n.ResultType,
+        SequenceValueNode n => n.ResultType,
+        _ => null
+    };
+
+    private static bool IsNumericOrder(SqlNode expression) =>
+        RelationalFieldType(expression)?.Id.Value is "int16" or "int32" or "int64" or "uint64" or "float32" or "float64" or "decimal";
+}
+
+internal static class RelationalValidator
+{
+    // SQLite takes the first row of a scalar subquery. Admit it only when this
+    // actual query has a structural bound independent of invocation values.
+    internal static bool ProvesAtMostOne(QueryNode query)
+    {
+        SqlNode? limit = query switch { SelectNode s => s.Limit, SetNode s => s.Limit, _ => null };
+        if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 or 1 } }) return true;
+        if (query is not SelectNode select || select.GroupBy.Any(item => item is GroupingNode))
+            return false;
+        if (select.From is null && select.Joins.IsEmpty) return true;
+        if (select.GroupBy.IsEmpty && (select.Projection.Any(item => QueryExpressions.ContainsAggregate(item.Expression)) ||
+            select.Having is not null && QueryExpressions.ContainsAggregate(select.Having) ||
+            select.OrderBy.Any(item => QueryExpressions.ContainsAggregate(item.Expression))))
+            return true;
+        if (select.From is not TableNode table || select.Where is null || !select.Joins.IsEmpty) return false;
+
+        var constrained = new HashSet<string>(StringComparer.Ordinal);
+        FindEqualities(select.Where, table.Relation, constrained);
+        return table.Keys.Any(key => !key.IsPartial && key.Columns.All(constrained.Contains));
+    }
+
+    private static void FindEqualities(SqlNode condition, RelationId relation, HashSet<string> columns)
+    {
+        if (condition is JunctionNode { Operation: BooleanKind.And } conjunction)
+        {
+            FindEqualities(conjunction.Left, relation, columns);
+            FindEqualities(conjunction.Right, relation, columns);
+        }
+        else if (condition is CompareNode { Comparison: ComparisonKind.Eq } eq)
+        {
+            Include(eq.Left, eq.Right);
+            Include(eq.Right, eq.Left);
+        }
+
+        void Include(SqlNode key, SqlNode value)
+        {
+            if (key is ColumnNode column && column.Relation == relation && column.Name.Segments.Length == 1 &&
+                (value is LiteralNode or ParameterNode || value is ColumnNode outer && outer.Relation != relation))
+                columns.Add(column.Name.Segments[0]);
+        }
+    }
+
+    // Called before the profile publishes a SQL template. Unsupported features
+    // keep their original node and never disappear as a default clause.
+    internal static void ValidateProfile(SqlNode node, SqlProfile profile)
+    {
+        switch (node)
+        {
+            case ScalarSubqueryNode scalar when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(scalar.Query):
+                throw new KordaOrmException("KORM-DIALECT-006", "Scalar", "SQLite requires an at-most-one-row proof.") { Profile = profile };
+            case CteDefinitionNode { Materialization: not CteMaterialization.Default } cte
+                when cte.Body is DmlNode || profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb:
+                Unsupported("Cte.Materialize");
+                break;
+            case SetNode { Operation: SetOperationKind.IntersectAll or SetOperationKind.ExceptAll } set
+                when profile.Family == DatabaseFamily.Sqlite:
+                Unsupported(set.Operation.ToString());
+                break;
+            case WindowNode { Frame: { } frame }:
+                if ((frame.Unit == WindowFrameUnit.Groups || frame.Exclusion.HasValue) &&
+                    profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+                    Unsupported("Window.Frame");
+                CheckOffset(frame.Start.OffsetExpression);
+                CheckOffset(frame.End.OffsetExpression);
+                break;
+        }
+        foreach (var child in QueryExpressions.Children(node))
+            ValidateProfile(child, profile);
+
+        void Unsupported(string operation) =>
+            throw new KordaOrmException("KORM-DIALECT-001", operation, "The selected profile does not support this relational feature.") { Profile = profile };
+
+        void CheckOffset(SqlNode? expression)
+        {
+            if (expression is null or LiteralNode) return;
+            if (expression is ParameterNode)
+            {
+                if (profile.Family == DatabaseFamily.MariaDb &&
+                    (!profile.Settings.TryGetValue("command_transport", out var transport) || transport != "mysqlconnector.text"))
+                    Unsupported("Window.Frame.ParameterTransport");
+                return;
+            }
+            if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb || !ConstantOffset(expression))
+                Unsupported("Window.Frame.OffsetExpression");
+        }
+    }
+
+    private static bool ConstantOffset(SqlNode expression) => expression switch
+    {
+        LiteralNode or ParameterNode => true,
+        ArithmeticNode n => ConstantOffset(n.Left) && (n.Right is null || ConstantOffset(n.Right)),
+        CastNode n => ConstantOffset(n.Value),
+        NullabilityNode n => ConstantOffset(n.Value),
+        _ => false
+    };
+}
