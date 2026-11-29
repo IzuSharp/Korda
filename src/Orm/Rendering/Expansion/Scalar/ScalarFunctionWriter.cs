@@ -47,6 +47,8 @@ internal static class ScalarFunctionWriter
         KordaOrmException Unimplemented() => new("KORM-DIALECT-001", node.Function.ToString(),
             "The scalar operation has no implemented grammar for this profile.") { Profile = writer.Profile };
 
+        if (PortableScalarWriter.TryWrite(node, writer)) return true;
+
         // SQLite's math extension is optional. The maintained baseline profile does
         // not guarantee it, even when the workstation's own SQLite happens to have it.
         if (sqlite && (spec.Result == ScalarType.Float64 && node.Function is not

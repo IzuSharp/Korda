@@ -197,6 +197,25 @@ internal static partial class Program
         Sqlite("uuid-roundtrip", Sql.BinToUuid(Sql.UuidToBin(uuid)));
         Sqlite("uuid-null", Sql.BinToUuidNullable((byte[]?)null));
         Sqlite("new-uuid", Sql.Uuid());
+        Sqlite("portable-pi", Sql.Pi());
+        Sqlite("portable-e", Sql.E());
+        Sqlite("portable-tau", Sql.Tau());
+        Sqlite("portable-rand", Sql.Rand());
+        Sqlite("portable-deg", Sql.Deg(0D));
+        Sqlite("portable-rad", Sql.Rad(180D));
+        Sqlite("portable-sign", Sql.Sign(-2D));
+        Sqlite("portable-ceil", Sql.Ceil(-1.9));
+        Sqlite("portable-floor", Sql.Floor(-1.1));
+        Sqlite("portable-huge", Sql.Floor(1e150));
+        Sqlite("portable-left", Sql.Left("😀ab",2));
+        Sqlite("portable-right", Sql.Right("ab😀",1));
+        Sqlite("portable-repeat", Sql.Repeat("😀a",2));
+        Sqlite("portable-space", Sql.Space(3));
+        Sqlite("portable-lpad", Sql.Lpad("x",4,"λ😀"));
+        Sqlite("portable-rpad", Sql.Rpad("x",4,"λ😀"));
+        Sqlite("portable-hex", Sql.ToHex(-1));
+        Sqlite("portable-bucket", Sql.WidthBucket(5D, 0D, 10D, 5));
+
         Check(SqlSemanticBuilder.Effects(Sql.Uuid().Node).Volatility == SqlVolatility.Volatile, "UUID must execute in SQL.");
         Check(SqlSemanticBuilder.Effects(Sql.CurrentSchema().Node).Volatility == SqlVolatility.StablePerStatement, "System operation volatility.");
         Check(Render(Sql.Power(2D, 3D), DatabaseFamily.PostgreSql).Sql == "POWER(?, ?)", "POWER has two data occurrences.");
