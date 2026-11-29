@@ -157,6 +157,20 @@ internal static class ScalarFunctions
         [FunctionId.ToLocalDateTime] = new(ScalarType.Timestamp, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.StablePerStatement),
         [FunctionId.ToChar] = new(ScalarType.Text, [ScalarType.Date, ScalarType.Text], 1, false, SqlVolatility.StablePerStatement),
         [FunctionId.Digits] = new(ScalarType.Text, [ScalarType.Int32], 1, false, SqlVolatility.Immutable),
+        [FunctionId.VendorAesDecrypt] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, true, SqlVolatility.StablePerStatement),
+        [FunctionId.VendorAesEncrypt] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, true, SqlVolatility.StablePerStatement),
+        [FunctionId.VendorCompress] = new(ScalarType.Binary, [ScalarType.Binary], 1, true, SqlVolatility.Immutable),
+        [FunctionId.VendorDecode] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, false, SqlVolatility.Immutable),
+        [FunctionId.VendorDesDecrypt] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 1, true, SqlVolatility.StablePerStatement),
+        [FunctionId.VendorDesEncrypt] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 1, true, SqlVolatility.StablePerStatement),
+        [FunctionId.VendorEncode] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, false, SqlVolatility.Immutable),
+        [FunctionId.VendorPassword] = new(ScalarType.Binary, [ScalarType.Binary], 1, false, SqlVolatility.StablePerStatement),
+        [FunctionId.VendorSha1] = new(ScalarType.Binary, [ScalarType.Binary], 1, false, SqlVolatility.Immutable),
+        [FunctionId.VendorSha2] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Int32], 2, true, SqlVolatility.Immutable),
+        [FunctionId.VendorUncompress] = new(ScalarType.Binary, [ScalarType.Binary], 1, true, SqlVolatility.Immutable),
+        [FunctionId.VendorUncompressedLength] = new(ScalarType.Int32, [ScalarType.Binary], 1, false, SqlVolatility.Immutable),
+        [FunctionId.CubridDecr] = new(ScalarType.Int32, [ScalarType.Int32], 1, false, SqlVolatility.Volatile),
+        [FunctionId.CubridIncr] = new(ScalarType.Int32, [ScalarType.Int32], 1, false, SqlVolatility.Volatile),
     }.ToFrozenDictionary();
 
     internal static ScalarFunctionSignature? Signature(FunctionId operation) => Signatures.GetValueOrDefault(operation);
@@ -237,7 +251,10 @@ internal static partial class SqlSemanticBuilder
         for (int i = 0; i < types.Length; ++i)
         {
             var type = types[i];
-            var expected = ScalarFunctions.Descriptor(spec.Inputs[spec.Variadic ? 0 : i], type.Nullability == SqlNullability.Nullable);
+            var input = spec.Inputs[spec.Variadic ? 0 : i];
+            if (i == 0 && operation is (FunctionId.VendorSha1 or FunctionId.VendorSha2 or FunctionId.VendorPassword) &&
+                type.Id == SqlTypes.Text.Descriptor.Id) input = ScalarType.Text;
+            var expected = ScalarFunctions.Descriptor(input, type.Nullability == SqlNullability.Nullable);
             if (operation == FunctionId.OffsetTime && (type.Id != expected.Id || type.ClrIdentity != expected.ClrIdentity ||
                     type.Facets is not { Domain: null, ElementType: null, Scale: null, Length: null } || type.Facets.Precision > 9))
                 throw new KordaOrmException("KORM-TYPE-001", "OffsetTime", "The field requires the portable timetz identity and valid precision.");
@@ -251,7 +268,11 @@ internal static partial class SqlSemanticBuilder
                 or FunctionId.Timestamp or FunctionId.LocalDateTime or FunctionId.Instant && types[0] != result)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "A temporal identity constructor must preserve its operand's exact descriptor.");
         if (spec.Variadic && result.Nullability == SqlNullability.Nullable) nullable = true;
-        var expectedResult = operation == FunctionId.OffsetTime ? types[0] : ScalarFunctions.Descriptor(spec.Result, nullable);
+        if (operation is FunctionId.CubridIncr or FunctionId.CubridDecr && arguments[0] is not ColumnNode)
+            throw new KordaOrmException("KORM-QUERY-002", "Cubrid", "The increment or decrement requires a physical column.");
+        var resultType = operation is FunctionId.VendorSha1 or FunctionId.VendorSha2 or FunctionId.VendorPassword &&
+            types[0].Id == SqlTypes.Text.Descriptor.Id ? ScalarType.Text : spec.Result;
+        var expectedResult = operation == FunctionId.OffsetTime ? types[0] : ScalarFunctions.Descriptor(resultType, nullable);
         if (result != expectedResult)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "The declared result differs from the scalar function type rule.");
         if (operation is FunctionId.Shl or FunctionId.Shr or FunctionId.BitSet or FunctionId.BitGet && arguments[1] is LiteralNode { Value: TypedLiteral.IntegerValue { Value: < 0 or >= 32 } })

@@ -14,6 +14,15 @@ internal static partial class Program
         var guid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
+            var integer = ExpressionOperand.Capture(-7, SqlTypes.Int32);
+            Add("arithmetic-divide", integer.IntegerDivide(2), "-3");
+            Add("arithmetic-zero", integer.IntegerDivide(0), family == DatabaseFamily.PostgreSql ? "error-22012" : null);
+            Add("arithmetic-remainder", integer.Modulo(2), "-1");
+            Add("arithmetic-negative", integer.Negate(), "7");
+            Add("arithmetic-add", integer.Add(9), "2");
+            Add("arithmetic-subtract", integer.Subtract(3), "-10");
+            Add("arithmetic-multiply", integer.Multiply(3), "-21");
+            Add("arithmetic-float-divide", ExpressionOperand.Capture(7D, SqlTypes.Float64).Divide(2D), "3.5");
             Add("power", Sql.Power(2D, 3D), "8");
             Add("atan2", Sql.Atan2(0D, 4D), "0");
             Add("round", Sql.Round(1.125, 2), "1.13");
@@ -74,11 +83,32 @@ internal static partial class Program
                 Add("binary-trim", Sql.BinaryTrim(bytes, new byte[] { 0, 255 }), "41");
                 Add("split-part", Sql.SplitPart("a:b:c", ":", 2), "b");
             }
-            else Add("substring-index", Sql.SubstringIndex("a:b:c", ":", 2), "a:b");
+            else
+            {
+                byte[] message = [0, 255];
+                byte[] key = [1, 2, 3];
+                Add("vendor-aes", Sql.VendorAesEncrypt(message, key), "7ecd59cddc9526916c61d0ff8455cf68");
+                Add("vendor-aes-roundtrip", Sql.VendorAesDecryptNullable(Sql.VendorAesEncrypt(message, key), key), "00ff");
+                Add("vendor-deflate-roundtrip", Sql.VendorUncompressNullable(Sql.VendorCompress(message)), "00ff");
+                Add("vendor-deflate-length", Sql.VendorUncompressedLengthNullable(Sql.VendorCompress(message)), "2");
+                Add("vendor-sha1-text", Sql.VendorSha1("abc"), "a9993e364706816aba3e25717850c26c9cd0d89d");
+                Add("vendor-sha1-binary", Sql.VendorSha1(message),
+                    Convert.ToHexString(System.Text.Encoding.ASCII.GetBytes("aa3e5dcdd77b153f2e59bd0d8794fde33cb4e486")).ToLowerInvariant());
+                Add("vendor-sha2-text", Sql.VendorSha2("abc", 256), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+                Add("vendor-bad-sha2-size", Sql.VendorSha2(message, 255), null);
+                Add("substring-index", Sql.SubstringIndex("a:b:c", ":", 2), "a:b");
+                if (family == DatabaseFamily.MariaDb)
+                {
+                    Add("vendor-des-roundtrip", Sql.VendorDesDecryptNullable(Sql.VendorDesEncrypt(message, key), key), "00ff");
+                    Add("vendor-des-keyfile-roundtrip", Sql.VendorDesDecryptNullable(Sql.VendorDesEncrypt(message)), "00ff");
+                    Add("vendor-legacy-codec-roundtrip", Sql.VendorDecode(Sql.VendorEncode(message, key), key), "00ff");
+                    Add("vendor-password", Sql.VendorPassword("hello"), "*6B4F89A54E2D27ECD7E8DA05B4AB8FD9D1D8B119");
+                }
+            }
 
             void Add<T>(string id, Field<T> field, string? expected)
             {
-                var writer = new Writer(family, numbered: family == DatabaseFamily.PostgreSql, rules: new OffsetTimeGrammarRules());
+                var writer = new Writer(family, numbered: family == DatabaseFamily.PostgreSql, rules: new OffsetTimeGrammarRules(), vendorSettings: true);
                 writer.Visit(field.Node, 0);
                 json.WriteStartObject();
                 json.WriteString("engine", family.ToString());

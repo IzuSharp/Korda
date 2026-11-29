@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 /// <summary>Additional SQL locking modes and local-column lock targets.</summary>
-public static class ExtendedRelationalOperations
+public static partial class ExtendedRelationalOperations
 {
     /// <summary>Locks the selected rows against conflicting updates without locking their keys.</summary>
     public static Query<T> ForNoKeyUpdate<T>(this Query<T> query, params TableLike[] of) =>

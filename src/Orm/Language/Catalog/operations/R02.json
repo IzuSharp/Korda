@@ -295,7 +295,7 @@
         "ddl.r02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.SetCatalog",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -431,7 +431,7 @@
         "ddl.r02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.SetSchema",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -781,8 +781,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RowCountQuery setCatalog(Catalog catalog)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -908,8 +925,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RowCountQuery setSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1297,8 +1331,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.RowCountQuery setCatalog(Catalog catalog)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1424,8 +1475,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.RowCountQuery setSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

@@ -111,6 +111,7 @@ internal class ExpansionTree
         QualifiedAsteriskNode or NoConditionNode => node,
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
+        CollatedNode n => RewriteCollated(n),
         SqlFragmentTableNode n => RewriteFragmentTable(n),
         SqlFragmentNode n => RewriteFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
@@ -188,6 +189,12 @@ internal class ExpansionTree
         XmlTableNode n => RewriteXmlTableNode(n),
         _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
     };
+
+    private CollatedNode RewriteCollated(CollatedNode node)
+    {
+        var value = Visit(node.Value);
+        return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
 
     private TryCastNode RewriteTryCast(TryCastNode node)
     {

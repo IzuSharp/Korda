@@ -25,7 +25,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainDropConstraintCascadeStep",
+      "Upstream": "org.jooq.AlterDomainDropConstraintCascadeStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -71,7 +71,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainDropConstraintCascadeStep",
+      "Upstream": "org.jooq.AlterDomainDropConstraintCascadeStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -117,7 +117,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainRenameConstraintStep",
+      "Upstream": "org.jooq.AlterDomainRenameConstraintStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -216,7 +216,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -269,7 +269,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -368,7 +368,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -467,7 +467,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -513,7 +513,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -559,7 +559,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -658,7 +658,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -757,7 +757,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -833,7 +833,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -886,7 +886,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDomainStep",
+      "Upstream": "org.jooq.AlterDomainStep, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -932,7 +932,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterTypeRenameValueToStep",
+      "Upstream": "org.jooq.AlterTypeRenameValueToStep, org.jooq.impl.AlterTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1008,7 +1008,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterTypeStep",
+      "Upstream": "org.jooq.AlterTypeStep, org.jooq.impl.AlterTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1084,7 +1084,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterTypeStep",
+      "Upstream": "org.jooq.AlterTypeStep, org.jooq.impl.AlterTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1160,7 +1160,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterTypeStep",
+      "Upstream": "org.jooq.AlterTypeStep, org.jooq.impl.AlterTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1236,7 +1236,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterTypeStep",
+      "Upstream": "org.jooq.AlterTypeStep, org.jooq.impl.AlterTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1312,7 +1312,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.CreateDomainAsStep",
+      "Upstream": "org.jooq.CreateDomainAsStep, org.jooq.impl.CreateDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1365,8 +1365,31 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.CreateDomainConstraintStep",
+      "Upstream": "org.jooq.CreateDomainConstraintStep, org.jooq.impl.CreateDomainImpl",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Constraints",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraints",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlConstraint>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
@@ -1418,7 +1441,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.CreateDomainDefaultStep",
+      "Upstream": "org.jooq.CreateDomainDefaultStep, org.jooq.impl.CreateDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1449,6 +1472,82 @@
       ]
     },
     {
+      "OperationId": "d03.create-type.as",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "CreateTypeStep -> DdlBuilder`2<Ddl.Create,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.As",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.create-type.as",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CreateTypeStep, org.jooq.impl.CreateTypeImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
       "OperationId": "d03.create-type.as-enum",
       "FamilyId": "D03",
       "NodeKind": "DdlCommand",
@@ -1471,7 +1570,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.CreateTypeStep",
+      "Upstream": "org.jooq.CreateTypeStep, org.jooq.impl.CreateTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1491,6 +1590,29 @@
               "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Field`1<System.String>>",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
+              "Type": "Korda.Orm.Field`1<System.String>[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -1547,7 +1669,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DropDomainCascadeStep",
+      "Upstream": "org.jooq.DropDomainCascadeStep, org.jooq.impl.DropDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1593,7 +1715,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DropDomainCascadeStep",
+      "Upstream": "org.jooq.DropDomainCascadeStep, org.jooq.impl.DropDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1639,7 +1761,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DropTypeStep",
+      "Upstream": "org.jooq.DropTypeStep, org.jooq.impl.DropTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1685,7 +1807,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DropTypeStep",
+      "Upstream": "org.jooq.DropTypeStep, org.jooq.impl.DropTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1731,7 +1853,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1793,7 +1915,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1855,7 +1977,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1917,7 +2039,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1979,7 +2101,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2041,7 +2163,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2103,7 +2225,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2165,7 +2287,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2227,7 +2349,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2289,7 +2411,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropDomainImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2351,7 +2473,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2380,6 +2502,38 @@
               "Type": "System.String",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -2413,7 +2567,7 @@
         "ddl.d03.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropTypeImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2442,6 +2596,38 @@
               "Type": "System.String",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -3124,8 +3310,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainFinalStep renameTo(Domain<?> renameTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.rename-to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3432,8 +3642,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeFinalStep renameTo(Type<?> renameTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.rename-to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3573,8 +3807,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeFinalStep setSchema(Schema setSchema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "schema",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3657,8 +3915,32 @@
       "DeclaringType": "org.jooq.CreateDomainConstraintStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateDomainConstraintStep.java",
       "Signature": "CreateDomainConstraintStep constraints(Collection<? extends Constraint> constraints)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-domain-constraint.constraints",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Constraints",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraints",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlConstraint>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3708,8 +3990,32 @@
       "DeclaringType": "org.jooq.CreateTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
       "Signature": "CreateTypeFinalStep as(Collection<? extends Field<?>> attributes)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-type.as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3717,8 +4023,32 @@
       "DeclaringType": "org.jooq.CreateTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
       "Signature": "CreateTypeFinalStep as(Field<?>... attributes)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-type.as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3809,6 +4139,29 @@
             },
             {
               "Name": "labels",
+              "Type": "Korda.Orm.Field`1<System.String>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
               "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
@@ -3825,8 +4178,32 @@
       "DeclaringType": "org.jooq.CreateTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
       "Signature": "CreateTypeFinalStep asEnum(Field<String>... values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-type.as-enum",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
+              "Type": "Korda.Orm.Field`1<System.String>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3956,8 +4333,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterTypeStep alterType(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4043,8 +4437,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterTypeStep alterTypeIfExists(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4130,8 +4541,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDomainAsStep createDomain(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4165,8 +4593,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDomainAsStep createDomainIfNotExists(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4252,8 +4697,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateTypeStep createType(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4261,8 +4723,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateTypeStep createTypeIfNotExists(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4348,8 +4827,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDomainCascadeStep dropDomain(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4435,8 +4931,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDomainCascadeStep dropDomainIfExists(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4444,8 +4957,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropType(String... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4453,8 +4983,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropType(Type<?>... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4479,6 +5026,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
         }
       ],
       "Disposition": "required-planned"
@@ -4488,8 +5051,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropType(Name... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4506,8 +5086,41 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropType(Type<?> types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4532,6 +5145,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
         }
       ],
       "Disposition": "required-planned"
@@ -4541,8 +5170,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropTypeIfExists(Type<?>... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4550,8 +5196,41 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropTypeIfExists(Type<?> types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4568,8 +5247,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropTypeIfExists(Name... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4590,6 +5286,22 @@
               "Type": "System.String",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -4620,6 +5332,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
         }
       ],
       "Disposition": "required-planned"
@@ -4629,8 +5357,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropTypeIfExists(String... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4916,8 +5661,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterTypeStep alterType(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4925,8 +5687,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterTypeStep alterTypeIfExists(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4986,8 +5765,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDomainAsStep createDomain(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5099,8 +5895,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDomainAsStep createDomainIfNotExists(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5108,8 +5921,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateTypeStep createType(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5221,8 +6051,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateTypeStep createTypeIfNotExists(Type<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5230,8 +6077,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDomainCascadeStep dropDomain(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5343,8 +6207,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDomainCascadeStep dropDomainIfExists(Domain<?> domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5369,6 +6250,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
         }
       ],
       "Disposition": "required-planned"
@@ -5378,8 +6275,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropType(Type<?> types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5387,8 +6317,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropType(Type<?>... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5396,8 +6343,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropType(String... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5422,6 +6386,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
         }
       ],
       "Disposition": "required-planned"
@@ -5440,8 +6420,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropType(Name... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5449,8 +6446,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Type<?>... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5484,6 +6498,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
         }
       ],
       "Disposition": "required-planned"
@@ -5493,8 +6523,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Name... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5502,8 +6549,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropTypeIfExists(String... types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5511,8 +6575,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Type<?> types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5533,6 +6630,22 @@
               "Type": "System.String",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "types",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],

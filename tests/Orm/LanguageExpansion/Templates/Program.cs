@@ -16,6 +16,7 @@ var children = new[] { SqlTemplatePart.From(first), SqlTemplatePart.From(second)
 var declared = Sql.Fragment(sqlite, "{1} - ({0} + {0}) + length('?{9}') /* ? {4} */", children);
 children[0] = children[1];
 var scalar = declared.AsField(SqlTypes.Int32);
+Check(SqlSemanticBuilder.RelationalFieldType(scalar.Node) == SqlTypes.Int32.Descriptor, "Relational type validation lost the declared field descriptor.");
 var writer = new FixtureWriter(sqlite);
 writer.Visit(scalar.Node, 0);
 Check(writer.Slots.SequenceEqual([secondSlot, firstSlot, firstSlot]), "Physical occurrences lost lexical order or repeated slot identity.");
@@ -131,6 +132,7 @@ internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
     public void Visit(SqlNode node, int precedence)
     {
         if (node is ParameterNode p) Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
+        else if (node is SqlFragmentTableNode relation) SqlFragmentWriter.WriteTable(relation, this);
         else if (node is SqlFragmentNode fragment) SqlFragmentWriter.Write(fragment, this);
         else throw new InvalidOperationException("Unrecognised fixture node.");
     }

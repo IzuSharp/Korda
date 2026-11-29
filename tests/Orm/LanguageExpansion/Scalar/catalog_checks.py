@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+import numeric_checks
 
 
 def doc_type(metadata):
@@ -17,6 +18,13 @@ def verify(root, xml):
         source = (library / "Extended/Scalar" / f"Sql.{family}.cs").read_text()
         source_methods.update(re.findall(r"public static Field<[^>]+> (\w+)\(", source))
         catalogue = json.loads((library / "Catalog/operations" / f"{family}.json").read_text())
+        if family == "E04":
+            for row in catalogue["Signatures"]:
+                if not row["DeclaringType"].startswith("org.jooq.util."):
+                    continue
+                first = row["Signature"].split("(", 1)[1].split(",")[0].split(")")[0].rsplit(" ", 1)[0]
+                if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
+                    raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
             if operation["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.ScalarFunction":
                 continue
@@ -28,6 +36,16 @@ def verify(root, xml):
                 if name in expected:
                     raise ValueError(f"Duplicate scalar method binding: {name}")
                 expected[name] = operation["OperationId"]
+    members = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")}
+    numeric = [m for o in json.loads((library / "Catalog/operations/E01.json").read_text())["Operations"]
+               if o["SemanticConstructor"] == "Korda.Orm.SqlSemanticBuilder.PromotedArithmetic" for m in o["CSharpMethods"]]
+    numeric_ids = {f"M:{m['DeclaringType']}.{m['MethodName']}(" +
+                   ",".join(doc_type(p["Type"]) for p in m["Parameters"]) + ")" for m in numeric}
+    numeric_names = {m["MethodName"] for m in numeric}
+    actual_numeric = {item for item in members if item.startswith("M:Korda.Orm.NumericFields.") and
+                      item.split("(", 1)[0].rsplit(".", 1)[-1] in numeric_names}
+    if not numeric_ids or numeric_ids != actual_numeric:
+        raise ValueError("Promoted arithmetic public method identities differ from compiled documentation.")
     actual = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")
               if re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]) and
               re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]).group(1) in source_methods}
@@ -111,12 +129,17 @@ def generate_consumer(root, target):
                 parts = [argument(p["Type"], nullable) for p in m["Parameters"]]
                 if name == "OffsetTime" and m["Parameters"][0]["Type"] == "System.String":
                     parts[0] = ('"01:02:03.123456+04:05:06"', "OffsetTime", False)
+                cubrid = name in ("CubridIncr", "CubridDecr")
+                if cubrid:
+                    descriptor = "NullableInt32" if nullable else "Int32"
+                    parts[0] = (f'Table.Define(new SqlName(["items"])).Column("n", SqlTypes.{descriptor})', descriptor, True)
                 call = f"Sql.{m['MethodName']}(" + ", ".join(x[0] for x in parts) + ")"
-                roles = "".join("F" if x[2] else "V" for x in parts)
+                roles = "C" if cubrid else "".join("F" if x[2] else "V" for x in parts)
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
+    source.extend(numeric_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["    }", "}"]
+    source += ["        VerifyNumericBindings(ref total);", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

@@ -48,6 +48,11 @@ def verify(path):
         actual_version = run("SHOW server_version;" if pg else "SELECT VERSION();")[0]
         if not actual_version.startswith(version):
             raise ValueError(f"Expected {engine} {version}, found {actual_version}")
+        if not pg:
+            if run("SELECT @@block_encryption_mode;") != ["aes-128-ecb"]:
+                raise ValueError("Scalar AES fixtures require aes-128-ecb")
+            if engine == "MariaDb" and run("SELECT @@old_passwords;") != ["0"]:
+                raise ValueError("MariaDB scalar PASSWORD fixtures require old_passwords=0")
         owned = [case for case in cases if case["engine"] == engine]
         if len(owned) < 25 or len({case["case"] for case in owned}) != len(owned):
             raise ValueError("Incomplete or duplicated scalar server fixtures")
@@ -69,6 +74,11 @@ def verify(path):
                 using = " USING " + ", ".join(f"@p{i}" for i in range(len(args))) if args else ""
                 text = sql.encode("utf-8").hex()
                 command = f"{assignments}SET @stmt = CONVERT(X'{text}' USING utf8mb4); PREPARE q FROM @stmt; EXECUTE q{using};"
+            if pg and case["expected"] == "error-22012":
+                fail = subprocess.run(client, input="\\set VERBOSITY sqlstate\n" + command, text=True, capture_output=True)
+                if fail.returncode == 0 or "22012" not in fail.stderr:
+                    raise AssertionError(f"{engine}.{case['case']} did not preserve division-by-zero SQLSTATE")
+                continue
             try:
                 output = run(command)
             except subprocess.CalledProcessError as error:

@@ -77,6 +77,7 @@ internal static partial class QueryExpressions
         TryCastNode n => [n.Value],
         SqlFragmentTableNode n => [n.Fragment],
         SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),
+        CollatedNode n => [n.Value],
         AliasNode n => [n.Expression],
         CompareNode n => [n.Left, n.Right],
         JunctionNode n => [n.Left, n.Right],

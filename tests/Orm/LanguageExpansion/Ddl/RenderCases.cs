@@ -45,6 +45,11 @@ internal static class RenderCases
             "CREATE DOMAIN \"price\" AS BIGINT DEFAULT 9");
         Expect(pg, Sql.TruncateTable("Book").RestartIdentity().Cascade().ToCommand().Node, "TRUNCATE TABLE \"Book\" RESTART IDENTITY CASCADE");
         Expect(pg, Sql.Begin(Sql.NullStatement()).Node, "DO $$ BEGIN NULL; END $$");
+        Expect(pg, Sql.DropTypeIfExists(new SqlName(["library", "state"]), N("mood")).Cascade().ToCommand().Node,
+            "DROP TYPE IF EXISTS \"library\".\"state\", \"mood\" CASCADE");
+        Expect(pg, Sql.AlterSchema("old").RenameTo(new SqlName(["catalog", "new"])).ToCommand().Node,
+            "ALTER SCHEMA \"old\" RENAME TO \"new\"");
+        Expect(pg, Sql.SetCatalog(new SqlName(["catalog", "archive"])).Node, "SET search_path = \"archive\"");
         Expect(pg, Sql.SetCatalog("Archive").Node, "SET search_path = \"Archive\"");
         Expect(DatabaseFamily.MariaDb, Sql.SetSchema("Archive").Node, "USE `Archive`");
         Expect(lite, Sql.AlterTable("Book").RenameColumn(N("Price")).To(N("Cost")).ToCommand().Node,
@@ -72,15 +77,23 @@ internal static class RenderCases
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) dropIndex = dropIndex.On(name);
             SqlNode[] operations = [create.Node, view.Node, index.Node, Sql.DropView("ddl_view").ToCommand().Node,
                 dropIndex.ToCommand().Node, Sql.DropTable(name).ToCommand().Node];
-            var lines = new List<string>();
-            foreach (var operation in operations)
-            {
-                var writer = new Writer(family);
-                if (!DdlStatementRenderer.TryWrite(operation, writer)) throw new InvalidOperationException("Expected DDL.");
-                lines.Add(writer.Sql);
-            }
-            File.WriteAllLines(Path.Combine(directory, family + ".sql"), lines);
+            WriteOperations(directory, family + ".sql", operations, family);
+            WriteOperations(directory, family + ".tx.sql",
+                [Sql.StartTransaction().Node, Sql.Savepoint("ddl_sp").Node, Sql.Rollback().ToSavepoint("ddl_sp").Node,
+                 Sql.ReleaseSavepoint("ddl_sp").Node, Sql.Commit().Node, Sql.Rollback().Node], family);
         }
+    }
+
+    private static void WriteOperations(string directory, string filename, SqlNode[] operations, DatabaseFamily family)
+    {
+        var lines = new List<string>();
+        foreach (var operation in operations)
+        {
+            var writer = new Writer(family);
+            if (!DdlStatementRenderer.TryWrite(operation, writer)) throw new InvalidOperationException("Expected DDL.");
+            lines.Add(writer.Sql);
+        }
+        File.WriteAllLines(Path.Combine(directory, filename), lines);
     }
 
     private static void Expect(DatabaseFamily family, SqlNode node, string expected)

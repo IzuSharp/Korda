@@ -1,0 +1,121 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Text;
+
+namespace Korda.Orm;
+
+/// <summary>A statically declared attribute of a PostgreSQL composite SQL type.</summary>
+public abstract class SqlCompositeAttribute
+{
+    internal UdtMemberDescriptor Descriptor { get; }
+    internal SqlCompositeAttribute(UdtMemberDescriptor descriptor) => Descriptor = descriptor;
+}
+
+/// <summary>A composite attribute and its closed SQL value type.</summary>
+public sealed class SqlCompositeAttribute<T> : SqlCompositeAttribute
+{
+    /// <summary>The attribute's declared SQL identity, facets and nullability.</summary>
+    public SqlType<T> Type { get; }
+    internal SqlCompositeAttribute(SqlName name, SqlType<T> type, string? conversion)
+        : base(new(name, type.Descriptor, conversion)) => Type = type;
+}
+
+/// <summary>An immutable composite declaration that establishes member order and qualified SQL identity.</summary>
+public sealed class SqlComposite<T>
+{
+    /// <summary>The SQL-qualified composite type name.</summary>
+    public SqlName Name { get; }
+    /// <summary>The closed field and parameter type for this composite.</summary>
+    public SqlType<T> Type { get; }
+    private readonly ImmutableArray<UdtMemberDescriptor> members;
+
+    internal SqlComposite(SqlName name, SqlType<T> type, ImmutableArray<UdtMemberDescriptor> members) =>
+        (Name, Type, this.members) = (name, type, members);
+
+    /// <summary>Constructs one SQL composite value in its declaration order.</summary>
+    public Field<T> Construct(params IField[] values)
+    {
+        var (arguments, types, captures) = DocumentArguments.Freeze(values);
+        var node = SqlSemanticBuilder.CompositeConstructor(Name, members, arguments, types, Type.Descriptor);
+        return new(Type, node, captures);
+    }
+
+    /// <summary>Accesses an explicitly declared attribute, retaining its conversion metadata.</summary>
+    public Field<TResult> Member<TResult>(Field<T> source, SqlCompositeAttribute<TResult> attribute)
+    {
+        SqlSemanticBuilder.RequireMatch(Type.Descriptor, source.TypeDescriptor, "Composite.Member.Source");
+        var declared = members.FirstOrDefault(m => m.Name.Segments.SequenceEqual(attribute.Descriptor.Name.Segments, StringComparer.Ordinal));
+        if (declared is null || declared.Type != attribute.Type.Descriptor || declared.ConversionId != attribute.Descriptor.ConversionId)
+            throw SqlSemanticBuilder.TypeMismatch("Composite.Member");
+        return new(attribute.Type, new UdtMemberNode(Name, source.Node, [declared], declared.Type, declared.ConversionId), source.Captured);
+    }
+}
+
+/// <summary>A statically named SQL sequence. Its values are obtained by database execution.</summary>
+public sealed class SqlSequence<T>
+{
+    /// <summary>The qualified database sequence name.</summary>
+    public SqlName Name { get; }
+    /// <summary>The SQL type of each sequence result.</summary>
+    public SqlType<T> Type { get; }
+    internal SqlSequence(SqlName name, SqlType<T> type) => (Name,Type) = (name,type);
+
+    /// <summary>Obtains this session's current value from the SQL sequence.</summary>
+    public Field<T> CurrVal() => new(Type, new SequenceValueNode(Name, SequenceAction.Current, Type.Descriptor, SqlVolatility.Volatile), ParameterValues.Empty);
+    /// <summary>Advances the database sequence once at execution.</summary>
+    public Field<T> NextVal() => new(Type, new SequenceValueNode(Name, SequenceAction.Next, Type.Descriptor, SqlVolatility.Volatile), ParameterValues.Empty);
+}
+
+public static partial class Sql
+{
+    /// <summary>Declares a composite attribute with its exact type and optional read conversion.</summary>
+    public static SqlCompositeAttribute<T> CompositeAttribute<T>(string name, SqlType<T> type, string? conversionId = null) =>
+        new(new([name]), type, conversionId);
+
+    /// <summary>Declares a composite type using a closed carrier, snapshot policy and ordered attributes.</summary>
+    public static SqlComposite<T> Composite<T>(SqlName name, Func<T,T> snapshot, params SqlCompositeAttribute[] attributes)
+    {
+        ArgumentNullException.ThrowIfNull(attributes);
+        var members = attributes.Select(a => a.Descriptor).ToImmutableArray();
+        if (members.IsEmpty || members.Select(a => a.Name.Segments[0]).Distinct(StringComparer.Ordinal).Count() != members.Length)
+            throw new KordaOrmException("KORM-QUERY-002", "Composite", "Composite members require distinct names in declaration order.");
+        var id = SqlSemanticBuilder.QualifiedTypeId("pg.composite", name);
+        var type = SqlTypes.Define(new SqlTypeDescriptor(id, typeof(T), SqlNullability.NonNull, new()), snapshot);
+        return new(name, type, members);
+    }
+
+    /// <summary>Declares an integer sequence without accessing the database.</summary>
+    public static SqlSequence<T> Sequence<T>(SqlName name, SqlType<T> type)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        if (type.Descriptor != SqlTypes.Int16.Descriptor && type.Descriptor != SqlTypes.Int32.Descriptor && type.Descriptor != SqlTypes.Int64.Descriptor)
+            throw SqlSemanticBuilder.TypeMismatch("Sequence.Type");
+        return new(name, type);
+    }
+}
+
+internal static partial class SqlSemanticBuilder
+{
+    private static readonly UTF8Encoding TypeNameEncoding = new(false, true);
+    internal static SqlTypeId QualifiedTypeId(string prefix, SqlName name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        var id = new StringBuilder(prefix);
+        foreach (string s in name.Segments)
+        {
+            try { id.Append('|').Append(TypeNameEncoding.GetByteCount(s).ToString(CultureInfo.InvariantCulture)).Append(':').Append(s); }
+            catch (EncoderFallbackException error) { throw new KordaOrmException("KORM-TYPE-001", "TypeName", "A type name must be valid Unicode.", error); }
+        }
+        return new(id.ToString());
+    }
+
+    // jOOQ UDTConstructor.accept and UDTPathFieldImpl, 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177).
+    internal static UdtConstructorNode CompositeConstructor(SqlName name, ImmutableArray<UdtMemberDescriptor> members,
+        ImmutableArray<SqlNode> arguments, ImmutableArray<SqlTypeDescriptor> types, SqlTypeDescriptor result)
+    {
+        if (members.Length != arguments.Length || !types.SequenceEqual(members.Select(m => m.Type)) ||
+            result.Id != QualifiedTypeId("pg.composite", name))
+            throw TypeMismatch("Composite.Constructor");
+        return new(name, members, arguments, result, null);
+    }
+}
