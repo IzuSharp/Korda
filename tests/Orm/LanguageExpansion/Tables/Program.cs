@@ -74,6 +74,30 @@ var lateral = Sql.Lateral(Sql.Select(id.As("v")).AsTable("d"));
 var dependent = Sql.Select(id).From(original).CrossJoin(lateral);
 QueryValidator.Validate(dependent.Node);
 Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(id).From(other).CrossJoin(lateral).Node));
+var heap = original.WithPostgresHeap();
+var tuple = heap.RowId(SqlTypes.TupleId);
+var mappedTuple = heap.PostgresTupleId(SqlTypes.Binary, "sample.tid.bytes");
+var moved = mappedTuple.WithPostgresRowIdTable(other.WithPostgresHeap());
+if (tuple.Type != SqlTypes.TupleId || tuple.Nullable().TypeDescriptor != SqlTypes.NullableTupleId.Descriptor ||
+    moved.GetRowIdTable().Id != other.Id || Sql.Select(moved).Projection.Shape.Columns[0].ConversionId != "sample.tid.bytes")
+    throw new Exception("Typed tuple identifier, nullable lift or alternative result mapping.");
+Reject("KORM-QUERY-002", () => original.RowId(SqlTypes.TupleId));
+var sqliteHeap = original.WithSqliteRowId(true);
+var qualified = sqliteHeap.RowId(SqlTypes.Int64);
+var unqualified = PhysicalRowLocators.SqliteRowId(sqliteHeap);
+QueryValidator.Validate(Sql.Select(unqualified).From(sqliteHeap).Node);
+QueryValidator.Validate(Sql.Select(qualified).From(sqliteHeap).CrossJoin(other).Node);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(unqualified).From(sqliteHeap).CrossJoin(other).Node));
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(unqualified).From(other).Node));
+var shadow = sqliteHeap.WithColumns(sqliteHeap.Column("_RoWiD_", SqlTypes.Text));
+Reject("KORM-QUERY-002", () => PhysicalRowLocators.SqliteRowId(shadow));
+Reject("KORM-QUERY-002", () => QueryValidator.Validate(Sql.Select(unqualified).From(shadow).Node));
+Reject("KORM-QUERY-002", () => sqliteHeap.WithSqliteRowId(false).RowId(SqlTypes.Int64));
+Reject("KORM-QUERY-002", () => sqliteHeap.WithColumns(sqliteHeap.Column("ROWID", SqlTypes.Text)).RowId(SqlTypes.Int64));
+var pgOid = SqlTypes.Define<uint>(new SqlTypeDescriptor(new("postgresql.oid"), typeof(uint), SqlNullability.NonNull, new()));
+var oidTable = original.WithColumns(original.Column("oid", pgOid));
+var oid = PhysicalRowLocators.PostgresOid(oidTable);
+Reject("KORM-QUERY-002", () => PhysicalRowLocators.PostgresOid(original));
 foreach (var path in Directory.GetFiles(args[1], "*.json"))
 {
     using var doc = JsonDocument.Parse(File.ReadAllText(path));
@@ -83,6 +107,31 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
         Version.Parse(Get("MaximumExclusive")), Enum.Parse<PlaceholderStyle>(Get("Placeholders")),
         domain.GetProperty("RequiredSettings").EnumerateObject().ToImmutableDictionary(v => v.Name,
         v => v.Value.ValueKind == JsonValueKind.Array ? v.Value[0].GetString()! : v.Value.GetString()!));
+    void Save(string file, SqlNode node, DialectCapabilitySet? fixture = null)
+    {
+        var w = new Writer(profile, fixture);
+        w.Visit(node, 0);
+        File.WriteAllText(Path.Combine(args[0], file), w.ToString());
+    }
+    if (profile.Family == DatabaseFamily.Sqlite)
+    {
+        Save("rowid-qualified.sql", qualified.Node);
+        Save("rowid-unqualified.sql", unqualified.Node);
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", oid.Node));
+    }
+    if (profile.Family == DatabaseFamily.PostgreSql)
+    {
+        Save("oid.sql", oid.Node);
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", qualified.Node));
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", tuple.Node));
+        DialectCapability Row(string id, string codec) => new("relation.rowid", id, SqlCapabilityState.Native, [],
+            null, ExpansionPhase.None, null, [codec], CommandTransportRequirement.Any);
+        var registered = new DialectCapabilitySet("fixture", "fixture", profile,
+            [Row("postgresql.tid", "postgresql.tid.exact.v1"), Row("postgresql.tid:sample.tid.bytes", "sample.tid.bytes")]);
+        Save("ctid.sql", tuple.Node, registered);
+        Save("mapped-ctid.sql", mappedTuple.Node, registered);
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", heap.PostgresTupleId(SqlTypes.Binary, "absent").Node, registered));
+    }
     Writer Render(SampleTable s)
     {
         var writer = new Writer(profile);
@@ -137,7 +186,7 @@ static void Reject(string code, Action action)
     throw new Exception("Expected " + code);
 }
 
-sealed class Writer(SqlProfile profile) : ISqlWriter
+sealed class Writer(SqlProfile profile, DialectCapabilitySet? capabilities = null) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
     internal List<SlotId> Slots { get; } = [];
@@ -153,7 +202,7 @@ sealed class Writer(SqlProfile profile) : ISqlWriter
     }
     public void Visit(SqlNode node, int precedence)
     {
-        if (!ExpansionSqlWriter.TryWrite(node, this, precedence, ExpansionCatalog.Describe(profile))) VisitCore(node, precedence);
+        if (!ExpansionSqlWriter.TryWrite(node, this, precedence, capabilities ?? ExpansionCatalog.Describe(profile))) VisitCore(node, precedence);
     }
     public void VisitCore(SqlNode node, int precedence)
     {

@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import tempfile
 
@@ -52,3 +53,30 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
         output_rows = subprocess.run(json.loads(mysql), input=queries, check=True, capture_output=True, text=True).stdout.splitlines()
         assert output_rows == ["12", "31"], output_rows
         print("MySQL verified a correlated LATERAL relation.")
+    with sqlite3.connect(":memory:") as db:
+        qualified = (out / "rowid-qualified.sql").read_text()
+        unqualified = (out / "rowid-unqualified.sql").read_text()
+        db.executescript("CREATE TABLE heap(v INTEGER PRIMARY KEY); INSERT INTO heap VALUES (41);"
+                         "CREATE TABLE shadow(_rowid_ TEXT); INSERT INTO shadow VALUES ('shadow');"
+                         "CREATE TABLE keyed(v TEXT PRIMARY KEY) WITHOUT ROWID;")
+        assert db.execute(f"SELECT {qualified}, {unqualified} FROM heap AS s").fetchall() == [(41,41)]
+        assert db.execute(f"SELECT {qualified}, {unqualified} FROM heap AS s CROSS JOIN shadow").fetchall() == [(41,"shadow")]
+        try:
+            db.execute("SELECT s.rowid FROM keyed AS s")
+        except sqlite3.OperationalError:
+            pass
+        else:
+            raise AssertionError("WITHOUT ROWID exposed a hidden rowid")
+        print(f"SQLite {sqlite3.sqlite_version} verified physical rowids, WITHOUT ROWID and competing hidden-column names.")
+    if client:
+        ctid = (out / "ctid.sql").read_text()
+        mapped = (out / "mapped-ctid.sql").read_text()
+        oid = (out / "oid.sql").read_text()
+        query = ("CREATE TEMP TABLE heap(oid oid); INSERT INTO heap VALUES('4294967295'::oid); "
+                 f"SELECT pg_typeof({ctid}), encode(tidsend({ctid}), 'hex'), {oid}, {ctid}={mapped} FROM heap AS s; "
+                 f"SELECT {ctid} IS NULL FROM (SELECT 1) AS d LEFT JOIN heap AS s ON FALSE; "
+                 f"SELECT {oid}='pg_catalog.pg_class'::regclass::oid::bigint FROM pg_catalog.pg_class AS s "
+                 "WHERE s.oid='pg_catalog.pg_class'::regclass;")
+        physical = subprocess.run(json.loads(client), input=query, check=True, capture_output=True, text=True).stdout.splitlines()
+        assert physical == ["tid|000000000001|4294967295|t","t","t"], physical
+        print("PostgreSQL verified physical ctid bytes, outer-join NULL, widened OID and explicit catalog column.")

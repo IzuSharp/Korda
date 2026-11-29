@@ -40,7 +40,7 @@ internal static partial class SqlSemanticBuilder
         ExpressionEffects pure = new(SqlVolatility.Immutable, false);
         return node switch
         {
-            TruthNode or LiteralNode or ParameterNode or ColumnNode or SqlVariableNode => pure,
+            TruthNode or LiteralNode or ParameterNode or ColumnNode or PhysicalLocatorNode or SqlVariableNode => pure,
             AliasNode n => Effects(n.Expression),
             NullabilityNode n => Effects(n.Value),
             NullTestNode n => Effects(n.Expression),

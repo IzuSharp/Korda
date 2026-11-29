@@ -19,6 +19,27 @@ public static class PhysicalRowLocators
         return Field(table, PhysicalLocatorKind.SqliteQualified, "rowid", type);
     }
 
+    /// <summary>Reads PostgreSQL's physical tuple identifier from a declared heap.</summary>
+    public static Field<SqlTupleId> RowId(this Table table, SqlType<SqlTupleId> type)
+    {
+        if (type.Descriptor != SqlTypes.TupleId.Descriptor) throw SqlSemanticBuilder.TypeMismatch("Table.TupleId");
+        return Tuple(table, type, null);
+    }
+
+    /// <summary>Uses an explicitly registered closed conversion for the PostgreSQL tid wire type.</summary>
+    public static Field<T> PostgresTupleId<T>(this Table table, SqlType<T> type, string conversionId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(conversionId);
+        return Tuple(table, type, conversionId);
+    }
+
+    private static Field<T> Tuple<T>(Table table, SqlType<T> type, string? conversion)
+    {
+        if (!table.Node.PostgresHeap || !Equals(type.Descriptor.Facets, new TypeFacets()))
+            throw new KordaOrmException("KORM-QUERY-002", "Postgres.TupleId", "The field requires a declared heap and an unfaceted tuple identifier mapping.");
+        return Field(table, PhysicalLocatorKind.PostgresTid, "ctid", type, conversion);
+    }
+
     /// <summary>Reads the unqualified SQLite _rowid_ when this is the sole physical source.</summary>
     public static Field<long> SqliteRowId(Table table)
     {
@@ -45,6 +66,11 @@ public static class PhysicalRowLocators
         value.Node is PhysicalLocatorNode { Locator: PhysicalLocatorKind.SqliteQualified }
             ? replacement.RowId(value.Type) : throw SqlSemanticBuilder.TypeMismatch("QualifiedRowid.Table");
 
+    /// <summary>Rebinds a PostgreSQL tuple identifier with its original result mapping.</summary>
+    public static Field<T> WithPostgresRowIdTable<T>(this Field<T> value, Table replacement) =>
+        value.Node is PhysicalLocatorNode { Locator: PhysicalLocatorKind.PostgresTid } locator
+            ? Tuple(replacement, value.Type, locator.Column.ConversionId) : throw SqlSemanticBuilder.TypeMismatch("QualifiedRowid.Table");
+
     internal static void RequireSqlite(TableNode table, string name)
     {
         if (table.SqliteRowIdTable != true || table.DeclaredColumns.IsEmpty ||
@@ -52,9 +78,9 @@ public static class PhysicalRowLocators
             throw new KordaOrmException("KORM-QUERY-002", "SQLite.RowId", "A complete rowid-table declaration without a shadowing column is required.");
     }
 
-    private static Field<T> Field<T>(Table table, PhysicalLocatorKind kind, string name, SqlType<T> type)
+    private static Field<T> Field<T>(Table table, PhysicalLocatorKind kind, string name, SqlType<T> type, string? conversion = null)
     {
-        var column = new ColumnNode(table.Id, new SqlName([name]), type.Descriptor, null);
+        var column = new ColumnNode(table.Id, new SqlName([name]), type.Descriptor, conversion);
         return new(type, new PhysicalLocatorNode(kind, table.Node, column), table.Captured, null, table,
             table.Node.Alias is { } alias ? new SqlName([alias]) : table.Node.Name);
     }

@@ -20,7 +20,7 @@ internal static class ExpansionSqlWriter
                 writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
                 return true;
             case PhysicalLocatorNode locator:
-                PhysicalLocatorWriter.Write(locator, writer);
+                PhysicalLocatorWriter.Write(locator, writer, capabilities);
                 return true;
             case ParameterNode { Constraint: not ParameterValueConstraint.None } parameter:
                 writer.Write(writer.NextParameter(parameter.Slot, -1, parameter.Type, parameter.Constraint));

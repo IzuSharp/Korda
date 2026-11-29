@@ -6,6 +6,7 @@ internal static partial class SqlSemanticBuilder
     internal static string? EffectiveConversion(SqlNode expression) => expression switch
     {
         AliasNode node => EffectiveConversion(node.Expression),
+        PhysicalLocatorNode locator => locator.Column.ConversionId,
         ColumnNode node => node.ConversionId,
         SqlFragmentNode node => node.ConversionId,
         CastNode node => node.ConversionId,
