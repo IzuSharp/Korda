@@ -89,6 +89,22 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetMultisetSource",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlMultisetSource`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "AsMultiset",
           "GenericArity": 1,
@@ -304,6 +320,22 @@
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.impl.MultisetAgg.accept",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRowOperand"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -4455,6 +4487,22 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRowOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "RowAsField",
           "GenericArity": 1,
@@ -4482,6 +4530,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "nested.table-field",
+      "FamilyId": "N01",
+      "NodeKind": "NestedRow",
+      "OrderedChildRoles": [
+        "relation",
+        "ordered-fields",
+        "shape"
+      ],
+      "BuilderTransition": "SqlTableRow.AsField",
+      "TypeRule": "Retain the named source and typed projected row.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Retain the named source and typed projected row.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRow.AsField",
+      "Renderer": "Korda.Orm.MultisetAggregateWriter.WriteRow",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.shape"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.impl.TableAsField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNestedTableField`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRow`1",
+          "MethodName": "AsField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "mappingId",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "budget",
+              "Type": "Korda.Orm.NestedBudget",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlNestedTableField`1<!0>"
         }
       ],
       "Fixtures": [
@@ -14818,6 +14926,22 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -71846,6 +71970,22 @@
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.Row.isNotNull",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetNullTestRow",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRowOperand"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRowOperations",
@@ -312900,8 +313040,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Multiset",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "TableLike<R> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.multiset",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetMultisetSource",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlMultisetSource`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313668,8 +313825,25 @@
       "DeclaringType": "org.jooq.impl.QOM.MultisetAgg",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Row $row()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.multiset-agg",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRowOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313678,8 +313852,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowAsField",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Row $row()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.row",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRowOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313688,8 +313879,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowGe",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "RowLe<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "row.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313698,8 +313906,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowGt",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "RowLt<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "row.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313708,8 +313933,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowIsNotNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Row $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "row.null-test",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetNullTestRow",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRowOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313718,8 +313960,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowIsNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Row $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "row.null-test",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "GetNullTestRow",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRowOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313728,8 +313987,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowLe",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "RowGe<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "row.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313738,8 +314014,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowLt",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "RowGt<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "row.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -313748,8 +314041,17 @@
       "DeclaringType": "org.jooq.impl.QOM.TableAsField",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<R> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.table-field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNestedTableField`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
