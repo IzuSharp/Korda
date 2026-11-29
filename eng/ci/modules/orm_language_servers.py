@@ -55,6 +55,8 @@ _FIXTURES = {
     "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
+    "Documents/MySqlDocumentPathCases.cs": _DOCUMENTS,
+    "Documents/mysql_document_paths.py": _DOCUMENTS,
     "Documents/MySqlJsonValueCases.cs": ("documents.mysql",),
     "Documents/mysql_json_value.py": ("documents.mysql",),
     "Scalar/OffsetTimeCases.cs": ("scalar", *_SCALAR),  # TemporalGrammarRules is shared by the server emitters.
@@ -130,6 +132,7 @@ _SOURCES = {
     _RENDER + "Documents/MariaJsonAggregateWriter.cs": ("documents.mariadb", "aggregates.mariadb"),
     _RENDER + "Documents/JsonArrayQueryWriter.cs": ("documents.mariadb",),
     _RENDER + "Documents/DocumentAggregateWriter.cs": ("documents.mariadb",),
+    _RENDER + "Documents/MySqlDocumentPathWriter.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlJsonValueWriter.cs": ("documents.mysql",),
     _RENDER + "Documents/JsonFunctionWriter.cs": _DOCUMENTS,
     _LANG + "Documents/DocumentFunctions.cs": _DOCUMENTS,
