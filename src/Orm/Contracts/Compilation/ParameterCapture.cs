@@ -98,15 +98,17 @@ public static class ParameterCapture
             if (offsetTime.NanosecondsOfDay % quantum != 0)
                 throw Diagnostics.Facet();
         }
+        else if (value is TimeSpan duration && descriptor.Id.Value == "interval-day-second")
+            ValidateTicks(duration.Ticks, facets.Precision ?? 6, maximumPrecision: 7);
         else if (value is TimeOnly time && descriptor.Id.Value == "time")
             ValidateTicks(time.Ticks, facets.Precision);
     }
 
-    private static void ValidateTicks(long ticks, int? precision)
+    private static void ValidateTicks(long ticks, int? precision, int maximumPrecision = 6)
     {
         if (precision is not int places)
             return;
-        if (places is < 0 or > 6)
+        if (places < 0 || places > maximumPrecision)
             throw Diagnostics.Facet();
         long unit = 1;
         for (int i = places; i < 7; i++)

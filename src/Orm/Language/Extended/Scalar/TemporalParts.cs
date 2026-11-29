@@ -74,6 +74,16 @@ internal static class TemporalParts
         return new(result, node, ParameterValues.MergeCaptured(start.Captured, end.Captured));
     }
 
+    internal static Field<TResult> Duration<TFirst, TSecond, TResult>(FunctionId operation, Field<TFirst> first,
+        Field<TSecond> second, SqlType<TResult> prototype)
+    {
+        ArgumentNullException.ThrowIfNull(first);
+        ArgumentNullException.ThrowIfNull(second);
+        var node = SqlSemanticBuilder.TemporalDuration(operation, first.Node, first.TypeDescriptor, second.Node, second.TypeDescriptor);
+        var result = node.ResultType == prototype.Descriptor ? prototype : SqlTypes.Define(node.ResultType, prototype);
+        return new(result, node, ParameterValues.MergeCaptured(first.Captured, second.Captured));
+    }
+
     internal static bool IsDifference(FunctionId id) => id is FunctionId.DateDiff or FunctionId.LocalDateDiff
         or FunctionId.LocalDateTimeDiff or FunctionId.TimestampDiff;
 
@@ -90,6 +100,25 @@ internal static class TemporalParts
 internal static partial class SqlSemanticBuilder
 {
     internal static T UnaryPlus<T>(T value) where T : class => value ?? throw new ArgumentNullException(nameof(value));
+
+    internal static FunctionNode TemporalDuration(FunctionId operation, SqlNode first, SqlTypeDescriptor firstType,
+        SqlNode second, SqlTypeDescriptor secondType)
+    {
+        if (operation is not (FunctionId.TimestampDiff or FunctionId.LocalDateTimeDiff))
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalDuration", "Expected a local timestamp difference.");
+        static bool Valid(SqlTypeDescriptor type)
+        {
+            var expected = type.Nullability == SqlNullability.Nullable ? SqlTypes.NullableTimestamp.Descriptor : SqlTypes.Timestamp.Descriptor;
+            return type.Id == expected.Id && type.ClrIdentity == expected.ClrIdentity && type.Nullability == expected.Nullability &&
+                type.Facets == new TypeFacets(Precision: type.Facets.Precision) && type.Facets.Precision is not (< 0 or > 6);
+        }
+        if (!Valid(firstType) || !Valid(secondType))
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalDuration", "Each endpoint must be a portable local timestamp.");
+        bool nullable = firstType.Nullability == SqlNullability.Nullable || secondType.Nullability == SqlNullability.Nullable;
+        var result = nullable ? SqlTypes.NullableDayToSecond.Descriptor : SqlTypes.DayToSecond.Descriptor;
+        int precision = Math.Max(firstType.Facets.Precision ?? 6, secondType.Facets.Precision ?? 6);
+        return Function(operation, [first, second], result with { Facets = new(Precision: precision) }, null, false);
+    }
 
     internal static FunctionNode TemporalDifference(FunctionId operation, SqlNode start, SqlTypeDescriptor startType,
         SqlNode end, SqlTypeDescriptor endType, SqlDatePart part, SqlTypeDescriptor result)

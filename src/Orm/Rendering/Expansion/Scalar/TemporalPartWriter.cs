@@ -4,6 +4,11 @@ internal static class TemporalPartWriter
 {
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (node.Function is FunctionId.TimestampDiff or FunctionId.LocalDateTimeDiff && node.Arguments.Length == 2)
+        {
+            WriteDuration(node, writer);
+            return true;
+        }
         if (TemporalParts.IsDifference(node.Function) && node.Arguments.Length == 3)
         {
             WriteDifference(node, writer, RequireUnit(node));
@@ -66,6 +71,43 @@ internal static class TemporalPartWriter
         return (SqlDatePart)unit.Value;
     }
 
+    private static void WriteDuration(FunctionNode node, ISqlWriter writer)
+    {
+        string operation = node.Function == FunctionId.TimestampDiff ? "duration.timestampDiff" : "duration.localDateTimeDiff";
+        var family = writer.Profile.Family;
+        string? codec = family switch
+        {
+            DatabaseFamily.PostgreSql when writer.Profile.MinimumVersion.Major == 18 => "postgresql.interval-day-second.exact.v1",
+            DatabaseFamily.MySql when writer.Profile.MinimumVersion is { Major: 8, Minor: 4 } => "mysql.interval-day-second.micros.v1",
+            DatabaseFamily.MariaDb when writer.Profile.MinimumVersion is { Major: 11, Minor: 8 } => "mariadb.interval-day-second.micros.v1",
+            DatabaseFamily.Sqlite when writer.Profile.MinimumVersion is { Major: 3, Minor: 45 } => "sqlite.interval-day-second.micros.v1",
+            _ => null
+        };
+        var row = writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(operation, operation);
+        if (codec is null || row?.State is not (SqlCapabilityState.Native or SqlCapabilityState.Emulated) ||
+            !row.RequiredCodecIds.Contains(codec) || node.ResultType.Id.Value != "interval-day-second" || node.ResultType.Facets.Precision is < 0 or > 6)
+            throw new KordaOrmException("KORM-DIALECT-001", operation, "An exact day-to-second result codec and supported precision are required.");
+        switch (family)
+        {
+            case DatabaseFamily.PostgreSql:
+                writer.Write("(CAST("); writer.Visit(node.Arguments[0], 0); writer.Write(" AS TIMESTAMP) - CAST(");
+                writer.Visit(node.Arguments[1], 0); writer.Write(" AS TIMESTAMP))");
+                break;
+            case DatabaseFamily.MySql or DatabaseFamily.MariaDb:
+                writer.Write("TIMESTAMPDIFF(MICROSECOND, "); writer.Visit(node.Arguments[1], 0); writer.Write(", ");
+                writer.Visit(node.Arguments[0], 0); writer.Write(")");
+                break;
+            case DatabaseFamily.Sqlite:
+                writer.Write("(WITH elapsed(a,b) AS MATERIALIZED (SELECT "); writer.Visit(node.Arguments[0], 0);
+                writer.Write(", "); writer.Visit(node.Arguments[1], 0);
+                writer.Write(") SELECT " + SqliteMicros("a") + " - " + SqliteMicros("b") + " FROM elapsed)");
+                break;
+        }
+    }
+
+    private static string SqliteMicros(string value) =>
+        $"(UNIXEPOCH(SUBSTR({value}, 1, 19)) * 1000000 + CAST(SUBSTR(SUBSTR({value}, 21) || '000000', 1, 6) AS INTEGER))";
+
     private static void WriteDifference(FunctionNode node, ISqlWriter writer, SqlDatePart part)
     {
         bool sqlite = writer.Profile.Family == DatabaseFamily.Sqlite;
@@ -75,7 +117,6 @@ internal static class TemporalPartWriter
             throw new KordaOrmException("KORM-DIALECT-001", "TemporalDifference", "No grammar for the selected profile.");
         string Year(string v) => sqlite ? $"CAST(SUBSTR({v}, 1, 4) AS INTEGER)" : mysql ? $"CAST(YEAR({v}) AS SIGNED)" : $"EXTRACT(YEAR FROM {v})";
         string Month(string v) => sqlite ? $"CAST(SUBSTR({v}, 6, 2) AS INTEGER)" : mysql ? $"CAST(MONTH({v}) AS SIGNED)" : $"EXTRACT(MONTH FROM {v})";
-        string Micros(string v) => $"(UNIXEPOCH(SUBSTR({v}, 1, 19)) * 1000000 + CAST(SUBSTR(SUBSTR({v}, 21) || '000000', 1, 6) AS INTEGER))";
         string value;
         if (part == SqlDatePart.Year) value = Year("e") + " - " + Year("s");
         else if (part == SqlDatePart.Month) value = $"(({Year("e")} - {Year("s")}) * 12 + {Month("e")} - {Month("s")})";
@@ -87,7 +128,7 @@ internal static class TemporalPartWriter
                 SqlDatePart.Minute => ("MINUTE", "60"), SqlDatePart.Second => ("SECOND", "1"),
                 _ => throw new InvalidOperationException()
             };
-            if (sqlite) value = $"(({Micros("e")} - {Micros("s")}) / ({divisor} * 1000000))";
+            if (sqlite) value = $"(({SqliteMicros("e")} - {SqliteMicros("s")}) / ({divisor} * 1000000))";
             else if (mysql) value = part == SqlDatePart.Day ? "DATEDIFF(e, s)" : $"TIMESTAMPDIFF({unit}, s, e)";
             else value = $"TRUNC(EXTRACT(EPOCH FROM (CAST(e AS TIMESTAMP) - CAST(s AS TIMESTAMP))) / {divisor})";
         }
