@@ -18,9 +18,33 @@ internal static class TypeCases
                 first.CodecId != "fixture.codec" || labels.Contains(first.Type.Descriptor.Id)) throw new Exception("Qualified type identity");
             labels.Add(first.Type.Descriptor.Id);
         }
+        var fake = SqlTypes.Define(new SqlTypeDescriptor(SqlTypes.Int32.Descriptor.Id, typeof(string), SqlNullability.NonNull, new()), (string s)=>s);
+        var codecTable=Table.Define(Sql.Name("extension_cases"));
+        var writer=new Leaf(DatabaseFamily.PostgreSql);
+        var predicates=new List<string>();
+        foreach(var (family,name,alias) in new[] {
+            (PostgresTypeFamily.Inet,"inet","host"),(PostgresTypeFamily.Cidr,"cidr","net"),
+            (PostgresTypeFamily.Hstore,"hstore","kv"),(PostgresTypeFamily.Ltree,"ltree","tree"),
+            (PostgresTypeFamily.Citext,"citext","ci"),(PostgresTypeFamily.Enum,"phase","phase"),(PostgresTypeFamily.Domain,"positive","score") })
+        {
+            var declaration=Sql.PostgresType(family,Sql.Name(name),"fixture."+name,(string x)=>x);
+            predicates.Add(writer.Render(codecTable.Column(alias+"1",declaration.Type).Eq(codecTable.Column(alias+"2",declaration.Type)).Node));
+        }
+        File.WriteAllText(Path.Combine(output,"extension-types.sql"),
+            "BEGIN; CREATE SCHEMA nested_fixture_ext; CREATE EXTENSION hstore WITH SCHEMA nested_fixture_ext; " +
+            "CREATE EXTENSION ltree WITH SCHEMA nested_fixture_ext; CREATE EXTENSION citext WITH SCHEMA nested_fixture_ext; " +
+            "SET LOCAL search_path TO pg_temp,nested_fixture_ext,public; CREATE TYPE pg_temp.phase AS ENUM ('Hot','hot'); " +
+            "CREATE DOMAIN pg_temp.positive AS integer CHECK(VALUE>0); CREATE TEMP TABLE extension_cases(host1 inet,host2 inet,net1 cidr,net2 cidr,"+
+            "kv1 hstore,kv2 hstore,tree1 ltree,tree2 ltree,ci1 citext,ci2 citext,phase1 phase,phase2 phase,score1 positive,score2 positive); " +
+            """INSERT INTO extension_cases VALUES ('192.0.2.19/24','192.0.2.0/24','192.0.2.0/24','192.0.2.0/25','"x"=>NULL','','a.b','a.b','A','a','Hot','hot',2,2); """ +
+            "SELECT "+string.Join(", ",predicates)+" FROM extension_cases; ROLLBACK;");
         var cases = Table.Define(Sql.Name("range_cases"));
         var bounds = cases.Column("bounds", range.Type);
         var input = cases.Column("n", SqlTypes.Int32);
+        Reject("KORM-TYPE-003", () => Sql.RangeContains(range, bounds, cases.Column("fake", fake)));
+        var host = Sql.PostgresType(PostgresTypeFamily.Inet, Sql.Name("pg_catalog", "inet"), "fixture.inet", (string s)=>s);
+        var subnet = Sql.PostgresType(PostgresTypeFamily.Cidr, Sql.Name("pg_catalog", "cidr"), "fixture.cidr", (string s)=>s);
+        Reject("KORM-TYPE-003", () => cases.Column("host",host.Type).Eq(cases.Column("net",subnet.Type)));
         var has = Sql.RangeContains(range, bounds, input);
         Reject("KORM-TYPE-003", () => Sql.RangeContains(range, bounds, Sql.Literal("3", SqlTypes.Text)));
         Reject("KORM-TYPE-003", () => range.Value(Sql.Param("a", SqlTypes.NullableText)));
