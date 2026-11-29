@@ -8,11 +8,12 @@ from source_catalog import public_method_key
 
 
 def verify_rejections(manifest, families):
-    operation = next(o for family in families for o in family["Operations"]
-                     if o["CSharpMethods"] and o["CSharpMethods"][0]["Parameters"] and
-                     isinstance(o.get("SemanticConstructor"), str) and o.get("Fixtures"))
+    # Choose a structural getter so a different, existing boolean factory is detectable.
+    family, operation = next((f, o) for f in families for o in f["Operations"]
+                             if o["OperationId"] == "update.model-update-get-table")
     method = copy.deepcopy(operation["CSharpMethods"][0])
-    surface = {"Methods": [method], "Symbols": manifest["Symbols"], "ClrMetadata": []}
+    index = next(i for i, m in enumerate(manifest["Methods"]) if m == method)
+    surface = {**manifest, "Methods": [method], "PublicCalls": [manifest["PublicCalls"][index]], "ClrMetadata": []}
     reference = {**operation, "CSharpMethods": [method]}
     source = {"Id": "compiled fixture", "Disposition": "required-planned", "OperationId": operation["OperationId"], "CSharpMethods": [method]}
 
@@ -20,7 +21,7 @@ def verify_rejections(manifest, families):
         captured = io.StringIO()
         try:
             with contextlib.redirect_stdout(captured):
-                validate(surface, [{"Signatures": [source] if sources is None else sources,
+                validate(surface, [{"FamilyId": family["FamilyId"], "Signatures": [source] if sources is None else sources,
                                     "Operations": [op]}], complete=True)
         except ValueError as error:
             if expected and expected in (str(error) + captured.getvalue()):
@@ -43,6 +44,7 @@ def verify_rejections(manifest, families):
     exercise({**reference, "CSharpMethods": []}, "undeclared public language method", sources=[])
     exercise(reference, "missing source overloads", sources=[{**source, "CSharpMethods": []}])
     exercise({**reference, "SemanticConstructor": "Korda.Orm.Missing.Recipe"}, "missing SemanticConstructor")
+    exercise({**reference, "SemanticConstructor": "Korda.Orm.Sql.False"}, "unreachable semantic constructor")
     exercise({**reference, "Renderer": "Korda.Orm.Missing.Renderer"}, "missing Renderer")
     exercise({**reference, "OrderedChildRoles": [""]}, "missing ordered semantic operand roles")
     exercise({**reference, "Fixtures": []}, "missing acceptance fixture")

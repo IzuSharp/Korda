@@ -8,6 +8,8 @@ import tempfile
 
 from source_catalog import FAMILIES, ROOT, public_method_key
 from generated_api_fixtures import fixture
+from generated_calls import ConstructorCalls
+from operation_roles import ordered_roles_match, verify_role_rejections
 
 HERE = Path(__file__).resolve().parent
 
@@ -79,10 +81,11 @@ def validate(manifest, families, *, complete, host=()):
     if len(methods) != len(manifest["Methods"]):
         raise ValueError("Duplicate method identity in compiled reference surface")
     sources = defaultdict(list)
+    calls = ConstructorCalls(manifest) if complete else None
     metadata_only = {public_method_key(manifest["Methods"][index]) for index in manifest["ClrMetadata"]}
     referenced = set()
     unresolved = []
-    symbols = set(manifest["Symbols"])
+    symbols = set(manifest["Symbols"]) | set(manifest["CallNames"])
     symbols.update(re.sub(r"`[0-9]+", "", s) for s in manifest["Symbols"])
     owners = {o["OperationId"]: {public_method_key(m): m for m in o["CSharpMethods"]} for f in families for o in f["Operations"]}
     for family in families:
@@ -111,8 +114,9 @@ def validate(manifest, families, *, complete, host=()):
                 continue
             if sources[op] and not operation["CSharpMethods"]:
                 unresolved.append("source operation has no public entry point: " + op)
-            roles = operation.get("OrderedChildRoles", operation.get("ArgumentBindings"))
-            if not isinstance(roles, list) or any(not isinstance(r, str) or not r.strip() for r in roles):
+            for error in calls.mismatches(operation, source_ids=sources[op]):
+                unresolved.append(f"{op}: unreachable semantic constructor: {error}")
+            if not ordered_roles_match(family["FamilyId"], operation, [methods[public_method_key(m)] for m in operation["CSharpMethods"]]):
                 unresolved.append("missing ordered semantic operand roles: " + op)
             if "Fixtures" in operation:
                 groups = [operation["Fixtures"]]
@@ -160,3 +164,4 @@ def verify(*, complete):
     validate(manifest, families, complete=complete, host=host)
     from generated_api_checks import verify_rejections
     verify_rejections(manifest, families)
+    verify_role_rejections(families)

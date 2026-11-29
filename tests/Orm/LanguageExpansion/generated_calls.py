@@ -42,3 +42,23 @@ class ConstructorCalls:
         name = symbol.group().rstrip(".")
         owners = self.owners(name)
         return any(self.public[public_method_key(method)] in owners for method in operation["CSharpMethods"])
+
+    def mismatches(self, operation, *, source_ids):
+        constructor = operation["SemanticConstructor"]
+        if not isinstance(constructor, str):
+            return []
+        symbols = [name.rstrip(".") for name in re.findall(r"Korda\.Orm\.[A-Za-z0-9_.`]+", constructor)]
+        public = [(m, self.public[public_method_key(m)]) for m in operation["CSharpMethods"]]
+        if not public:
+            # The closed optional row is constructed by ORM-NESTED's separately
+            # specified carrier. This operation has no jOOQ public source declaration.
+            if (operation["OperationId"] == "nested.optional-row" and not source_ids and
+                    symbols == ["Korda.Orm.SqlSemanticBuilder.OptionalRow"] and self.named[simple(symbols[0])]):
+                return []
+            return ["no callable construction entry"]
+        owners = [(name, self.owners(name)) for name in symbols]
+        failures = [f"unused factory {name}" for name, callers in owners if not any(i in callers for _, i in public)]
+        for method, ordinal in public:
+            if not any(ordinal in callers for _, callers in owners):
+                failures.append(str(public_method_key(method)))
+        return failures
