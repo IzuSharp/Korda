@@ -3,6 +3,103 @@
   "FamilyId": "D07",
   "Operations": [
     {
+      "OperationId": "d07.constraint-enforcement.enforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered key columns",
+        "referenced key columns or check predicate"
+      ],
+      "BuilderTransition": "ConstraintEnforcementStep -> SqlConstraint",
+      "TypeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Enforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d07.constraint-enforcement.enforced",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.ConstraintEnforcementStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Enforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforce",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d07.constraint-enforcement.not-enforced",
+      "FamilyId": "D07",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered key columns",
+        "referenced key columns or check predicate"
+      ],
+      "BuilderTransition": "ConstraintEnforcementStep -> SqlConstraint",
+      "TypeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.NotEnforced",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d07.constraint-enforcement.not-enforced",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.ConstraintEnforcementStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "NotEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-on.on-delete",
       "FamilyId": "D07",
       "NodeKind": "DdlCommand",
@@ -602,6 +699,36 @@
             },
             {
               "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlName>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
               "Type": "Korda.Orm.SqlName[]",
               "RefKind": "none",
               "Params": true,
@@ -679,6 +806,119 @@
             {
               "Name": "table",
               "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -763,6 +1003,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -875,6 +1145,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -1050,6 +1350,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -1241,6 +1571,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 12,
           "Parameters": [
             {
@@ -1421,6 +1781,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -1626,6 +2016,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 14,
           "Parameters": [
             {
@@ -1820,6 +2240,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -2039,6 +2489,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 16,
           "Parameters": [
             {
@@ -2247,6 +2727,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -2480,6 +2990,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 18,
           "Parameters": [
             {
@@ -2702,6 +3242,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -2949,6 +3519,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 2,
           "Parameters": [
             {
@@ -3059,6 +3659,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -3313,6 +3943,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 21,
           "Parameters": [
             {
@@ -3556,6 +4216,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -3824,6 +4514,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 3,
           "Parameters": [
             {
@@ -3941,6 +4661,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -4083,6 +4833,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 5,
           "Parameters": [
             {
@@ -4214,6 +4994,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -4370,6 +5180,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 7,
           "Parameters": [
             {
@@ -4515,6 +5355,36 @@
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -4685,6 +5555,36 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
           "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
           "GenericArity": 9,
           "Parameters": [
             {
@@ -4841,6 +5741,52 @@
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
       "Upstream": "org.jooq.ConstraintTypeStep",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
@@ -7022,7 +7968,7 @@
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
       "ScopeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
       "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
-      "SemanticConstructor": "Korda.Orm.SqlConstraintName.PrimaryKey",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.PrimaryKey",
       "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
       "AvailabilityId": "d07.constraint-type.primary-key",
       "ValidatorIds": [
@@ -7032,6 +7978,75 @@
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
       "Upstream": "org.jooq.ConstraintTypeStep",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlConstraintName",
@@ -7067,7 +8082,7 @@
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
       "ScopeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
       "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
-      "SemanticConstructor": "Korda.Orm.SqlConstraintName.Unique",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Unique",
       "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
       "AvailabilityId": "d07.constraint-type.unique",
       "ValidatorIds": [
@@ -7077,6 +8092,75 @@
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
       "Upstream": "org.jooq.ConstraintTypeStep",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlConstraintName",
@@ -7244,7 +8328,39 @@
           "Parameters": [
             {
               "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
               "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false
@@ -9274,7 +10390,55 @@
           "Parameters": [
             {
               "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
               "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false
@@ -9294,8 +10458,32 @@
       "DeclaringType": "org.jooq.ConstraintEnforcementStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintEnforcementStep.java",
       "Signature": "ConstraintFinalStep enforced()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-enforcement.enforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Enforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enforce",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -9303,8 +10491,25 @@
       "DeclaringType": "org.jooq.ConstraintEnforcementStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintEnforcementStep.java",
       "Signature": "ConstraintFinalStep notEnforced()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-enforcement.not-enforced",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "NotEnforced",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -9678,8 +10883,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step1.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -9687,8 +10923,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step1.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -9809,8 +11076,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step10.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -9994,8 +11292,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step10.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10153,8 +11482,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step11.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10162,8 +11522,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step11.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10441,8 +11832,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step12.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10523,8 +11945,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step12.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10532,8 +11985,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step13.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10581,8 +12065,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step13.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10787,8 +12302,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step14.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10836,8 +12382,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step14.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11049,8 +12626,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step15.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11269,8 +12877,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step15.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11318,8 +12957,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step16.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11327,8 +12997,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step16.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11634,8 +13335,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step17.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11643,8 +13375,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step17.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11877,8 +13640,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step18.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11926,8 +13720,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step18.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12207,8 +14032,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step19.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12216,8 +14072,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step19.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12511,8 +14398,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step2.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12520,8 +14438,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step2.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12815,8 +14764,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step20.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12897,8 +14877,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step20.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12946,8 +14957,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step21.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12995,8 +15037,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step21.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13257,8 +15330,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step22.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13266,8 +15370,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21, String field22)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step22.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13629,8 +15764,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step3.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13678,8 +15844,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step3.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13800,8 +15997,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step4.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13903,8 +16131,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step4.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14020,8 +16279,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step5.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14029,8 +16319,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step5.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14191,8 +16512,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step6.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14200,8 +16552,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step6.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14397,8 +16780,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step7.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14561,8 +16975,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step7.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14610,8 +17055,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step8.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14741,8 +17217,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step8.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14790,8 +17297,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step9.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15008,8 +17546,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step9.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlForeignKey`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15017,8 +17586,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, Collection<? extends String> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15106,8 +17706,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table, String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15115,8 +17746,62 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
       "Signature": "ConstraintForeignKeyOnStep references(String table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15124,8 +17809,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
       "Signature": "ConstraintForeignKeyOnStep references(Name table, Collection<? extends Name> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlName>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15135,6 +17851,36 @@
       "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
       "OperationId": "d07.constraint-foreign-key-references-step-n.references",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
@@ -15166,8 +17912,39 @@
       "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
       "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "References",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15475,8 +18252,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep11<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15860,8 +18661,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep21<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15902,8 +18727,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep10<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16042,8 +18891,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep13<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16077,8 +18950,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep18<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16086,8 +18983,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep16<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16147,8 +19068,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep15<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16156,8 +19101,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep3<?, ?, ?> foreignKey(String field1, String field2, String field3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16165,8 +19134,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep6<?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16647,8 +19640,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep4<?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16656,8 +19673,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep2<?, ?> foreignKey(String field1, String field2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16750,8 +19791,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep7<?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16848,8 +19913,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep20<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16857,8 +19946,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep12<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17046,8 +20159,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep9<?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17081,8 +20218,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep17<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17194,8 +20355,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17498,8 +20683,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep19<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17507,8 +20716,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep8<?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17516,8 +20749,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep22<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21, String field22)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17633,8 +20890,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18005,8 +21286,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep1<?> foreignKey(String field1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18277,8 +21582,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep5<?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18286,8 +21615,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintForeignKeyReferencesStep14<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18454,8 +21807,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintEnforcementStep primaryKey(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.primary-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18489,8 +21866,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintEnforcementStep primaryKey(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.primary-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18498,8 +21899,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintEnforcementStep primaryKey(String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.primary-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18533,8 +21958,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintEnforcementStep unique(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.unique",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18542,8 +21991,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintEnforcementStep unique(String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.unique",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18551,8 +22024,32 @@
       "DeclaringType": "org.jooq.ConstraintTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
       "Signature": "ConstraintEnforcementStep unique(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.constraint-type.unique",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlConstraintName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18846,8 +22343,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep11<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19210,8 +22724,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep21<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19245,8 +22776,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep10<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19378,8 +22926,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep13<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19413,8 +22978,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep18<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19422,8 +23004,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep16<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19483,8 +23082,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep15<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19492,8 +23108,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep3<?, ?, ?> foreignKey(String field1, String field2, String field3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19501,8 +23134,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep6<?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19962,8 +23612,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep4<?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19971,8 +23638,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep2<?, ?> foreignKey(String field1, String field2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20058,8 +23742,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep7<?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20149,8 +23850,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep20<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20158,8 +23876,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep12<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20340,8 +24075,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep9<?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20375,8 +24127,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep17<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20488,8 +24257,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20778,8 +24564,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep19<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20787,8 +24590,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep8<?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20796,8 +24616,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep22<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21, String field22)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20906,8 +24743,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21264,8 +25118,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep1<?> foreignKey(String field1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21515,8 +25386,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep5<?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21524,8 +25412,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintForeignKeyReferencesStep14<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.foreign-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForeignKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21703,8 +25608,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintEnforcementStep primaryKey(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.primary-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21738,8 +25660,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintEnforcementStep primaryKey(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.primary-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21747,8 +25686,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintEnforcementStep primaryKey(String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.primary-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PrimaryKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

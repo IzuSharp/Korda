@@ -34,6 +34,22 @@
           "Parameters": [
             {
               "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
               "Type": "Korda.Orm.SqlPrivilege[]",
               "RefKind": "none",
               "Params": true,
@@ -124,6 +140,22 @@
           "Parameters": [
             {
               "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
               "Type": "Korda.Orm.SqlPrivilege[]",
               "RefKind": "none",
               "Params": true,
@@ -161,6 +193,22 @@
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
       "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -221,6 +269,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlPrincipal"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Role",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
         }
       ],
       "Fixtures": [
@@ -260,6 +324,22 @@
             {
               "Name": "name",
               "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "User",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -335,6 +415,29 @@
             {
               "Name": "target",
               "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -655,6 +758,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
         }
       ],
       "Fixtures": [
@@ -720,8 +846,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "GrantOnStep grant(Collection<? extends Privilege> privileges)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -781,8 +924,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RevokeOnStep revoke(Collection<? extends Privilege> privileges)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -842,8 +1002,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "RevokeOnStep revokeGrantOptionFor(Collection<? extends Privilege> privileges)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -884,8 +1061,32 @@
       "DeclaringType": "org.jooq.GrantOnStep",
       "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
       "Signature": "GrantToStep on(String on)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.grant-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1169,8 +1370,32 @@
       "DeclaringType": "org.jooq.RevokeOnStep",
       "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
       "Signature": "RevokeFromStep on(String on)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.revoke-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1237,8 +1462,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.GrantOnStep grant(Collection<? extends Privilege> privileges)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1298,8 +1540,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.RevokeOnStep revoke(Collection<? extends Privilege> privileges)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1385,8 +1644,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.RevokeOnStep revokeGrantOptionFor(Collection<? extends Privilege> privileges)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1446,8 +1722,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Role role(String name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.role",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Role",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1481,8 +1774,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "User user(String name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d09.entry.user",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "User",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

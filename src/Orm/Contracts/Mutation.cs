@@ -69,7 +69,7 @@ public sealed class DdlBuilder<TVerb, TObject>
     internal DdlCommandNode Node { get; }
     internal ParameterValues Captured { get; }
     // Runtime-only callback of the source's dynamic view-naming overload. Never carried by DdlCommand.
-    internal Func<IField, SqlName>? ViewOutputName { get; }
-    internal DdlBuilder(DdlCommandNode node, ParameterValues captured, Func<IField, SqlName>? viewOutputName = null) =>
+    internal Func<IField, int, SqlName>? ViewOutputName { get; }
+    internal DdlBuilder(DdlCommandNode node, ParameterValues captured, Func<IField, int, SqlName>? viewOutputName = null) =>
         (Node, Captured, ViewOutputName) = (node, captured, viewOutputName);
 }
