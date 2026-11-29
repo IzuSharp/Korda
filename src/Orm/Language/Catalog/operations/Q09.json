@@ -17,7 +17,7 @@
       "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
       "ScopeRule": "When a query-level position moves into a rank or cursor, resolve it against the original visible projection.",
       "ResultShapeRule": "Ordering keeps the result shape and sorts rows lexicographically in the requested direction.",
-      "SemanticConstructor": "Korda.Orm.SortFieldModel.Sort",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Order | Korda.Orm.SortFieldModel.Sort | Korda.Orm.SortField..ctor | Korda.Orm.SortField.set_Field | Korda.Orm.SortField.set_Nulls | Korda.Orm.SortField.set_Direction",
       "Renderer": "Korda.Orm.WindowSpecificationWriter.Sort",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -103,70 +103,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.DirectedOrder`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SortFieldModel",
-          "MethodName": "GetField",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "sort",
-              "Type": "Korda.Orm.SortField",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.IField"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SortFieldModel",
-          "MethodName": "GetName",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "sort",
-              "Type": "Korda.Orm.SortField",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.String"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SortFieldModel",
-          "MethodName": "GetNullOrdering",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "sort",
-              "Type": "Korda.Orm.SortField",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.NullOrder"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SortFieldModel",
-          "MethodName": "GetSortOrder",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "sort",
-              "Type": "Korda.Orm.SortField",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SortDirection"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -274,38 +210,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SortFieldModel",
-          "MethodName": "ToKeyword",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "direction",
-              "Type": "Korda.Orm.SortDirection",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlKeyword"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SortFieldModel",
-          "MethodName": "ToSql",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "direction",
-              "Type": "Korda.Orm.SortDirection",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.String"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SortFieldModel",
           "MethodName": "WithField",
           "GenericArity": 1,
           "Parameters": [
@@ -381,6 +285,252 @@
       ]
     },
     {
+      "OperationId": "order.key.get-field",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetField from the immutable order.key model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetField.",
+      "NullRule": "Direction omitted means default ascending. Unmatched preference entries produce SQL NULL. Explicit NULL policy remains independent.",
+      "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.SortFieldModel.GetField",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.key.get-field",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.AbstractField, org.jooq.impl.SortFieldImpl, org.jooq.impl.SelectQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SortFieldModel",
+          "MethodName": "GetField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "sort",
+              "Type": "Korda.Orm.SortField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.key.get-name",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetName from the immutable order.key model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetName.",
+      "NullRule": "Direction omitted means default ascending. Unmatched preference entries produce SQL NULL. Explicit NULL policy remains independent.",
+      "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.SortFieldModel.GetName",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.key.get-name",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.AbstractField, org.jooq.impl.SortFieldImpl, org.jooq.impl.SelectQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SortFieldModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "sort",
+              "Type": "Korda.Orm.SortField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.key.get-null-ordering",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetNullOrdering from the immutable order.key model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetNullOrdering.",
+      "NullRule": "Direction omitted means default ascending. Unmatched preference entries produce SQL NULL. Explicit NULL policy remains independent.",
+      "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.SortFieldModel.GetNullOrdering",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.key.get-null-ordering",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.AbstractField, org.jooq.impl.SortFieldImpl, org.jooq.impl.SelectQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SortFieldModel",
+          "MethodName": "GetNullOrdering",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "sort",
+              "Type": "Korda.Orm.SortField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.NullOrder"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.key.get-sort-order",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetSortOrder from the immutable order.key model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetSortOrder.",
+      "NullRule": "Direction omitted means default ascending. Unmatched preference entries produce SQL NULL. Explicit NULL policy remains independent.",
+      "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.SortFieldModel.GetSortOrder",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.key.get-sort-order",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.AbstractField, org.jooq.impl.SortFieldImpl, org.jooq.impl.SelectQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SortFieldModel",
+          "MethodName": "GetSortOrder",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "sort",
+              "Type": "Korda.Orm.SortField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SortDirection"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.key.to-keyword",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read ToKeyword from the immutable order.key model.",
+      "TypeRule": "Return the declared CLR and SQL model type for ToKeyword.",
+      "NullRule": "Direction omitted means default ascending. Unmatched preference entries produce SQL NULL. Explicit NULL policy remains independent.",
+      "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.SortFieldModel.ToKeyword",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.key.to-keyword",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.AbstractField, org.jooq.impl.SortFieldImpl, org.jooq.impl.SelectQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SortFieldModel",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.key.to-sql",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read ToSql from the immutable order.key model.",
+      "TypeRule": "Return the declared CLR and SQL model type for ToSql.",
+      "NullRule": "Direction omitted means default ascending. Unmatched preference entries produce SQL NULL. Explicit NULL policy remains independent.",
+      "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.SortFieldModel.ToSql",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.key.to-sql",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.AbstractField, org.jooq.impl.SortFieldImpl, org.jooq.impl.SelectQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SortFieldModel",
+          "MethodName": "ToSql",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
       "OperationId": "order.model-operand",
       "FamilyId": "Q09",
       "NodeKind": "Sort",
@@ -394,7 +544,7 @@
       "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
       "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
       "ResultShapeRule": "Recover the original typed sort key or replay its directed sort term without changing null ordering, direction, sidecars or read conversion.",
-      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort | Korda.Orm.DirectedOrder`1.get_Field | Korda.Orm.DirectedOrder`1.get_Term | Korda.Orm.SqlSortOperand.get_Field | Korda.Orm.SqlSortOperand.get_Nulls | Korda.Orm.SqlSortOperand.get_Direction",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [],
@@ -432,6 +582,30 @@
             }
           ],
           "ReturnType": "Korda.Orm.SortField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Direction",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SortDirection"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Nulls",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.NullOrder"
         }
       ],
       "Fixtures": [
@@ -453,7 +627,7 @@
       "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
       "ScopeRule": "When a query-level position moves into a rank or cursor, resolve it against the original visible projection.",
       "ResultShapeRule": "Ordering keeps the result shape and sorts rows lexicographically in the requested direction.",
-      "SemanticConstructor": "Korda.Orm.PreferenceSort.Sort",
+      "SemanticConstructor": "Korda.Orm.Sql.Case | Korda.Orm.PreferenceSort.Rank",
       "Renderer": "Korda.Orm.WindowSpecificationWriter.Sort",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -527,6 +701,98 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.PreferenceSort",
+          "MethodName": "SortAsc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SortField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PreferenceSort",
+          "MethodName": "SortAsc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SortField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PreferenceSort",
+          "MethodName": "SortDesc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SortField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PreferenceSort",
+          "MethodName": "SortDesc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SortField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PreferenceSort",
           "MethodName": "SortReference",
           "GenericArity": 2,
           "Parameters": [
@@ -547,98 +813,6 @@
             {
               "Name": "rankType",
               "Type": "Korda.Orm.SqlType`1<!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SortField"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PreferenceSort",
-          "MethodName": "SortAsc",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "field",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "values",
-              "Type": "!!0[]",
-              "RefKind": "none",
-              "Params": true,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SortField"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PreferenceSort",
-          "MethodName": "SortAsc",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "field",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "values",
-              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SortField"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PreferenceSort",
-          "MethodName": "SortDesc",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "field",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "values",
-              "Type": "!!0[]",
-              "RefKind": "none",
-              "Params": true,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SortField"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PreferenceSort",
-          "MethodName": "SortDesc",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "field",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "values",
-              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -670,7 +844,7 @@
       "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
       "ScopeRule": "Preserve CTE, duplicate elimination and compound block boundaries. Check derived ordering and lock compatibility.",
       "ResultShapeRule": "Preserve visible projection and row order, with percentage computed from total selected cardinality.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Fetch",
+      "SemanticConstructor": "Korda.Orm.FetchOperations.Replace",
       "Renderer": "Korda.Orm.FetchPageLowering.Apply",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -696,22 +870,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.FetchOperations",
-          "MethodName": "GetLimitPercent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Boolean"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -745,6 +903,47 @@
       ]
     },
     {
+      "OperationId": "query.fetch-percent.get-limit-percent",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetLimitPercent from the immutable query.fetch-percent model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetLimitPercent.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.FetchOperations.GetLimitPercent",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "query.fetch-percent.get-limit-percent",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "GetLimitPercent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
       "OperationId": "query.fetch-ties",
       "FamilyId": "Q09",
       "NodeKind": "Select",
@@ -760,7 +959,7 @@
       "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
       "ScopeRule": "Preserve CTE, duplicate elimination and compound block boundaries. Check derived ordering and lock compatibility.",
       "ResultShapeRule": "Preserve visible projection and row order, with percentage computed from total selected cardinality.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Fetch",
+      "SemanticConstructor": "Korda.Orm.FetchOperations.Replace",
       "Renderer": "Korda.Orm.FetchPageLowering.Apply",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -771,38 +970,6 @@
       "ValuePolicy": "Reuse SlotId and constrain only its direct limit, offset or percentage occurrence.",
       "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.FetchOperations",
-          "MethodName": "WithTies",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Query`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.FetchOperations",
-          "MethodName": "GetLimitWithTies",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Boolean"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.FetchOperations",
@@ -825,6 +992,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "WithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -832,6 +1015,47 @@
         "FETCH-TIES",
         "FETCH-OFFSET",
         "FETCH-REBIND"
+      ]
+    },
+    {
+      "OperationId": "query.fetch-ties.get-limit-with-ties",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetLimitWithTies from the immutable query.fetch-ties model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetLimitWithTies.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.FetchOperations.GetLimitWithTies",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "query.fetch-ties.get-limit-with-ties",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "GetLimitWithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
       ]
     },
     {
@@ -1048,22 +1272,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.QueryOrderModel",
-          "MethodName": "GetLimit",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOrderModel",
           "MethodName": "Limit",
           "GenericArity": 1,
           "Parameters": [
@@ -1121,6 +1329,47 @@
         "FETCH-OFFSET",
         "FETCH-REBIND",
         "tests/Orm/Query/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "query.limit.get-limit",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetLimit from the immutable query.limit model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetLimit.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.QueryOrderModel.GetLimit",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "query.limit.get-limit",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOrderModel",
+          "MethodName": "GetLimit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
       ]
     },
     {
@@ -1314,22 +1563,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.QueryOrderModel",
-          "MethodName": "GetOffset",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOrderModel",
           "MethodName": "WithOffset",
           "GenericArity": 1,
           "Parameters": [
@@ -1360,6 +1593,47 @@
       ]
     },
     {
+      "OperationId": "query.offset.get-offset",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetOffset from the immutable query.offset model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetOffset.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.QueryOrderModel.GetOffset",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "query.offset.get-offset",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOrderModel",
+          "MethodName": "GetOffset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
       "OperationId": "query.order",
       "FamilyId": "Q09",
       "NodeKind": "Select",
@@ -1373,7 +1647,7 @@
       "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
       "ScopeRule": "When a query-level position moves into a rank or cursor, resolve it against the original visible projection.",
       "ResultShapeRule": "Ordering keeps the result shape and sorts rows lexicographically in the requested direction.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.OrderBy",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.OrderBy | Korda.Orm.OrderFields.AddOrderBy",
       "Renderer": "Korda.Orm.WindowSpecificationWriter.Sort",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -3726,22 +4000,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.QueryOrderModel",
-          "MethodName": "GetOrderBy",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSortOperand>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOrderModel",
           "MethodName": "OrderBy",
           "GenericArity": 1,
           "Parameters": [
@@ -3791,6 +4049,47 @@
         "Q09-SORT-MODEL",
         "Q09-RANK-PREFERENCE",
         "Q09-ORDINAL"
+      ]
+    },
+    {
+      "OperationId": "query.order.get-order-by",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read GetOrderBy from the immutable query.order model.",
+      "TypeRule": "Return the declared CLR and SQL model type for GetOrderBy.",
+      "NullRule": "Direction omitted means default ascending. Unmatched preference entries produce SQL NULL. Explicit NULL policy remains independent.",
+      "ConversionRule": "Retain logical conversion IDs when ordering and comparing against cursor values.",
+      "ScopeRule": "Retain the scope of the existing typed child.",
+      "ResultShapeRule": "Preserve the returned model or value identity and nullability.",
+      "SemanticConstructor": "Korda.Orm.QueryOrderModel.GetOrderBy",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "query.order.get-order-by",
+      "ValidatorIds": [],
+      "ValuePolicy": "Read existing operands and retain only their live captures.",
+      "Upstream": "org.jooq.impl.AbstractField, org.jooq.impl.SortFieldImpl, org.jooq.impl.SelectQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOrderModel",
+          "MethodName": "GetOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSortOperand>"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
       ]
     },
     {
@@ -10921,7 +11220,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Field<? extends Number> $limit()",
-      "OperationId": "query.limit",
+      "OperationId": "query.limit.get-limit",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10980,7 +11279,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "boolean $limitPercent()",
-      "OperationId": "query.fetch-percent",
+      "OperationId": "query.fetch-percent.get-limit-percent",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -11006,7 +11305,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "boolean $limitWithTies()",
-      "OperationId": "query.fetch-ties",
+      "OperationId": "query.fetch-ties.get-limit-with-ties",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -11065,7 +11364,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Field<? extends Number> $offset()",
-      "OperationId": "query.offset",
+      "OperationId": "query.offset.get-offset",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -11124,7 +11423,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "UnmodifiableList<? extends SortField<?>> $orderBy()",
-      "OperationId": "query.order",
+      "OperationId": "query.order.get-order-by",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -24589,7 +24888,7 @@
       "DeclaringType": "org.jooq.SortField",
       "File": "jOOQ/src/main/java/org/jooq/SortField.java",
       "Signature": "Field<T> $field()",
-      "OperationId": "order.key",
+      "OperationId": "order.key.get-field",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -24648,7 +24947,7 @@
       "DeclaringType": "org.jooq.SortField",
       "File": "jOOQ/src/main/java/org/jooq/SortField.java",
       "Signature": "NullOrdering $nullOrdering()",
-      "OperationId": "order.key",
+      "OperationId": "order.key.get-null-ordering",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -24707,7 +25006,7 @@
       "DeclaringType": "org.jooq.SortField",
       "File": "jOOQ/src/main/java/org/jooq/SortField.java",
       "Signature": "SortOrder $sortOrder()",
-      "OperationId": "order.key",
+      "OperationId": "order.key.get-sort-order",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -24733,7 +25032,7 @@
       "DeclaringType": "org.jooq.SortField",
       "File": "jOOQ/src/main/java/org/jooq/SortField.java",
       "Signature": "String getName()",
-      "OperationId": "order.key",
+      "OperationId": "order.key.get-name",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -24759,7 +25058,7 @@
       "DeclaringType": "org.jooq.SortField",
       "File": "jOOQ/src/main/java/org/jooq/SortField.java",
       "Signature": "SortOrder getOrder()",
-      "OperationId": "order.key",
+      "OperationId": "order.key.get-sort-order",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -24837,7 +25136,7 @@
       "DeclaringType": "org.jooq.SortOrder",
       "File": "jOOQ/src/main/java/org/jooq/SortOrder.java",
       "Signature": "Keyword toKeyword()",
-      "OperationId": "order.key",
+      "OperationId": "order.key.to-keyword",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -24864,7 +25163,7 @@
       "DeclaringType": "org.jooq.SortOrder",
       "File": "jOOQ/src/main/java/org/jooq/SortOrder.java",
       "Signature": "String toSQL()",
-      "OperationId": "order.key",
+      "OperationId": "order.key.to-sql",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

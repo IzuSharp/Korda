@@ -18,7 +18,7 @@
       "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
       "ScopeRule": "Preserve lexical relation identity and declared projection aliases.",
       "ResultShapeRule": "Acquire the requested local physical relation lock using the specified strength and wait policy.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Lock",
+      "SemanticConstructor": "Korda.Orm.QueryOperations.WithLock | Korda.Orm.QueryOperations.WithWait",
       "Renderer": "Korda.Orm.ExpansionSqlWriter.WriteLock",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -27,29 +27,6 @@
       "ValuePolicy": "Preserve empty input, fixed SQL shape and original parameter occurrences; request values remain on their captured sidecar.",
       "Upstream": "org.jooq.impl.ForLock",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "ForNoKeyUpdate",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "of",
-              "Type": "Korda.Orm.TableLike[]",
-              "RefKind": "none",
-              "Params": true,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Query`1<!!0>"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
@@ -76,7 +53,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "WaitFor",
+          "MethodName": "ForKeyShareOfFields",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -87,10 +64,10 @@
               "Optional": false
             },
             {
-              "Name": "seconds",
-              "Type": "System.Int32",
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
               "RefKind": "none",
-              "Params": false,
+              "Params": true,
               "Optional": false
             }
           ],
@@ -99,7 +76,30 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "ForUpdateOfFields",
+          "MethodName": "ForNoKeyUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "of",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "ForNoKeyUpdateOfFields",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -145,7 +145,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "ForNoKeyUpdateOfFields",
+          "MethodName": "ForUpdateOfFields",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -168,7 +168,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "ForKeyShareOfFields",
+          "MethodName": "WaitFor",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -179,10 +179,10 @@
               "Optional": false
             },
             {
-              "Name": "fields",
-              "Type": "Korda.Orm.IField[]",
+              "Name": "seconds",
+              "Type": "System.Int32",
               "RefKind": "none",
-              "Params": true,
+              "Params": false,
               "Optional": false
             }
           ],
@@ -191,7 +191,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "ForUpdate",
+          "MethodName": "ForShare",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -214,7 +214,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "ForShare",
+          "MethodName": "ForUpdate",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -287,7 +287,7 @@
       "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
       "ScopeRule": "Preserve lexical relation identity and declared projection aliases.",
       "ResultShapeRule": "Acquire the requested local physical relation lock using the specified strength and wait policy.",
-      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.Targets",
+      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.Mode | Korda.Orm.ExtendedRelationalOperations.Targets",
       "Renderer": "Korda.Orm.ExpansionSqlWriter.WriteLock",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -299,19 +299,12 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "SetForUpdate",
+          "MethodName": "Of",
           "GenericArity": 1,
           "Parameters": [
             {
               "Name": "query",
               "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "enabled",
-              "Type": "System.Boolean",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -322,7 +315,76 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "SetForShare",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForKeyShare",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -368,7 +430,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "SetForKeyShare",
+          "MethodName": "SetForShare",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -391,23 +453,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Of",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Query`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Of",
+          "MethodName": "SetForUpdate",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -418,54 +464,8 @@
               "Optional": false
             },
             {
-              "Name": "tables",
-              "Type": "Korda.Orm.TableLike[]",
-              "RefKind": "none",
-              "Params": true,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Query`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Of",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "fields",
-              "Type": "Korda.Orm.IField[]",
-              "RefKind": "none",
-              "Params": true,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Query`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Of",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "fields",
-              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "Name": "enabled",
+              "Type": "System.Boolean",
               "RefKind": "none",
               "Params": false,
               "Optional": false

@@ -132,7 +132,7 @@
       "ConversionRule": "each child retains its conversion",
       "ScopeRule": "validate referenced children in the surrounding expression scope",
       "ResultShapeRule": "SQL condition with three-valued truth",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Fragment",
+      "SemanticConstructor": "Korda.Orm.SqlFragment.AsCondition",
       "Renderer": "Korda.Orm.SqlFragmentWriter.Write",
       "AvailabilityId": "declared.condition",
       "ValidatorIds": [

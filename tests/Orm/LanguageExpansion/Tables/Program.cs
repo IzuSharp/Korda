@@ -113,6 +113,14 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
         w.Visit(node, 0);
         File.WriteAllText(Path.Combine(args[0], file), w.ToString());
     }
+    var portable = Table.Define(Sql.Name("korda_model_replay")).As("s").WithPostgresHeap();
+    var storedSample = portable.TableSample(Sql.Literal(7, SqlTypes.Int32));
+    var recoveredSize = storedSample.GetSize().AsField(SqlTypes.Int32);
+    var recoveredTable = portable.RowId(SqlTypes.TupleId).GetRowIdTable();
+    if (recoveredTable.Id != portable.Id || storedSample.GetTable().Id != portable.Id)
+        throw new Exception("Reading a locator or sample table must retain the original physical relation.");
+    Save("model-size-" + profile.Family + ".sql", recoveredSize.Node);
+    Save("model-table-" + profile.Family + ".sql", recoveredTable.Node);
     var recursive = Sql.GenerateSeries(2, 9, 3).As("g", "x").WithOrdinality("n");
     var recursionSql = new Writer(profile);
     recursionSql.Visit(recursive.Node, 0);

@@ -297,3 +297,33 @@ X01	declared.inferred-field	profile|single-typed-scalar-hole
 X01	declared.result-query	static profile and SQL text|typed SQL holes in lexical order|declared ordered scalar outputs
 X01	declared.condition declared.field declared.fragment	static profile and text|typed expression children|ordered lexical hole occurrences
 X01	declared.storage	table-definition|profile|storage-clause|ordered-children
+Q03	relation.hint-model.get-hinted-table	model
+Q03	relation.ordinal-model.get-ordinality-table	model
+Q03	relation.rowid.get-row-id-table	model
+Q03	relation.rows-from.get-tables	model
+Q03	relation.sample.get-method	model
+Q03	relation.sample.get-seed	model
+Q03	relation.sample.get-size	model
+Q03	relation.sample.get-size-type	model
+Q03	relation.sample.get-table	model
+Q07	window.specification-model.get-exclude	model
+Q07	window.specification-model.get-frame-end	model
+Q07	window.specification-model.get-frame-start	model
+Q07	window.specification-model.get-frame-units	model
+Q07	window.specification-model.get-name	model
+Q07	window.specification-model.get-order-by	model
+Q07	window.specification-model.get-partition-by	model
+Q07	window.specification-model.get-specification	model
+Q07	window.specification-model.get-window-definition	model
+Q07	window.specification-model.get-windows	model
+Q09	order.key.get-field	model
+Q09	order.key.get-name	model
+Q09	order.key.get-null-ordering	model
+Q09	order.key.get-sort-order	model
+Q09	order.key.to-keyword	model
+Q09	order.key.to-sql	model
+Q09	query.fetch-percent.get-limit-percent	model
+Q09	query.fetch-ties.get-limit-with-ties	model
+Q09	query.limit.get-limit	model
+Q09	query.offset.get-offset	model
+Q09	query.order.get-order-by	model

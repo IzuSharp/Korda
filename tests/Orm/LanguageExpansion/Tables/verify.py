@@ -80,6 +80,23 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
         physical = subprocess.run(json.loads(client), input=query, check=True, capture_output=True, text=True).stdout.splitlines()
         assert physical == ["tid|000000000001|4294967295|t","t","t"], physical
         print("PostgreSQL verified physical ctid bytes, outer-join NULL, widened OID and explicit catalog column.")
+    for family, env in (("Sqlite", None), ("PostgreSql", "KORDA_COMPOUND_POSTGRESQL"),
+                        ("MySql", "KORDA_COMPOUND_MYSQL"), ("MariaDb", "KORDA_COMPOUND_MARIADB")):
+        size = (out / f"model-size-{family}.sql").read_text()
+        source = (out / f"model-table-{family}.sql").read_text()
+        setup = "CREATE TEMPORARY TABLE korda_model_replay(v INTEGER); INSERT INTO korda_model_replay VALUES (4), (11);"
+        query = f"SELECT v+({size}) FROM {source} ORDER BY v;"
+        if env is None:
+            with sqlite3.connect(":memory:") as db:
+                db.executescript(setup)
+                assert db.execute(query).fetchall() == [(11,), (18,)]
+        elif client := os.getenv(env):
+            ansi = "SET SESSION sql_mode=CONCAT_WS(',', @@sql_mode, 'ANSI_QUOTES'); " if family in ("MySql", "MariaDb") else ""
+            result = subprocess.run(json.loads(client), input=ansi + setup + query, text=True, check=True, capture_output=True)
+            assert result.stdout.splitlines() == ["11", "18"], (family, result.stdout)
+        else:
+            continue
+        print(f"{family} executed the extracted sample operand and the relation recovered from PostgreSQL rowid metadata.")
     # Reuse the same SQL with different frozen values, including non-divisible endpoints.
     samples = [((1, 6, 2), [(1,1),(3,2),(5,3)]), ((5, -2, -3), [(5,1),(2,2),(-1,3)]),
                ((7, 1, 2), []), ((1, 7, -2), []), ((0, 0, -2147483648), [(0,1)]),
