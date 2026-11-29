@@ -79,15 +79,20 @@ internal static partial class SqlSemanticBuilder
         if (kind is not (JoinKind.Inner or JoinKind.Left or JoinKind.Right or JoinKind.Full) || pairs.Length == 0 || select.From is null)
             throw new KordaOrmException("KORM-QUERY-002", "Join.Using", "A USING join requires left and right relations and named columns.");
         var visible = VisibleJoinRelations(select);
+        var rightIds = SourceRelations(right.Node).ToHashSet();
         var names = new HashSet<string>(StringComparer.Ordinal);
         var columns = ImmutableArray.CreateBuilder<ColumnNode>(pairs.Length);
         var mappings = ImmutableArray.CreateBuilder<AssignmentNode>(pairs.Length);
         foreach (var pair in pairs)
         {
             ArgumentNullException.ThrowIfNull(pair);
-            if (!visible.Contains(pair.Left.Relation) || pair.Right.Relation != right.Id || visible.Contains(right.Id))
+            if (!visible.Contains(pair.Left.Relation) || !rightIds.Contains(pair.Right.Relation) || visible.Overlaps(rightIds))
                 throw new KordaOrmException("KORM-SCOPE-001", "Join.Using", "The declared pair must belong to the visible left input and new right relation.");
-            if (!names.Add(pair.Right.Name.Segments[^1]))
+            string common = pair.Right.Name.Segments[^1];
+            if (right.Node is JoinedRelationNode rightGroup) RequireSingleCommon(rightGroup, common);
+            if (select.From is JoinedRelationNode leftGroup && SourceRelations(leftGroup).Contains(pair.Left.Relation))
+                RequireSingleCommon(leftGroup, common);
+            if (!names.Add(common))
                 throw new KordaOrmException("KORM-QUERY-002", "Join.Using", "A common column cannot appear twice.");
             columns.Add(pair.Right);
             mappings.Add(new(pair.Right, pair.Left));
@@ -97,6 +102,42 @@ internal static partial class SqlSemanticBuilder
         return select with { Joins = select.Joins.Add(relation) };
 
 
+    }
+
+    private static void RequireSingleCommon(JoinedRelationNode source, string name)
+    {
+        if (Count(source) != 1)
+            throw new KordaOrmException("KORM-QUERY-002", "Join.Using",
+                "The grouped input must declare exactly one output column with the USING name.");
+
+        int Count(SqlNode node)
+        {
+            if (node is JoinedRelationNode group)
+            {
+                int l = Count(group.Left);
+                if (group.Join.JoinKind is JoinKind.LeftSemi or JoinKind.LeftAnti) return l;
+                int r = Count(group.Join.Right);
+                if (l < 0 || r < 0) return -1;
+                bool coalesced = NaturalJoinKind(group.Join.JoinKind) || group.Join.Constraint is { } condition &&
+                    condition.Using.Any(col => col.Name.Segments[^1] == name);
+                return coalesced && l == 1 && r == 1 ? 1 : l + r;
+            }
+            return node switch
+            {
+                TableNode { DeclaredColumns.IsEmpty: false } t => t.DeclaredColumns.Count(c => c.Name.Segments[^1] == name),
+                DerivedTableNode t => Projection(t.Query).Count(p => p.Alias == name),
+                DataChangeDeltaNode t => t.Shape.Columns.Count(c => c.Alias == name),
+                SqlFragmentTableNode t => t.Shape.Columns.Count(c => c.Alias == name),
+                RelationDecorationNode t => t.Shape.Columns.Count(c => c.Alias == name),
+                JsonTableNode t => t.Shape.Columns.Count(c => c.Alias == name),
+                XmlTableNode t => t.Shape.Columns.Count(c => c.Alias == name),
+                TableFunctionNode t => t.Columns.Count(c => c.Alias == name),
+                _ => -1
+            };
+        }
+
+        static ImmutableArray<ProjectionItem> Projection(QueryNode node) =>
+            node is SelectNode s ? s.Projection : Projection(((SetNode)node).Left);
     }
 
     internal static SelectNode JoinOnKey(QueryNode query, TableNode right, JoinKind kind, SqlConstraint[] candidates)
@@ -139,17 +180,19 @@ internal static partial class SqlSemanticBuilder
     private static HashSet<RelationId> VisibleJoinRelations(SelectNode select)
     {
         var visible = new HashSet<RelationId>();
-        if (select.From is not null) visible.Add(Relation(select.From));
+        if (select.From is not null) visible.UnionWith(SourceRelations(select.From));
         foreach (var join in select.Joins)
-            if (join.JoinKind is not (JoinKind.LeftSemi or JoinKind.LeftAnti)) visible.Add(Relation(join.Right));
+            if (join.JoinKind is not (JoinKind.LeftSemi or JoinKind.LeftAnti)) visible.UnionWith(SourceRelations(join.Right));
         return visible;
-
-        static RelationId Relation(SqlNode node) => node switch
-        {
-            TableNode n => n.Relation, DerivedTableNode n => n.Relation, TableFunctionNode n => n.Relation,
-            CteReferenceNode n => n.Relation, RelationDecorationNode n => n.Relation, SqlFragmentTableNode n => n.Relation,
-            JsonTableNode n => n.Relation, XmlTableNode n => n.Relation,
-            _ => throw new KordaOrmException("KORM-QUERY-002", "Join", "Expected a relation declaration.")
-        };
     }
+
+    internal static IEnumerable<RelationId> SourceRelations(SqlNode node) => node switch
+    {
+        JoinedRelationNode { Join.JoinKind: JoinKind.LeftSemi or JoinKind.LeftAnti } n => SourceRelations(n.Left),
+        JoinedRelationNode n => SourceRelations(n.Left).Concat(SourceRelations(n.Join.Right)),
+        TableNode n => [n.Relation], DerivedTableNode n => [n.Relation], TableFunctionNode n => [n.Relation],
+        CteReferenceNode n => [n.Relation], RelationDecorationNode n => [n.Relation], SqlFragmentTableNode n => [n.Relation],
+        JsonTableNode n => [n.Relation], XmlTableNode n => [n.Relation], DataChangeDeltaNode n => [n.Relation],
+        _ => throw new KordaOrmException("KORM-QUERY-002", "Join", "Expected a relation declaration.")
+    };
 }

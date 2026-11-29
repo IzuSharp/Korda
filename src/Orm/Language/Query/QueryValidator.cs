@@ -27,43 +27,11 @@ internal static partial class QueryValidator
             throw Failure("KORM-QUERY-002", path + ".Projection", "SELECT requires at least one result.");
         if (select.From is null && !select.Joins.IsEmpty)
             throw Failure("KORM-QUERY-001", path + ".From", "A join requires a left relation.");
-        var aliases = new HashSet<string>(StringComparer.Ordinal);
-        var local = ImmutableHashSet<RelationId>.Empty;
-        if (select.From is not null)
-            Bind(ValidateSource(select.From, outer, definitions, path + ".From"), path + ".From");
+        var bindings = select.From is null ? ImmutableArray<(RelationId Relation, string Alias)>.Empty :
+            ValidateSourceBindings(select.From, outer, definitions, path + ".From");
         for (int i = 0; i < select.Joins.Length; i++)
-        {
-            var join = select.Joins[i];
-            var at = $"{path}.Joins[{i}]";
-            bool lateral = join.JoinKind is JoinKind.LateralInner or JoinKind.LateralLeft ||
-                join.Right is RelationDecorationNode { Lateral: true } or TableFunctionNode { Lateral: true };
-            var right = ValidateSource(join.Right, lateral ? outer.Union(local) : outer, definitions, at + ".Right");
-            var rightVisible = outer.Union(local).Add(right.Relation);
-            if (join.On is not null)
-            {
-                ValidateExpression(join.On, rightVisible, definitions, at + ".On");
-                CheckContext(join.On, at + ".On", aggregate: false, window: false);
-            }
-            if (join.Constraint is { } constraint)
-            {
-                foreach (var key in constraint.Using) ValidateExpression(key, rightVisible, definitions, at + ".Using");
-                foreach (var key in constraint.Keys)
-                {
-                    ValidateExpression(key.Target, rightVisible, definitions, at + ".Key");
-                    ValidateExpression(key.Value, rightVisible, definitions, at + ".Key");
-                }
-                if (constraint.Predicate is { } predicate)
-                {
-                    ValidateExpression(predicate, rightVisible, definitions, at + ".Constraint");
-                    CheckContext(predicate, at + ".Constraint", aggregate: false, window: false);
-                }
-            }
-            if (join.JoinKind is not (JoinKind.LeftSemi or JoinKind.LeftAnti))
-                Bind(right, at + ".Right");
-            else if (aliases.Contains(right.Alias) || local.Contains(right.Relation))
-                throw Failure("KORM-SCOPE-002", at, "A relation alias is already bound in this scope.");
-        }
-
+            bindings = ValidateJoin(bindings, select.Joins[i], outer, definitions, $"{path}.Joins[{i}]");
+        var local = bindings.Select(b => b.Relation).ToImmutableHashSet();
         var visible = outer.Union(local);
         var projectedAliases = new HashSet<string>(StringComparer.Ordinal);
         var outputs = select.Projection.Select(p => p.Expression).Concat(select.OrderBy.Select(o => o.Expression))
@@ -96,12 +64,6 @@ internal static partial class QueryValidator
                 throw Failure("KORM-DIALECT-001", path + ".LockShape", "This SELECT shape cannot be locked.");
         }
 
-        void Bind((RelationId Relation, string Alias) binding, string at)
-        {
-            if (!aliases.Add(SqlName.Segment(binding.Alias)) || local.Contains(binding.Relation))
-                throw Failure("KORM-SCOPE-002", at, "A relation alias is already bound in this scope.");
-            local = local.Add(binding.Relation);
-        }
         void Check(SqlNode expression, string clause, bool aggregate, bool window, bool groupKeys = false)
         {
             var at = path + "." + clause;
@@ -150,6 +112,48 @@ internal static partial class QueryValidator
     static partial void ValidateReturningCte(DmlNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated);
     static partial void ValidateWindows(SelectNode select, string path);
 
+    internal static ImmutableArray<(RelationId Relation, string Alias)> ValidateSourceBindings(SqlNode source,
+        ImmutableHashSet<RelationId> outer, ImmutableHashSet<CteId> ctes, string path)
+    {
+        if (source is not JoinedRelationNode group) return [ValidateSource(source, outer, ctes, path)];
+        var left = ValidateSourceBindings(group.Left, outer, ctes, path + ".Left");
+        return ValidateJoin(left, group.Join, outer, ctes, path + ".Join");
+    }
+
+    private static ImmutableArray<(RelationId Relation, string Alias)> ValidateJoin(
+        ImmutableArray<(RelationId Relation, string Alias)> left, JoinNode join,
+        ImmutableHashSet<RelationId> outer, ImmutableHashSet<CteId> ctes, string path)
+    {
+        var prefix = outer.Union(left.Select(binding => binding.Relation));
+        bool lateral = join.JoinKind is JoinKind.LateralInner or JoinKind.LateralLeft ||
+            join.Right is RelationDecorationNode { Lateral: true } or TableFunctionNode { Lateral: true };
+        var right = ValidateSourceBindings(join.Right, lateral ? prefix : outer, ctes, path + ".Right");
+        var aliases = left.Select(binding => binding.Alias).ToHashSet(StringComparer.Ordinal);
+        var ids = left.Select(binding => binding.Relation).ToHashSet();
+        foreach (var binding in right)
+            if (!ids.Add(binding.Relation) || !aliases.Add(SqlName.Segment(binding.Alias)))
+                throw Failure("KORM-SCOPE-002", path + ".Right", "A relation alias is already bound in this scope.");
+        var visible = outer.Union(ids);
+        if (join.On is { } on) Check(on, ".On");
+        if (join.Constraint is { } constraint)
+        {
+            foreach (var column in constraint.Using) ValidateExpression(column, visible, ctes, path + ".Using");
+            foreach (var key in constraint.Keys)
+            {
+                ValidateExpression(key.Target, visible, ctes, path + ".Key");
+                ValidateExpression(key.Value, visible, ctes, path + ".Key");
+            }
+            if (constraint.Predicate is { } condition) Check(condition, ".Constraint");
+        }
+        return join.JoinKind is JoinKind.LeftSemi or JoinKind.LeftAnti ? left : left.AddRange(right);
+
+        void Check(SqlNode predicate, string clause)
+        {
+            ValidateExpression(predicate, visible, ctes, path + clause);
+            CheckContext(predicate, path + clause, aggregate: false, window: false);
+        }
+    }
+
     internal static (RelationId Relation, string Alias) ValidateSource(SqlNode source, ImmutableHashSet<RelationId> outer,
         ImmutableHashSet<CteId> visibleCtes, string path)
     {
@@ -166,7 +170,7 @@ internal static partial class QueryValidator
                 Validate(derived.Query, outer, visibleCtes, path + ".Query");
                 return (derived.Relation, derived.Alias);
             case RelationDecorationNode decorated:
-                ValidateSource(decorated.Source, outer, visibleCtes, path + ".Source");
+                ValidateSourceBindings(decorated.Source, outer, visibleCtes, path + ".Source");
                 if (decorated.Sample is { } sample)
                 {
                     ValidateExpression(sample.Size, outer, visibleCtes, path + ".Size");

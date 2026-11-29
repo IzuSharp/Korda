@@ -119,6 +119,7 @@ internal static partial class QueryExpressions
         SetNode n => n.Ctes.Cast<SqlNode>().Append(n.Left).Append(n.Right).Concat(Order(n.OrderBy)).Concat(Present(n.Limit, n.Offset)),
         CteDefinitionNode n => [n.Body],
         DerivedTableNode n => [n.Query],
+        JoinedRelationNode n => [n.Left, n.Join],
         JoinNode n => Present(n.Right, n.On, n.Constraint?.Predicate)
             .Concat(n.Constraint?.Using ?? []).Concat(n.Constraint?.Keys.SelectMany(k => Present(k.Target, k.Value)) ?? []),
         AggregateCallNode n => n.Arguments.Concat(Present(n.Filter)).Concat(Order(n.WithinGroup)),

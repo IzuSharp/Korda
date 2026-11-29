@@ -110,7 +110,8 @@ public static partial class MutationModel
 
     internal static TableLike ModelSource(SqlNode node, ParameterValues captured)
     {
-        if (node is TableNode table) return Physical(table);
+        if (node is TableNode table) return new Table(table);
+        if (node is JoinedRelationNode group) return new JoinedTable(group, Captures(node, captured));
         var id = node switch
         {
             CteReferenceNode n => n.Relation,

@@ -138,6 +138,7 @@ internal class ExpansionTree
         InNode n => RewriteInNode(n),
         InSubqueryNode n => RewriteInSubqueryNode(n),
         InsertNode n => RewriteInsertNode(n),
+        JoinedRelationNode n => RewriteJoinedRelation(n),
         JoinNode n => RewriteJoinNode(n),
         JsonConstructionNode n => RewriteJsonConstructionNode(n),
         JsonExistsNode n => RewriteJsonExistsNode(n),
@@ -671,6 +672,14 @@ internal class ExpansionTree
             newUsing == n.Using &&
             newKeys == n.Keys) return n;
         return n with { Predicate = newPredicate, Using = newUsing, Keys = newKeys };
+    }
+
+    private JoinedRelationNode RewriteJoinedRelation(JoinedRelationNode node)
+    {
+        var left = Visit(node.Left);
+        var join = (JoinNode)Visit(node.Join);
+        return ReferenceEquals(left, node.Left) && ReferenceEquals(join, node.Join)
+            ? node : node with { Left = left, Join = join };
     }
 
     private JoinNode RewriteJoinNode(JoinNode n)

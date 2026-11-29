@@ -4,6 +4,14 @@ namespace Korda.Orm;
 // Emit one complete join using the active writer's bindings for both relations and predicates.
 internal static class JoinClauseWriter
 {
+    internal static void WriteGroup(JoinedRelationNode group, ISqlWriter writer)
+    {
+        writer.Write("(");
+        writer.Visit(group.Left, 0);
+        writer.Visit(group.Join, 0);
+        writer.Write(")");
+    }
+
     internal static void Write(JoinNode join, ISqlWriter writer)
     {
         var profile = writer.Profile;
