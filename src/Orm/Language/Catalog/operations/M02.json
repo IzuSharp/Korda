@@ -9756,6 +9756,176 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$from.483422e4aff5cf28fcb2350b",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Update<R> $from(Collection<? extends Table<?>> from)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$from.67caab477b0e3ee1e24cd409",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Table<?>> $from()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$limit.40e65c0b87271f4dedd1959c",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $limit()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$limit.700f97ac8c398da80838db8e",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Update<R> $limit(Field<? extends Number> limit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$orderBy.14751d88afb57726c5a29a72",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends SortField<?>> $orderBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$orderBy.dc4deafd2836333294d9f1e1",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Update<R> $orderBy(Collection<? extends SortField<?>> orderBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$set.41a78993c1c54e834df983cb",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $set()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$set.6cb97c4611432e5f35579a15",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Update<R> $set(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> set)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$table.15f8bb52977a30397ea32d13",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$table.d4881a38840a59eee5932192",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Update<?> $table(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$where.45667592dfafdc22cc7c7ed2",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $where()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$where.b928d674c265c5f9d545df45",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Update<R> $where(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Update.$with.809dde6be98b0306d26deb69",
+      "DeclaringType": "org.jooq.impl.QOM.Update",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "With $with()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UpdateReturning.$returning.68b698ab96dcf9193f9b401f",
+      "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UpdateReturning<?> $returning(Collection<? extends SelectFieldOrAsterisk> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UpdateReturning.$returning.9e04ba2a02749e5a4f32198d",
+      "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends SelectFieldOrAsterisk> $returning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UpdateReturning.$update.26c42b9cc23567d64e1dc53b",
+      "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UpdateReturning<R> $update(Update<?> update)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UpdateReturning.$update.931fc8028f383e7f4ade19f3",
+      "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Update<?> $update()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -9780,12 +9950,254 @@
       ]
     },
     {
+      "Id": "public-type.Update",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Update.java",
+      "Symbol": "org.jooq.Update",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DMLQuery<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateConditionStep.java",
+      "Symbol": "org.jooq.UpdateConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateOrderByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateFinalStep.java",
+      "Symbol": "org.jooq.UpdateFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Update<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateFromStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateFromStep.java",
+      "Symbol": "org.jooq.UpdateFromStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateWhereStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateLimitStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateLimitStep.java",
+      "Symbol": "org.jooq.UpdateLimitStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateReturningStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateOrderByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateOrderByStep.java",
+      "Symbol": "org.jooq.UpdateOrderByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateQuery",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
+      "Symbol": "org.jooq.UpdateQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A04",
+        "M01",
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "StoreQuery<R>",
+        "ConditionProvider",
+        "Update<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateResultStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateResultStep.java",
+      "Symbol": "org.jooq.UpdateResultStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "ResultQuery<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateSetFirstStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateSetFirstStep.java",
+      "Symbol": "org.jooq.UpdateSetFirstStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateSetStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateSetMoreStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateSetMoreStep.java",
+      "Symbol": "org.jooq.UpdateSetMoreStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateSetStep<R>",
+        "UpdateFromStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateSetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateSetStep.java",
+      "Symbol": "org.jooq.UpdateSetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateWhereStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateWhereStep.java",
+      "Symbol": "org.jooq.UpdateWhereStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateOrderByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.Update",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Update",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.DMLQuery<R>"
+      ]
     },
     {
       "Id": "qom.UpdateReturning",
@@ -9793,7 +10205,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.UpdateReturning",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.ResultQuery<R>"
+      ]
     },
     {
       "Id": "renderer.FieldMapForUpdate",

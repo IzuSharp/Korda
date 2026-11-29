@@ -575,6 +575,46 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinToUuid.$bytes.2fb2722bd96694b436f5959a",
+      "DeclaringType": "org.jooq.impl.QOM.BinToUuid",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinToUuid $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinToUuid.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinToUuid",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UuidToBin.$uuid.c0372c5cc02b8fac7d3e9e89",
+      "DeclaringType": "org.jooq.impl.QOM.UuidToBin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UuidToBin $uuid(Field<UUID> newUuid)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UuidToBin.$uuid.c2203fbd97d14a0cc43f5d89",
+      "DeclaringType": "org.jooq.impl.QOM.UuidToBin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<UUID> $uuid()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -584,7 +624,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinToUuid",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<byte[]>, BinToUuid>",
+        "org.jooq.Field<UUID>"
+      ]
     },
     {
       "Id": "qom.CurrentCatalog",
@@ -592,7 +638,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CurrentCatalog",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<CurrentCatalog>",
+        "org.jooq.Field<String>"
+      ]
     },
     {
       "Id": "qom.CurrentSchema",
@@ -600,7 +651,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CurrentSchema",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<CurrentSchema>",
+        "org.jooq.Field<String>"
+      ]
     },
     {
       "Id": "qom.CurrentUser",
@@ -608,7 +664,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CurrentUser",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<CurrentUser>",
+        "org.jooq.Field<String>"
+      ]
     },
     {
       "Id": "qom.Uuid",
@@ -616,7 +677,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Uuid",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<Uuid>",
+        "org.jooq.Field<UUID>"
+      ]
     },
     {
       "Id": "qom.UuidToBin",
@@ -624,7 +690,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.UuidToBin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<UUID>, UuidToBin>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "renderer.BinToUuid",

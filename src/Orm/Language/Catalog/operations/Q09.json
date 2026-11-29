@@ -3819,9 +3819,1246 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SortOrder.toKeyword.07dfdad567a2a5836d73bf1e",
+      "DeclaringType": "org.jooq.SortOrder",
+      "File": "jOOQ/src/main/java/org/jooq/SortOrder.java",
+      "Signature": "Keyword toKeyword()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural SQL order direction."
+    },
+    {
+      "Id": "org.jooq.SortOrder.toSQL.a8f6f182c2778d48d6d5baad",
+      "DeclaringType": "org.jooq.SortOrder",
+      "File": "jOOQ/src/main/java/org/jooq/SortOrder.java",
+      "Signature": "String toSQL()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural SQL order direction."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.SelectLimitAfterOffsetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectLimitAfterOffsetStep.java",
+      "Symbol": "org.jooq.SelectLimitAfterOffsetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForUpdateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectLimitPercentAfterOffsetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectLimitPercentAfterOffsetStep.java",
+      "Symbol": "org.jooq.SelectLimitPercentAfterOffsetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectWithTiesAfterOffsetStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectLimitPercentStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectLimitPercentStep.java",
+      "Symbol": "org.jooq.SelectLimitPercentStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectWithTiesStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectLimitStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectLimitStep.java",
+      "Symbol": "org.jooq.SelectLimitStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForUpdateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectOffsetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOffsetStep.java",
+      "Symbol": "org.jooq.SelectOffsetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForUpdateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectOrderByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOrderByStep.java",
+      "Symbol": "org.jooq.SelectOrderByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekLimitStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekLimitStep.java",
+      "Symbol": "org.jooq.SelectSeekLimitStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForUpdateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep1.java",
+      "Symbol": "org.jooq.SelectSeekStep1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep10.java",
+      "Symbol": "org.jooq.SelectSeekStep10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep11.java",
+      "Symbol": "org.jooq.SelectSeekStep11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep12.java",
+      "Symbol": "org.jooq.SelectSeekStep12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep13.java",
+      "Symbol": "org.jooq.SelectSeekStep13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep14.java",
+      "Symbol": "org.jooq.SelectSeekStep14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep15.java",
+      "Symbol": "org.jooq.SelectSeekStep15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep16.java",
+      "Symbol": "org.jooq.SelectSeekStep16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep17.java",
+      "Symbol": "org.jooq.SelectSeekStep17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep18.java",
+      "Symbol": "org.jooq.SelectSeekStep18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep19.java",
+      "Symbol": "org.jooq.SelectSeekStep19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep2.java",
+      "Symbol": "org.jooq.SelectSeekStep2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep20.java",
+      "Symbol": "org.jooq.SelectSeekStep20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep21.java",
+      "Symbol": "org.jooq.SelectSeekStep21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep22.java",
+      "Symbol": "org.jooq.SelectSeekStep22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep3.java",
+      "Symbol": "org.jooq.SelectSeekStep3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep4.java",
+      "Symbol": "org.jooq.SelectSeekStep4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep5.java",
+      "Symbol": "org.jooq.SelectSeekStep5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep6.java",
+      "Symbol": "org.jooq.SelectSeekStep6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep7.java",
+      "Symbol": "org.jooq.SelectSeekStep7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep8.java",
+      "Symbol": "org.jooq.SelectSeekStep8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStep9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStep9.java",
+      "Symbol": "org.jooq.SelectSeekStep9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSeekStepN",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSeekStepN.java",
+      "Symbol": "org.jooq.SelectSeekStepN",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectWithTiesAfterOffsetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectWithTiesAfterOffsetStep.java",
+      "Symbol": "org.jooq.SelectWithTiesAfterOffsetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForUpdateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectWithTiesStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectWithTiesStep.java",
+      "Symbol": "org.jooq.SelectWithTiesStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectOffsetStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SortField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SortField.java",
+      "Symbol": "org.jooq.SortField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "OrderField<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SortOrder",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SortOrder.java",
+      "Symbol": "org.jooq.SortOrder",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "ASC",
+        "DESC",
+        "DEFAULT"
+      ],
+      "AnnotationMembers": []
+    },
     {
       "Id": "renderer.Limit",
       "Kind": "renderer-candidate",

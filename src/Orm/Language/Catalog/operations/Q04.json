@@ -600,12 +600,45 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.SelectCorrelatedSubqueryStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Symbol": "org.jooq.SelectCorrelatedSubqueryStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectFinalStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.RowSubquery",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RowSubquery",
       "Disposition": "absent-in-pin",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.Row",
+        "UOperator1<org.jooq.Select<?>, RowSubquery>"
+      ]
     },
     {
       "Id": "qom.ScalarSubquery",
@@ -613,7 +646,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ScalarSubquery",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "org.jooq.Field<T>",
+        "UOperator1<org.jooq.Select<? extends org.jooq.Record1<T>>, ScalarSubquery<T>>"
+      ]
     },
     {
       "Id": "renderer.ProjectSingleScalarSubquery",

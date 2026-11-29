@@ -4122,16 +4122,353 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$from.3c3a23be7d3ba3e03bbb109e",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Delete<?> $from(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$from.62c5fb5d35511c959f0a255b",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $from()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$limit.40e65c0b87271f4dedd1959c",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $limit()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$limit.e74da6932c1fee653d864116",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Delete<R> $limit(Field<? extends Number> limit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$orderBy.14751d88afb57726c5a29a72",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends SortField<?>> $orderBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$orderBy.cd5023ba1dc6d30fa2c3d5a2",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Delete<R> $orderBy(Collection<? extends SortField<?>> orderBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$using.4b1e2477969c2ed35a40bac8",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Delete<R> $using(Collection<? extends Table<?>> using)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$using.cdaaa4f54516a2732a5f5e93",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Table<?>> $using()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$where.45667592dfafdc22cc7c7ed2",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $where()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$where.f79e5442a92695554d236f05",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Delete<R> $where(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Delete.$with.809dde6be98b0306d26deb69",
+      "DeclaringType": "org.jooq.impl.QOM.Delete",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "With $with()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DeleteReturning.$delete.48a2788b6788073839c8018d",
+      "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Delete<?> $delete()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DeleteReturning.$delete.8076cf06fb2d8faf10b5d925",
+      "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DeleteReturning<R> $delete(Delete<?> delete)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DeleteReturning.$returning.1f496a4846f27f60da2dd010",
+      "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DeleteReturning<?> $returning(Collection<? extends SelectFieldOrAsterisk> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DeleteReturning.$returning.9e04ba2a02749e5a4f32198d",
+      "DeclaringType": "org.jooq.impl.QOM.DeleteReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends SelectFieldOrAsterisk> $returning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.Delete",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Delete.java",
+      "Symbol": "org.jooq.Delete",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DMLQuery<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Symbol": "org.jooq.DeleteConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DeleteOrderByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteFinalStep.java",
+      "Symbol": "org.jooq.DeleteFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Delete<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteLimitStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteLimitStep.java",
+      "Symbol": "org.jooq.DeleteLimitStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DeleteReturningStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteOrderByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteOrderByStep.java",
+      "Symbol": "org.jooq.DeleteOrderByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DeleteLimitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteQuery",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Symbol": "org.jooq.DeleteQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A04",
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "ConditionProvider",
+        "Delete<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteResultStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteResultStep.java",
+      "Symbol": "org.jooq.DeleteResultStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "ResultQuery<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteUsingStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Symbol": "org.jooq.DeleteUsingStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DeleteWhereStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DeleteWhereStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Symbol": "org.jooq.DeleteWhereStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DeleteOrderByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.Delete",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Delete",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.DMLQuery<R>"
+      ]
     },
     {
       "Id": "qom.DeleteReturning",
@@ -4139,7 +4476,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DeleteReturning",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.ResultQuery<R>"
+      ]
     },
     {
       "Id": "renderer.DeleteQueryImpl",

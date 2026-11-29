@@ -625,6 +625,256 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.ResultQuery.coerce.0af409fe901fa7d336de48ea",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> ResultQuery<Record19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.13c74c6a375e921d89415645",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> ResultQuery<Record15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.2889d393820b56116ee4e0d0",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> ResultQuery<Record21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.34432d16da6127aba45d47aa",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1> ResultQuery<Record1<T1>> coerce(Field<T1> field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.4f02659b92c46db4d43ba3b8",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> ResultQuery<Record16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.5e7de55976c657b08fcdb8ea",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6> ResultQuery<Record6<T1, T2, T3, T4, T5, T6>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.6f27a2f03bfaa1a179de0e82",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> ResultQuery<Record17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.71257a37c575b8982f99f358",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7> ResultQuery<Record7<T1, T2, T3, T4, T5, T6, T7>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.7931f7e6d29a85e181a2a3af",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> ResultQuery<Record12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.8620b4b9eec9d1b4e77dd1b9",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> ResultQuery<Record14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.899417d1f20b7d4dcf305936",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5> ResultQuery<Record5<T1, T2, T3, T4, T5>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.89dfb49a2e9be09a8fadf162",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2> ResultQuery<Record2<T1, T2>> coerce(Field<T1> field1, Field<T2> field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.906a1784e9427adeb15f6202",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> ResultQuery<Record11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.9263acf3f451114fc2f863b0",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> ResultQuery<Record22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21, Field<T22> field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.9568e079e69bc820d55c8529",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3> ResultQuery<Record3<T1, T2, T3>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.969edf6b5e23c44fef13b0bb",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "ResultQuery<Record> coerce(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.aaeb21ab8cb1b7517d10490c",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "ResultQuery<Record> coerce(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.ad33fa8b4ad841981b50fab7",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> ResultQuery<Record8<T1, T2, T3, T4, T5, T6, T7, T8>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.b0b67d39e953298e87df296b",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<X extends Record> ResultQuery<X> coerce(Table<X> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.b2f59629ca1ce1ccf2198b04",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> ResultQuery<Record13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.bd22dd558b998731292aa81a",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> ResultQuery<Record10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.c9ba45e3954cb62f1a2be109",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> ResultQuery<Record9<T1, T2, T3, T4, T5, T6, T7, T8, T9>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.d28f0361da3f5e57ac9db273",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> ResultQuery<Record20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.f9106f78ea6ee2b73f012de6",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4> ResultQuery<Record4<T1, T2, T3, T4>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
+      "Id": "org.jooq.ResultQuery.coerce.fec549b0d956a1494c54e107",
+      "DeclaringType": "org.jooq.ResultQuery",
+      "File": "jOOQ/src/main/java/org/jooq/ResultQuery.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> ResultQuery<Record18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>> coerce(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Coercion of the query result descriptor without SQL evaluation."
+    },
+    {
       "Id": "org.jooq.impl.DSL.cast.43116e547fb3bbc794146392",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
@@ -1087,6 +1337,126 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cast.$dataType.897b54c644bd12fad2559ff3",
+      "DeclaringType": "org.jooq.impl.QOM.Cast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DataType<T> $dataType()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cast.$dataType.a3e1149aa92b53c48bc70a9f",
+      "DeclaringType": "org.jooq.impl.QOM.Cast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "<U> Cast<U> $dataType(DataType<U> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cast.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.Cast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cast.$field.db52b6718e4b3106ac7428dc",
+      "DeclaringType": "org.jooq.impl.QOM.Cast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cast<T> $field(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Coerce.$dataType.897b54c644bd12fad2559ff3",
+      "DeclaringType": "org.jooq.impl.QOM.Coerce",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DataType<T> $dataType()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Coerce.$dataType.ba90cea1de18212b92c47440",
+      "DeclaringType": "org.jooq.impl.QOM.Coerce",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "<U> Coerce<U> $dataType(DataType<U> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Coerce.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.Coerce",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Coerce.$field.9e666f34bddb440044868dbe",
+      "DeclaringType": "org.jooq.impl.QOM.Coerce",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Coerce<T> $field(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TryCast.$dataType.5825c62c52261cf50221510b",
+      "DeclaringType": "org.jooq.impl.QOM.TryCast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "TryCast<T> $dataType(DataType<T> newDataType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TryCast.$dataType.897b54c644bd12fad2559ff3",
+      "DeclaringType": "org.jooq.impl.QOM.TryCast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DataType<T> $dataType()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TryCast.$value.8644b448031ba9251764e538",
+      "DeclaringType": "org.jooq.impl.QOM.TryCast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "TryCast<T> $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TryCast.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.TryCast",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -1096,7 +1466,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Cast",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Coerce",
@@ -1104,7 +1480,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Coerce",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.TryCast",
@@ -1112,7 +1494,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.TryCast",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UOperator2<Field<?>, DataType<T>, TryCast<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "renderer.Cast",
