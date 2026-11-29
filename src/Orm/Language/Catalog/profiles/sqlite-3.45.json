@@ -11501,6 +11501,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.default-on-error",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -11510,6 +11527,23 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -11553,6 +11587,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.error-on-error",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -11562,6 +11613,23 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -11852,6 +11920,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.json-remove",
       "AvailabilityId": "default",
       "State": "Native",
@@ -11898,6 +11983,23 @@
         "document.json-options"
       ],
       "LoweringRuleId": "document.path.json-extract",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -12203,6 +12305,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.null-on-error",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -12212,6 +12331,23 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -12238,6 +12374,23 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-path.single-target.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

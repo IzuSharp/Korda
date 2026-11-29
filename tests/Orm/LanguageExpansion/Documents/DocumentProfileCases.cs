@@ -71,7 +71,7 @@ internal static class DocumentProfileCases
                     Sql.JsonSet(doc, S("$.a"), Sql.JsonArray(one)).Node, Sql.JsonRemove(doc, S("$.a")).Node]);
                 Reject("KORM-DIALECT-001", () => w.Render(binary.Node));
                 Reject("KORM-DIALECT-001", () => w.Render(xml.Node));
-                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonQuery(doc, S("$.a")).WithConditionalWrapper().Node));
+                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonQuery(doc, S("$.a[*]")).WithConditionalWrapper().Node));
             }
             File.WriteAllText(Path.Combine(directory, label + "-document-profiles.sql"),
                 "SELECT " + string.Join(", ", scalar.Select(w.Render)) + ";");

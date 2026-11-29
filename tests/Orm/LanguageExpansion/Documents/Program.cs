@@ -80,6 +80,7 @@ ArrayModelCases.Run(args[0], pg);
 JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
 MySqlJsonValueCases.Run(args[0]);
+SqliteJsonPathCases.Run(args[0]);
 DocumentInspectionCases.Run(args[0]);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 

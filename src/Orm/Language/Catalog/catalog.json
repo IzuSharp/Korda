@@ -131,7 +131,7 @@
     },
     {
       "Path": "operations/E13.json",
-      "Sha256": "e9058e9ad0a2b83acdb1e4a9328fd35811b73ed42eb083dc541f2927777392ad"
+      "Sha256": "0e7daf4f31a81a0a8349066fb2dec49a04cf677d970b10ba1b12c759f0c26480"
     },
     {
       "Path": "operations/E14.json",
@@ -271,7 +271,7 @@
     },
     {
       "Path": "profiles/sqlite-3.45.json",
-      "Sha256": "79a9b542edbd3afc99771c6badcac55f1e675a2f68203b4bcf29918b53366953"
+      "Sha256": "01b8c5bfa1794142f41a5ee9e4dbb125bee1266d78d3ffc876e4b48611c95592"
     }
   ]
 }

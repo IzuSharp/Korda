@@ -21,7 +21,7 @@ internal static class DocumentCases
         var fallback = Sql.JsonGetAttribute(document, "fallback");
         var defaulted = Sql.JsonQuery(document, Str("$.absent")).DefaultOnEmpty(fallback);
         Check(defaulted.Node is JsonConstructionNode { OnEmpty.DefaultValue: JsonConstructionNode }, "default value retains the actual expression");
-        Reject(() => new TestWriter(sqlite).Render(path.Node));
+        Reject(() => new TestWriter(ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite)).Render(Sql.JsonQuery(document, Str("$.unknown[*]")).ErrorOnEmpty().Node));
         Reject(() => new TestWriter(sqlite).Render(Sql.JsonbArray(one).Node));
         Reject(() => new TestWriter(sqlite).Render(Sql.JsonArray(one).AbsentOnNull().Node));
         Check(new TestWriter(pg).Render(path.Node).Contains("WITH CONDITIONAL WRAPPER ERROR ON EMPTY NULL ON ERROR", StringComparison.Ordinal),

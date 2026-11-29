@@ -5,6 +5,7 @@ import json
 import maria_json
 import ordered_json_arrays
 import mysql_json_value
+import sqlite_json_paths
 import os
 import platform
 import shlex
@@ -64,6 +65,7 @@ def verify_sqlite(directory):
         document_profiles("sqlite", db.execute((directory / "sqlite-document-profiles.sql").read_text()).fetchone())
         aggregate_profiles("sqlite", db.execute("WITH matrix_rows(n) AS (VALUES (1), (2)) " +
                                                (directory / "sqlite-aggregate-profiles.sql").read_text()).fetchone())
+        sqlite_json_paths.verify(db, directory)
         model = [json.loads(v) for v in db.execute(json_model_sql(directory, "sqlite")).fetchone()]
         assert model == [[3, 3, 2, None], [3, 3, 2], []], model
     print(f"SQLite {sqlite3.sqlite_version} verified JSON null, missing and quoted keys, nesting, mutation and empty aggregates.")

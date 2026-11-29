@@ -1,0 +1,68 @@
+"""Execute the SQL/JSON path options emitted by the Native AOT document consumer."""
+import sqlite3
+
+
+def verify(db, directory):
+    calls = []
+    for name in ("doc", "empty", "error"):
+        def tick(value, label=name):
+            calls.append(label)
+            return value
+        db.create_function("tick_" + name, 1, tick)
+
+    def sql(case):
+        return (directory / ("sqlite-path-" + case + ".sql")).read_text()
+
+    def check(case, params, wanted, expected_calls=("doc",)):
+        calls.clear()
+        value = db.execute(sql(case), params).fetchone()[0]
+        assert value == wanted and (value is None or isinstance(value, str)), (case, params, value, wanted)
+        assert calls == list(expected_calls), (case, params, calls, expected_calls)
+
+    for kind in ("value", "query"):
+        case = kind + "-defaults"
+        empty, error = '"was empty"', '"was invalid"'
+        check(case, (None, empty, error), None)
+        check(case, ('{}', empty, error), empty, ("doc", "empty"))
+        check(case, ('{}', None, error), None, ("doc", "empty"))
+        check(case, ('{}', 'null', error), 'null', ("doc", "empty"))
+        check(case, ('invalid', empty, error), error, ("doc", "error"))
+        check(case, ('invalid', empty, None), None, ("doc", "error"))
+        check(case, ('{"n":1}\0trailing bytes', empty, error), error, ("doc", "error"))
+        check(case, (b'{"n":1}', empty, error), error, ("doc", "error"))
+        check(case, ('{"n":null}', empty, error), None if kind == "value" else 'null')
+        for token in ('true', 'false', '1.200e28', '12345678901234567890123456789', '""', '"!"', '"λ"', '"a\\u0000b"'):
+            check(case, ('{"n":' + token + '}', empty, error), token)
+        for token in ("[]", '{"a":2}'):
+            check(case, ('{"n":' + token + '}', empty, error), token if kind == "query" else error,
+                  ("doc",) if kind == "query" else ("doc", "error"))
+        for label, document in (("-error-empty", "{}"), ("-error-error", "broken")):
+            calls.clear()
+            try:
+                db.execute(sql(kind + label), (document,)).fetchone()
+            except sqlite3.OperationalError as exc:
+                assert str(exc) == "malformed JSON" and calls == ["doc"], (exc, calls)
+            else:
+                raise AssertionError((kind, label, document))
+        check(kind + "-error-empty", ("broken",), None)
+        check(kind + "-error-error", ("{}",), None)
+        check(kind + "-error-empty", (None,), None)
+        check(kind + "-error-error", ('{"n":null}',), None if kind == "value" else 'null')
+    for token in ('null', 'false', '"a"', '[1]', '{}', '1000000000000000000000002'):
+        check("without", ('{"n":' + token + '}',), token)
+        check("conditional", ('{"n":' + token + '}',), token)
+        check("wrapped", ('{"n":' + token + '}',), '[' + token + ']')
+    check("wrapped", ("{}",), None)
+    check("query-containers", ("{}",), "[]")
+    check("query-containers", ("bad document",), "{}")
+    check("query-containers", (None,), None)
+    check("index", ('{"items":[{"x":17},{"x":21}]}',), '17')
+    check("root", ('"root"',), '"root"')
+    check("root", ('{}',), None)
+    check("bound", ('{"n":"bound"}',), '["bound"]', ())
+    calls.clear()
+    db.execute("CREATE TABLE outer_rows(d TEXT,j TEXT)")
+    db.executemany("INSERT INTO outer_rows VALUES(?,?)", [('{"n":3}', '"unused"'), ('{}', '"row two"'), ('{}', '"row three"'), (None, '"unused"')])
+    result = db.execute(sql("correlated") + " FROM outer_rows ORDER BY rowid").fetchall()
+    assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
+    assert calls == ["doc", "doc", "empty", "doc", "empty", "doc"], calls

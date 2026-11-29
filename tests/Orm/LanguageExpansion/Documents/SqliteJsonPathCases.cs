@@ -1,0 +1,86 @@
+using Korda.Orm;
+
+internal static class SqliteJsonPathCases
+{
+    internal static void Run(string directory)
+    {
+        var profile = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite);
+        var type = Sql.NullableJsonType;
+        var doc = Sql.Value(Sql.Param("input", type));
+        var empty = Sql.Value(Sql.Param("empty", type));
+        var error = Sql.Value(Sql.Param("error", type));
+        Field<JsonText?> Tick(string name, Field<JsonText?> value) =>
+            Sql.Function(new SqlFunctionSignature<JsonText?>(Sql.Name(name), type, "fixture.tick",
+                RoutineVolatility.Volatile, type.Descriptor), value);
+
+        var vector = Table.Define(Sql.Name("input_rows")).Column("v", type);
+        var input = Tick("tick_doc", vector);
+        var path = Sql.Literal("$.n", SqlTypes.Text);
+        var value = Sql.JsonValue(input, path).Returning(type);
+        var query = Sql.JsonQuery(input, path).Returning(type);
+        var defaultEmpty = Tick("tick_empty", empty);
+        var defaultError = Tick("tick_error", error);
+        foreach (var (name, field) in new[] { ("value", value), ("query", query) })
+        {
+            Emit(name, field, doc);
+            Emit(name + "-defaults", field.DefaultOnEmpty(defaultEmpty).DefaultOnError(defaultError), doc, empty, error);
+            Emit(name + "-error-empty", field.ErrorOnEmpty().NullOnError(), doc);
+            Emit(name + "-error-error", field.NullOnEmpty().ErrorOnError(), doc);
+        }
+        Emit("conditional", query.WithConditionalWrapper(), doc);
+        Emit("without", query.WithoutWrapper(), doc);
+        Emit("wrapped", query.WithUnconditionalWrapper(), doc);
+        Emit("query-containers", query.WithJsonOnEmpty(JsonPathOutcome.EmptyArray).WithJsonOnError(JsonPathOutcome.EmptyObject), doc);
+        Emit("index", Sql.JsonQuery(input, Sql.Literal("$.items[0].x", SqlTypes.Text)).WithConditionalWrapper(), doc);
+        Emit("root", Sql.JsonValue(input, Sql.Literal("$", SqlTypes.Text)).Returning(type), doc);
+
+        // The derived columns emitted by the lowering are named d and j. Neither may
+        // capture an outer column used as a document or a correlated fallback.
+        var outer = Table.Define(Sql.Name("outer_rows"));
+        var d = outer.Column("d", type);
+        var j = outer.Column("j", type);
+        Emit("bound", Sql.JsonQuery(doc, path).WithUnconditionalWrapper(), doc);
+        Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
+
+        foreach (var invalid in new[] { "$.items[*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]" })
+            Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
+        Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
+        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(Sql.JsonType), "returning");
+        Reject(Sql.JsonValue(Tick("tick_doc", doc), path).Returning(type), "evaluation");
+        var aggregate = Sql.Aggregate(new SqlFunctionSignature<JsonText?>(Sql.Name("group_json"), type, "fixture.tick",
+            RoutineVolatility.Volatile, type.Descriptor), doc);
+        Reject(value.DefaultOnError(aggregate), "default");
+        Reject(value, "profile", profile with { MinimumVersion = new Version(3, 40) });
+        var caps = ExpansionCatalog.Describe(profile);
+        foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
+            "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
+            if (caps.Require(id, "sqlite.json-path.single-target.nullable-json").State != SqlCapabilityState.Emulated)
+                throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
+
+        void Emit(string label, Field<JsonText?> field, params Field<JsonText?>[] parameters)
+        {
+            var slots = new List<SlotId>();
+            var writer = new TestWriter(profile, p =>
+            {
+                if (p.Type != type.Descriptor) throw new InvalidOperationException("Wrong JSON parameter descriptor");
+                slots.Add(p.Slot);
+            });
+            bool useVector = label is not ("correlated" or "bound");
+            var sql = useVector
+                ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
+                : "SELECT " + writer.Render(field.Node);
+            if (field.Type != type || !slots.SequenceEqual(parameters.Select(f => ((ParameterNode)f.Node).Slot)))
+                throw new InvalidOperationException("SQLite JSON output descriptor or physical parameter sequence changed: " + label);
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-" + label + ".sql"), sql);
+        }
+
+        void Reject<T>(Field<T> field, string reason, SqlProfile? other = null)
+        {
+            var writer = new TestWriter(other ?? profile, _ => throw new InvalidOperationException("Visited a rejected operand"));
+            try { writer.Render(field.Node); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path." + reason) { return; }
+            throw new InvalidOperationException("Expected rejected SQLite JSON " + reason);
+        }
+    }
+}

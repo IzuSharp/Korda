@@ -34,6 +34,11 @@ internal static class JsonFunctionWriter
             else WriteConstructor();
             return;
         }
+        if (options && sqlite && op is FunctionId.JsonQuery or FunctionId.JsonValue)
+        {
+            SqliteJsonPathWriter.Write(node, writer);
+            return;
+        }
         if (options && mysql && op == FunctionId.JsonValue)
         {
             MySqlJsonValueWriter.Write(node, writer);

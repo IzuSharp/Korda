@@ -188,7 +188,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -252,7 +254,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -453,7 +457,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -502,7 +508,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -2887,7 +2895,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -3614,7 +3624,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -6524,7 +6536,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -6573,7 +6587,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
@@ -6678,7 +6694,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "Documents/SqliteJsonPathCases.cs#Run",
+        "Documents/sqlite_json_paths.py#verify"
       ]
     },
     {
