@@ -6075,9 +6075,9 @@
       "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
       "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "The left/right table and ON/USING alternatives remain structurally distinct.",
+      "ResultShapeRule": "Read or replace the stored typed join role. The completed query applies the renderer rules for its physical join kind.",
       "SemanticConstructor": "Korda.Orm.JoinModel.WithHint",
-      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
@@ -6250,9 +6250,9 @@
       "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
       "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "The left/right table and ON/USING alternatives remain structurally distinct.",
+      "ResultShapeRule": "Read or replace the stored typed join role. The completed query applies the renderer rules for its physical join kind.",
       "SemanticConstructor": "Korda.Orm.JoinModel.WithPartitionBy1",
-      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
