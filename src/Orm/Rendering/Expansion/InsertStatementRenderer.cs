@@ -20,7 +20,7 @@ internal static class InsertStatementRenderer
             alias = NewAlias(command);
         if (!command.Ctes.IsEmpty)
         {
-            writer.Write(command.Ctes.Any(cte => cte.Recursive) ? "WITH RECURSIVE " : "WITH ");
+            writer.Write(command.Ctes.Any(cte => cte.UsesRecursiveKeyword) ? "WITH RECURSIVE " : "WITH ");
             List(command.Ctes, cte => writer.Visit(cte, 0)); writer.Write(" ");
         }
         writer.Write("INSERT INTO "); writer.Visit(command.Target, 0);

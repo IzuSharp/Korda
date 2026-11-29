@@ -37,7 +37,7 @@ var dmlTarget = Table.Define(Sql.Name("dst"));
 var col = dmlTarget.Column("id", SqlTypes.Int32);
 if (((UpdateNode)next.Update(dmlTarget).Node).Ctes.Length != 2 ||
     ((DeleteNode)next.DeleteFrom(dmlTarget).Node).Ctes.Length != 2 ||
-    ((InsertNode)next.InsertInto(dmlTarget, col).Node).Ctes.Length != 2 ||
+    ((InsertNode)next.InsertInto(dmlTarget, col).Values(3).Node).Ctes.Length != 2 ||
     next.MergeInto(dmlTarget).Using(end).On(col.Eq(end.Column("value", SqlTypes.Int32))).Merge.Ctes.Length != 2)
     throw new InvalidOperationException("A mutation lost its leading common table expressions.");
 foreach (var family in Enum.GetValues<DatabaseFamily>())
@@ -53,6 +53,9 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
     }
     Save("ordered-named-ctes", staged);
     Save("named-by-callback", byCallback);
+    Save("cte-star", next.SelectFrom(end, end.Column("value", SqlTypes.Int32)));
+    var mixed = next.Select(new ISelectFieldOrAsterisk[] { end.Asterisk(end.Column("value", SqlTypes.Int32)), Sql.Literal(3) }).From(end);
+    if (mixed.Projection.Shape.Columns.Length != 2) throw new InvalidOperationException("The mixed select list lost a projected field.");
     var written = File.ReadAllText(Path.Combine(path, "ordered-named-ctes.sql"));
     if (!written.StartsWith("WITH RECURSIVE ", StringComparison.Ordinal))
         throw new InvalidOperationException("The explicit WITH RECURSIVE keyword was lost.");

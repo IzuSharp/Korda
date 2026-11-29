@@ -33,17 +33,22 @@ public partial class WithClause
     /// <summary>Selects an explicitly declared projection under this WITH clause.</summary>
     public Query<T> Select<T>(Projection<T> projection) => Bind(Sql.Select(projection));
 
-    /// <summary>Selects a runtime sequence of fields under this WITH clause.</summary>
-    public Query<DynamicRecord> Select(params IField[] fields) => Bind(Sql.SelectDynamic(fields));
+    /// <summary>Selects a runtime sequence of fields and statically declared asterisks.</summary>
+    public Query<DynamicRecord> Select(params ISelectFieldOrAsterisk[] fields) =>
+        Bind(Sql.SelectDynamic(SqlSemanticBuilder.ExpandSelectFields(fields)));
 
-    /// <summary>Selects a collection of fields under this WITH clause.</summary>
-    public Query<DynamicRecord> Select(IEnumerable<IField> fields) => Select(fields.ToArray());
+    /// <summary>Selects a collection of fields and statically declared asterisks.</summary>
+    public Query<DynamicRecord> Select(IEnumerable<ISelectFieldOrAsterisk> fields) => Select(fields.ToArray());
 
     /// <summary>Selects distinct records from a runtime field list.</summary>
-    public Query<DynamicRecord> SelectDistinct(params IField[] fields) => Select(fields).Distinct();
+    public Query<DynamicRecord> SelectDistinct(params ISelectFieldOrAsterisk[] fields) => Select(fields).Distinct();
 
     /// <summary>Selects distinct records from a field collection.</summary>
-    public Query<DynamicRecord> SelectDistinct(IEnumerable<IField> fields) => Select(fields).Distinct();
+    public Query<DynamicRecord> SelectDistinct(IEnumerable<ISelectFieldOrAsterisk> fields) => Select(fields).Distinct();
+
+    /// <summary>Selects the ordered static declaration of a table, derived table or CTE reference.</summary>
+    public Query<DynamicRecord> SelectFrom(TableLike table, params IField[] columns) =>
+        Select(table.Asterisk(columns)).From(table);
 
     /// <summary>Selects the SQL integer constant one.</summary>
     public Query<int> SelectOne() => Select(Sql.Literal(1));
@@ -68,15 +73,18 @@ public partial class WithClause
         return new(((DeleteNode)delete.Node) with { Ctes = Definitions }, Captured);
     }
 
-    /// <summary>Begins an insert for an explicit sequence of target columns.</summary>
-    public InsertBuilder InsertInto(Table target, params IField[] columns)
+    /// <summary>Begins an insert whose target columns can be declared in the next step.</summary>
+    public InsertBuilder InsertInto(Table target)
     {
-        var insert = Sql.InsertInto(target, columns);
-        return new(((InsertNode)insert.Node) with { Ctes = Definitions }, ParameterValues.MergeCaptured(Captured, insert.Captured));
+        var insert = Sql.InsertInto(target);
+        return new(((InsertNode)insert.Node) with { Ctes = Definitions }, Captured);
     }
 
+    /// <summary>Begins an insert for a runtime sequence of target columns.</summary>
+    public InsertRowsN InsertInto(Table target, params IField[] columns) => InsertInto(target).Columns(columns);
+
     /// <summary>Begins an insert for a collection of target columns.</summary>
-    public InsertBuilder InsertInto(Table target, IEnumerable<IField> columns) => InsertInto(target, columns.ToArray());
+    public InsertRowsN InsertInto(Table target, IEnumerable<IField> columns) => InsertInto(target).Columns(columns);
 
     /// <summary>Begins a MERGE whose source and actions may refer to the declared CTEs.</summary>
     public WithMergeTarget MergeInto(Table target)
@@ -100,6 +108,25 @@ public sealed class WithClause<T> : WithClause
 
 internal static partial class SqlSemanticBuilder
 {
+    internal static IField[] ExpandSelectFields(IEnumerable<ISelectFieldOrAsterisk> fields)
+    {
+        ArgumentNullException.ThrowIfNull(fields);
+        var expanded = new List<IField>();
+        foreach (var item in fields)
+        {
+            switch (item)
+            {
+                case IField field: expanded.Add(field); break;
+                case Asterisk star:
+                    star.RequireKnown();
+                    expanded.AddRange(star.Fields);
+                    break;
+                default: throw new KordaOrmException("KORM-QUERY-002", "Select", "Expected a field or declared asterisk.");
+            }
+        }
+        return [.. expanded];
+    }
+
     internal static SelectNode WithSelect(ImmutableArray<CteDefinitionNode> definitions, SelectNode statement) =>
         statement with { Ctes = definitions };
 }
