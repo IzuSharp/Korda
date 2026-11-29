@@ -7218,7 +7218,7 @@
     {
       "OperationId": "d01.create-table-element-list.index",
       "AvailabilityId": "d01.create-table-element-list.index",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -7232,7 +7232,7 @@
     {
       "OperationId": "d01.create-table-element-list.indexes",
       "AvailabilityId": "d01.create-table-element-list.indexes",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -7288,7 +7288,7 @@
     {
       "OperationId": "d01.create-table-element-list.table-elements",
       "AvailabilityId": "d01.create-table-element-list.table-elements.index",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -7428,7 +7428,7 @@
     {
       "OperationId": "d01.entry.alter-table-if-exists",
       "AvailabilityId": "d01.entry.alter-table-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"

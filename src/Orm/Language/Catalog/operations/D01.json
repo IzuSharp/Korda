@@ -695,7 +695,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#check_table_boundaries"
       ]
     },
     {
@@ -1057,7 +1058,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#check_table_boundaries"
       ]
     },
     {
@@ -1104,7 +1106,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#check_table_boundaries"
       ]
     },
     {
@@ -1205,7 +1208,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks"
       ]
     },
     {
@@ -2980,7 +2984,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks"
       ]
     },
     {
@@ -3101,7 +3106,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks"
       ]
     },
     {
@@ -3222,7 +3228,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks"
       ]
     },
     {
@@ -3343,7 +3350,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks"
       ]
     },
     {
@@ -5212,7 +5220,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks"
       ]
     },
     {
@@ -5794,7 +5803,9 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks",
+        "table_profile_checks.py#check_table_boundaries"
       ]
     },
     {
@@ -5871,7 +5882,9 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks",
+        "table_profile_checks.py#check_table_boundaries"
       ]
     },
     {
@@ -6071,7 +6084,9 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#verify_postgres_table_blocks",
+        "table_profile_checks.py#check_table_boundaries"
       ]
     },
     {
@@ -6681,7 +6696,8 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "table_profile_checks.py#check_table_boundaries"
       ]
     },
     {

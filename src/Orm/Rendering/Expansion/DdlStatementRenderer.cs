@@ -131,6 +131,16 @@ internal sealed partial class DdlStatementRenderer
     private void Create(DdlCommandNode d)
     {
         var action = d.Actions[0];
+        if (action is DefineTable declaration)
+        {
+            var table = PhysicalTable(declaration);
+            if (Pg && (table.Comment is not null || table.Elements.Any(e => e is TableIndexElement)))
+            {
+                PostgreSqlTableWithObjects(d, table);
+                return;
+            }
+            action = table;
+        }
         if (Pg && d.Object == DdlObject.View && d.Existence == DdlExistence.IfNotExists)
         {
             // jOOQ Tools.tryCatch(CREATE_VIEW) handles only duplicate_table.
@@ -204,7 +214,7 @@ internal sealed partial class DdlStatementRenderer
         }
     }
 
-    private void Table(DefineTable t)
+    private DefineTable PhysicalTable(DefineTable t)
     {
         var omitted = t.Elements.OfType<TableColumnElement>().Where(c => ColumnGeneration.Virtual(c.Column, writer.Profile))
             .Select(c => c.Column.Name).ToHashSet();
@@ -227,6 +237,11 @@ internal sealed partial class DdlStatementRenderer
             }
             t = t with { Elements = physical };
         }
+        return t;
+    }
+
+    private void Table(DefineTable t)
+    {
         if (t.Elements.IsEmpty && t.As is null) Need(Pg, "create.empty-table");
         if (t.As is not null && t.Elements.Any(e => e is not TableOutputName))
             Missing("ctas.typed-column-lowering");
@@ -537,6 +552,12 @@ internal sealed partial class DdlStatementRenderer
     private void Alter(DdlCommandNode d)
     {
         var a = d.Actions[0];
+        if (Pg && a is ChangeColumnDefinition change &&
+            (change.Existence != DdlExistence.Default || change.OldName != change.Column.Name))
+        {
+            PostgreSqlColumnChange(d, change);
+            return;
+        }
         if (d.Object == DdlObject.Sequence) Need(Pg || family == DatabaseFamily.MariaDb, "alter.sequence");
         if (d.Object is DdlObject.View or DdlObject.MaterializedView)
         {
@@ -616,7 +637,7 @@ internal sealed partial class DdlStatementRenderer
         }
         if (d.Existence != DdlExistence.Default)
         {
-            if (!Pg && !(family == DatabaseFamily.MariaDb && d.Object is DdlObject.Table or DdlObject.Sequence)) Missing("alter.if-exists");
+            Need(Pg || family == DatabaseFamily.MariaDb && d.Object is DdlObject.Table or DdlObject.Sequence, "alter.if-exists");
             Need(d.Object is DdlObject.Table or DdlObject.Index or DdlObject.MaterializedView or DdlObject.View
                 or DdlObject.Sequence, "postgresql.alter.if-exists");
         }

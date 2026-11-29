@@ -8218,7 +8218,7 @@
     {
       "OperationId": "d01.alter-table-alter.drop-identity",
       "AvailabilityId": "d01.alter-table-alter.drop-identity",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -8288,7 +8288,7 @@
     {
       "OperationId": "d01.alter-table-alter.set-generated-always-as-identity",
       "AvailabilityId": "d01.alter-table-alter.set-generated-always-as-identity",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -8302,7 +8302,7 @@
     {
       "OperationId": "d01.alter-table-alter.set-generated-by-default-as-identity",
       "AvailabilityId": "d01.alter-table-alter.set-generated-by-default-as-identity",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
@@ -9298,7 +9298,7 @@
     {
       "OperationId": "d01.entry.alter-table-if-exists",
       "AvailabilityId": "d01.entry.alter-table-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"

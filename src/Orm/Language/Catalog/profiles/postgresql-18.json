@@ -6314,14 +6314,14 @@
     {
       "OperationId": "d01.alter-table-change.set",
       "AvailabilityId": "d01.alter-table-change.set",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "alter.change-column.multi-action-plan",
+      "LoweringRuleId": "ddl.table.locked-column-change",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -6582,14 +6582,14 @@
     {
       "OperationId": "d01.alter-table.change",
       "AvailabilityId": "d01.alter-table.change",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "alter.change-column.multi-action-plan",
+      "LoweringRuleId": "ddl.table.locked-column-change",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -6610,14 +6610,14 @@
     {
       "OperationId": "d01.alter-table.change-column",
       "AvailabilityId": "d01.alter-table.change-column",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "alter.change-column.multi-action-plan",
+      "LoweringRuleId": "ddl.table.locked-column-change",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -6638,28 +6638,28 @@
     {
       "OperationId": "d01.alter-table.change-column-if-exists",
       "AvailabilityId": "d01.alter-table.change-column-if-exists",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "alter.change-column.multi-action-plan",
+      "LoweringRuleId": "ddl.table.locked-column-change",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.alter-table.change-if-exists",
       "AvailabilityId": "d01.alter-table.change-if-exists",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "alter.change-column.multi-action-plan",
+      "LoweringRuleId": "ddl.table.locked-column-change",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -6960,14 +6960,14 @@
     {
       "OperationId": "d01.create-table-comment.comment",
       "AvailabilityId": "d01.create-table-comment.comment",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "table.inline-comment-separate-statement",
+      "LoweringRuleId": "ddl.table.ordered-create-block",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -7072,28 +7072,28 @@
     {
       "OperationId": "d01.create-table-element-list.index",
       "AvailabilityId": "d01.create-table-element-list.index",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "create.inline-index.separate-statement",
+      "LoweringRuleId": "ddl.table.ordered-create-block",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d01.create-table-element-list.indexes",
       "AvailabilityId": "d01.create-table-element-list.indexes",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "create.inline-index.separate-statement",
+      "LoweringRuleId": "ddl.table.ordered-create-block",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -7142,14 +7142,14 @@
     {
       "OperationId": "d01.create-table-element-list.table-elements",
       "AvailabilityId": "d01.create-table-element-list.table-elements.index",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "create.inline-index.separate-statement",
+      "LoweringRuleId": "ddl.table.ordered-create-block",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

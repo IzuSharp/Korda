@@ -37,7 +37,7 @@ def preparation(key, sql, family):
         return ["CREATE TABLE korda_ctas_source(value INT)","INSERT INTO korda_ctas_source VALUES (19)"]
     if sql.startswith("COMMENT ON TABLE"):
         return ["CREATE TABLE matrix_t(a INT)"]
-    if sql.startswith("CREATE"):
+    if sql.startswith("CREATE") or key.startswith("d01.create-") and sql.startswith("DO "):
         return []
     if sql.startswith("DROP"):
         if key.endswith(".no-temp"):
@@ -116,9 +116,6 @@ def postgres_column_changes(trace):
     required = sql("alter-table.change.same-name-required")
     nullable = sql("alter-table.change-column.same-name-nullable")
     type_only = sql("alter-table-change.set.same-name-type-only")
-    for key in ("alter-table.change", "alter-table.change-if-exists.same-name"):
-        rejected = cases["d01." + key]
-        assert (rejected["sql"], rejected["reason"]) == ("", "alter.change-column.multi-action-plan"), rejected
     assert " TYPE " in required and required.endswith(" SET NOT NULL"), required
     assert " TYPE " in nullable and nullable.endswith(" DROP NOT NULL"), nullable
     assert " TYPE " in type_only and "NOT NULL" not in type_only, type_only
@@ -161,6 +158,94 @@ def verify_postgres_column_change(statements, execute):
     assert result == ["integer|f", "bigint|t", "7", "bigint|f", "2", "text|t"], result
 
 
+def verify_postgres_table_blocks(cases, execute):
+    def sql(key):
+        entry = cases["d01." + key]
+        assert entry["sql"] and not entry["diagnostic"], entry
+        return entry["sql"]
+
+    create = sql("create-table-comment.with-indexes")
+    # Run in an isolated schema. Index failures must roll back the table and its comment.
+    schema = "korda_block_" + uuid.uuid4().hex
+    result = execute(f"""
+        BEGIN; CREATE SCHEMA {schema}; SET LOCAL search_path={schema};
+        CREATE TABLE other_table(a integer); CREATE INDEX matrix_second_ix ON other_table(a);
+        DO $probe$ BEGIN
+            BEGIN {create}; RAISE EXCEPTION 'expected duplicate index';
+            EXCEPTION WHEN duplicate_table THEN NULL; END;
+        END $probe$;
+        SELECT to_regclass('matrix_t') IS NULL, to_regclass('matrix_ix') IS NULL;
+        DROP INDEX matrix_second_ix;
+        {create};
+        SELECT obj_description('matrix_t'::regclass);
+        SELECT indisunique, (indoption[0] & 1) = 1 FROM pg_index WHERE indexrelid='matrix_ix'::regclass;
+        SELECT indrelid='matrix_t'::regclass FROM pg_index WHERE indexrelid='matrix_second_ix'::regclass;
+        INSERT INTO matrix_t VALUES (17); {sql("create-table-comment.existing")};
+        SELECT a,obj_description('matrix_t'::regclass) FROM matrix_t;
+        {sql("alter-table.change-column-if-exists")};
+        SELECT b, pg_typeof(b) FROM matrix_t;
+        {sql("alter-table.change-column-if-exists")};
+        SELECT b FROM matrix_t;
+        ALTER TABLE matrix_t RENAME COLUMN b TO a;
+        ALTER TABLE matrix_t ALTER COLUMN a DROP NOT NULL; INSERT INTO matrix_t VALUES(NULL);
+        DO $probe$ BEGIN
+            BEGIN {sql("alter-table.change-column")}; RAISE EXCEPTION 'expected existing NULL';
+            EXCEPTION WHEN not_null_violation THEN NULL; END;
+        END $probe$;
+        SELECT count(*), count(a) FROM matrix_t;
+        DROP TABLE matrix_t;
+        {sql("alter-table.change-if-both-exist")};
+        DO $probe$ BEGIN
+            BEGIN {sql("alter-table.change-column-if-exists")}; RAISE EXCEPTION 'expected missing table';
+            EXCEPTION WHEN undefined_table THEN NULL; END;
+        END $probe$;
+        ROLLBACK;
+    """)
+    assert result == ["t|t", "matrix $$ $korda1$ 'quoted'", "t|t", "t", "17|existing", "17|bigint",
+                      "17", "2|1"], result
+
+
+def check_table_boundaries(family, cases, client):
+    def guard(key, reason):
+        row = cases["d01." + key]
+        assert (row["diagnostic"], row["reason"], row["sql"]) == ("KORM-DIALECT-004", reason, ""), row
+
+    if family in ("Sqlite", "MySql"):
+        guard("entry.alter-table-if-exists", "alter.if-exists")
+    if family == "Sqlite":
+        for key in ("create-table-element-list.index", "create-table-element-list.indexes", "create-table-element-list.table-elements.index"):
+            guard(key, "create.inline-index.separate-statement")
+        with sqlite3.connect(":memory:") as db:
+            for statement in ("CREATE TABLE t(a INTEGER, INDEX requested(a))", "ALTER TABLE IF EXISTS t ADD COLUMN b INT"):
+                try:
+                    db.execute(statement)
+                except sqlite3.OperationalError as exc:
+                    assert "syntax error" in str(exc), exc
+                else:
+                    raise AssertionError(statement)
+            db.execute("CREATE TABLE t(a INTEGER, CONSTRAINT requested UNIQUE(a))")
+            assert db.execute("SELECT name FROM pragma_index_list('t')").fetchall() == [("sqlite_autoindex_t_1",)]
+    elif family in ("MySql", "MariaDb"):
+        for key in ("drop-identity", "set-generated-by-default-as-identity", "set-generated-always-as-identity"):
+            guard("alter-table-alter." + key, "alter.identity.complete-column-and-key")
+        if not client:
+            return
+        def fails(script, number):
+            result = subprocess.run([*client,"--batch","--skip-column-names","mysql"], input=script, text=True, capture_output=True)
+            assert result.returncode and f"ERROR {number} " in result.stderr, result.stderr
+        # A name-only MODIFY cannot invent a key or reconstruct the original physical definition.
+        fails("CREATE TEMPORARY TABLE auto_probe(a INT UNSIGNED NOT NULL); "
+              "ALTER TABLE auto_probe MODIFY COLUMN a INT AUTO_INCREMENT;", 1075)
+        observe = ("CREATE TEMPORARY TABLE auto_probe(a BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'retained', PRIMARY KEY(a)); "
+                   "SHOW CREATE TABLE auto_probe; ALTER TABLE auto_probe MODIFY COLUMN a INT; SHOW CREATE TABLE auto_probe;")
+        result = subprocess.run([*client, "--batch", "--skip-column-names", "mysql"], input=observe, text=True,
+                                capture_output=True, check=True).stdout.splitlines()
+        assert len(result) == 2 and "unsigned" in result[0].lower() and "retained" in result[0], result
+        assert "unsigned" not in result[1].lower() and "retained" not in result[1], result
+        if family == "MySql":
+            fails("ALTER TABLE IF EXISTS missing_table ADD COLUMN a INT;", 1064)
+
+
 def verify(path):
     trace=json.loads(Path(path).read_text())
     same_name_changes = postgres_column_changes(trace)
@@ -183,6 +268,8 @@ def verify(path):
                    for op in json.loads((catalog / (f+".json")).read_text())["Operations"]
                    if op["Renderer"]!="none (static metadata)"}
     for family in ("Sqlite", *CLIENTS):
+        selected = {entry["id"]: entry for entry in trace if entry["family"] == family}
+        check_table_boundaries(family, selected, shlex.split(os.environ.get(CLIENTS.get(family, ""), "")))
         actual=[entry["id"] for entry in trace if entry["family"]==family]
         missing=statement_ids.difference(actual)
         if missing or len(set(actual))!=len(actual):
@@ -200,6 +287,7 @@ def verify(path):
             return proc.stdout.splitlines()
         if pg:
             verify_postgres_column_change(same_name_changes, execute)
+            verify_postgres_table_blocks({entry["id"]:entry for entry in trace if entry["family"]==family},execute)
         count=0
         seen=set()
         for entry in (e for e in trace if e["family"]==family):

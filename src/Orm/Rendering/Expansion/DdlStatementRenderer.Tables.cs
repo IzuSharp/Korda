@@ -35,7 +35,7 @@ internal sealed partial class DdlStatementRenderer
 
     private void InlineIndex(TableIndexElement index)
     {
-        if (!Mysql) Missing("create.inline-index.separate-statement");
+        Need(Mysql, "create.inline-index.separate-statement");
         Text(index.Definition.Unique ? "UNIQUE INDEX " : "INDEX ");
         Name(index.Name ?? GeneratedIndexName(index.Definition));
         IndexKeys(index.Definition);
@@ -57,10 +57,10 @@ internal sealed partial class DdlStatementRenderer
                 return true;
             case ChangeColumnDefinition change when Pg:
                 var column = change.Column;
-                if (change.Existence != DdlExistence.Default || change.OldName != column.Name ||
-                    column is not { Identity: DdlIdentity.Default, Generation: DdlGeneration.Default,
-                        Default: null, GeneratedExpression: null, CharacterSet: null, Collation: null })
-                    Missing("alter.change-column.multi-action-plan");
+                Need(change.Existence == DdlExistence.Default && change.OldName == column.Name,
+                    "alter.change-column.single-action");
+                Need(column is { Identity: DdlIdentity.Default, Generation: DdlGeneration.Default, Default: null, GeneratedExpression: null,
+                    CharacterSet: null, Collation: null }, "alter.change-column.column-options");
                 Words("ALTER COLUMN ", column.Name);
                 Text(" TYPE "); TypeName(column.Type);
                 if (column.Type.Nullability != SqlNullability.Unknown)
@@ -80,7 +80,7 @@ internal sealed partial class DdlStatementRenderer
                 Name(change.OldName); Text(" "); Column(change.Column);
                 return true;
             case ChangeColumnIdentity identity:
-                if (Mysql) Missing("alter.identity.complete-column-and-key");
+                Need(!Mysql, "alter.identity.complete-column-and-key");
                 Need(Pg, "alter.identity");
                 Words("ALTER COLUMN ", identity.Column);
                 Text(identity.Identity switch

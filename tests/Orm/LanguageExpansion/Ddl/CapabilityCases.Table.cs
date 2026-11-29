@@ -41,6 +41,8 @@ internal static partial class RenderCases
             Case("create-table-element-list.table-elements",Sql.CreateTable(t).TableElements(Sql.Column(a,SqlTypes.Int32)));
             Case("create-table-element-list.index",create.Index(index));
             Case("create-table-element-list.indexes",create.Indexes(index));
+            Case("create-table-element-list.table-elements.index",
+                Sql.CreateTable(t).TableElements(Sql.Column(a,SqlTypes.Int32), new SqlInlineIndex(index)));
             Case("create-table-as.as",Sql.CreateTable(t).As(body));
             var collisionTable = Table.Define(N("korda_ctas_source"));
             Case("create-table-element-list.columns.source-name", Sql.CreateTable(t).Columns(a)
@@ -50,6 +52,14 @@ internal static partial class RenderCases
             Case("create-table-with-data.with-data",Sql.CreateTable(t).As(body).WithData());
             Case("create-table-with-data.with-no-data",Sql.CreateTable(t).As(body).WithNoData());
             Case("create-table-comment.comment",create.Comment("matrix"));
+            if (family == DatabaseFamily.PostgreSql)
+            {
+                var special = Sql.CreateUniqueIndex("matrix_ix").On(table, field.Desc());
+                var extra = Sql.CreateIndex("matrix_second_ix").On(table, field);
+                Case("create-table-comment.with-indexes",create.Comment("matrix $$ $korda1$ 'quoted'").Indexes(special, extra));
+                Case("create-table-comment.existing", Sql.CreateTableIfNotExists(t).Column(a, SqlTypes.Int32).Comment("existing"));
+                Case("alter-table.change-if-both-exist", Sql.AlterTableIfExists(t).ChangeColumnIfExists(a, b).Set(SqlTypes.Int64));
+            }
             var temp = Sql.CreateTemporaryTable(t).Column(a,SqlTypes.Int32);
             Case("create-table-on-commit.on-commit-drop",temp.OnCommitDrop());
             Case("create-table-on-commit.on-commit-preserve-rows",temp.OnCommitPreserveRows());
