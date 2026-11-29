@@ -1,3 +1,6 @@
+// SQL type semantics reference: jOOQ 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177),
+// org.jooq.DataType and impl.{SQLDataType,DefaultDataType,AbstractDataType} (Apache-2.0).
+// Independent CLR implementation: SQL identity and facets are explicit; the provider owns all transport.
 namespace Korda.Orm;
 
 /// <summary>Defines provider-independent SQL types and the policies for capturing their values.</summary>

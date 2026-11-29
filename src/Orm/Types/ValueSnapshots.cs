@@ -1,3 +1,6 @@
+// Capture semantics reference: jOOQ 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177),
+// org.jooq.impl.{Val,AbstractParam} (Apache-2.0). Korda independently freezes closed values at capture
+// and does not expose upstream's mutable parameter API. Types.Tests exercises both scalar and list ownership.
 namespace Korda.Orm;
 
 /// <summary>Snapshot policies for mutable typed SQL values.</summary>
