@@ -75,7 +75,7 @@
     },
     {
       "Path": "operations/D09.json",
-      "Sha256": "11179dd4e7716ce7f06a1a4bac83bb559c3f51144000939d6f08dfaf06e9ec77"
+      "Sha256": "983844ac2b918bdaba16c4ea077787bd2e68b0ec491196eb745a90331bfa985a"
     },
     {
       "Path": "operations/E00.json",
@@ -187,7 +187,7 @@
     },
     {
       "Path": "operations/Q01.json",
-      "Sha256": "c88dbb9a0a2a4e7e41f952b4fab872bf8da883f8d7850c08ce221d78968708a0"
+      "Sha256": "dfb507bcd3419117ec16c940fe693eb63368c96997ead186cc3d149c8046f7ca"
     },
     {
       "Path": "operations/Q02.json",
@@ -223,7 +223,7 @@
     },
     {
       "Path": "operations/Q10.json",
-      "Sha256": "9b4b591b8a8e6adc428bafcbe968ee6d45e27777e0d74a78162af2f1accf6315"
+      "Sha256": "e52134ea3ce86f9025aa131d0c1cc81a0786c3b9fe6c08d44a2c2970febb033b"
     },
     {
       "Path": "operations/R01.json",
@@ -239,7 +239,7 @@
     },
     {
       "Path": "operations/X01.json",
-      "Sha256": "be81a4e52cd250914240d95a2a0742fc75d98e74efddbafdd396b8db5dbd511e"
+      "Sha256": "ef645bcc28474b7ada05bd910e74d9034524fea0788fcdc79442f7150f7f1b34"
     },
     {
       "Path": "operations/X02.json",
@@ -259,19 +259,19 @@
     },
     {
       "Path": "profiles/mariadb-11.8.json",
-      "Sha256": "aeb9de16c9a8f5723347d661bf82ee74de5a3aa9c217370c7963bbc5a97a3d79"
+      "Sha256": "34e3e2803b656ff2dce3fb4b389f9dbab222271ba960f15b1d8bd5bc4c554c0c"
     },
     {
       "Path": "profiles/mysql-8.4.json",
-      "Sha256": "f0327c41d0cc224cc9176f13ebd7991c19a0af01a0cca35f853f2d6a6dc12d42"
+      "Sha256": "b8888dc2c48e95cc0b16056e115e35f5b64f7323c4fd2624cdd8ffb1b21c8097"
     },
     {
       "Path": "profiles/postgresql-18.json",
-      "Sha256": "0042ea0425e301cdad101617e9ef2b244f7a340a46572f69e4b1c7ed6b442e16"
+      "Sha256": "af905898142280de51ed5832f07fc368e3ffd7d1df566499edb638536e3a6707"
     },
     {
       "Path": "profiles/sqlite-3.45.json",
-      "Sha256": "613f68441b4b54922a52cb6e8edd2c785d1f0651bd2f38290f18571bd30a9835"
+      "Sha256": "824eaad0c176d19af60da84f59d5088697b2d8e8af3afd1f9e2fa215e5a34dbc"
     }
   ]
 }

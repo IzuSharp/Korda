@@ -9207,6 +9207,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "declared.command",
+      "AvailabilityId": "declared.command",
+      "State": "Native",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "declared.condition",
       "AvailabilityId": "declared.condition",
       "State": "Native",
@@ -9252,6 +9267,51 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "declared.inferred-field",
+      "AvailabilityId": "declared.inferred-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "declared.list",
+      "AvailabilityId": "declared.list",
+      "State": "Native",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "declared.raw",
+      "AvailabilityId": "declared.raw",
+      "State": "Native",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "declared.result-query",
       "AvailabilityId": "declared.result-query",
       "State": "Native",
@@ -9261,6 +9321,21 @@
         "declared.typed-children",
         "declared.result-query-role",
         "declared.scalar-result-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "declared.storage",
+      "AvailabilityId": "declared.storage",
+      "State": "Native",
+      "ValidatorIds": [
+        "declared.exact-profile",
+        "declared.role",
+        "declared.typed-holes"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -14089,6 +14164,286 @@
     {
       "OperationId": "model.d06.dropsequence.WithIfExists",
       "AvailabilityId": "model.d06.dropsequence.WithIfExists",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.GetOn",
+      "AvailabilityId": "model.d09.grant.GetOn",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.GetPrivileges",
+      "AvailabilityId": "model.d09.grant.GetPrivileges",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.GetTo",
+      "AvailabilityId": "model.d09.grant.GetTo",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.GetToPublic",
+      "AvailabilityId": "model.d09.grant.GetToPublic",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.GetWithGrantOption",
+      "AvailabilityId": "model.d09.grant.GetWithGrantOption",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.WithGrantOption",
+      "AvailabilityId": "model.d09.grant.WithGrantOption",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.WithOn",
+      "AvailabilityId": "model.d09.grant.WithOn",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.WithPrivileges",
+      "AvailabilityId": "model.d09.grant.WithPrivileges",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.WithTo",
+      "AvailabilityId": "model.d09.grant.WithTo",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.grant.WithToPublic",
+      "AvailabilityId": "model.d09.grant.WithToPublic",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.GetFrom",
+      "AvailabilityId": "model.d09.revoke.GetFrom",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.GetFromPublic",
+      "AvailabilityId": "model.d09.revoke.GetFromPublic",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.GetGrantOptionFor",
+      "AvailabilityId": "model.d09.revoke.GetGrantOptionFor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.GetOn",
+      "AvailabilityId": "model.d09.revoke.GetOn",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.GetPrivileges",
+      "AvailabilityId": "model.d09.revoke.GetPrivileges",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.WithFrom",
+      "AvailabilityId": "model.d09.revoke.WithFrom",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.WithFromPublic",
+      "AvailabilityId": "model.d09.revoke.WithFromPublic",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.WithGrantOptionFor",
+      "AvailabilityId": "model.d09.revoke.WithGrantOptionFor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.WithOn",
+      "AvailabilityId": "model.d09.revoke.WithOn",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.d09.revoke.WithPrivileges",
+      "AvailabilityId": "model.d09.revoke.WithPrivileges",
       "State": "Unimplemented",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -24576,6 +24931,34 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "nested.variant-admission-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "view.check-option",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "view.read-only",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "LoweringRuleId": "view.temptable",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
