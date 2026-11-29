@@ -297,3 +297,38 @@ X01	declared.inferred-field	profile|single-typed-scalar-hole
 X01	declared.result-query	static profile and SQL text|typed SQL holes in lexical order|declared ordered scalar outputs
 X01	declared.condition declared.field declared.fragment	static profile and text|typed expression children|ordered lexical hole occurrences
 X01	declared.storage	table-definition|profile|storage-clause|ordered-children
+A00	model.a00.field-operand.conversion	operand
+A00	model.a00.field-operand.typed	operand|type
+A00	model.a00.sqlmodellist.at	list|index
+A00	model.a00.sqlmodellist.count model.a00.sqlmodellist.enumerate	list
+D01	model.d01.tableoptions.get_Select.default public.d01.table-options.get-typed-select	table options
+D07	d07.constraint-type.foreign-key d07.constraint-type.primary-key d07.constraint-type.unique	optional constraint name|ordered source columns
+M01	insert.conflict-options.as-insert	conflict options
+M01	insert.conflict-update.complete	arbiter|ordered assignments
+M01	insert.rows.as-insert	row builder
+M01	insert.set.as-insert	ordered touched rows
+M01	insert.source-options.as-insert	insert source options
+M01	insert.source.apply-default-values	insert|enabled
+M01	mutation.model-field	field
+M01	mutation.model-field.as-field	mutation field|expected SQL type
+M01	mutation.model-field.type	mutation field
+M01	mutation.model-row.fields	mutation row
+M01	mutation.model-sort.field	mutation sort
+Q01	select.into-command	destination
+Q01	select.projection-shape	ordered fields|result carrier
+Q03	relation.output-field	relation|declared column|type witness
+Q03	relation.output-shape	relation
+Q03	relation.physical-witness	physical table|row locator availability
+Q05	cte.header-*	CTE name|ordered column aliases or alias selector
+Q05	cte.model.definition cte.model.returning-body cte.model.select-body	""
+Q09	order.model-operand	sort model|type witness
+Q09	query.page-count	count
+R02	r02.model.releasesavepoint.name r02.model.rollback.tosavepoint r02.model.savepoint.name r02.model.setcatalog.catalog r02.model.setcommand.local r02.model.setcommand.name r02.model.setcommand.value r02.model.setschema.schema	control statement
+R02	r02.model.releasesavepoint.name.replace r02.model.savepoint.name.replace	control statement|savepoint name
+R02	r02.model.rollback.tosavepoint.replace	control statement|optional savepoint name
+R02	r02.model.setcatalog.catalog.replace	control statement|catalog name
+R02	r02.model.setcommand.local.replace	control statement|transaction-local flag
+R02	r02.model.setcommand.name.replace	control statement|setting name
+R02	r02.model.setcommand.value.replace	control statement|setting value
+R02	r02.model.setschema.schema.replace	control statement|schema name
+X01	declared.template-child	typed expression or condition
