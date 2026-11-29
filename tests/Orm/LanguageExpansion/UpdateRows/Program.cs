@@ -52,14 +52,13 @@ internal static partial class Program
         {
             var path = Path.Combine(args[0], family.ToString());
             Directory.CreateDirectory(path);
+            VerifyMutationPredicates(path, family);
             string Emit(string name, UpdateBuilder update)
             {
                 var command = (UpdateNode)update.Node;
                 DmlValidator.Validate(command, [], "Update");
                 var writer = new LeafWriter(family);
-                writer.Write("UPDATE books SET ");
-                UpdateAssignmentRenderer.Write(command, writer);
-                if (command.Where is { } where) { writer.Write(" WHERE "); writer.Visit(where, 0); }
+                MutationStatementRenderer.Write(command, writer);
                 File.WriteAllText(Path.Combine(path, name + ".sql"), writer.Text);
                 return writer.Text;
             }
@@ -127,8 +126,26 @@ internal static partial class Program
         public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
         public void Visit(SqlNode node, int precedence)
         {
+            if (AtomSqlWriter.TryWrite(node, this)) return;
             switch (node)
             {
+                case SqlFragmentTableNode relation:
+                    SqlFragmentWriter.WriteTable(relation, this); break;
+                case SqlFragmentNode fragment:
+                    SqlFragmentWriter.Write(fragment, this); break;
+                case JunctionNode junction:
+                    Write("("); Visit(junction.Left, 0); Write(junction.Operation == BooleanKind.And ? " AND " : " OR ");
+                    Visit(junction.Right, 0); Write(")"); break;
+                case NotNode not:
+                    Write("NOT ("); Visit(not.Expression, 0); Write(")"); break;
+                case TruthNode truth:
+                    Write(truth.Value switch { true => "TRUE", false => "FALSE", null => "NULL" }); break;
+                case ExistsNode exists:
+                    Write("EXISTS ("); Visit(exists.Query, 0); Write(")"); break;
+                case TableNode source:
+                    Write(Quote(source.Name));
+                    if (source.Alias is not null) Write(" AS " + Quote(new([source.Alias])));
+                    break;
                 case ColumnNode column:
                     Write(Quote(column.Relation == Books.Id ? new(["books"]) : new(["incoming"])) + "." + Quote(column.Name));
                     break;
