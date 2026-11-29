@@ -54,6 +54,14 @@ var ownParam = new Param<int>(bindSlot, "key", SqlTypes.Int32);
 var unusedParam = new Param<int>(unusedSlot, "projection", SqlTypes.Int32);
 Check(owned.GetCaptured(ownParam).Value == 42, "Grouping inspection lost a captured key.");
 Reject("KORM-BIND-001", () => owned.GetCaptured(unusedParam));
+var reboundKey = new Field<int>(SqlTypes.Int32,bindKey.Node,ParameterValues.Empty.With(ownParam,37));
+var withFrozenKey = Sql.Select(projectOnly).GroupBy(bindKey);
+var withNewKey = withFrozenKey.GroupBy(reboundKey);
+Check(withNewKey.Captured.GetCaptured(ownParam).Value==37 &&
+    withFrozenKey.Captured.GetCaptured(ownParam).Value==42 &&
+    withNewKey.Captured.GetCaptured(unusedParam).Value==17,"Group replacement retained or mutated a discarded capture.");
+var erased=withNewKey.WithGroupBy(Array.Empty<IGroupField>());
+Reject("KORM-BIND-001",()=>erased.Captured.GetCaptured(ownParam));
 var a = new IField[][] { [author, title], [], [author], [author] };
 var explicitSets = Sql.GroupingSets(a);
 a[0][0] = title;

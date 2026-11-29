@@ -3,6 +3,172 @@
   "FamilyId": "A00",
   "Operations": [
     {
+      "OperationId": "model.a00.field-operand.capture",
+      "FamilyId": "A00",
+      "NodeKind": "Field",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Keep the exact field and only its surviving parameter captures.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.From",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.field-operand.capture",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UOperator; Korda typed scalar operand adapter.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.field-operand.conversion",
+      "FamilyId": "A00",
+      "NodeKind": "Field",
+      "OrderedChildRoles": [
+        "operand"
+      ],
+      "BuilderTransition": "Read the effective conversion of the original operand without replacing its SQL expression.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.get_ConversionId",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.field-operand.conversion",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UOperator; Korda typed scalar operand adapter.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "get_ConversionId",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.field-operand.typed",
+      "FamilyId": "A00",
+      "NodeKind": "Field",
+      "OrderedChildRoles": [
+        "operand",
+        "type"
+      ],
+      "BuilderTransition": "Validate the declared SQL descriptor before exposing the field with its captured inputs.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.AsField",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.field-operand.typed",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UOperator; Korda typed scalar operand adapter.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.at",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "list",
+        "index"
+      ],
+      "BuilderTransition": "Return the SQL model operand at the zero-based position.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.get_Item",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.sqlmodellist.at",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList extends java.util.List; ordered immutable access.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "get_Item",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "index",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!0"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
       "OperationId": "model.a00.sqlmodellist.collect",
       "FamilyId": "A00",
       "NodeKind": "ImmutableArray",
@@ -82,6 +248,76 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.count",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "list"
+      ],
+      "BuilderTransition": "Return the number of operands in the frozen model.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.get_Count",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.sqlmodellist.count",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList extends java.util.List; ordered immutable access.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "get_Count",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int32"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.enumerate",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "list"
+      ],
+      "BuilderTransition": "Enumerate the frozen SQL model operands in order, including duplicates.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.GetEnumerator",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.sqlmodellist.enumerate",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList extends java.util.List; ordered immutable access.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "GetEnumerator",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Generic.IEnumerator`1<!0>"
         }
       ],
       "Fixtures": [
@@ -563,7 +799,7 @@
       "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
       "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
       "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
-      "SemanticConstructor": "Korda.Orm.SqlOperatorModel.GetArguments",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel`2.GetArguments",
       "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "model.operator-arguments",
       "ValidatorIds": [
@@ -603,7 +839,7 @@
       "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
       "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
       "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
-      "SemanticConstructor": "Korda.Orm.SqlOperatorModel.GetConstructor",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel`2.GetConstructor",
       "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "model.operator-constructor",
       "ValidatorIds": [

@@ -17018,6 +17018,58 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.a00.field-operand.capture",
+      "AvailabilityId": "model.a00.field-operand.capture",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.field-operand.conversion",
+      "AvailabilityId": "model.a00.field-operand.conversion",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.field-operand.typed",
+      "AvailabilityId": "model.a00.field-operand.typed",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.at",
+      "AvailabilityId": "model.a00.sqlmodellist.at",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.a00.sqlmodellist.collect",
       "AvailabilityId": "model.a00.sqlmodellist.collect",
       "State": "Native",
@@ -17033,6 +17085,32 @@
     {
       "OperationId": "model.a00.sqlmodellist.concat",
       "AvailabilityId": "model.a00.sqlmodellist.concat",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.count",
+      "AvailabilityId": "model.a00.sqlmodellist.count",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.enumerate",
+      "AvailabilityId": "model.a00.sqlmodellist.enumerate",
       "State": "Native",
       "ValidatorIds": [
         "model.a00.operands"
@@ -33572,6 +33650,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "select.distinct-all-fields",
+      "AvailabilityId": "select.distinct-all-fields",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "select.distinct-projection",
       "AvailabilityId": "select.distinct-projection",
       "State": "Native",
@@ -33604,6 +33697,21 @@
     {
       "OperationId": "select.from",
       "AvailabilityId": "select.from",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.from-declared-output",
+      "AvailabilityId": "select.from-declared-output",
       "State": "Native",
       "ValidatorIds": [
         "select.projection-shape",
@@ -33694,6 +33802,21 @@
     {
       "OperationId": "select.into",
       "AvailabilityId": "select.into",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": "select.into-create-table-as",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.into-command",
+      "AvailabilityId": "select.into-command",
       "State": "Emulated",
       "ValidatorIds": [
         "select.projection-shape",
@@ -33866,6 +33989,21 @@
     {
       "OperationId": "select.start",
       "AvailabilityId": "select.start",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.start-typed-output",
+      "AvailabilityId": "select.start-typed-output",
       "State": "Native",
       "ValidatorIds": [
         "select.projection-shape",

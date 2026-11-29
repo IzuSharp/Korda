@@ -6,6 +6,10 @@ internal static class OperatorModels
     {
         var x = Sql.Value(2D, SqlTypes.Float64);
         var y = Sql.Value(3D, SqlTypes.Float64);
+        var typedOperand = SqlFieldOperand.From(y);
+        if (typedOperand.AsField(SqlTypes.Float64).Node != y.Node ||
+            typedOperand.ConversionId != SqlSemanticBuilder.EffectiveConversion(y.Node))
+            throw new InvalidOperationException("Typed operand recovery changed the SQL field or its conversion.");
         var empty = Sql.Pi().GetScalarOperator();
         if (!empty.GetArguments().IsEmpty || empty.GetConstructor()(default).Node is not FunctionNode { Function: FunctionId.Pi })
             throw new InvalidOperationException("A zero-operand SQL constructor changed identity.");

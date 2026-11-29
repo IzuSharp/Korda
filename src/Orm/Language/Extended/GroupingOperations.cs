@@ -95,7 +95,7 @@ public static class GroupingOperations
         ArgumentNullException.ThrowIfNull(items);
         var distinct = query.GetGroupByDistinct();
         if (items.Count == 0)
-            return QueryOperations.Replace(query, SqlSemanticBuilder.ReplaceGroupItems(query.Node, [], distinct));
+            return ReplaceGrouping(query, SqlSemanticBuilder.ReplaceGroupItems(query.Node, [], distinct), ParameterValues.Empty);
         return WithGroups(query, items, append: false, distinct);
     }
 
@@ -115,7 +115,15 @@ public static class GroupingOperations
             keys.Add(node);
             captures = ParameterValues.MergeCaptured(captures, values);
         }
-        return QueryOperations.Replace(query, SqlSemanticBuilder.GroupItems(query.Node, keys.ToImmutable(), append, distinct), captures);
+        var next = SqlSemanticBuilder.GroupItems(query.Node, keys.ToImmutable(), append, distinct);
+        return append ? QueryOperations.Replace(query, next, captures) : ReplaceGrouping(query, next, captures);
+    }
+
+    internal static Query<T> ReplaceGrouping<T>(Query<T> query, SelectNode next, ParameterValues captures)
+    {
+        var retained = ((SelectNode)query.Node).GroupBy.IsEmpty ? query.Captured :
+            query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(next with { GroupBy = [] }));
+        return QueryOperations.Replace(query, next, captures, retained);
     }
 
     internal static GroupField CompositeKeys(GroupingKind kind, IFieldOrRow[] fields)

@@ -5,9 +5,10 @@ namespace Korda.Orm;
 /// <summary>Builds immutable SELECT clauses while preserving the result type.</summary>
 public static partial class QueryOperations
 {
-    internal static Query<T> Replace<T>(Query<T> query, QueryNode node, ParameterValues? captures = null)
+    internal static Query<T> Replace<T>(Query<T> query, QueryNode node, ParameterValues? captures = null, ParameterValues? retained = null)
     {
-        var values = captures is null ? query.Captured : ParameterValues.MergeCaptured(query.Captured, captures);
+        retained ??= query.Captured;
+        var values = captures is null ? retained : ParameterValues.MergeCaptured(retained, captures);
         if (node is SelectNode select)
         {
             var normalized = SqlSemanticBuilder.OmitAbsentSources(select);
@@ -59,7 +60,7 @@ public static partial class QueryOperations
     public static Query<TRow> GroupBy<TRow>(this Query<TRow> query, params IField[] fields)
     {
         var (nodes, captures) = Fields(fields);
-        return Replace(query, SqlSemanticBuilder.GroupItems(query.Node, nodes, append: false, distinct: false), captures);
+        return GroupingOperations.ReplaceGrouping(query, SqlSemanticBuilder.GroupItems(query.Node, nodes, append: false, distinct: false), captures);
     }
 
     /// <summary>Replaces the post-group filter.</summary>
@@ -97,15 +98,22 @@ public static partial class QueryOperations
 
     /// <summary>Eliminates duplicate result rows.</summary>
     public static Query<TRow> Distinct<TRow>(this Query<TRow> query) =>
-        Replace(query, SqlSemanticBuilder.Distinct(query.Node, new(SelectDistinctKind.Distinct, [])));
+        ReplaceDistinct(query, SqlSemanticBuilder.Distinct(query.Node, new(SelectDistinctKind.Distinct, [])), ParameterValues.Empty);
 
     /// <summary>Eliminates duplicates using an ordered list of explicit keys.</summary>
     public static Query<T> DistinctOn<T>(this Query<T> query, params IField[] keys)
     {
         var (nodes, captures) = Fields(keys);
         var select = RequireSelect(query.Node, "DistinctOn");
-        return Replace(query, SqlSemanticBuilder.Distinct(select, new(SelectDistinctKind.On, nodes)
+        return ReplaceDistinct(query, SqlSemanticBuilder.Distinct(select, new(SelectDistinctKind.On, nodes)
             { PlainDistinct = select.Distinct.PlainDistinct }), captures);
+    }
+
+    private static Query<T> ReplaceDistinct<T>(Query<T> query, SelectNode next, ParameterValues captures)
+    {
+        var retained = ((SelectNode)query.Node).Distinct.Keys.IsEmpty ? query.Captured :
+            query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(next with { Distinct = new(SelectDistinctKind.All, []) }));
+        return Replace(query, next, captures, retained);
     }
 
     /// <summary>Replaces the parameterized row limit, freezing its value immediately.</summary>

@@ -1200,6 +1200,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectQueryStart",
+          "MethodName": "AddSelect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.ISelectFieldOrAsterisk[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
         }
       ],
       "Fixtures": [
@@ -1355,6 +1371,54 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.Query`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "Q01-OUTPUT-REPLACE",
+        "Q01-PREDICATE-SCOPE",
+        "Q01-FROM-REPLAY",
+        "Q01-DISTINCT-FLAGS"
+      ]
+    },
+    {
+      "OperationId": "select.distinct-all-fields",
+      "FamilyId": "Q01",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Replace any existing DISTINCT ON keys with plain DISTINCT over the unchanged projection.",
+      "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
+      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
+      "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
+      "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
+      "SemanticConstructor": "Korda.Orm.QueryOperations.Distinct",
+      "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
+      "AvailabilityId": "select.distinct-all-fields",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.setDistinct; Korda whole-row DISTINCT transition.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Distinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -3604,6 +3668,22 @@
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectQueryStart",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SelectRelations",
           "MethodName": "From",
           "GenericArity": 1,
@@ -3824,6 +3904,62 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.Query`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Q01-OUTPUT-REPLACE",
+        "Q01-PREDICATE-SCOPE",
+        "Q01-FROM-REPLAY",
+        "Q01-DISTINCT-FLAGS"
+      ]
+    },
+    {
+      "OperationId": "select.from-declared-output",
+      "FamilyId": "Q01",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "table",
+        "columns"
+      ],
+      "BuilderTransition": "Build a field list from the scoped table and the supplied column declarations in their stated order.",
+      "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
+      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
+      "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
+      "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
+      "SemanticConstructor": "Korda.Orm.SelectQueryStart.From",
+      "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
+      "AvailabilityId": "select.from-declared-output",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
+      "Upstream": "org.jooq.SelectFromStep.from; Korda explicitly supplied table shape.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectQueryStart",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
         }
       ],
       "Fixtures": [
@@ -5335,6 +5471,51 @@
             }
           ],
           "ReturnType": "Korda.Orm.SelectDestination`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectDestination`1",
+          "MethodName": "WithoutIntoTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "select-into.ddl"
+      ]
+    },
+    {
+      "OperationId": "select.into-command",
+      "FamilyId": "Q01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "destination"
+      ],
+      "BuilderTransition": "Return the same frozen non-row-producing CTAS command with its destination and captured SELECT.",
+      "TypeRule": "The destination is a table and the source is a typed result query.",
+      "NullRule": "Retain source SQL values under CREATE TABLE AS.",
+      "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
+      "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
+      "ResultShapeRule": "SelectDestination is a non-row-producing statement. Removing the destination restores its original typed query.",
+      "SemanticConstructor": "Korda.Orm.SelectDestination`1.ToCommand",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "select.into-command",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
+      "Upstream": "org.jooq.SelectIntoStep.into; Korda immutable command handoff.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectDestination`1",
+          "MethodName": "ToCommand",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.DdlCommand"
         }
       ],
       "Fixtures": [
@@ -7830,6 +8011,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectListOperations",
+          "MethodName": "WithSelect",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!1>"
         }
       ],
       "Fixtures": [
@@ -7904,6 +8108,54 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        }
+      ],
+      "Fixtures": [
+        "Q01-OUTPUT-REPLACE",
+        "Q01-PREDICATE-SCOPE",
+        "Q01-FROM-REPLAY",
+        "Q01-DISTINCT-FLAGS"
+      ]
+    },
+    {
+      "OperationId": "select.start-typed-output",
+      "FamilyId": "Q01",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "output"
+      ],
+      "BuilderTransition": "Begin a query with the exact supplied member map, projected field order and captures.",
+      "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
+      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
+      "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
+      "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
+      "SemanticConstructor": "Korda.Orm.SelectQueryStart.Select",
+      "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
+      "AvailabilityId": "select.start-typed-output",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
+      "Upstream": "org.jooq.SelectSelectStep.select; Korda typed projection witness.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectQueryStart",
+          "MethodName": "Select",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -14241,6 +14493,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.SelectDestination`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectDestination`1",
+          "MethodName": "WithoutIntoTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
         }
       ],
       "Disposition": "required-planned"
@@ -14351,6 +14611,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectListOperations",
+          "MethodName": "WithSelect",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!1>"
         }
       ],
       "Disposition": "required-planned"
@@ -15818,6 +16101,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectQueryStart",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
         }
       ],
       "Disposition": "required-planned"
@@ -19229,6 +19528,22 @@
               "Params": false,
               "Optional": false
             },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.ISelectFieldOrAsterisk[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectQueryStart",
+          "MethodName": "AddSelect",
+          "GenericArity": 0,
+          "Parameters": [
             {
               "Name": "fields",
               "Type": "Korda.Orm.ISelectFieldOrAsterisk[]",

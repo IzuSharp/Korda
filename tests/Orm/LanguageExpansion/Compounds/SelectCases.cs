@@ -144,6 +144,15 @@ internal static class SelectCases
 
         var reused = new Param<int>(dropped, "same", SqlTypes.Int32);
         var rebound = new Field<int>(SqlTypes.Int32, remove.Node, ParameterValues.Empty.With(reused, 17));
+        var plainOnly=Sql.SelectOne().DistinctOn(remove).Distinct();
+        if (!plainOnly.GetDistinct() || !plainOnly.GetDistinctOn().IsEmpty ||
+            !ReferenceEquals(plainOnly.Captured.SelectCaptured([dropped]), ParameterValues.Empty))
+            throw new InvalidOperationException("Whole-row DISTINCT retained a removed DISTINCT ON parameter.");
+        var start=Sql.SelectQuery();
+        if (start.Select(Sql.Project<int>(rebound)).Captured.GetCaptured(reused).Value != 17 ||
+            start.AddSelect(rebound.As("chosen")).Projection.Shape.Columns.Single().Alias != "chosen" ||
+            start.From(table, key).Projection.Shape.Columns.Length != 1)
+            throw new InvalidOperationException("Deferred SELECT lost its output order, scope or captured input.");
         var replacementProjection = Sql.Select(remove).WithSelect(Sql.Project<int>(rebound));
         var replacementFilter = Sql.SelectOne().Where(remove.Eq(Sql.Literal(7))).WithWhere(rebound.Eq(Sql.Literal(17)));
         if (replacementProjection.Captured.GetCaptured(reused).Value != 17 || replacementFilter.Captured.GetCaptured(reused).Value != 17)

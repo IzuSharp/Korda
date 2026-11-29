@@ -4607,6 +4607,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithAsStep"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "With",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "definition",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -52470,6 +52486,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithClause"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "With",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "definition",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause`1<!!0>"
         }
       ],
       "Disposition": "required-planned"
