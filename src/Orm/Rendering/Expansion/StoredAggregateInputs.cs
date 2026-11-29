@@ -7,7 +7,6 @@ internal static class StoredAggregateInputs
     internal static void Validate(SqlNode root, SqlProfile profile)
     {
         if (profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) return;
-        MySqlJsonPacket.ValidateConsumers(root,profile);
         var seen = new HashSet<SqlNode>(ReferenceEqualityComparer.Instance);
         var stored = new HashSet<RelationId>();
         var ctes = new Dictionary<CteId, QueryNode>();
@@ -18,6 +17,7 @@ internal static class StoredAggregateInputs
         foreach (var reference in references)
             if (ctes.TryGetValue(reference.Cte, out var body) && MariaJsonAggregateWriter.Materialized(body)) stored.Add(reference.Relation);
         foreach (var (input,reason) in inputs) Check(input,reason);
+        MySqlJsonPacket.ValidateConsumers(root,profile);
 
         void Inspect(SqlNode node)
         {
