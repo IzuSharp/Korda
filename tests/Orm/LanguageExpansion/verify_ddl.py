@@ -7,8 +7,8 @@ import uuid
 import platform
 import re
 import subprocess
-import tempfile
 
+from native_fixture import published
 from control_profiles import verify_controls
 from privilege_profiles import verify_comments_and_privileges
 from sequence_profiles import verify_sequence_options
@@ -207,13 +207,9 @@ def main():
         all(code in {"CS1503", "CS1929", "CS0411"} for line, code in failures if line == "10")
     ):
         raise RuntimeError(f"Unexpected DDL pair/command diagnostics: {rejected.stdout}")
-    artifacts = ROOT / "artifacts/orm/ddl"
-    artifacts.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=artifacts) as publish:
-        subprocess.run(["dotnet", "publish", str(PROJECT), "-c", "Release", "-r", "linux-x64",
-                        "-p:PublishAot=true", "-o", publish], cwd=ROOT, check=True)
-        directory = Path(publish) / "fixtures"
-        subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
+    with published(PROJECT) as (work, binary):
+        directory = work / "fixtures"
+        subprocess.run([binary, directory], cwd=ROOT, check=True)
         verify_view_options("Sqlite", directory)
         verify_constraints("Sqlite", directory)
         verify_public_adapters("Sqlite", directory)

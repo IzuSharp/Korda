@@ -51,7 +51,7 @@ _FIXTURES = {
     )},
     "Nested/DistinctMultisetCases.cs": NESTED_SERVERS,
     "Nested/server_cases.py": NESTED_SERVERS,
-    "native_fixture.py": ("aggregates", "atoms", "nested", "tables", *SERVER_SUITES),
+    "native_fixture.py": ("aggregates", "atoms", "ddl", "nested", "tables", *SERVER_SUITES),
     "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
