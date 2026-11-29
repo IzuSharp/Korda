@@ -158,12 +158,14 @@ def verify_postgres_column_change(statements, execute):
     assert result == ["integer|f", "bigint|t", "7", "bigint|f", "2", "text|t"], result
 
 
-def verify_postgres_table_blocks(cases, execute):
+def verify_postgres_table_blocks(cases, execute, directory):
     def sql(key):
         entry = cases["d01." + key]
         assert entry["sql"] and not entry["diagnostic"], entry
         return entry["sql"]
 
+    optional_schema, required_schema, long_column = (directory / "PostgreSql.change-boundaries.sql").read_text().splitlines()
+    long_name = "列" * 25
     create = sql("create-table-comment.with-indexes")
     # Run in an isolated schema. Index failures must roll back the table and its comment.
     schema = "korda_block_" + uuid.uuid4().hex
@@ -195,6 +197,16 @@ def verify_postgres_table_blocks(cases, execute):
         SELECT count(*), count(a) FROM matrix_t;
         DROP TABLE matrix_t;
         {sql("alter-table.change-if-both-exist")};
+        {optional_schema};
+        DO $probe$ BEGIN
+            BEGIN {required_schema}; RAISE EXCEPTION 'expected missing schema';
+            EXCEPTION WHEN invalid_schema_name THEN NULL; END;
+        END $probe$;
+        CREATE TABLE matrix_t("{long_name}" integer);
+        INSERT INTO matrix_t VALUES (41);
+        {long_column};
+        SELECT b, pg_typeof(b) FROM matrix_t;
+        DROP TABLE matrix_t;
         DO $probe$ BEGIN
             BEGIN {sql("alter-table.change-column-if-exists")}; RAISE EXCEPTION 'expected missing table';
             EXCEPTION WHEN undefined_table THEN NULL; END;
@@ -202,7 +214,7 @@ def verify_postgres_table_blocks(cases, execute):
         ROLLBACK;
     """)
     assert result == ["t|t", "matrix $$ $korda1$ 'quoted'", "t|t", "t", "17|existing", "17|bigint",
-                      "17", "2|1"], result
+                      "17", "2|1", "41|bigint"], result
 
 
 def check_table_boundaries(family, cases, client):
@@ -230,20 +242,33 @@ def check_table_boundaries(family, cases, client):
             guard("alter-table-alter." + key, "alter.identity.complete-column-and-key")
         if not client:
             return
+        command = [*client, "--batch", "--skip-column-names"]
+        selected = subprocess.run(command, input="SELECT DATABASE();", text=True, capture_output=True,
+                                  check=True).stdout.strip()
+        temporary = "korda_identity_" + uuid.uuid4().hex if selected == "NULL" else None
+        if temporary:
+            subprocess.run(command, input=f"CREATE DATABASE {temporary};", text=True, check=True)
+        fixture_command = [*command, *(["--database=" + temporary] if temporary else [])]
+
         def fails(script, number):
-            result = subprocess.run([*client,"--batch","--skip-column-names","mysql"], input=script, text=True, capture_output=True)
+            result = subprocess.run(fixture_command, input=script, text=True, capture_output=True)
             assert result.returncode and f"ERROR {number} " in result.stderr, result.stderr
-        # A name-only MODIFY cannot invent a key or reconstruct the original physical definition.
-        fails("CREATE TEMPORARY TABLE auto_probe(a INT UNSIGNED NOT NULL); "
-              "ALTER TABLE auto_probe MODIFY COLUMN a INT AUTO_INCREMENT;", 1075)
-        observe = ("CREATE TEMPORARY TABLE auto_probe(a BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'retained', PRIMARY KEY(a)); "
-                   "SHOW CREATE TABLE auto_probe; ALTER TABLE auto_probe MODIFY COLUMN a INT; SHOW CREATE TABLE auto_probe;")
-        result = subprocess.run([*client, "--batch", "--skip-column-names", "mysql"], input=observe, text=True,
-                                capture_output=True, check=True).stdout.splitlines()
-        assert len(result) == 2 and "unsigned" in result[0].lower() and "retained" in result[0], result
-        assert "unsigned" not in result[1].lower() and "retained" not in result[1], result
-        if family == "MySql":
-            fails("ALTER TABLE IF EXISTS missing_table ADD COLUMN a INT;", 1064)
+
+        try:
+            fails("CREATE TEMPORARY TABLE auto_probe(a INT UNSIGNED NOT NULL); "
+                  "ALTER TABLE auto_probe MODIFY COLUMN a INT AUTO_INCREMENT;", 1075)
+            observe = ("CREATE TEMPORARY TABLE auto_probe(a BIGINT UNSIGNED NOT NULL AUTO_INCREMENT "
+                       "COMMENT 'retained', PRIMARY KEY(a)); SHOW CREATE TABLE auto_probe; "
+                       "ALTER TABLE auto_probe MODIFY COLUMN a INT; SHOW CREATE TABLE auto_probe;")
+            result = subprocess.run(fixture_command, input=observe, text=True, capture_output=True,
+                                    check=True).stdout.splitlines()
+            assert len(result) == 2 and "unsigned" in result[0].lower() and "retained" in result[0], result
+            assert "unsigned" not in result[1].lower() and "retained" not in result[1], result
+            if family == "MySql":
+                fails("ALTER TABLE IF EXISTS missing_table ADD COLUMN a INT;", 1064)
+        finally:
+            if temporary:
+                subprocess.run(command, input=f"DROP DATABASE {temporary};", text=True, check=True)
 
 
 def verify(path):
@@ -287,7 +312,7 @@ def verify(path):
             return proc.stdout.splitlines()
         if pg:
             verify_postgres_column_change(same_name_changes, execute)
-            verify_postgres_table_blocks({entry["id"]:entry for entry in trace if entry["family"]==family},execute)
+            verify_postgres_table_blocks({entry["id"]:entry for entry in trace if entry["family"]==family},execute,Path(path).parent)
         count=0
         seen=set()
         for entry in (e for e in trace if e["family"]==family):

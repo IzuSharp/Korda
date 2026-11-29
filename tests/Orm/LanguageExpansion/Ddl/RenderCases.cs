@@ -502,6 +502,7 @@ internal static partial class RenderCases
         Directory.CreateDirectory(directory);
         WriteControlProfileFixtures(directory);
         WriteTableCapabilities(directory);
+        WritePostgresColumnBoundaries(directory);
         WriteCommentPrivilegeFixtures(directory);
         WriteSequenceProfileFixtures(directory);
         WriteViewProfileFixtures(directory);

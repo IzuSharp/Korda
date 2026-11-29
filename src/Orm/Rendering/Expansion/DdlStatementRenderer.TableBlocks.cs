@@ -41,7 +41,7 @@ internal sealed partial class DdlStatementRenderer
         child.Words("LOCK TABLE ", target);
         child.Text(" IN ACCESS EXCLUSIVE MODE; ");
         if (ddl.Existence == DdlExistence.IfExists)
-            child.Text("EXCEPTION WHEN undefined_table THEN RETURN; END; ");
+            child.Text("EXCEPTION WHEN undefined_table OR invalid_schema_name THEN RETURN; END; ");
         bool conditional = change.Existence == DdlExistence.IfExists;
         if (conditional)
         {
@@ -49,7 +49,7 @@ internal sealed partial class DdlStatementRenderer
             child.Literal(writer.Identifier(target));
             child.Text("::pg_catalog.regclass AND attnum > 0 AND NOT attisdropped AND attname = (pg_catalog.parse_ident(");
             child.Literal(writer.Identifier(oldName));
-            child.Text("))[1]) THEN ");
+            child.Text("))[1]::pg_catalog.name) THEN ");
         }
         if (oldName != newName)
         {

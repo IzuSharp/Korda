@@ -3,6 +3,19 @@ using Korda.Orm;
 
 internal static partial class RenderCases
 {
+    private static void WritePostgresColumnBoundaries(string directory)
+    {
+        var absent = new SqlName(["korda_ddl_absent_schema", "matrix_t"]);
+        var longColumn = N(new string('列', 25));
+        var oldName = N("a");
+        var newName = N("b");
+        WriteOperations(directory, "PostgreSql.change-boundaries.sql",
+            [Sql.AlterTableIfExists(absent).ChangeColumnIfExists(oldName, newName).Set(SqlTypes.Int64).ToCommand().Node,
+             Sql.AlterTable(absent).ChangeColumnIfExists(oldName, newName).Set(SqlTypes.Int64).ToCommand().Node,
+             Sql.AlterTable(N("matrix_t")).ChangeColumnIfExists(longColumn, newName).Set(SqlTypes.Int64).ToCommand().Node],
+            DatabaseFamily.PostgreSql);
+    }
+
     private static void WriteTableCapabilities(string directory)
     {
         using var stream = File.Create(Path.Combine(directory, "table-capabilities.json"));
