@@ -24,6 +24,9 @@ internal static class AggregateSqlWriter
         }
         if (node is OverNode { Function: AggregateCallNode aggregate } windowed)
         {
+            if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+                SqlSemanticBuilder.Concatenating(aggregate.Operation))
+                throw Unsupported(aggregate.Operation,writer,"group-concat.window");
             if (MySqlOrderedAggregateWriter.Matches(aggregate.Operation, writer.Profile))
                 throw Unsupported(aggregate.Operation,writer,"ordered-set.window-frame");
             var lowered = AggregateFilterLowering.LowerFilter(aggregate, writer.Profile);
@@ -196,7 +199,10 @@ internal static class AggregateSqlWriter
         var family = w.Profile.Family;
         bool binary = node.Operation == AggregateId.BinaryListAgg;
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-            throw Unsupported(node.Operation, w, "group-concat.truncation-unproved");
+        {
+            CheckedGroupConcat.Write(node,w);
+            return;
+        }
         if (binary && family != DatabaseFamily.PostgreSql) throw Unsupported(node.Operation, w, "binary-concat");
         bool sqliteDistinct = node.Distinct && family == DatabaseFamily.Sqlite;
         bool defaultComma = node.Arguments.Length == 1 && node.Operation == AggregateId.GroupConcat ||

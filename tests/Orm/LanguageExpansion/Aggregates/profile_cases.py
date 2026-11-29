@@ -34,12 +34,8 @@ def expected_guard(family, operation):
             return "count.distinct-tuple"
         if name.startswith("binaryListAgg"):
             return "binary-concat"
-    if family in {"MySql", "MariaDb"}:
-        if name == "proof.coordinate-width":
-            return "regression.exact-decimal-width"
-        if name.startswith(("listAgg", "stringAgg", "binaryListAgg", "groupConcat")) or name in {
-                "separator", "orderBy", "modifier.orderBy", "modifier.withinGroupOrderBy"}:
-            return "group-concat.truncation-unproved"
+    if family in {"MySql", "MariaDb"} and name == "proof.coordinate-width":
+        return "regression.exact-decimal-width"
     if family == "MariaDb" and name in {"window.lag.windowArgs", "window.lead.windowArgs"}:
         return "window.default"
     return None

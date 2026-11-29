@@ -36,7 +36,8 @@ foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
     Check(w.Render(count.Node) == "count(CASE WHEN \"price\" >= 10 THEN 1 END)", "COUNT star CASE");
     var retained = stored with { Operation = AggregateId.JsonArrayAgg };
     Expect("KORM-DIALECT-001", () => AggregateFilterLowering.LowerFilter(retained, w.Profile));
-    Expect("KORM-DIALECT-001", () => new LeafWriter(family).Render(Sql.GroupConcat(title).Node));
+    Check(w.Render(Sql.GroupConcat(title).Node).Contains("@@session.group_concat_max_len",StringComparison.Ordinal),
+        "Concatenation verifies the actual session byte capacity.");
 }
 
 var ordered = Sql.ListAgg(title, Sql.Literal(",", SqlTypes.Text)).WithinGroupOrderBy(title.Asc());
@@ -91,6 +92,7 @@ File.WriteAllLines(output + ".pg", [
 ]);
 ProfileCases.Write(output);
 ProductCases.Write(output);
+CheckedConcatCases.Write(output);
 OrderedGroupCases.Write(output);
 Console.WriteLine("Aggregate shapes, profile guards and window checks passed.");
 

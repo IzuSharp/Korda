@@ -23,6 +23,8 @@ internal static class AggregateFilterLowering
             return SqlSemanticBuilder.Case(CaseKind.Searched, null, [new(node.Filter, input)], null,
                 NullableType(descriptor), SqlSemanticBuilder.EffectiveConversion(input));
         }
+        if (SqlSemanticBuilder.Concatenating(node.Operation))
+            return node with { Arguments = node.Arguments.SetItem(0,Filtered(node.Arguments[0])), Filter = null };
         SqlSemanticBuilder.RequireNullIgnoringFilter(node.Operation, profile);
         SqlNode argument;
         SqlTypeDescriptor type;

@@ -289,28 +289,235 @@
     {
       "OperationId": "aggregate.binaryListAgg",
       "AvailabilityId": "aggregate.binaryListAgg",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAgg",
+      "AvailabilityId": "aggregate.binaryListAgg.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "aggregate.profile.grammar",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAgg",
+      "AvailabilityId": "aggregate.binaryListAgg.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAgg",
+      "AvailabilityId": "aggregate.binaryListAgg.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAgg",
+      "AvailabilityId": "aggregate.binaryListAgg.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAgg",
+      "AvailabilityId": "aggregate.binaryListAgg.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.binaryListAggDistinct",
       "AvailabilityId": "aggregate.binaryListAggDistinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAggDistinct",
+      "AvailabilityId": "aggregate.binaryListAggDistinct.collating-representative-width",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives",
+        "group-concat.collation-width-proof-or-server-1242"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAggDistinct",
+      "AvailabilityId": "aggregate.binaryListAggDistinct.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "aggregate.profile.grammar",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAggDistinct",
+      "AvailabilityId": "aggregate.binaryListAggDistinct.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAggDistinct",
+      "AvailabilityId": "aggregate.binaryListAggDistinct.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAggDistinct",
+      "AvailabilityId": "aggregate.binaryListAggDistinct.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.binaryListAggDistinct",
+      "AvailabilityId": "aggregate.binaryListAggDistinct.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -901,28 +1108,235 @@
     {
       "OperationId": "aggregate.groupConcat",
       "AvailabilityId": "aggregate.groupConcat",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcat",
+      "AvailabilityId": "aggregate.groupConcat.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "group-concat.truncation-unproved",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcat",
+      "AvailabilityId": "aggregate.groupConcat.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcat",
+      "AvailabilityId": "aggregate.groupConcat.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcat",
+      "AvailabilityId": "aggregate.groupConcat.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcat",
+      "AvailabilityId": "aggregate.groupConcat.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.groupConcatDistinct",
       "AvailabilityId": "aggregate.groupConcatDistinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct.collating-representative-width",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives",
+        "group-concat.collation-width-proof-or-server-1242"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "group-concat.truncation-unproved",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.groupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -943,28 +1357,235 @@
     {
       "OperationId": "aggregate.listAgg",
       "AvailabilityId": "aggregate.listAgg",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAgg",
+      "AvailabilityId": "aggregate.listAgg.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "group-concat.truncation-unproved",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAgg",
+      "AvailabilityId": "aggregate.listAgg.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAgg",
+      "AvailabilityId": "aggregate.listAgg.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAgg",
+      "AvailabilityId": "aggregate.listAgg.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAgg",
+      "AvailabilityId": "aggregate.listAgg.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.listAggDistinct",
       "AvailabilityId": "aggregate.listAggDistinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct.collating-representative-width",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives",
+        "group-concat.collation-width-proof-or-server-1242"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "group-concat.truncation-unproved",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.listAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1362,41 +1983,325 @@
     },
     {
       "OperationId": "aggregate.modifier.orderBy",
-      "AvailabilityId": "combined-aggregate",
-      "State": "Unimplemented",
+      "AvailabilityId": "aggregate.modifier.orderBy.computed-separator",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "aggregate.modifier"
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "aggregate.modifier-profile-combination",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.orderBy",
+      "AvailabilityId": "aggregate.modifier.orderBy.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.orderBy",
+      "AvailabilityId": "aggregate.modifier.orderBy.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.orderBy",
+      "AvailabilityId": "aggregate.modifier.orderBy.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.orderBy",
+      "AvailabilityId": "aggregate.modifier.orderBy.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.orderBy",
+      "AvailabilityId": "combined-aggregate",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy.computed-separator",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.modifier.withinGroupOrderBy",
       "AvailabilityId": "combined-aggregate",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "aggregate.modifier"
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "aggregate.modifier-profile-combination",
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.orderBy",
       "AvailabilityId": "aggregate.orderBy",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.orderBy",
+      "AvailabilityId": "aggregate.orderBy.computed-separator",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.orderBy",
+      "AvailabilityId": "aggregate.orderBy.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.orderBy",
+      "AvailabilityId": "aggregate.orderBy.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.orderBy",
+      "AvailabilityId": "aggregate.orderBy.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.orderBy",
+      "AvailabilityId": "aggregate.orderBy.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -2037,14 +2942,108 @@
     {
       "OperationId": "aggregate.separator",
       "AvailabilityId": "aggregate.separator",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.separator",
+      "AvailabilityId": "aggregate.separator.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "group-concat.truncation-unproved",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.separator",
+      "AvailabilityId": "aggregate.separator.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.separator",
+      "AvailabilityId": "aggregate.separator.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.separator",
+      "AvailabilityId": "aggregate.separator.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.separator",
+      "AvailabilityId": "aggregate.separator.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -2107,28 +3106,235 @@
     {
       "OperationId": "aggregate.stringAgg",
       "AvailabilityId": "aggregate.stringAgg",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAgg",
+      "AvailabilityId": "aggregate.stringAgg.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "group-concat.truncation-unproved",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAgg",
+      "AvailabilityId": "aggregate.stringAgg.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAgg",
+      "AvailabilityId": "aggregate.stringAgg.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAgg",
+      "AvailabilityId": "aggregate.stringAgg.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAgg",
+      "AvailabilityId": "aggregate.stringAgg.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.stringAggDistinct",
       "AvailabilityId": "aggregate.stringAggDistinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct.collating-representative-width",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives",
+        "group-concat.collation-width-proof-or-server-1242"
+      ],
+      "LoweringRuleId": "aggregate.group-concat.checked-octets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct.computed-separator",
       "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "group-concat.truncation-unproved",
+      "ReasonId": "group-concat.nonliteral-separator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct.mergeable-source",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct.unproved-encoding",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.value-encoding",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct.volatile-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.stringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "group-concat.stored-repeatable-operand",
+        "group-concat.literal-separator",
+        "group-concat.byte-budget",
+        "group-concat.native-distinct-representatives"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "group-concat.window",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -2233,13 +3439,14 @@
     {
       "OperationId": "aggregate.withinGroupOrderBy.deferred",
       "AvailabilityId": "combined-aggregate",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
+        "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "aggregate.modifier-profile-combination",
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
