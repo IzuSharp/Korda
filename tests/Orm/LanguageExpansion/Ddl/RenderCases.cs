@@ -45,6 +45,11 @@ internal static class RenderCases
             "CREATE DOMAIN \"price\" AS BIGINT DEFAULT 9");
         Expect(pg, Sql.TruncateTable("Book").RestartIdentity().Cascade().ToCommand().Node, "TRUNCATE TABLE \"Book\" RESTART IDENTITY CASCADE");
         Expect(pg, Sql.Begin(Sql.NullStatement()).Node, "DO $$ BEGIN NULL; END $$");
+        Expect(pg, Sql.DropTypeIfExists(new SqlName(["library", "state"]), N("mood")).Cascade().ToCommand().Node,
+            "DROP TYPE IF EXISTS \"library\".\"state\", \"mood\" CASCADE");
+        Expect(pg, Sql.AlterSchema("old").RenameTo(new SqlName(["catalog", "new"])).ToCommand().Node,
+            "ALTER SCHEMA \"old\" RENAME TO \"new\"");
+        Expect(pg, Sql.SetCatalog(new SqlName(["catalog", "archive"])).Node, "SET search_path = \"archive\"");
         Expect(pg, Sql.SetCatalog("Archive").Node, "SET search_path = \"Archive\"");
         Expect(DatabaseFamily.MariaDb, Sql.SetSchema("Archive").Node, "USE `Archive`");
         Expect(lite, Sql.AlterTable("Book").RenameColumn(N("Price")).To(N("Cost")).ToCommand().Node,

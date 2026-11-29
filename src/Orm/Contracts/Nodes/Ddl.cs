@@ -137,7 +137,10 @@ internal sealed record RestartSequence(SqlNode? WithValue) : DdlAction;
 internal sealed record ChangeDomainNullability(SqlNullability Nullability) : DdlAction;
 internal sealed record RenameConstraintIfExists(SqlName OldName, SqlName NewName) : DdlAction;
 internal sealed record DropKey(DdlConstraintKind Kind, SqlName? Name, DdlDependencyMode Dependencies) : DdlAction;
-internal sealed record DropObject(SqlName? OnTable, DdlDependencyMode Dependencies, DdlTableScope Scope) : DdlAction;
+internal sealed record DropObject(SqlName? OnTable, DdlDependencyMode Dependencies, DdlTableScope Scope) : DdlAction
+{
+    internal ImmutableArray<SqlName> AdditionalTypes { get; init => field = Frozen.Copy(value); } = [];
+}
 internal sealed record TruncateTables(ImmutableArray<SqlName> Tables, DdlIdentityRestart Identity,
     DdlDependencyMode Dependencies) : DdlAction
 {

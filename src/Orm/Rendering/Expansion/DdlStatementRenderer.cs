@@ -368,6 +368,11 @@ internal sealed class DdlStatementRenderer
             Text("TEMPORARY ");
         }
         Text(ObjectName(d.Object)); Text(" "); Existence(d.Existence); Name(d.Name!);
+        foreach (var extra in drop.AdditionalTypes)
+        {
+            Need(Pg && d.Object == DdlObject.Type, "drop.type-list");
+            Text(", "); Name(extra);
+        }
         if (d.Object == DdlObject.Index && Mysql)
         {
             Need(drop.OnTable is not null && (family == DatabaseFamily.MariaDb || d.Existence == DdlExistence.Default), "mysql.drop.index-target");
@@ -403,7 +408,9 @@ internal sealed class DdlStatementRenderer
         if (a.IfColumnExists) Missing("alter.column.if-exists");
         switch (a)
         {
-            case RenameObject r: Words("RENAME TO ", r.NewName); break;
+            case RenameObject r:
+                // The pinned ALTER * implementations visit the destination under qualify(false).
+                Words("RENAME TO ", new SqlName([r.NewName.Segments[^1]])); break;
             case RenameColumn r: Words("RENAME COLUMN ", r.Column); Words(" TO ", r.NewName); break;
             case RenameConstraint r: Need(Pg, "alter.rename-constraint"); Words("RENAME CONSTRAINT ", r.Constraint); Words(" TO ", r.NewName); break;
             case AddColumn c:
@@ -512,8 +519,9 @@ internal sealed class DdlStatementRenderer
             case ControlStatementKind.RollbackToSavepoint: Words("ROLLBACK TO SAVEPOINT ", c.Name!); break;
             case ControlStatementKind.SetCatalog or ControlStatementKind.SetSchema:
                 Need(!Lite, "sqlite.set-schema");
-                Need(c.Name!.Segments.Length == 1, "set-schema.single-identifier");
-                Words(Pg ? "SET search_path = " : "USE ", c.Name!); break;
+                var schema = c.Operation == ControlStatementKind.SetCatalog ? new SqlName([c.Name!.Segments[^1]]) : c.Name!;
+                Need(schema.Segments.Length == 1, "set-schema.single-identifier");
+                Words(Pg ? "SET search_path = " : "USE ", schema); break;
             case ControlStatementKind.Set or ControlStatementKind.SetLocal:
                 Need(!Lite && (Pg || c.Operation == ControlStatementKind.Set), "session.set");
                 if (Pg) Need(c.Value is LiteralNode, "postgresql.set.parameter-grammar");

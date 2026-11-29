@@ -205,6 +205,19 @@ internal static class Program
             "Unqualified ALTER identifiers");
         Check(Sql.Grant((IEnumerable<SqlPrivilege>)[SqlPrivilege.Select]).On("Book").To(Sql.User("reader")).ToCommand()
             .Node.Actions is [Privileges { PrincipalKind: DdlPrincipalKind.User }], "Enumerated grants retain the user identity");
+        var fields = new IField[] { price, id };
+        var composed = Sql.CreateType("pair").As((IEnumerable<IField>)fields).ToCommand();
+        Array.Reverse(fields);
+        Check(composed.Node.Actions is [DefineComposite { Attributes: [{ Name.Segments: ["Price"] }, { Name.Segments: ["Id"] }] }],
+            "Composite attribute enumeration is frozen");
+        Check(Sql.AlterTable("Book").DropColumns(fields).ToCommand().Node.Actions is [AlterTableActions { Actions.Length: 2 }],
+            "Drop columns retain ordered field names");
+        Check(Sql.TruncateTable((IEnumerable<Table>)[book]).ToCommand().Node.Actions is [TruncateTables { Tables.Length: 1 }],
+            "Enumerated truncate targets");
+        Reject(() => Sql.DropType(Array.Empty<SqlName>()));
+        var partial = Sql.CreateIndex("ix2").On(book, id);
+        Check(partial.Where(Array.Empty<Condition>()).ToCommand().Node.Actions is [DefineIndex { Predicate: TruthNode { Value: true } }],
+            "An empty conjunction is true");
         var callbackOrdinals = new List<int>();
         var replacement = Sql.CreateOrReplaceView("generated", (field, ordinal) =>
         {
