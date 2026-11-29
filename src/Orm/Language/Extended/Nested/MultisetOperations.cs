@@ -10,7 +10,7 @@ public static partial class Sql
     /// <summary>Projects the nested row described by a statically mapped projection.</summary>
     public static Field<T> RowAsField<T>(Projection<T> row, string? mappingId = null, NestedBudget? budget = null)
     {
-        var shape = SqlSemanticBuilder.CollectionShape(row.Shape, Mapping<T>(mappingId), budget);
+        var shape = SqlSemanticBuilder.CollectionShape(row, Mapping<T>(mappingId), budget);
         var type = SqlTypes.Define<T>(new(new("nested.row"), typeof(T),
             Nullable.GetUnderlyingType(typeof(T)) is null ? SqlNullability.NonNull : SqlNullability.Nullable, new()));
         return new(type, new NestedRowNode(QueryProjection.Items(row), shape), row.Captured);
@@ -39,7 +39,7 @@ public static partial class Sql
 
     private static Field<ImmutableArray<T>> Collection<T>(Query<T> query, string? mappingId, NestedBudget? budget, bool ordered)
     {
-        var shape = SqlSemanticBuilder.CollectionShape(query.Projection.Shape, Mapping<T>(mappingId), budget);
+        var shape = SqlSemanticBuilder.CollectionShape(query.Projection, Mapping<T>(mappingId), budget);
         var sort = query.Node switch { SelectNode n => n.OrderBy, SetNode n => n.OrderBy,
             _ => throw new KordaOrmException("KORM-NESTED-004", "Multiset", "Unsupported nested query shape.") };
         if (ordered && sort.IsEmpty)
@@ -49,7 +49,7 @@ public static partial class Sql
 
     private static Field<ImmutableArray<T>> CollectionAggregate<T>(Projection<T> projection, string? mappingId, NestedBudget? budget, bool distinct)
     {
-        var shape = SqlSemanticBuilder.CollectionShape(projection.Shape, Mapping<T>(mappingId), budget);
+        var shape = SqlSemanticBuilder.CollectionShape(projection, Mapping<T>(mappingId), budget);
         var type = CollectionType<T>();
         var fields = QueryProjection.Items(projection).Select(x => x.Expression).ToImmutableArray();
         var n = SqlSemanticBuilder.AggregateCall(distinct ? AggregateId.MultisetAggDistinct : AggregateId.MultisetAgg,
@@ -63,8 +63,30 @@ internal static partial class SqlSemanticBuilder
     private static readonly NestedBudget DefaultNestedBudget = new(1_048_576, 10_000, 32);
 
     // jOOQ 3.21.10 Multiset, MultisetAgg and RowAsField, commit 3c58109e7ab69772de75e640852935ee7e284177.
-    internal static NestedShapeDescriptor CollectionShape(ResultShape row, string mappingId, NestedBudget? requested)
+    internal static NestedShapeDescriptor CollectionShape<T>(Projection<T> projection, string mappingId, NestedBudget? requested)
     {
+        var children = projection.Fields.Select(f => Unalias(QueryProjection.Payload(f).Node)).ToArray();
+        var columns = ImmutableArray.CreateBuilder<ResultColumn>();
+        var members = ImmutableArray.CreateBuilder<ResultMember>();
+        for (int i = 0; i < children.Length; i++)
+        {
+            var leaf = projection.Shape.Columns[i];
+            (ResultMemberKind kind, NestedShapeDescriptor? nested) = children[i] switch
+            {
+                NestedRowNode n => (ResultMemberKind.RequiredRow, n.Shape),
+                NestedOptionalRowNode n => (ResultMemberKind.OptionalRow, n.Shape),
+                NestedMultisetNode n => (ResultMemberKind.Collection, n.Shape),
+                AggregateCallNode n when n.Operation is AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct =>
+                    (ResultMemberKind.Collection, RequireCollectionShape(n)),
+                _ => (ResultMemberKind.Scalar, null)
+            };
+            var first = columns.Count;
+            if (kind is ResultMemberKind.RequiredRow or ResultMemberKind.OptionalRow)
+                foreach (var c in nested!.RowColumns) columns.Add(c with { Ordinal = columns.Count, Alias = $"n{first}_{c.Ordinal}" });
+            else columns.Add(leaf with { Ordinal = first });
+            members.Add(new(leaf.Alias, first, columns.Count - first, kind, projection.Fields[i].TypeDescriptor, nested));
+        }
+        var row = new ResultShape(columns.ToImmutable(), members.ToImmutable());
         if (string.IsNullOrWhiteSpace(mappingId) || row.Members.IsEmpty)
             throw new KordaOrmException("KORM-NESTED-001", "Nested.Mapping", "A typed nested shape needs a mapping identity and logical members.");
         var json = ImmutableArray.CreateBuilder<NestedJsonMember>(row.Members.Length);
@@ -100,10 +122,25 @@ internal static partial class SqlSemanticBuilder
     {
         if (call.Operation is not (AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct) || call.CollectionShape is not { } shape ||
             shape.JsonMembers.Length != call.Arguments.Length || shape.JsonMembers.Where((m,i) => m.CellIndex != i ||
-            m.Kind == ResultMemberKind.Scalar && (m.LogicalType != RelationalFieldType(call.Arguments[i]) ||
-            m.ConversionId != EffectiveConversion(call.Arguments[i]))).Any())
+            !ValidCell(m, call.Arguments[i])).Any())
             throw new KordaOrmException("KORM-NESTED-001", "MultisetAgg", "The aggregate requires the exact positional element shape.");
         return shape;
+
+        static bool ValidCell(NestedJsonMember member, SqlNode cell)
+        {
+            if (member.Kind == ResultMemberKind.Scalar)
+                return member.LogicalType == RelationalFieldType(cell) && member.ConversionId == EffectiveConversion(cell);
+            if (member.Nested == null || member.ConversionId != null) return false;
+            return (member.Kind, cell) switch
+            {
+                (ResultMemberKind.RequiredRow, NestedRowNode n) => n.Shape.Id == member.Nested.Id,
+                (ResultMemberKind.OptionalRow, NestedOptionalRowNode n) => n.Shape.Id == member.Nested.Id,
+                (ResultMemberKind.Collection, NestedMultisetNode n) => n.Shape.Id == member.Nested.Id,
+                (ResultMemberKind.Collection, AggregateCallNode n) => RequireCollectionShape(n).Id == member.Nested.Id,
+                (_, ColumnNode n) => n.Type == member.LogicalType,
+                _ => false
+            };
+        }
     }
 
     private static void WriteType(BinaryWriter data, SqlTypeDescriptor type)

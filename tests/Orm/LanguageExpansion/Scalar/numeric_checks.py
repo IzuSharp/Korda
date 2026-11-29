@@ -60,3 +60,35 @@ def temporal_consumer(root):
         roles = "FF" if field else "VF"
         lines.append(f'        CheckBinding({call}, FunctionId.Trunc, "{roles}", SqlTypes.{descriptor}, ref total);')
     return [*lines, "    }"]
+
+
+def shift_consumer(root):
+    operations = json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]
+    lines = ["    private static void VerifyShiftBindings(ref int total)", "    {"]
+    for op in operations:
+        difference = op["SemanticConstructor"].endswith(".TemporalDifference")
+        if not difference and op["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.TemporalShift":
+            continue
+        for m in op["CSharpMethods"]:
+            params = m["Parameters"][1:] if difference else m["Parameters"]
+            date = "System.DateOnly" in params[0]["Type"]
+            name = "Date" if date else "Timestamp"
+            value = "new DateOnly(2024, 2, 29)" if date else "new DateTime(2024, 2, 29, 12, 34, 56)"
+            nullable = m["MethodName"].endswith("Nullable")
+            values = []
+            roles = ""
+            first = "DateOnly" if date else "DateTime"
+            for p, dt, sql, v in zip(params, (first, first if difference else "int"), (name, name if difference else "Int32"), (value, value if difference else "2")):
+                arg = f"({dt}{'?' if nullable else ''})({v})"
+                field = p["Type"].startswith("Korda.Orm.Field")
+                values.append(f"Sql.Literal({arg}, SqlTypes.{('Nullable' if nullable else '') + sql})" if field else arg)
+                roles += "F" if field else "V"
+            if difference:
+                values.insert(0, "SqlDatePart.Month")
+            elif len(params) == 3:
+                values.append("SqlDatePart.Month")
+            fn = m["MethodName"].removesuffix("Nullable")
+            call = f"Sql.{m['MethodName']}(" + ", ".join(values) + ")"
+            result = ("Nullable" if nullable else "") + "Int32" if difference else "Nullable" + name
+            lines.append(f'        CheckBinding({call}, FunctionId.{fn}, "{roles}F", SqlTypes.{result}, ref total);')
+    return [*lines, "    }"]

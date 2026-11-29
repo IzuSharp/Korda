@@ -18,8 +18,26 @@ internal enum AggregateId
 
 internal enum SqlVolatility { Immutable, StablePerStatement, Volatile, Unknown }
 internal enum FunctionCategory { Scalar, Aggregate, Window, Table }
-internal enum NullTreatment { Default, RespectNulls, IgnoreNulls }
-internal enum WindowValueOrigin { Default, First, Last }
+/// <summary>The SQL treatment of NULL inputs in a value window function.</summary>
+public enum NullTreatment
+{
+    /// <summary>Omit the modifier.</summary>
+    Default,
+    /// <summary>Include NULL inputs.</summary>
+    RespectNulls,
+    /// <summary>Skip NULL inputs.</summary>
+    IgnoreNulls
+}
+/// <summary>The end from which NTH_VALUE counts rows.</summary>
+public enum WindowValueOrigin
+{
+    /// <summary>Omit the modifier.</summary>
+    Default,
+    /// <summary>Count from the beginning.</summary>
+    First,
+    /// <summary>Count from the end.</summary>
+    Last
+}
 internal enum Quantifier { Any, All }
 internal enum GroupingKind { Empty, Rollup, Cube, GroupingSets }
 internal enum SeekDirection { Before, After }
@@ -63,7 +81,10 @@ internal sealed record AggregateCallNode(AggregateId Operation, ImmutableArray<S
 }
 internal sealed record WindowCallNode(SqlNode Function, string? WindowName, WindowNode? InlineWindow,
     NullTreatment NullTreatment, WindowValueOrigin Origin, SqlNode? Offset, SqlNode? Default,
-    SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.WindowCall);
+    SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.WindowCall)
+{
+    internal NamedWindowNode? DeclaredWindow { get; init; }
+}
 internal sealed record NamedFunctionNode(SqlName Name, FunctionCategory Category,
     ImmutableArray<SqlTypeDescriptor> ParameterTypes, SqlTypeDescriptor ResultType,
     ImmutableArray<SqlNode> Arguments, SqlVolatility Volatility, string CapabilityId)

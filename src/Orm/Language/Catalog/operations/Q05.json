@@ -20513,6 +20513,154 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -48368,8 +48516,32 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(Name table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -48377,8 +48549,53 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -48386,8 +48603,60 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -48395,8 +48664,53 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -48404,8 +48718,39 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

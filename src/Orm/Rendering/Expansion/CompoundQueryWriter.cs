@@ -23,16 +23,8 @@ internal static class CompoundQueryWriter
         writer.Write(token);
         WriteOperand(set.Right, writer);
         WriteOrder(set.OrderBy, writer);
-        if (set.Limit is not null)
-        {
-            writer.Write(" LIMIT ");
-            writer.Visit(set.Limit, 0);
-        }
-        if (set.Offset is null) return;
-        if (set.Limit is null && writer.Profile.Family != DatabaseFamily.PostgreSql)
-            writer.Write(sqlite ? " LIMIT -1" : " LIMIT 18446744073709551615");
-        writer.Write(" OFFSET ");
-        writer.Visit(set.Offset, 0);
+        if (set.LimitPercent) throw ExpansionSelect.Unsupported(writer.Profile, "fetch.percent-needs-ranking");
+        QueryTailWriter.Write(set.Limit, set.Offset, set.LimitWithTies, writer);
     }
 
     // Each nested operand is a complete query block. SQLite only accepts a SELECT

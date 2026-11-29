@@ -31,12 +31,19 @@ internal static class CollectionCases
         Reject("KORM-NESTED-004", () => QueryValidator.ValidateExpression(misplaced, [authors.Id], [], "Collection"));
         var limited = Sql.Collect(Sql.Select(id).From(books).OrderBy(sort.Desc()).LimitLiteral(2));
         var set = Sql.Multiset(Sql.Select(Sql.Literal(9, SqlTypes.Int32)).UnionAll(Sql.Select(Sql.Literal(9, SqlTypes.Int32))));
+        var recursive = Sql.Multiset(Sql.Select(row.As("row"), orderedField.As("children")).From(books).LimitLiteral(1));
+        var nested = (NestedMultisetNode)recursive.Node;
+        Check(nested.Shape is { RowColumns.Length: 3, JsonMembers.Length: 2 } &&
+            nested.Shape.JsonMembers[0] is { Kind: ResultMemberKind.RequiredRow, Nested.RowColumns.Length: 2 } &&
+            nested.Shape.JsonMembers[1] is { Kind: ResultMemberKind.Collection, Nested.RowColumns.Length: 1 }, "nested JSON arity and physical widths");
+        var constants = Sql.RowAsField(Sql.Project<Row<int,int>>(Sql.Literal(1, SqlTypes.Int32), Sql.Literal(2, SqlTypes.Int32)));
+        var compound = Sql.Multiset(Sql.Select(constants.As("pair"), set.As("repeated")));
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var writer = new Leaf(family);
             File.WriteAllLines(Path.Combine(directory, "collection-" + family + ".sql"),
                 [writer.Render(outer.Node) + ";", "SELECT " + writer.Render(limited.Node) + ";",
-                 "SELECT " + writer.Render(Sql.Multiset(empty).Node) + ";", "SELECT " + writer.Render(set.Node) + ";"]);
+                 "SELECT " + writer.Render(Sql.Multiset(empty).Node) + ";", "SELECT " + writer.Render(set.Node) + ";", "SELECT " + writer.Render(compound.Node) + ";"]);
         }
         var distinct = Sql.Select(Sql.MultisetAggDistinct(id)).From(books);
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite })
@@ -80,6 +87,7 @@ internal sealed partial class Leaf
     {
         switch(node)
         {
+            case NestedRowNode r: MultisetAggregateWriter.WriteRow(r, this); return true;
             case NestedMultisetNode c: MultisetQueryWriter.Write(c, this); return true;
             case AggregateCallNode a: MultisetAggregateWriter.Write(a, this); return true;
             case OverNode o when MultisetQueryWriter.TryWriteWindow(o, this): return true;

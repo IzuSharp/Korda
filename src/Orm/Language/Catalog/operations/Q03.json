@@ -859,6 +859,116 @@
         "TABLE-FUNCTION-BOUND",
         "TABLE-FUNCTION-SCOPE"
       ]
+    },
+    {
+      "OperationId": "sqlite.json_each",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "document",
+        "optional-bound-root-path",
+        "relation-identity",
+        "declared-output"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.JsonEach",
+      "TypeRule": "JSON or SQL text input and optional text path. The base row exposes type, id, nullable parent, fullkey and path.",
+      "NullRule": "The parent is NULL at the root or for immediate children from json_each. JSON null retains the literal type label.",
+      "ConversionRule": "Use fixed SQL text and Int64 storage-class metadata. Dynamic atom/key/value need a separate typed carrier.",
+      "ScopeRule": "Implicit lateral SQLite table-function arguments may reference preceding local columns. Correlated input cannot use a derived alias rewrite.",
+      "ResultShapeRule": "A fixed five-column projection, preserving native traversal, parent links and full paths.",
+      "SemanticConstructor": "Korda.Orm.Sql.SqliteDocumentTable",
+      "Renderer": "Korda.Orm.SqliteTableFunctionWriter.JsonTable",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "ValuePolicy": "Snapshot integer/array inputs once; identifiers and output descriptors are structural.",
+      "Upstream": "SQLite JSON1 json_each; Korda Design section 5.3",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonEach",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "document",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
+      "Fixtures": [
+        "SQLITE-DOCUMENT-PATH",
+        "SQLITE-CORRELATED-CHILDREN"
+      ]
+    },
+    {
+      "OperationId": "sqlite.json_tree",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "document",
+        "optional-bound-root-path",
+        "relation-identity",
+        "declared-output"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.JsonTree",
+      "TypeRule": "JSON or SQL text input and optional text path. The base row exposes type, id, nullable parent, fullkey and path.",
+      "NullRule": "The parent is NULL at the root or for immediate children from json_each. JSON null retains the literal type label.",
+      "ConversionRule": "Use fixed SQL text and Int64 storage-class metadata. Dynamic atom/key/value need a separate typed carrier.",
+      "ScopeRule": "Implicit lateral SQLite table-function arguments may reference preceding local columns. Correlated input cannot use a derived alias rewrite.",
+      "ResultShapeRule": "A fixed five-column projection, preserving native traversal, parent links and full paths.",
+      "SemanticConstructor": "Korda.Orm.Sql.SqliteDocumentTable",
+      "Renderer": "Korda.Orm.SqliteTableFunctionWriter.JsonTable",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "ValuePolicy": "Snapshot integer/array inputs once; identifiers and output descriptors are structural.",
+      "Upstream": "SQLite JSON1 json_tree; Korda Design section 5.3",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonTree",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "document",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
+      "Fixtures": [
+        "SQLITE-DOCUMENT-PATH",
+        "SQLITE-CORRELATED-CHILDREN"
+      ]
     }
   ],
   "Signatures": [

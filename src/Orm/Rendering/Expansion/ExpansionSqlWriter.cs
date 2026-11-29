@@ -8,6 +8,22 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case ParameterNode { Constraint: not ParameterValueConstraint.None } parameter:
+                writer.Write(writer.NextParameter(parameter.Slot, -1, parameter.Type, parameter.Constraint));
+                return true;
+            case SelectNode { LimitPercent: true }:
+                throw ExpansionSelect.Unsupported(writer.Profile, "fetch.percent-needs-ranking");
+            case SelectNode { LimitWithTies: true } page:
+                writer.Visit(page with { Limit = null, Offset = null, LimitWithTies = false, LockClause = null }, parentPrecedence);
+                QueryTailWriter.Write(page.Limit, page.Offset, true, writer);
+                WriteLock(page, writer);
+                return true;
+            case ReturningProjectionNode { Image: not null } returning:
+                DataChangeDeltaLowering.WriteProjection(returning, writer);
+                return true;
+            case NestedOptionalRowNode optional:
+                OptionalRowWriter.Write(optional, writer);
+                return true;
             case NestedMultisetNode nested:
                 MultisetQueryWriter.Write(nested, writer);
                 return true;
@@ -19,6 +35,12 @@ internal static class ExpansionSqlWriter
             case ArithmeticNode arithmetic:
                 ArithmeticScalarWriter.Write(arithmetic, writer);
                 return true;
+            case ScalarSubqueryNode scalar:
+                SubqueryWriter.Scalar(scalar, writer);
+                return true;
+            case ExistsNode exists:
+                SubqueryWriter.Exists(exists, writer);
+                return true;
             case WindowNode window:
                 WindowSpecificationWriter.Write(window, writer);
                 return true;
@@ -28,6 +50,12 @@ internal static class ExpansionSqlWriter
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
                 return true;
+            case InsertNode insert:
+                InsertStatementRenderer.Write(insert, writer);
+                return true;
+            case ExcludedNode excluded:
+                InsertStatementRenderer.WriteExcluded(excluded, writer);
+                return true;
             case UpdateNode or DeleteNode:
                 MutationStatementRenderer.Write((DmlNode)node, writer);
                 return true;
@@ -36,6 +64,9 @@ internal static class ExpansionSqlWriter
                 return true;
             case XmlTableNode xmlTable:
                 DocumentTableWriter.Write(xmlTable, writer);
+                return true;
+            case RangeContainsNode contains:
+                PostgresTypeWriter.Write(contains, writer);
                 return true;
             case UdtConstructorNode constructor:
                 CompositeWriter.Write(constructor, writer);
@@ -62,7 +93,7 @@ internal static class ExpansionSqlWriter
             SqlFragmentWriter.Write(fragment, writer);
             return true;
         }
-        if (DdlStatementRenderer.TryWrite(node, writer) || AtomSqlWriter.TryWrite(node, writer)) return true;
+        if (DdlStatementRenderer.TryWrite(node, writer) || AtomSqlWriter.TryWrite(node, writer) || RowPredicatesWriter.TryWrite(node, writer)) return true;
         if (node is KeyedMergeNode keyed)
         {
             KeyedMergeRenderer.Write(keyed, writer);

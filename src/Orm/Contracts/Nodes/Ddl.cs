@@ -26,7 +26,7 @@ internal enum DdlValidation { Default, Validate, NoValidate }
 internal enum DdlTargetKind { Table, View, MaterializedView, Column, Function, Procedure, Index, Schema, Database, Domain, Type, Sequence, Constraint }
 internal enum DdlCommandRequirement { Native, Emulation }
 internal enum StatementPlanKind { Single, Sequence }
-internal enum StatementResultEffect { NoRows, Rows, AffectedCount }
+internal enum StatementResultEffect { NoRows, Rows, AffectedCount, Mixed }
 internal enum StatementTransactionEffect { None, Transactional, MayAutoCommit }
 internal enum DdlIdentityRestart { Default, Restart, Continue }
 

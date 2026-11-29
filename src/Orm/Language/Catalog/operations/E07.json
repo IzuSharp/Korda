@@ -2865,6 +2865,331 @@
       "Fixtures": [
         "AGG-E07"
       ]
+    },
+    {
+      "OperationId": "model.e07.getAggregateDistinct",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.GetAggregateDistinct",
+      "Renderer": "Korda.Orm.AggregateModel.GetAggregateDistinct",
+      "AvailabilityId": "model.e07.getAggregateDistinct",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.Avg.$distinct, org.jooq.impl.QOM.Count.$distinct, org.jooq.impl.QOM.CountLarge.$distinct, org.jooq.impl.QOM.CountLargeMultiple.$distinct, org.jooq.impl.QOM.CountLargeTable.$distinct, org.jooq.impl.QOM.CountMultiple.$distinct, org.jooq.impl.QOM.CountTable.$distinct, org.jooq.impl.QOM.Max.$distinct, org.jooq.impl.QOM.Min.$distinct, org.jooq.impl.QOM.Product.$distinct, org.jooq.impl.QOM.Sum.$distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e07.getAggregateField",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.GetAggregateField",
+      "Renderer": "Korda.Orm.AggregateModel.GetAggregateField",
+      "AvailabilityId": "model.e07.getAggregateField",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.AnyValue.$field, org.jooq.impl.QOM.ApproxCountDistinct.$field, org.jooq.impl.QOM.ApproxCountLargeDistinct.$field, org.jooq.impl.QOM.Avg.$field, org.jooq.impl.QOM.Count.$field, org.jooq.impl.QOM.CountLarge.$field, org.jooq.impl.QOM.Max.$field, org.jooq.impl.QOM.Min.$field, org.jooq.impl.QOM.Product.$field, org.jooq.impl.QOM.Sum.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e07.getAggregateFields",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.GetAggregateFields",
+      "Renderer": "Korda.Orm.AggregateModel.GetAggregateFields",
+      "AvailabilityId": "model.e07.getAggregateFields",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.CountLargeMultiple.$fields, org.jooq.impl.QOM.CountMultiple.$fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e07.getCountTable",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.GetCountTable",
+      "Renderer": "Korda.Orm.AggregateModel.GetCountTable",
+      "AvailabilityId": "model.e07.getCountTable",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.CountLargeTable.$table, org.jooq.impl.QOM.CountTable.$table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetCountTable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e07.withAggregateDistinct",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value",
+        "distinct"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.WithAggregateDistinct",
+      "Renderer": "Korda.Orm.AggregateModel.WithAggregateDistinct",
+      "AvailabilityId": "model.e07.withAggregateDistinct",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.Avg.$distinct, org.jooq.impl.QOM.Count.$distinct, org.jooq.impl.QOM.CountLarge.$distinct, org.jooq.impl.QOM.CountLargeMultiple.$distinct, org.jooq.impl.QOM.CountMultiple.$distinct, org.jooq.impl.QOM.Max.$distinct, org.jooq.impl.QOM.Min.$distinct, org.jooq.impl.QOM.Product.$distinct, org.jooq.impl.QOM.Sum.$distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e07.withAggregateField",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate",
+        "replacement"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.WithAggregateField",
+      "Renderer": "Korda.Orm.AggregateModel.WithAggregateField",
+      "AvailabilityId": "model.e07.withAggregateField",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.AnyValue.$field, org.jooq.impl.QOM.ApproxCountDistinct.$field, org.jooq.impl.QOM.ApproxCountLargeDistinct.$field, org.jooq.impl.QOM.Avg.$field, org.jooq.impl.QOM.Count.$field, org.jooq.impl.QOM.CountLarge.$field, org.jooq.impl.QOM.Max.$field, org.jooq.impl.QOM.Min.$field, org.jooq.impl.QOM.Product.$field, org.jooq.impl.QOM.Sum.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e07.withAggregateFields",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value",
+        "fields"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.WithAggregateFields",
+      "Renderer": "Korda.Orm.AggregateModel.WithAggregateFields",
+      "AvailabilityId": "model.e07.withAggregateFields",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.CountLargeMultiple.$fields, org.jooq.impl.QOM.CountMultiple.$fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
     }
   ],
   "Signatures": [
@@ -6603,8 +6928,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AnyValue",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6613,8 +6955,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AnyValue",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AnyValue<T> $field(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6623,8 +6989,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ApproxCountDistinct",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6633,8 +7016,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ApproxCountDistinct",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ApproxCountDistinct $field(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6643,8 +7050,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ApproxCountLargeDistinct",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ApproxCountLargeDistinct $field(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6653,8 +7084,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ApproxCountLargeDistinct",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6663,8 +7111,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Avg",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Avg $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6673,8 +7145,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Avg",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6683,8 +7172,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Avg",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6693,8 +7199,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Avg",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Avg $field(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6703,8 +7233,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Count",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Count $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6713,8 +7267,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Count",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6723,8 +7294,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Count",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Count $field(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6733,8 +7328,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Count",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6743,8 +7355,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLarge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6753,8 +7382,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLarge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CountLarge $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6763,8 +7416,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLarge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CountLarge $field(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6773,8 +7450,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLarge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6783,8 +7477,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLargeMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CountLargeMultiple $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6793,8 +7511,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLargeMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6803,8 +7538,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLargeMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CountLargeMultiple $fields(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6813,8 +7572,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLargeMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6823,8 +7599,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLargeTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6833,8 +7626,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountLargeTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getCountTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetCountTable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6843,8 +7653,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CountMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CountMultiple $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6853,8 +7687,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6863,8 +7714,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6873,8 +7741,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CountMultiple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CountMultiple $fields(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6883,8 +7775,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6893,8 +7802,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CountTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getCountTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetCountTable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6903,8 +7829,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Max",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Max<T> $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6913,8 +7863,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Max",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6923,8 +7890,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Max",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6933,8 +7917,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Max",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Max<T> $field(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6943,8 +7951,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Min",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Min<T> $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6953,8 +7985,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Min",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6963,8 +8012,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Min",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6973,8 +8039,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Min",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Min<T> $field(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6983,8 +8073,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Product",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6993,8 +8100,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Product",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Product $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -7003,8 +8134,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Product",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -7013,8 +8161,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Product",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Product $field(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -7023,8 +8195,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Sum",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Sum $distinct(boolean distinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -7033,8 +8229,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Sum",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $distinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -7043,8 +8256,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Sum",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.getAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -7053,8 +8283,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Sum",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Sum $field(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.e07.withAggregateField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

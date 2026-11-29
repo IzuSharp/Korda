@@ -1,0 +1,97 @@
+using Korda.Orm;
+
+internal static partial class Program
+{
+    private static void ModelCases()
+    {
+        static Param<long> Slot(Field<long> f) => new(((ParameterNode)f.Node).Slot, "test", SqlTypes.Int64);
+        var first = Sql.Value(3L, SqlTypes.Int64);
+        var second = Sql.Value(7L, SqlTypes.Int64);
+        var replacement = Sql.Value(9L, SqlTypes.Int64);
+        var command = Sql.InsertInto(Books).Columns(Id, Sku).Values(first, second).AsInsert();
+        Check(command.GetWith() is null);
+        var declaration = Sql.Cte("sample", Sql.Select(replacement));
+        var with = Sql.WithRecursive(declaration).InsertInto(Books).Columns(Id).Values(first).AsInsert();
+        var prefix = with.GetWith()!;
+        Check(prefix.GetRecursive() && prefix.GetCommonTableExpressions().Length == 1);
+        var replay = prefix.InsertInto(Books).Columns(Id).Values(second).AsInsert();
+        Check(replay.Captured.GetCaptured(Slot(replacement)).Value == 9);
+        Fail("KORM-BIND-001", () => replay.Captured.GetCaptured(Slot(first)));
+        var columns = command.GetColumns();
+        var reordered = command.WithColumns([columns[1], columns[0]]);
+        var cells = reordered.GetValues()[0].Fields;
+        Check(cells[0].AsField(SqlTypes.Int64).Node == second.Node && cells[1].AsField(SqlTypes.Int64).Node == first.Node);
+        var drop = command.WithColumns([columns[1]]);
+        Check(drop.Captured.GetCaptured(Slot(second)).Value == 7);
+        Fail("KORM-BIND-001", () => drop.Captured.GetCaptured(Slot(first)));
+        var replaced = command.WithValues([MutationRow.From(replacement, second)]);
+        Fail("KORM-BIND-001", () => replaced.Captured.GetCaptured(Slot(first)));
+        Check(command.Captured.GetCaptured(Slot(first)).Value == 3);
+        var options = command.SourceOptions().WithDefaultValues(true);
+        Check(options.AsInsert().GetDefaultValues() && options.GetDefaultValues());
+        Fail("KORM-BIND-001", () => options.AsInsert().Captured.GetCaptured(Slot(second)));
+        Check(options.WithDefaultValues(false).AsInsert().Captured.GetCaptured(Slot(first)).Value == 3);
+        var query = Sql.Select(replacement, second);
+        var selected = command.WithSelect(MutationSelect.From(query));
+        Check(selected.GetSelect()!.Fields.Length == 2);
+        Fail("KORM-BIND-001", () => selected.Captured.GetCaptured(Slot(first)));
+        Check(selected.WithSelect(null).GetSelect() is null);
+        Fail("KORM-QUERY-002", () => command.WithSelect(MutationSelect.From(Sql.Select(first))));
+        var triggered = command.OnConflict(Id).Where(Id.Eq(first)).BeginUpdate().Set(Sku, second).Where(Sku.Eq(replacement));
+        var arbiter = triggered.ConflictOptions();
+        Check(arbiter.GetOnDuplicateKeyUpdate() && !arbiter.GetOnDuplicateKeyIgnore());
+        Check(arbiter.GetOnConflict().Single().ColumnName!.Segments[0] == "id");
+        Check(arbiter.GetUpdateSet()[0].Targets[0].ColumnName!.Segments[0] == "sku");
+        Fail("KORM-BIND-001", () => arbiter.GetOnConflictWhere()!.Captured.GetCaptured(Slot(replacement)));
+        Check(arbiter.WithUpdateWhere(null).WithUpdateSet([MutationAssignment.From(Sql.Set(Price, first))]).GetUpdateSet().Length == 1);
+        var cleared = arbiter.WithUpdateWhere(null).AsInsert();
+        Fail("KORM-BIND-001", () => cleared.Captured.GetCaptured(Slot(replacement)));
+        var converted = Books.Column("price", SqlTypes.Int64, "price-key");
+        Check(Sql.Excluded(converted).GetExcludedField().Node is ColumnNode { ConversionId: "price-key" });
+        Check(Sql.Excluded(Sku).WithExcludedField(converted).GetExcludedField().Node == converted.Node);
+
+        var update = Sql.Update(Books).Set(Sku, first).Where(Id.Eq(second)).From(Incoming)
+            .OrderBy(replacement.Desc(NullOrder.Last)).Limit(first);
+        Check(update.GetTable().Id == Books.Id && update.GetFrom()[0].Id == Incoming.Id);
+        var blank = update.WithWhere(null).WithOrderBy([]).WithLimit(null);
+        Fail("KORM-QUERY-003", () => DmlValidator.Validate(blank.Node, [], "Update"));
+        Fail("KORM-BIND-001", () => blank.Captured.GetCaptured(Slot(second)));
+        Check(blank.Captured.GetCaptured(Slot(first)).Value == 3);
+        var changed = update.WithOrderBy(update.GetOrderBy()).WithLimit(MutationField.From(second))
+            .WithSet([MutationAssignment.From(Sql.Set(Price, replacement))]);
+        Check(changed.GetOrderBy()[0].Nulls == NullOrder.Last && changed.GetSet()[0].Targets[0].ColumnName!.Segments[0] == "price");
+        DmlValidator.Validate(changed.Node, [], "Update");
+        var returned = update.Returning(Sql.Project<long>(replacement));
+        var body = returned.GetUpdate();
+        Check(body.GetOrderBy().Length == 1 && returned.GetReturning().Shape.Columns.Length == 1);
+        var changedReturning = returned.WithUpdate(blank.AllRows()).WithReturning(Sql.Project<long>(Sku));
+        Fail("KORM-BIND-001", () => changedReturning.Captured.GetCaptured(Slot(replacement)));
+        Fail("KORM-QUERY-002", () => returned.GetDelete());
+        var delete = Sql.DeleteFrom(Books).Where(Id.Eq(first)).Using(Incoming).OrderBy(Sku.Asc()).Limit(second);
+        var d = delete.WithUsing([]).WithWhere(delete.GetWhere()).WithOrderBy(delete.GetOrderBy()).WithLimit(null);
+        Check(d.GetFrom().Id == Books.Id && d.GetUsing().IsEmpty);
+        DmlValidator.Validate(d.Node, [], "Delete");
+        Fail("KORM-BIND-001", () => d.Captured.GetCaptured(Slot(second)));
+
+        var merge = Sql.MergeInto(Books).Using(Incoming).On(Id.Eq(SourceId))
+            .WhenMatched(Id.Eq(first)).ThenUpdate(Sql.Set(Price, second))
+            .WhenNotMatchedByTarget().ThenInsert(Id).Values(SourceId)
+            .WhenNotMatchedBySource().ThenDelete();
+        Check(merge.GetInto().Id == Books.Id && merge.GetUsing().Id == Incoming.Id);
+        var existing = merge.GetWhenMatched()[0];
+        Check(existing.GetUpdateSet()[0].Values[0].AsField(SqlTypes.Int64).Node == second.Node);
+        var m = merge.WithWhenMatched([existing.WithDelete(true).WithWhere(null)]);
+        DmlValidator.Validate(m.Node, [], "Merge");
+        Check(m.GetWhenMatched()[0].GetDelete() && m.GetWhenNotMatchedBySource()[0].GetDelete());
+        Fail("KORM-BIND-001", () => m.Captured.GetCaptured(Slot(first)));
+        Fail("KORM-BIND-001", () => m.Captured.GetCaptured(Slot(second)));
+        var absent = merge.GetWhenNotMatched()[0];
+        var repl = absent.WithValues([MutationRow.From(replacement)]);
+        var newMerge = merge.WithWhenNotMatched([repl]);
+        Check(newMerge.GetWhenNotMatched()[0].GetValues()[0].Fields[0].AsField(SqlTypes.Int64).Node == replacement.Node);
+        Check(newMerge.Merge.Clauses.Select(c => c.Match).SequenceEqual(merge.Merge.Clauses.Select(c => c.Match)));
+        Fail("KORM-QUERY-002", () => merge.WithWhenMatched([absent]));
+        Fail("KORM-QUERY-002", () => merge.WithWhenMatched([existing.WithDelete(false)]));
+        Check(merge.WithWhenMatched([existing.WithDelete(false).WithUpdateSet(existing.GetUpdateSet())]).GetWhenMatched()[0].GetUpdateSet().Length == 1);
+    }
+}

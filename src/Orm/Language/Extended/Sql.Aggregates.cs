@@ -780,19 +780,7 @@ public static partial class Sql
     private static Field<TResult> PercentileField<T, TResult>(AggregateId id, Field<T> value, SqlType<TResult> result) where T : struct, INumber<T>
     {
         ExtendedNumeric.Check(value.TypeDescriptor);
-        if (value.Node is LiteralNode literal)
-        {
-            bool invalid = literal.Value switch
-            {
-                TypedLiteral.IntegerValue n => n.Value is < 0 or > 1,
-                TypedLiteral.UnsignedValue n => n.Value > 1,
-                TypedLiteral.DecimalValue n => n.Value is < 0 or > 1,
-                TypedLiteral.DoubleValue n => n.Value is < 0 or > 1 || !double.IsFinite(n.Value),
-                TypedLiteral.FloatValue n => n.Value is < 0 or > 1 || !float.IsFinite(n.Value),
-                _ => true
-            };
-            if (invalid) throw SqlSemanticBuilder.InvalidAggregate("Percentile is outside the closed interval zero to one.");
-        }
+        SqlSemanticBuilder.RequirePercentile(value.Node);
         return NumericSetAggregate(id, result, false, value);
     }
 
@@ -834,4 +822,24 @@ internal static class ExtendedNumeric
         typeof(T) == typeof(double) ? SqlTypes.Float64.Descriptor :
         typeof(T) == typeof(decimal) ? SqlTypes.Decimal.Descriptor :
         throw SqlSemanticBuilder.UnsupportedType("Aggregate.Numeric");
+}
+
+internal static partial class SqlSemanticBuilder
+{
+    internal static void RequirePercentile(SqlNode value)
+    {
+        if (value is LiteralNode literal)
+        {
+            bool invalid = literal.Value switch
+            {
+                TypedLiteral.IntegerValue n => n.Value is < 0 or > 1,
+                TypedLiteral.UnsignedValue n => n.Value > 1,
+                TypedLiteral.DecimalValue n => n.Value is < 0 or > 1,
+                TypedLiteral.DoubleValue n => n.Value is < 0 or > 1 || !double.IsFinite(n.Value),
+                TypedLiteral.FloatValue n => n.Value is < 0 or > 1 || !float.IsFinite(n.Value),
+                _ => true
+            };
+            if (invalid) throw SqlSemanticBuilder.InvalidAggregate("Percentile is outside the closed interval zero to one.");
+        }
+    }
 }

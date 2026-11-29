@@ -12,6 +12,7 @@ ROOT = HERE.parents[3]
 PROJECT = HERE / "Insert.csproj"
 SCHEMA = """
 CREATE TEMPORARY TABLE books(id bigint primary key, sku bigint unique, price bigint);
+CREATE TEMPORARY TABLE sparse_table(id bigint primary key, optional_value bigint default 42);
 CREATE TEMPORARY TABLE incoming(id bigint, sku bigint, price bigint);
 CREATE TEMPORARY TABLE defaults_table(id bigint default 7);
 INSERT INTO incoming VALUES(1,10,21),(3,30,300);
@@ -62,7 +63,10 @@ def run_servers(sql, args):
     with sqlite3.connect(":memory:") as db:
         db.executescript(SCHEMA)
         db.execute(read("Sqlite","multi"), {f"p{i}": n for i,n in enumerate(values)})
+        db.execute(read("Sqlite","sparse"))
+        assert db.execute("SELECT * FROM sparse_table ORDER BY id").fetchall() == [(1,None),(2,5)]
         db.execute(read("Sqlite","upsert"))
+        db.execute(read("Sqlite","guarded"))
         db.execute(read("Sqlite","targeted-ignore"))
         assert db.execute(read("Sqlite","returning")).fetchall() == [(9,)]
         db.execute(read("Sqlite","defaults"))
@@ -74,7 +78,10 @@ def run_servers(sql, args):
         script = SCHEMA + f"""
         PREPARE ins(bigint,bigint,bigint,bigint,bigint,bigint) AS {read("PostgreSql","multi")};
         EXECUTE ins(1,10,100,2,20,200);
+        {read("PostgreSql","sparse")};
+        SELECT id,coalesce(optional_value,-1) FROM sparse_table ORDER BY id;
         {read("PostgreSql","upsert")};
+        {read("PostgreSql","guarded")};
         {read("PostgreSql","targeted-ignore")};
         {read("PostgreSql","returning")};
         {read("PostgreSql","defaults")};
@@ -82,12 +89,13 @@ def run_servers(sql, args):
         SELECT id,price FROM books ORDER BY id;
         """
         rows = subprocess.check_output([*args.psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=script, text=True).splitlines()
-        assert rows == ["9", "7", "1|7", "2|200", "3|300", "9|900"], rows
+        assert rows == ["1|-1", "2|5", "9", "7", "1|7", "2|200", "3|300", "9|900"], rows
         print("PostgreSQL verified captured rows, targeted upsert, SELECT, RETURNING and defaults.")
     for family, container, client in [("MySql", args.mysql_container, "mysql"), ("MariaDb", args.maria_container, "mariadb")]:
         if not container:
             continue
         script = SCHEMA + "SET " + ",".join(f"@p{i}={n}" for i,n in enumerate(values)) + ";\n"
+        script += read(family, "sparse") + "; SELECT id,coalesce(optional_value,-1) FROM sparse_table ORDER BY id;\n"
         script += read(family, "multi") + ";\n" + read(family, "upsert") + ";\n" + read(family, "defaults") + ";\n"
         if family == "MariaDb":
             script += read(family,"returning") + ";\n"
@@ -97,7 +105,7 @@ def run_servers(sql, args):
         expected = ["7","1\t7","2\t200"]
         if family == "MariaDb":
             expected = ["9",*expected,"9\t900"]
-        assert rows == expected, rows
+        assert rows == ["1\t-1","2\t5",*expected], rows
         print(f"{family} verified VALUES, its native incoming-row reference, defaults and returning policy.")
 
 

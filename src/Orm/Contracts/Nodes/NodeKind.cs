@@ -11,5 +11,5 @@ internal enum NodeKind
     ScalarSubquery, Seek, Select, SequenceValue, Set, SqlVariable, StatementSequence, Table, TableFunction,
     Truth, UdtConstructor, UdtMember, Update, Window, WindowCall, XmlConstruction, XmlTable,
     ControlStatement, StatementBlock, KeyedMerge, Default, TryCast, SqlFragment, QualifiedAsterisk, NoCondition, SqlFragmentTable,
-    Collated, DomainValue, SqlFragmentQuery
+    Collated, DomainValue, DataChangeDelta, SqlFragmentQuery
 }

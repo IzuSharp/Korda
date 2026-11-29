@@ -8,7 +8,7 @@ public static partial class Sql
         ArgumentNullException.ThrowIfNull(fields);
         // Capture one field sequence for both the node and its parameter sidecar.
         IField[] snapshot = (IField[])fields.Clone();
-        return new(RowSemantics.Row(snapshot), RowSemantics.Captures(snapshot));
+        return new(RowSemantics.Row(snapshot), RowSemantics.Captures(snapshot), [.. snapshot]);
     }
 }
 

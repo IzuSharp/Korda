@@ -11,7 +11,24 @@ internal static partial class Program
     public static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        Expect("KORM-BIND-005", () => Sql.OffsetDateTime(DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(1))));
+        Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetDateTime(), DatabaseFamily.PostgreSql));
+        Expect("KORM-BIND-005", () => Sql.LocalTime("12:00:00.000000001"));
+        Expect("KORM-BIND-005", () => Sql.OffsetDateTime("2024-02-29T12:34:56+01:00"));
+        Expect("KORM-TYPE-001", () => Sql.Instant("2024-02-29 12:34:56"));
+        Expect("KORM-TYPE-001", () => Sql.LocalDateTime("2024-02-29T12:34:56Z"));
+        Expect("KORM-QUERY-002", () => Sql.CurrentTimestamp(7));
+        Expect("KORM-QUERY-002", () => Sql.Now(Sql.Literal(-1, SqlTypes.Int32)));
+        Check(Sql.CurrentLocalDateTime(Sql.Literal(2, SqlTypes.Int32)).TypeDescriptor.Facets.Precision == 2, "Structural clock precision");
+        var extractDate = Sql.Literal(new DateOnly(2024, 2, 29), SqlTypes.Date);
+        Check(extractDate.Extract(SqlDatePart.Day).Node is FunctionNode { Function: FunctionId.Extract }, "Receiver extract");
+        Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Hour));
+        Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Day, SqlTypes.Text));
+        Expect("KORM-QUERY-002", () => Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Day, SqlTypes.Int32));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new TimeOnly(1, 0), SqlDatePart.Nanosecond), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new DateOnly(2024, 1, 1), SqlDatePart.Year, SqlTypes.Decimal), DatabaseFamily.Sqlite));
         VerifyOffsetTimes();
+        VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
@@ -102,16 +119,55 @@ internal static partial class Program
         Sqlite("century-boundary", Sql.Century(leapDay));
         Sqlite("millennium-boundary", Sql.Millennium(leapDay));
         Sqlite("decade", Sql.Decade(sunday));
+        Sqlite("extract-date-year", Sql.Extract(leapDay, SqlDatePart.Year));
+        Sqlite("extract-time-second", Sql.Extract(endOfDay, SqlDatePart.Second));
+        Sqlite("extract-leap-doy", Sql.ExtractLarge(leapDay, SqlDatePart.DayOfYear));
+        Sqlite("extract-iso-sunday", Sql.Extract(sunday, SqlDatePart.IsoDayOfWeek, SqlTypes.Float64));
+        Sqlite("extract-big-epoch", Sql.ExtractLarge(new DateOnly(2100, 1, 1), SqlDatePart.Epoch));
+        Sqlite("extract-null", Sql.ExtractNullable((DateTime?)null, SqlDatePart.Minute, SqlTypes.NullableInt16));
+        Sqlite("epoch32-negative", Sql.Epoch(new DateOnly(1969, 12, 31)));
+        Sqlite("epoch32-null", Sql.EpochNullable((DateOnly?)null));
+        Sqlite("epoch32-overflow", Sql.Epoch(new DateOnly(2100, 1, 1)));
         Sqlite("epoch-negative", Sql.EpochLarge(new DateOnly(1969, 12, 31)));
         Sqlite("epoch-large", Sql.EpochLarge(new DateOnly(2100, 1, 1)));
         Sqlite("last-hour", Sql.Hour(endOfDay));
         Sqlite("last-minute", Sql.Minute(endOfDay));
         Sqlite("last-second", Sql.Second(endOfDay));
+        Sqlite("shift-month-boundary", Sql.DateAdd(new DateOnly(2024, 1, 31), 1, SqlDatePart.Month));
+        Sqlite("shift-year-boundary", Sql.LocalDateAdd(leapDay, 1, SqlDatePart.Year));
+        Sqlite("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month));
+        Sqlite("shift-below-midnight", Sql.LocalDateSub(leapDay, 1, SqlDatePart.Hour));
+        var precise = leapDay.ToDateTime(endOfDay);
+        var boundary = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+        Sqlite("duration-midnight-positive", Sql.TimestampDiff(boundary.AddTicks(10), boundary), new TemporalGrammarRules());
+        Sqlite("duration-midnight-negative", Sql.LocalDateTimeDiff(boundary, boundary.AddTicks(10)), new TemporalGrammarRules());
+        Sqlite("duration-negative-days", Sql.TimestampDiff(boundary, boundary.AddDays(3).AddTicks(10)), new TemporalGrammarRules());
+        Sqlite("duration-zero", Sql.LocalDateTimeDiff(boundary, boundary), new TemporalGrammarRules());
+        Sqlite("duration-null", Sql.TimestampDiffNullable((DateTime?)null, boundary), new TemporalGrammarRules());
+        Sqlite("difference-calendar-year", Sql.DateDiff(SqlDatePart.Year, new DateOnly(2023, 12, 31), new DateOnly(2024, 1, 1)));
+        Sqlite("difference-calendar-month", Sql.LocalDateDiff(SqlDatePart.Month, new DateOnly(2024, 1, 31), new DateOnly(2023, 12, 31)));
+        Sqlite("difference-negative-minute", Sql.TimestampDiff(SqlDatePart.Minute, precise, precise.AddSeconds(-119)));
+        Sqlite("difference-cross-midnight", Sql.LocalDateTimeDiff(SqlDatePart.Second, precise, precise.AddTicks(10)));
+        Sqlite("difference-null", Sql.DateDiffNullable(SqlDatePart.Day, (DateOnly?)null, leapDay));
+        Sqlite("shift-ts-second", Sql.TimestampAdd(precise, 1, SqlDatePart.Second));
+        Sqlite("shift-ts-day", Sql.LocalDateTimeSub(precise, 1));
+        Sqlite("shift-ts-leap", Sql.TimestampSub(precise, 1, SqlDatePart.Year));
+        Sqlite("shift-ts-null", Sql.LocalDateTimeAddNullable(precise, (int?)null, SqlDatePart.Month));
         Sqlite("trunc-leap-month", Sql.Trunc(leapDay, SqlDatePart.Month));
         Sqlite("trunc-timestamp-year", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Year));
         Sqlite("trunc-timestamp-second", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Second));
         Sqlite("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Hour));
         Expect("KORM-QUERY-002", () => Sql.Trunc(leapDay, (SqlDatePart)1000));
+        Sqlite("text-date-abbreviated", Sql.Date("2024-2-9"));
+        Sqlite("text-date-prefix", Sql.LocalDate("2024-02-29 23:59:59"));
+        Sqlite("text-invalid-date", Sql.Date("2024-13-32"));
+        Sqlite("text-legacy-clock", Sql.Time("12:34:56.123456789"));
+        Sqlite("text-local-clock", Sql.LocalTime("1:2:03.000001000"));
+        Sqlite("text-timestamp", Sql.Timestamp("2024-02-29T23:59:59.000001"));
+        Sqlite("text-local-datetime", Sql.LocalDateTime("2024-2-3"));
+        Sqlite("text-instant", Sql.Instant("2024-02-29T23:59:59.123456-00:00:01"));
+        Sqlite("text-invalid-instant", Sql.Instant("no date"));
+        Sqlite("text-null-timestamp", Sql.Timestamp((string?)null));
         Sqlite("typed-date", Sql.Date(sunday));
         Sqlite("typed-local-date", Sql.LocalDate(leapDay));
         Sqlite("typed-time", Sql.Time(endOfDay));
@@ -121,6 +177,7 @@ internal static partial class Program
         Sqlite("server-date", Sql.CurrentLocalDate());
         Sqlite("server-time", Sql.CurrentTime());
         Sqlite("server-local-time", Sql.CurrentLocalTime());
+        Sqlite("server-clock-precision", Sql.CurrentTimestamp(5));
         Sqlite("server-timestamp", Sql.CurrentTimestamp());
         Sqlite("server-local-timestamp", Sql.CurrentLocalDateTime());
         Sqlite("server-now", Sql.Now());
@@ -174,9 +231,10 @@ internal static partial class Program
         Check(total > 0, "Run Scalar/verify.py to compile language methods from the source catalogue.");
         output.WriteEndArray();
 
-        void Sqlite<T>(string id, Field<T> field)
+        void Sqlite<T>(string id, Field<T> field, IDialectRules? rules = null)
         {
-            var writer = Render(field, DatabaseFamily.Sqlite);
+            var writer = new Writer(DatabaseFamily.Sqlite, rules: rules);
+            writer.Visit(field.Node, 0);
             output.WriteStartObject();
             output.WriteString("case", id);
             output.WriteString("sql", writer.Sql);
@@ -221,6 +279,33 @@ internal static partial class Program
         total++;
     }
 
+    private static void VerifyDurations()
+    {
+        var table = Table.Define(new SqlName(["duration_inputs"]));
+        var p2 = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 2) }, SqlTypes.Timestamp);
+        var p4 = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 4) }, SqlTypes.Timestamp);
+        var a = table.Column("a", p2);
+        var b = table.Column("b", SqlTypes.Nullable(p4));
+        var elapsed = Sql.TimestampDiffNullable(a, b);
+        Check(elapsed.TypeDescriptor == (SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 4) }),
+            "Duration preserves mixed endpoint nullability and maximum precision");
+        var foreign = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Id = new("foreign_ts") }, SqlTypes.Timestamp);
+        Expect("KORM-QUERY-002", () => Sql.LocalDateTimeDiff(a, table.Column("other", foreign)));
+        var field = Sql.TimestampDiff(new DateTime(2024, 1, 1), new DateTime(2023, 12, 31));
+        var node = (FunctionNode)field.Node;
+        foreach (var family in new[] { DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+        {
+            Expect("KORM-DIALECT-001", () => Render(field, family));
+            var writer = new Writer(family, rules: new TemporalGrammarRules());
+            writer.Visit(node, 0);
+            int index = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? 1 : 0;
+            Check(writer.Parameters.Count == 2 && writer.Parameters[0].Slot == ((ParameterNode)node.Arguments[index]).Slot &&
+                writer.Parameters[1].Slot == ((ParameterNode)node.Arguments[1 - index]).Slot, "Ordered physical duration parameters");
+            Expect("KORM-DIALECT-001", () => writer.Visit(node with
+                { ResultType = node.ResultType with { Facets = new(Precision: 7) } }, 0));
+        }
+    }
+
     private sealed class Arguments(Utf8JsonWriter writer) : IParameterValueVisitor
     {
         public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
@@ -259,10 +344,10 @@ internal static partial class Program
         public string Sql => output.ToString();
         public List<ParameterOccurrence> Parameters { get; } = [];
         public SqlProfile Profile { get; } = new(family,
-            family == DatabaseFamily.PostgreSql ? new(18, 0) : new(1, 0),
+            family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.MySql => new(8, 4), DatabaseFamily.MariaDb => new(11, 8), _ => new(3, 45) },
             family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
             PlaceholderStyle.Named, vendorSettings
-                ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
+                ? ImmutableDictionary<string, string>.Empty.Add("TimeZone", "UTC").Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
                 : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);
         public void Visit(SqlNode node, int parentPrecedence)

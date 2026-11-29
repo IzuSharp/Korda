@@ -23,6 +23,14 @@ internal static class CompositeWriter
 
     internal static void Write(SequenceValueNode node, ISqlWriter writer)
     {
+        if (writer.Profile.Family == DatabaseFamily.MariaDb)
+        {
+            if (node.ResultType.Id.Value != "int64" || node.Action == SequenceAction.Current && node.ResultType.Nullability != SqlNullability.Nullable)
+                throw new KordaOrmException("KORM-DIALECT-001", "Sequence", "MariaDB sequence results are BIGINT and PREVIOUS VALUE can be SQL NULL.") { Profile = writer.Profile };
+            writer.Write(node.Action == SequenceAction.Next ? "NEXT VALUE FOR " : "PREVIOUS VALUE FOR ");
+            writer.Write(writer.Quote(node.Sequence));
+            return;
+        }
         PostgreSql(writer, "sequence.value");
         string target = node.ResultType.Id.Value switch { "int16" => "smallint", "int32" => "integer", "int64" => "bigint",
             _ => throw new KordaOrmException("KORM-TYPE-003", "Sequence", "An integer sequence result is required.") };

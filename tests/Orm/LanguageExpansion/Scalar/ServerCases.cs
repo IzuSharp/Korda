@@ -57,9 +57,42 @@ internal static partial class Program
             Add("binary-concat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 0, 7 }), "00ff0007");
             Add("trunc-date-month", Sql.Trunc(origin, SqlDatePart.Month), "2024-02-01");
             var timestamp = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+            var boundary = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+            Add("duration-midnight-positive", Sql.TimestampDiff(boundary.AddTicks(10), boundary), "1");
+            Add("duration-midnight-negative", Sql.LocalDateTimeDiff(boundary, boundary.AddTicks(10)), "-1");
+            Add("duration-negative-days", Sql.TimestampDiff(boundary, boundary.AddDays(3).AddTicks(10)), "-259200000001");
+            Add("duration-zero", Sql.LocalDateTimeDiff(boundary, boundary), "0");
+            Add("duration-null", Sql.TimestampDiffNullable((DateTime?)null, boundary), null);
+            Add("difference-calendar-year", Sql.DateDiff(SqlDatePart.Year, new DateOnly(2023, 12, 31), new DateOnly(2024, 1, 1)), "1");
+            Add("difference-calendar-month", Sql.LocalDateDiff(SqlDatePart.Month, new DateOnly(2024, 1, 31), new DateOnly(2023, 12, 31)), "-1");
+            Add("difference-negative-minute", Sql.TimestampDiff(SqlDatePart.Minute, timestamp, timestamp.AddSeconds(-119)), "-1");
+            Add("difference-cross-midnight", Sql.LocalDateTimeDiff(SqlDatePart.Second, timestamp, timestamp.AddTicks(10)), "0");
+            Add("difference-null", Sql.DateDiffNullable(SqlDatePart.Day, (DateOnly?)null, origin), null);
+            Add("shift-month-boundary", Sql.DateAdd(new DateOnly(2024, 1, 31), 1, SqlDatePart.Month), "2024-02-29");
+            Add("shift-year-boundary", Sql.LocalDateAdd(new DateOnly(2000, 2, 29), 1, SqlDatePart.Year), "2001-02-28");
+            Add("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month), "2024-02-29");
+            Add("shift-below-midnight", Sql.LocalDateSub(origin, 1, SqlDatePart.Hour), "2024-02-27");
+            Add("shift-ts-second", Sql.TimestampAdd(timestamp, 1, SqlDatePart.Second), "2024-03-01 00:00:00.999999");
+            Add("shift-ts-day", Sql.LocalDateTimeSub(timestamp, 1), "2024-02-28 23:59:59.999999");
+            Add("shift-ts-leap", Sql.TimestampSub(timestamp, 1, SqlDatePart.Year), "2023-02-28 23:59:59.999999");
+            Add("shift-ts-null", Sql.LocalDateTimeAddNullable(timestamp, (int?)null, SqlDatePart.Month), null);
             Add("trunc-timestamp-month", Sql.Trunc(timestamp, SqlDatePart.Month), "2024-02-01 00:00:00");
             Add("trunc-timestamp-second", Sql.Trunc(timestamp, SqlDatePart.Second), "2024-02-29 23:59:59");
             Add("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Minute), null);
+            var fractional = new TimeOnly(1, 2, 3).Add(TimeSpan.FromTicks(4_567_890));
+            Add("extract-calendar-quarter", Sql.Extract(origin, SqlDatePart.Quarter), "1");
+            Add("extract-iso-week", Sql.ExtractLarge(new DateOnly(2019, 12, 30), SqlDatePart.Week), "1");
+            Add("extract-fraction", Sql.Extract(fractional, SqlDatePart.Microsecond, SqlTypes.Int64), family == DatabaseFamily.PostgreSql ? "3456789" : "456789");
+            Add("extract-optional", Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Year, SqlTypes.NullableInt32), null);
+            Add("extract-float", Sql.Extract(origin, SqlDatePart.Day, SqlTypes.Float64), "28");
+            Add("microsecond", Sql.Microsecond(fractional), family == DatabaseFamily.PostgreSql ? "3456789" : "456789");
+            Add("text-date", Sql.Date("2024-2-29"), "2024-02-29");
+            Add("text-clock", Sql.LocalTime("23:59:59.123456000"), "23:59:59.123456");
+            Add("text-invalid", Sql.LocalDateTime("not-a-timestamp"), null);
+            Add("clock-precision-3", Sql.CurrentTimestamp(3), "true");
+            Add("clock-precision-literal", Sql.CurrentLocalDateTime(Sql.Literal(5, SqlTypes.Int32)), "true");
+            Add("clock-precision-6", Sql.Now(ExpressionOperand.Capture(6, SqlTypes.Int32)), "true");
+            Add("clock-precision-invalid", Sql.Now(ExpressionOperand.Capture(7, SqlTypes.Int32)), "error-21000");
             Add("date-add", Sql.DateAdd(origin, 1), "2024-02-29");
             Add("date-diff", Sql.DateDiff(origin, origin.AddDays(1)), "-1");
             Add("iso-week", Sql.Week(new DateOnly(2019, 12, 30)), "1");
@@ -84,12 +117,27 @@ internal static partial class Program
                 Add("timetz-offset-boundary", Sql.OffsetTime("12:34:56.123456+15:59:59"), "12:34:56.123456+15:59:59");
                 Add("timetz-null", Sql.OffsetTimeNullable((SqlOffsetTime?)null), null);
                 Add("timetz-clock", Sql.CurrentOffsetTime(), "true");
+                Add("epoch32", Sql.Epoch(new DateOnly(1969, 12, 31)), "-86400");
+                Add("millisecond", Sql.Millisecond(fractional), "3456");
+                Add("text-offset-date-time-utc", Sql.OffsetDateTime("2024-02-29T12:34:56.123456Z"), "2024-02-29 12:34:56.123456+00");
+                Add("text-offset-date-time-null", Sql.OffsetDateTime("not-a-date"), null);
+                Add("offset-date-time-utc", Sql.OffsetDateTime(DateTimeOffset.UnixEpoch), "1970-01-01 00:00:00+00");
+                Add("current-offset-date-time-utc", Sql.CurrentOffsetDateTime(), "true");
+                var offsetClock = new SqlOffsetTime(123_456_000, -3_723);
+                var fixedPoint = SqlTypes.Define(SqlTypes.Decimal.Descriptor with { Facets = new(Precision: 12, Scale: 6) }, SqlTypes.Decimal);
+                Add("extract-numeric-seconds", Sql.Extract(fractional, SqlDatePart.Second, fixedPoint), "3.456789");
+                Add("extract-timezone", Sql.Extract(offsetClock, SqlDatePart.Timezone), "-3723");
+                Add("timezone", Sql.Timezone(offsetClock), "-3723");
+                Add("timezone-hour", Sql.TimezoneHour(offsetClock), "-1");
+                Add("timezone-minute", Sql.TimezoneMinute(offsetClock), "-2");
+                Add("timezone-null", Sql.TimezoneNullable((SqlOffsetTime?)null), null);
                 Add("epoch64", Sql.EpochLarge(new DateOnly(2100, 1, 1)), "4102444800");
                 Add("binary-trim", Sql.BinaryTrim(bytes, new byte[] { 0, 255 }), "41");
                 Add("split-part", Sql.SplitPart("a:b:c", ":", 2), "b");
             }
             else
             {
+                Add("extract-small-overflow", Sql.Extract(fractional, SqlDatePart.Microsecond, SqlTypes.Int16), "error-21000");
                 byte[] message = [0, 255];
                 byte[] key = [1, 2, 3];
                 Add("vendor-aes", Sql.VendorAesEncrypt(message, key), "7ecd59cddc9526916c61d0ff8455cf68");
@@ -116,7 +164,7 @@ internal static partial class Program
 
             void Add<T>(string id, Field<T> field, string? expected)
             {
-                var writer = new Writer(family, numbered: family == DatabaseFamily.PostgreSql, rules: new OffsetTimeGrammarRules(), vendorSettings: true);
+                var writer = new Writer(family, numbered: family == DatabaseFamily.PostgreSql, rules: new TemporalGrammarRules(), vendorSettings: true);
                 writer.Visit(field.Node, 0);
                 json.WriteStartObject();
                 json.WriteString("engine", family.ToString());

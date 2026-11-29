@@ -61,8 +61,16 @@ def verify(path):
             raise ValueError("Incomplete or duplicated scalar server fixtures")
         for case in owned:
             sql, args = case["sql"], case["arguments"]
+            if case["case"].startswith("clock-precision-") and case["case"] != "clock-precision-invalid":
+                n = {"clock-precision-3": 3, "clock-precision-literal": 5, "clock-precision-6": 6}[case["case"]]
+                clock = "LOCALTIMESTAMP" if pg else "CURRENT_TIMESTAMP"
+                sql = f"(({sql}) = {clock}({n}))" if pg else f"IF(({sql}) = {clock}({n}), 'true', 'false')"
+            if case["case"] == "current-offset-date-time-utc":
+                sql = f"(({sql}) = CURRENT_TIMESTAMP AND CURRENT_SETTING('TimeZone') = 'UTC')"
             if case["case"] == "timetz-clock":
                 sql = f"(({sql}) = CURRENT_TIME)"
+            if case["type"] == "interval-day-second" and pg:
+                sql = f"CAST(EXTRACT(EPOCH FROM ({sql})) * 1000000 AS bigint)"
             if case["type"] == "binary":
                 sql = f"encode(({sql}), 'hex')" if pg else f"LOWER(HEX(({sql})))"
             sql = f"SELECT COALESCE(CAST(({sql}) AS " + ("text" if pg else "CHAR") + "), '<sql-null>')"
@@ -71,12 +79,17 @@ def verify(path):
                 types = ", ".join(PG_TYPES[arg["type"]] for arg in args)
                 decl = f"({types})" if args else ""
                 bound = "(" + ", ".join(values) + ")" if args else ""
-                command = f"PREPARE q{decl} AS {sql}; EXECUTE q{bound};"
+                command = f"SET TIME ZONE 'UTC'; PREPARE q{decl} AS {sql}; EXECUTE q{bound};"
             else:
                 assignments = "".join(f"SET @p{i} = {value};\n" for i, value in enumerate(values))
                 using = " USING " + ", ".join(f"@p{i}" for i in range(len(args))) if args else ""
                 text = sql.encode("utf-8").hex()
                 command = f"{assignments}SET @stmt = CONVERT(X'{text}' USING utf8mb4); PREPARE q FROM @stmt; EXECUTE q{using};"
+            if case["expected"] == "error-21000":
+                error = subprocess.run(client, input=("\\set VERBOSITY sqlstate\n" if pg else "") + command, text=True, capture_output=True)
+                if error.returncode == 0 or "21000" not in error.stderr:
+                    raise AssertionError(f"{engine}.{case['case']} did not reject invalid runtime precision")
+                continue
             if pg and case["expected"] == "error-22012":
                 fail = subprocess.run(client, input="\\set VERBOSITY sqlstate\n" + command, text=True, capture_output=True)
                 if fail.returncode == 0 or "22012" not in fail.stderr:
@@ -91,7 +104,7 @@ def verify(path):
                 raise AssertionError(f"{engine}.{case['case']} returned {output}")
             if case["type"] == "float64" and expected != "<sql-null>":
                 equal = abs(Decimal(output[0]) - Decimal(expected)) <= Decimal("0.000000000001")
-            elif case["type"] == "timestamp" and expected != "<sql-null>":
+            elif case["type"] == "timestamp" and expected not in ("<sql-null>", "true"):
                 equal = datetime.fromisoformat(output[0]) == datetime.fromisoformat(expected)
             else:
                 equal = output[0] == expected

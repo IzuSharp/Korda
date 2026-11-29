@@ -6,15 +6,25 @@ internal static class TableFunctionWriter
 {
     internal static bool TryWrite(TableFunctionNode node, ISqlWriter writer)
     {
+        if (node.Operation is TableFunctionKind.JsonEach or TableFunctionKind.JsonTree)
+        {
+            SqliteTableFunctionWriter.JsonTable(node, writer);
+            return true;
+        }
         if (node.Operation is not (TableFunctionKind.GenerateSeries or TableFunctionKind.Unnest)) return false;
-        if (writer.Profile.Family != DatabaseFamily.PostgreSql)
-            throw ExpansionSelect.Unsupported(writer.Profile, node.Operation == TableFunctionKind.Unnest
-                ? "array.sql-type" : "relation.generate-series.recursive");
         int expected = node.Operation == TableFunctionKind.Unnest ? 1 : 2;
         if (node.Arguments.Length != expected && !(expected == 2 && node.Arguments.Length == 3) ||
             node.Columns.Length != (node.WithOrdinality ? 2 : 1) ||
             node.OrdinalityColumn != (node.WithOrdinality ? node.Columns[^1].Alias : null))
             throw new KordaOrmException("KORM-QUERY-002", "TableFunction", "The builtin arguments and columns disagree.");
+        if (writer.Profile.Family == DatabaseFamily.Sqlite && node.Operation == TableFunctionKind.GenerateSeries)
+        {
+            SqliteTableFunctionWriter.Series(node, writer);
+            return true;
+        }
+        if (writer.Profile.Family != DatabaseFamily.PostgreSql)
+            throw ExpansionSelect.Unsupported(writer.Profile, node.Operation == TableFunctionKind.Unnest
+                ? "array.sql-type" : "relation.generate-series.recursive");
         // PostgreSQL table function arguments are implicitly lateral. The query scope
         // validator controls access to siblings; the join writer owns the LATERAL keyword.
         writer.Write(node.Operation == TableFunctionKind.GenerateSeries ? "pg_catalog.generate_series(" : "pg_catalog.unnest(");

@@ -145,6 +145,57 @@
       ]
     },
     {
+      "OperationId": "atom.a02.domainValue",
+      "FamilyId": "A02",
+      "NodeKind": "DomainValue",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze the declared command, expression or statement sequence.",
+      "TypeRule": "Bind the SQL VALUE keyword only in a matching domain CHECK. Its exact base type determines the NULL and conversion contract.",
+      "NullRule": "Bind the SQL VALUE keyword only in a matching domain CHECK. Its exact base type determines the NULL and conversion contract.",
+      "ConversionRule": "Preserve each result descriptor and declared conversion identity.",
+      "ScopeRule": "Bind the SQL VALUE keyword only in a matching domain CHECK. Its exact base type determines the NULL and conversion contract.",
+      "ResultShapeRule": "Retain each fixed result shape and positional aliases in source order.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DomainValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "atom.a02.domainValue",
+      "ValidatorIds": [
+        "domain.value-scope"
+      ],
+      "ValuePolicy": "Keep each closed command capture unchanged and snapshot ordered inputs.",
+      "Upstream": "org.jooq.impl.DSL.value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "DomainCommands"
+      ]
+    },
+    {
       "OperationId": "atom.a02.literal",
       "FamilyId": "A02",
       "NodeKind": "Literal",
@@ -5512,8 +5563,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> value(DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a02.domainValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5715,8 +5783,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> value(Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a02.domainValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

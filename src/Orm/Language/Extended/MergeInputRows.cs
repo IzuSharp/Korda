@@ -2,14 +2,9 @@ using System.Collections;
 
 namespace Korda.Orm;
 
-internal sealed class MergeInputRows : IFieldInputFactory
+internal static class MergeInputRows
 {
-    private static readonly MergeInputRows Factory = new();
-    private MergeInputRows() { }
-    IField IFieldInputFactory.Capture<T>(T input, SqlType<T> type) => Sql.Value(input, type);
-
-    internal static IField CaptureValue(IField column, object? input) =>
-        input is IField field ? field : QueryProjection.Payload(column).CaptureInput(input, Factory);
+    internal static IField CaptureValue(IField column, object? input) => DeclaredFieldInputs.Capture(column, input);
 
     internal static IField[] Capture(IReadOnlyList<IField> columns, DynamicRecord record)
     {
@@ -17,7 +12,7 @@ internal sealed class MergeInputRows : IFieldInputFactory
         SqlSemanticBuilder.RequireFlat(record.Shape, columns.Count);
         var fields = new IField[columns.Count];
         for (int i = 0; i < columns.Count; i++)
-            fields[i] = QueryProjection.Payload(columns[i]).CaptureCell(record, i, Factory);
+            fields[i] = DeclaredFieldInputs.Capture(columns[i], record, i);
         return fields;
     }
 

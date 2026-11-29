@@ -17,12 +17,18 @@ INSERT INTO authors VALUES(1),(2),(3); INSERT INTO books VALUES(11,1,1),(12,1,2)
 
 
 def check_collections(run, directory, family):
+    prefix = "USE mysql; " if family in {"MySql","MariaDb"} else ""
+    raw = run(prefix+(directory/("optional-"+family+".sql")).read_text())
+    optional = [[json.loads(cell) for cell in r.split("\t")] for r in raw]
+    assert optional == [[[1,[None]],[0,None]],[[1,["seen"]],[1,["seen"]]],[[0,None],[0,None]]], (family,optional)
+    actual = run((directory / ("rows-" + family + ".sql")).read_text())
+    assert actual == ["u\tf\tt\tf\tf\tt\tu\tt\tt\tt\tt"], (family, actual)
     setup = ("USE mysql; " if family in {"MySql", "MariaDb"} else "") + TABLES
     queries = (directory / ("collection-" + family + ".sql")).read_text()
     rows = run(setup + queries)
     parents = [(int(key),json.loads(cells)) for key,cells in (row.split("\t",1) for row in rows[:3])]
     assert parents == [(1, [[11],[11],[12]]), (2, [[20]]), (3, [])], (family, parents)
-    assert list(map(json.loads,rows[3:])) == [[[20],[11]], [], [[9],[9]]], (family, rows[3:])
+    assert list(map(json.loads,rows[3:])) == [[[20],[11]], [], [[9],[9]], [[[1,2],[[9],[9]]]]], (family, rows[3:])
     if family in {"PostgreSql", "Sqlite"}:
         data = run(setup + (directory / ("distinct-" + family + ".sql")).read_text())[0]
         assert sorted(json.loads(data)) == [[11],[12],[20]]
@@ -62,8 +68,12 @@ def main():
             actual = run((sql / (family + ".sql")).read_text())
             assert actual == ["1\t1", "2\t2", "-1\t3"], actual
             if family == "PostgreSql":
+                assert run((sql / "extension-types.sql").read_text()) == ["f\tf\tf\tt\tt\tf\tt"]
+                assert run((sql / "range.sql").read_text()) == ["f","t","f","","t"]
                 assert run((sql / "xml.sql").read_text()) == ["1\t1","2\t2"]
-                assert run((sql / "udt-sequence.sql").read_text()) == ["kept", "11", "11", "12"]
+                assert run((sql / "udt-sequence.sql").read_text()) == ["kept", "11", "11", "12", "13", "14"]
+            if family == "MariaDb":
+                assert run((sql / "maria-sequence.sql").read_text()) == ["NULL","11","11","12"]
             print(f"{family} {prefix} verified document table values, ordinality and missing-path defaults.")
 
 
