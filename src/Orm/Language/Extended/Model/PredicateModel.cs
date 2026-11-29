@@ -47,7 +47,7 @@ public static class PredicateModel
 
     /// <summary>Reads the query tested by scalar-subquery IS NULL or IS NOT NULL.</summary>
     public static SqlQueryOperand GetNullTestQuery(this Condition condition)=>
-        condition.NullTestSource is { } source ? new(source,condition.Captured) :
+        condition.Node is SelectNullTestNode test ? new(test.Query,condition.Captured) :
         condition.Node is NullTestNode {Expression:ScalarSubqueryNode scalar}?new(scalar.Query,condition.Captured):throw Invalid();
 
     /// <summary>Reads the symmetry of a BETWEEN predicate.</summary>
