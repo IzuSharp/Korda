@@ -48,13 +48,25 @@ internal static partial class Program
 
     // This row is an explicit test fixture for server grammar. The product provider
     // must supply its own closed bind/read implementation before advertising it.
-    private sealed class OffsetTimeGrammarRules : IDialectRules
+    private sealed class TemporalGrammarRules : IDialectRules
     {
-        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) =>
-            new("fixture", "fixture", profile, [Row("scalar.currentOffsetTime"), Row("scalar.offsetTime")]);
-        private static DialectCapability Row(string id) =>
+        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile)
+        {
+            var durationCodec = profile.Family switch
+            {
+                DatabaseFamily.PostgreSql => "postgresql.interval-day-second.exact.v1",
+                DatabaseFamily.MySql => "mysql.interval-day-second.micros.v1",
+                DatabaseFamily.MariaDb => "mariadb.interval-day-second.micros.v1",
+                DatabaseFamily.Sqlite => "sqlite.interval-day-second.micros.v1",
+                _ => throw new InvalidOperationException()
+            };
+            return new("fixture", "fixture", profile, [
+                Row("duration.localDateTimeDiff", durationCodec), Row("duration.timestampDiff", durationCodec),
+                Row("scalar.currentOffsetTime", "postgresql.timetz.exact.v1"), Row("scalar.offsetTime", "postgresql.timetz.exact.v1")]);
+        }
+        private static DialectCapability Row(string id, string codec) =>
             new(id, id, SqlCapabilityState.Native, [], null, ExpansionPhase.None, null,
-                ["postgresql.timetz.exact.v1"], CommandTransportRequirement.Any);
+                [codec], CommandTransportRequirement.Any);
         public SqlNode Lower(SqlNode root, SqlProfile profile) => throw new NotSupportedException();
         public void Write(SqlNode node, ISqlWriter writer, int precedence) => throw new NotSupportedException();
     }

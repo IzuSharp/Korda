@@ -12,6 +12,7 @@ internal static partial class Program
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
         VerifyOffsetTimes();
+        VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
@@ -112,6 +113,12 @@ internal static partial class Program
         Sqlite("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month));
         Sqlite("shift-below-midnight", Sql.LocalDateSub(leapDay, 1, SqlDatePart.Hour));
         var precise = leapDay.ToDateTime(endOfDay);
+        var boundary = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+        Sqlite("duration-midnight-positive", Sql.TimestampDiff(boundary.AddTicks(10), boundary), new TemporalGrammarRules());
+        Sqlite("duration-midnight-negative", Sql.LocalDateTimeDiff(boundary, boundary.AddTicks(10)), new TemporalGrammarRules());
+        Sqlite("duration-negative-days", Sql.TimestampDiff(boundary, boundary.AddDays(3).AddTicks(10)), new TemporalGrammarRules());
+        Sqlite("duration-zero", Sql.LocalDateTimeDiff(boundary, boundary), new TemporalGrammarRules());
+        Sqlite("duration-null", Sql.TimestampDiffNullable((DateTime?)null, boundary), new TemporalGrammarRules());
         Sqlite("difference-calendar-year", Sql.DateDiff(SqlDatePart.Year, new DateOnly(2023, 12, 31), new DateOnly(2024, 1, 1)));
         Sqlite("difference-calendar-month", Sql.LocalDateDiff(SqlDatePart.Month, new DateOnly(2024, 1, 31), new DateOnly(2023, 12, 31)));
         Sqlite("difference-negative-minute", Sql.TimestampDiff(SqlDatePart.Minute, precise, precise.AddSeconds(-119)));
@@ -188,9 +195,10 @@ internal static partial class Program
         Check(total > 0, "Run Scalar/verify.py to compile language methods from the source catalogue.");
         output.WriteEndArray();
 
-        void Sqlite<T>(string id, Field<T> field)
+        void Sqlite<T>(string id, Field<T> field, IDialectRules? rules = null)
         {
-            var writer = Render(field, DatabaseFamily.Sqlite);
+            var writer = new Writer(DatabaseFamily.Sqlite, rules: rules);
+            writer.Visit(field.Node, 0);
             output.WriteStartObject();
             output.WriteString("case", id);
             output.WriteString("sql", writer.Sql);
@@ -235,6 +243,33 @@ internal static partial class Program
         total++;
     }
 
+    private static void VerifyDurations()
+    {
+        var table = Table.Define(new SqlName(["duration_inputs"]));
+        var p2 = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 2) }, SqlTypes.Timestamp);
+        var p4 = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 4) }, SqlTypes.Timestamp);
+        var a = table.Column("a", p2);
+        var b = table.Column("b", SqlTypes.Nullable(p4));
+        var elapsed = Sql.TimestampDiffNullable(a, b);
+        Check(elapsed.TypeDescriptor == (SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 4) }),
+            "Duration preserves mixed endpoint nullability and maximum precision");
+        var foreign = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Id = new("foreign_ts") }, SqlTypes.Timestamp);
+        Expect("KORM-QUERY-002", () => Sql.LocalDateTimeDiff(a, table.Column("other", foreign)));
+        var field = Sql.TimestampDiff(new DateTime(2024, 1, 1), new DateTime(2023, 12, 31));
+        var node = (FunctionNode)field.Node;
+        foreach (var family in new[] { DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+        {
+            Expect("KORM-DIALECT-001", () => Render(field, family));
+            var writer = new Writer(family, rules: new TemporalGrammarRules());
+            writer.Visit(node, 0);
+            int index = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? 1 : 0;
+            Check(writer.Parameters.Count == 2 && writer.Parameters[0].Slot == ((ParameterNode)node.Arguments[index]).Slot &&
+                writer.Parameters[1].Slot == ((ParameterNode)node.Arguments[1 - index]).Slot, "Ordered physical duration parameters");
+            Expect("KORM-DIALECT-001", () => writer.Visit(node with
+                { ResultType = node.ResultType with { Facets = new(Precision: 7) } }, 0));
+        }
+    }
+
     private sealed class Arguments(Utf8JsonWriter writer) : IParameterValueVisitor
     {
         public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
@@ -273,7 +308,7 @@ internal static partial class Program
         public string Sql => output.ToString();
         public List<ParameterOccurrence> Parameters { get; } = [];
         public SqlProfile Profile { get; } = new(family,
-            family == DatabaseFamily.PostgreSql ? new(18, 0) : new(1, 0),
+            family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.MySql => new(8, 4), DatabaseFamily.MariaDb => new(11, 8), _ => new(3, 45) },
             family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
             PlaceholderStyle.Named, vendorSettings
                 ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")

@@ -27,7 +27,7 @@ def verify(root, xml):
                 if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
                     raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
-            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "UnaryPlus"):
+            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "UnaryPlus"):
                 continue
             for method in operation["CSharpMethods"]:
                 if method["Assembly"] != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
@@ -140,11 +140,23 @@ def generate_consumer(root, target):
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
+    source += ["    private static void VerifyDurationBindings(ref int total)", "    {"]
+    for op in json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]:
+        if not op["SemanticConstructor"].endswith(".TemporalDuration"):
+            continue
+        for method in op["CSharpMethods"]:
+            args = [argument(p["Type"], False) for p in method["Parameters"]]
+            name = method["MethodName"]
+            result = "NullableDayToSecond" if name.endswith("Nullable") else "DayToSecond"
+            call = f"Sql.{name}(" + ", ".join(x[0] for x in args) + ")"
+            roles = "".join("F" if x[2] else "V" for x in args)
+            source.append(f'        CheckBinding({call}, FunctionId.{name.removesuffix("Nullable")}, "{roles}", SqlTypes.{result}, ref total);')
+    source += ["    }"]
     source.extend(numeric_checks.consumer(root))
     source.extend(numeric_checks.temporal_consumer(root))
     source.extend(numeric_checks.shift_consumer(root))
     source.extend(vendor_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
+    source += ["        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

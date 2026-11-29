@@ -63,6 +63,8 @@ def verify(path):
             sql, args = case["sql"], case["arguments"]
             if case["case"] == "timetz-clock":
                 sql = f"(({sql}) = CURRENT_TIME)"
+            if case["type"] == "interval-day-second" and pg:
+                sql = f"CAST(EXTRACT(EPOCH FROM ({sql})) * 1000000 AS bigint)"
             if case["type"] == "binary":
                 sql = f"encode(({sql}), 'hex')" if pg else f"LOWER(HEX(({sql})))"
             sql = f"SELECT COALESCE(CAST(({sql}) AS " + ("text" if pg else "CHAR") + "), '<sql-null>')"

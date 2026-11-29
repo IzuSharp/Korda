@@ -3,6 +3,618 @@
   "FamilyId": "E05",
   "Operations": [
     {
+      "OperationId": "duration.localDateTimeDiff",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "first",
+        "second"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Two local timestamps produce a signed day-to-second interval at the maximum endpoint precision, with omitted precision six.",
+      "NullRule": "Either nullable endpoint makes the result nullable.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalDuration",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "duration.localDateTimeDiff",
+      "ValidatorIds": [
+        "duration.type",
+        "duration.precision",
+        "duration.codec"
+      ],
+      "ValuePolicy": "Freeze first and second in source order; subtract second from first.",
+      "Upstream": "org.jooq.impl.DSL.localDateTimeDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-TEMPORAL-DURATION"
+      ]
+    },
+    {
+      "OperationId": "duration.timestampDiff",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "first",
+        "second"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Two local timestamps produce a signed day-to-second interval at the maximum endpoint precision, with omitted precision six.",
+      "NullRule": "Either nullable endpoint makes the result nullable.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalDuration",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "duration.timestampDiff",
+      "ValidatorIds": [
+        "duration.type",
+        "duration.precision",
+        "duration.codec"
+      ],
+      "ValuePolicy": "Freeze first and second in source order; subtract second from first.",
+      "Upstream": "org.jooq.impl.DSL.timestampDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-TEMPORAL-DURATION"
+      ]
+    },
+    {
       "OperationId": "scalar.century",
       "FamilyId": "E05",
       "NodeKind": "Function",
@@ -14174,8 +14786,78 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> localDateTimeDiff(LocalDateTime timestamp1, Field<LocalDateTime> timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.localDateTimeDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14253,8 +14935,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> localDateTimeDiff(Field<LocalDateTime> timestamp1, Field<LocalDateTime> timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.localDateTimeDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14262,8 +15037,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> localDateTimeDiff(LocalDateTime timestamp1, LocalDateTime timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.localDateTimeDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -14271,8 +15093,78 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> localDateTimeDiff(Field<LocalDateTime> timestamp1, LocalDateTime timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.localDateTimeDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LocalDateTimeDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16459,8 +17351,78 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> timestampDiff(Timestamp timestamp1, Field<Timestamp> timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.timestampDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16538,8 +17500,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> timestampDiff(Field<Timestamp> timestamp1, Field<Timestamp> timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.timestampDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16547,8 +17602,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> timestampDiff(Timestamp timestamp1, Timestamp timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.timestampDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16696,8 +17798,78 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<DayToSecond> timestampDiff(Field<Timestamp> timestamp1, Timestamp timestamp2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "duration.timestampDiff",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiff",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimestampDiffNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

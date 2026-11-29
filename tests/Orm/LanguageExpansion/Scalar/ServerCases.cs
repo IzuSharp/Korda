@@ -57,6 +57,12 @@ internal static partial class Program
             Add("binary-concat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 0, 7 }), "00ff0007");
             Add("trunc-date-month", Sql.Trunc(origin, SqlDatePart.Month), "2024-02-01");
             var timestamp = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+            var boundary = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+            Add("duration-midnight-positive", Sql.TimestampDiff(boundary.AddTicks(10), boundary), "1");
+            Add("duration-midnight-negative", Sql.LocalDateTimeDiff(boundary, boundary.AddTicks(10)), "-1");
+            Add("duration-negative-days", Sql.TimestampDiff(boundary, boundary.AddDays(3).AddTicks(10)), "-259200000001");
+            Add("duration-zero", Sql.LocalDateTimeDiff(boundary, boundary), "0");
+            Add("duration-null", Sql.TimestampDiffNullable((DateTime?)null, boundary), null);
             Add("difference-calendar-year", Sql.DateDiff(SqlDatePart.Year, new DateOnly(2023, 12, 31), new DateOnly(2024, 1, 1)), "1");
             Add("difference-calendar-month", Sql.LocalDateDiff(SqlDatePart.Month, new DateOnly(2024, 1, 31), new DateOnly(2023, 12, 31)), "-1");
             Add("difference-negative-minute", Sql.TimestampDiff(SqlDatePart.Minute, timestamp, timestamp.AddSeconds(-119)), "-1");
@@ -129,7 +135,7 @@ internal static partial class Program
 
             void Add<T>(string id, Field<T> field, string? expected)
             {
-                var writer = new Writer(family, numbered: family == DatabaseFamily.PostgreSql, rules: new OffsetTimeGrammarRules(), vendorSettings: true);
+                var writer = new Writer(family, numbered: family == DatabaseFamily.PostgreSql, rules: new TemporalGrammarRules(), vendorSettings: true);
                 writer.Visit(field.Node, 0);
                 json.WriteStartObject();
                 json.WriteString("engine", family.ToString());

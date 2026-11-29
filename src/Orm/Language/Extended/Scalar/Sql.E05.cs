@@ -1576,4 +1576,99 @@ public static partial class Sql
     /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
     public static Field<int?> TimestampDiffNullable(SqlDatePart part, Field<DateTime?> start, Field<DateTime?> end) =>
         TemporalParts.Difference(FunctionId.TimestampDiff, start, end, part, SqlTypes.NullableInt32);
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> TimestampDiff(DateTime first, DateTime second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> TimestampDiff(DateTime first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), second, SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> TimestampDiff(Field<DateTime> first, DateTime second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, first, ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> TimestampDiff(Field<DateTime> first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, first, second, SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(Field<DateTime> first, DateTime? second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, first, ExpressionOperand.Capture(second, SqlTypes.NullableTimestamp), SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(Field<DateTime> first, Field<DateTime?> second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, first, second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(DateTime? first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.NullableTimestamp), second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(Field<DateTime?> first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, first, second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(DateTime? first, DateTime? second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(second, SqlTypes.NullableTimestamp), SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(DateTime? first, Field<DateTime?> second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.NullableTimestamp), second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(Field<DateTime?> first, DateTime? second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, first, ExpressionOperand.Capture(second, SqlTypes.NullableTimestamp), SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> TimestampDiffNullable(Field<DateTime?> first, Field<DateTime?> second) =>
+        TemporalParts.Duration(FunctionId.TimestampDiff, first, second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> LocalDateTimeDiff(DateTime first, DateTime second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> LocalDateTimeDiff(DateTime first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), second, SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> LocalDateTimeDiff(Field<DateTime> first, DateTime second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, first, ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan> LocalDateTimeDiff(Field<DateTime> first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, first, second, SqlTypes.DayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(Field<DateTime> first, DateTime? second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, first, ExpressionOperand.Capture(second, SqlTypes.NullableTimestamp), SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(Field<DateTime> first, Field<DateTime?> second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, first, second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(DateTime? first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(first, SqlTypes.NullableTimestamp), second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(Field<DateTime?> first, Field<DateTime> second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, first, second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(DateTime? first, DateTime? second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(first, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(second, SqlTypes.NullableTimestamp), SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(DateTime? first, Field<DateTime?> second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(first, SqlTypes.NullableTimestamp), second, SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(Field<DateTime?> first, DateTime? second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, first, ExpressionOperand.Capture(second, SqlTypes.NullableTimestamp), SqlTypes.NullableDayToSecond);
+
+    /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
+    public static Field<TimeSpan?> LocalDateTimeDiffNullable(Field<DateTime?> first, Field<DateTime?> second) =>
+        TemporalParts.Duration(FunctionId.LocalDateTimeDiff, first, second, SqlTypes.NullableDayToSecond);
 }
