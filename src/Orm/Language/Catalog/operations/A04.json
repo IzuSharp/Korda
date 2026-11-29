@@ -320,8 +320,11 @@
       "FamilyId": "A04",
       "NodeKind": "Junction",
       "OrderedChildRoles": [
+        "operation",
+        "conditions",
         "field",
-        "value"
+        "value",
+        "entries"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
@@ -338,6 +341,52 @@
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.condition",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -385,6 +434,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "entries",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!!0>,!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
@@ -417,6 +482,92 @@
           "MethodName": "False",
           "GenericArity": 0,
           "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A04"
+      ]
+    },
+    {
+      "OperationId": "atom.a04.isFalse",
+      "FamilyId": "A04",
+      "NodeKind": "Junction",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.IsFalse",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a04.isFalse",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Field.isFalse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A04"
+      ]
+    },
+    {
+      "OperationId": "atom.a04.isTrue",
+      "FamilyId": "A04",
+      "NodeKind": "Junction",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.IsTrue",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a04.isTrue",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Field.isTrue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
@@ -494,6 +645,38 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Boolean>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
       "Fixtures": [
@@ -2065,8 +2248,25 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition isFalse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.isFalse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2074,8 +2274,25 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition isTrue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.isTrue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2168,8 +2385,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Operator operator, Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2212,8 +2453,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Operator operator, Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2263,8 +2528,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Map<Field<?>, ?> map)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "entries",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!!0>,!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2272,8 +2554,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Operator operator, Condition left, Condition right)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2317,8 +2623,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Boolean> not(Field<Boolean> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Boolean>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
