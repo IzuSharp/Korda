@@ -15,6 +15,17 @@ internal static class AggregateSqlWriter
             Write(a, writer);
             return true;
         }
+        if (node is FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Min or FunctionId.Max or FunctionId.Avg } basic)
+        {
+            Write(SqlSemanticBuilder.AsAggregate(basic), writer);
+            return true;
+        }
+        if (node is OverNode { Function: AggregateCallNode aggregate } windowed)
+        {
+            var lowered = AggregateFilterLowering.LowerFilter(aggregate, writer.Profile);
+            if (RegressionSqlWriter.TryWrite(lowered, writer, windowed) || BitAggregateSqlWriter.TryWrite(lowered, writer, windowed))
+                return true;
+        }
         if (node is WindowCallNode { Function: FunctionNode fn } call && SqlSemanticBuilder.RequiresWindow(fn))
         {
             if (call.WindowName is null && call.InlineWindow is null) throw SqlSemanticBuilder.InvalidWindow("OVER is required.");
@@ -40,6 +51,7 @@ internal static class AggregateSqlWriter
         if (node.Arguments is [QualifiedAsteriskNode] && profile != DatabaseFamily.PostgreSql)
             throw Unsupported(node.Operation, w, "aggregate.qualified-asterisk");
         node = AggregateFilterLowering.LowerFilter(node, w.Profile);
+        if (RegressionSqlWriter.TryWrite(node, w) || BitAggregateSqlWriter.TryWrite(node, w)) return;
         if (SqlSemanticBuilder.Concatenating(node.Operation))
         {
             Concat(node, w);
@@ -98,11 +110,13 @@ internal static class AggregateSqlWriter
         }
         else if (!mode)
         {
-            if (node.ResultType.Id.Value == "float64" && profile == DatabaseFamily.PostgreSql && !orderedSet &&
+            if (node.ResultType.Id.Value == "float64" && profile is DatabaseFamily.PostgreSql or DatabaseFamily.MariaDb && !orderedSet &&
                 node.Operation is AggregateId.VarPop or AggregateId.VarSamp or AggregateId.StddevPop or AggregateId.StddevSamp)
             {
-                // PostgreSQL chooses its numeric or float8 result from the input carrier.
-                w.Write("CAST("); w.Visit(node.Arguments[0], 0); w.Write(" AS double precision)");
+                // PostgreSQL chooses numeric/float8 by the input. MariaDB exposes only four
+                // decimal places for integral inputs unless the argument is typed DOUBLE.
+                w.Write("CAST("); w.Visit(node.Arguments[0], 0);
+                w.Write(profile == DatabaseFamily.PostgreSql ? " AS double precision)" : " AS DOUBLE)");
             }
             else Arguments(node.Arguments, w);
         }
@@ -171,24 +185,37 @@ internal static class AggregateSqlWriter
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             throw Unsupported(node.Operation, w, "group-concat.truncation-unproved");
         if (binary && family != DatabaseFamily.PostgreSql) throw Unsupported(node.Operation, w, "binary-concat");
-        if (node.Distinct && family == DatabaseFamily.Sqlite && node.Arguments.Length > 1)
-            throw Unsupported(node.Operation, w, "sqlite.distinct-separator");
+        bool sqliteDistinct = node.Distinct && family == DatabaseFamily.Sqlite;
+        bool defaultComma = node.Arguments.Length == 1 && node.Operation == AggregateId.GroupConcat ||
+            node.Arguments is [_, LiteralNode { Value: TypedLiteral.TextValue { Value: "," } }];
+        if (sqliteDistinct && !defaultComma) throw Unsupported(node.Operation, w, "sqlite.distinct-separator");
 
         bool pg = family == DatabaseFamily.PostgreSql;
         w.Write(pg ? "string_agg(" : "group_concat(");
         if (node.Distinct) w.Write("DISTINCT ");
         var arg = node.Arguments[0];
-        if (pg && !binary && SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value != "text")
+        if (pg && binary && SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value != "binary")
+        {
+            w.Write("CAST(");
+            bool text = SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value == "text";
+            if (!text) w.Write("CAST(");
+            w.Visit(arg, 0);
+            if (!text) w.Write(" AS text)");
+            w.Write(" AS bytea)");
+        }
+        else if (pg && !binary && SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value != "text")
         {
             w.Write("CAST("); w.Visit(arg, 0); w.Write(" AS text)");
         }
         else w.Visit(arg, 0);
-        if (node.Arguments.Length == 2)
+        if (node.Arguments.Length == 2 && !sqliteDistinct)
         {
             w.Write(", "); w.Visit(node.Arguments[1], 0);
         }
         else if (pg)
             w.Write(binary ? ", ''::bytea" : node.Operation == AggregateId.GroupConcat ? ", ','" : ", ''");
+        else if (!sqliteDistinct && node.Operation != AggregateId.GroupConcat)
+            w.Write(", ''");
         if (!node.WithinGroup.IsEmpty) { w.Write(" ORDER BY "); WriteOrder(node.WithinGroup, w); }
         w.Write(")");
         Filter(node, w);
@@ -238,7 +265,16 @@ internal static class AggregateSqlWriter
         w.Visit(argument, 0); w.Write(")"); Over(name, specification, w); w.Write(")");
     }
 
-    private static void Over(string? name, WindowNode? specification, ISqlWriter w)
+    internal static void RequireRepeatableWindow(OverNode? over, string rule, SqlProfile profile)
+    {
+        if (over?.InlineWindow is not { } window) return;
+        foreach (var key in window.Partition)
+            SqlSemanticBuilder.RequireDuplicable(key, rule, profile);
+        foreach (var key in window.Order)
+            SqlSemanticBuilder.RequireDuplicable(key.Expression, rule, profile);
+    }
+
+    internal static void Over(string? name, WindowNode? specification, ISqlWriter w)
     {
         w.Write(" OVER ");
         if (name is not null) w.Write(w.Quote(new SqlName([name])));
@@ -246,7 +282,7 @@ internal static class AggregateSqlWriter
         else throw SqlSemanticBuilder.InvalidWindow("OVER is required.");
     }
 
-    private static void Filter(AggregateCallNode node, ISqlWriter w)
+    internal static void Filter(AggregateCallNode node, ISqlWriter w)
     {
         if (node.Filter is null) return;
         w.Write(" FILTER (WHERE "); w.Visit(node.Filter, 0); w.Write(")");

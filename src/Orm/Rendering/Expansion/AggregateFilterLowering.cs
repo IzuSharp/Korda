@@ -7,6 +7,21 @@ internal static class AggregateFilterLowering
     internal static AggregateCallNode LowerFilter(AggregateCallNode node, SqlProfile profile)
     {
         if (node.Filter is null || profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite) return node;
+        if (RegressionSqlWriter.IsPair(node.Operation))
+        {
+            // A row contributes only when both coordinates survive. Guard the predicate
+            // before repeating it, so each operand remains unevaluated on an excluded row.
+            SqlSemanticBuilder.RequireDuplicable(node.Filter, "aggregate.filter.pair", profile);
+            return node with { Arguments = [Filtered(node.Arguments[0]), Filtered(node.Arguments[1])], Filter = null };
+        }
+
+        SqlNode Filtered(SqlNode input)
+        {
+            var descriptor = SqlSemanticBuilder.RelationalFieldType(input) ??
+                throw new KordaOrmException("KORM-TYPE-003", "aggregate.filter.pair", "A coordinate requires its SQL descriptor.");
+            return SqlSemanticBuilder.Case(CaseKind.Searched, null, [new(node.Filter, input)], null,
+                NullableType(descriptor), SqlSemanticBuilder.EffectiveConversion(input));
+        }
         SqlSemanticBuilder.RequireNullIgnoringFilter(node.Operation, profile);
         SqlNode argument;
         SqlTypeDescriptor type;
