@@ -9959,13 +9959,13 @@
     {
       "OperationId": "document.aggregate-order",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.aggregate-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.aggregate.ordered-input",
+      "LoweringRuleId": "document.aggregate.guarded-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -10115,13 +10115,13 @@
     {
       "OperationId": "document.json-array-agg",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.aggregate-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.aggregate.byte-limit",
+      "LoweringRuleId": "document.aggregate.guarded-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -10134,7 +10134,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.aggregate.byte-limit",
+      "ReasonId": "document.aggregate.distinct-input",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -10158,7 +10158,7 @@
       "ValidatorIds": [
         "document.array-query.shape"
       ],
-      "LoweringRuleId": "document.array-query.single-row",
+      "LoweringRuleId": "document.array-query.guarded-rows",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -10310,13 +10310,13 @@
     {
       "OperationId": "document.json-object-agg",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.aggregate-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.aggregate.object-result-width",
+      "LoweringRuleId": "document.aggregate.guarded-object",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

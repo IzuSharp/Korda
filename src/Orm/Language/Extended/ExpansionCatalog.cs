@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "2ba23a6b50b733e634066ec7912cf661d5f06aa09df71843000cc6ed061a212b";
+    internal const string Hash = "438ea486c4b5466a0842be71acd5e336a51b18b6fc0a45590e34de57e571a2b1";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -15475,8 +15475,8 @@ internal static class ExpansionCatalog
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.absent-on-null", "default", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.array-query.drop-sql-null", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("document.aggregate-order", "default", SqlCapabilityState.Unimplemented,
-            ["document.aggregate-options"], null, ExpansionPhase.None, "document.aggregate.ordered-input", [], CommandTransportRequirement.Any),
+        new("document.aggregate-order", "default", SqlCapabilityState.Emulated,
+            ["document.aggregate-options"], "document.aggregate.guarded-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
         new("document.default-on-error", "default", SqlCapabilityState.Unimplemented,
@@ -15499,14 +15499,14 @@ internal static class ExpansionCatalog
             ["document.input"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.json-array", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("document.json-array-agg", "default", SqlCapabilityState.Unimplemented,
-            ["document.aggregate-options"], null, ExpansionPhase.None, "document.aggregate.byte-limit", [], CommandTransportRequirement.Any),
+        new("document.json-array-agg", "default", SqlCapabilityState.Emulated,
+            ["document.aggregate-options"], "document.aggregate.guarded-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-array-agg-distinct", "default", SqlCapabilityState.Unimplemented,
-            ["document.aggregate-options"], null, ExpansionPhase.None, "document.aggregate.byte-limit", [], CommandTransportRequirement.Any),
+            ["document.aggregate-options"], null, ExpansionPhase.None, "document.aggregate.distinct-input", [], CommandTransportRequirement.Any),
         new("document.json-array-length", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.json-array-query", "default", SqlCapabilityState.Emulated,
-            ["document.array-query.shape"], "document.array-query.single-row", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+            ["document.array-query.shape"], "document.array-query.guarded-rows", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-data", "default", SqlCapabilityState.Native,
             ["value.closed-carrier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.json-entry", "default", SqlCapabilityState.Native,
@@ -15529,8 +15529,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.json-object", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("document.json-object-agg", "default", SqlCapabilityState.Unimplemented,
-            ["document.aggregate-options"], null, ExpansionPhase.None, "document.aggregate.object-result-width", [], CommandTransportRequirement.Any),
+        new("document.json-object-agg", "default", SqlCapabilityState.Emulated,
+            ["document.aggregate-options"], "document.aggregate.guarded-object", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "default", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.path.json-extract", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-remove", "default", SqlCapabilityState.Native,
