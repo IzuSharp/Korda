@@ -85,7 +85,7 @@
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
       "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
       "ResultShapeRule": "Retain the mutation result unless an explicit RETURNING projection is appended.",
-      "SemanticConstructor": "Korda.Orm.DmlOperations.OnConflictDoNothing",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.DoNothing",
       "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
       "AvailabilityId": "insert.any-ignore",
       "ValidatorIds": [
@@ -141,14 +141,14 @@
       "OrderedChildRoles": [
         "command"
       ],
-      "BuilderTransition": "Open a conflict target accepting any declared unique key. Validate the selected action and backend when the command is rendered.",
+      "BuilderTransition": "Open the conflict action stage with an any-unique-key arbiter on the current INSERT.",
       "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
       "NullRule": "Keep the nullability declared on each input.",
       "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
       "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
-      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
-      "SemanticConstructor": "Korda.Orm.DmlOperations.OnAnyUniqueKey, Korda.Orm.InsertRowSet`1.OnAnyUniqueKey, Korda.Orm.InsertSetRows.OnAnyUniqueKey",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "ResultShapeRule": "A conflict action stage awaiting DO NOTHING or DO UPDATE.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OnAnyUniqueKey",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.any-key-target",
       "ValidatorIds": [
         "model.operand-identity"
@@ -2695,14 +2695,14 @@
         "arbiter",
         "command"
       ],
-      "BuilderTransition": "Open or materialize the independently editable conflict target, action, predicate and assignments.",
+      "BuilderTransition": "Open the saved conflict options or construct them for an explicit arbiter.",
       "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
       "NullRule": "Keep the nullability declared on each input.",
       "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
       "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
-      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
-      "SemanticConstructor": "Korda.Orm.DmlOperations.ConflictOptions, Korda.Orm.InsertConflictOptions.AsInsert",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "ResultShapeRule": "An independent model of arbiter, action, assignments and optional predicate.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.conflict-options",
       "ValidatorIds": [
         "model.operand-identity"
@@ -2741,7 +2741,34 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictOptions"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "insert.conflict-options.as-insert",
+      "FamilyId": "M01",
+      "NodeKind": "InsertConflictOptions",
+      "OrderedChildRoles": [
+        "conflict options"
+      ],
+      "BuilderTransition": "Resolve the selected conflict action and retain only its live assignments, predicate and captures.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Resolve the selected conflict action and retain only its live assignments, predicate and captures.",
+      "SemanticConstructor": "Korda.Orm.InsertBuilder..ctor",
+      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "AvailabilityId": "insert.conflict-options.as-insert",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.InsertConflictOptions",
@@ -2752,7 +2779,7 @@
         }
       ],
       "Fixtures": [
-        "Insert/verify.py"
+        "Insert/ModelCases.cs#ConstructorCases"
       ]
     },
     {
@@ -2763,14 +2790,14 @@
         "target",
         "conflict-action"
       ],
-      "BuilderTransition": "INSERT builder -> immutable INSERT builder",
+      "BuilderTransition": "Open the assignment stage of DO UPDATE for the selected conflict arbiter.",
       "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
       "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
       "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
-      "ResultShapeRule": "Retain the mutation result unless an explicit RETURNING projection is appended.",
-      "SemanticConstructor": "Korda.Orm.DmlOperations.BeginUpdate",
-      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "ResultShapeRule": "An assignment stage. DO UPDATE requires an assignment before it can yield an INSERT.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictUpdate..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.conflict-update",
       "ValidatorIds": [
         "mutation.scope",
@@ -2795,7 +2822,38 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
-        },
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert"
+      ]
+    },
+    {
+      "OperationId": "insert.conflict-update.complete",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "arbiter",
+        "ordered assignments"
+      ],
+      "BuilderTransition": "Materialize the DO UPDATE action using the completed assignments, in order.",
+      "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
+      "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
+      "ConversionRule": "Preserve declared projection and cell conversion identities.",
+      "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
+      "ResultShapeRule": "Materialize the DO UPDATE action using the completed assignments, in order.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.InsertConflict",
+      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "AvailabilityId": "insert.conflict-update.complete",
+      "ValidatorIds": [
+        "mutation.scope",
+        "mutation.profile",
+        "insert.input"
+      ],
+      "ValuePolicy": "Preserve row and cell order, capture input values with the target type, and keep runtime slots outside the tree.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DmlOperations",
@@ -2829,8 +2887,7 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert"
+        "Insert/ModelCases.cs#ConstructorCases"
       ]
     },
     {
@@ -3077,14 +3134,14 @@
       "OrderedChildRoles": [
         "default-source"
       ],
-      "BuilderTransition": "Read the immutable Insert component",
+      "BuilderTransition": "Read the saved default-source flag of an editable source or inspect the active DefaultValuesSource on an INSERT.",
       "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
       "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
       "ConversionRule": "Physical values preserve their declared types and conversion identities.",
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
-      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
-      "SemanticConstructor": "Korda.Orm.InsertSourceOptions.GetDefaultValues",
-      "Renderer": "Core.Insert",
+      "ResultShapeRule": "A Boolean representing the selected source.",
+      "SemanticConstructor": "Korda.Orm.InsertSourceOptions.GetDefaultValues | Korda.Orm.InsertNode.get_Source",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.model-insert-get-default-values",
       "ValidatorIds": [
         "mutation.model",
@@ -3794,14 +3851,14 @@
       "OrderedChildRoles": [
         "default-source"
       ],
-      "BuilderTransition": "Replace the Insert component in an immutable copy",
+      "BuilderTransition": "Replace the staged default-source flag while retaining alternative explicit values.",
       "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
       "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
       "ConversionRule": "Physical values preserve their declared types and conversion identities.",
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
-      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
-      "SemanticConstructor": "Korda.Orm.InsertSourceOptions.WithDefaultValues",
-      "Renderer": "Core.Insert",
+      "ResultShapeRule": "An independent source selection that can later restore its saved input.",
+      "SemanticConstructor": "Korda.Orm.InsertSourceOptions..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.model-insert-with-default-values",
       "ValidatorIds": [
         "mutation.model",
@@ -3826,29 +3883,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertSourceOptions"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.MutationModel",
-          "MethodName": "WithDefaultValues",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "command",
-              "Type": "Korda.Orm.InsertBuilder",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "enabled",
-              "Type": "System.Boolean",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Fixtures": [
@@ -4299,14 +4333,14 @@
         "conflict-action",
         "ordered-operands"
       ],
-      "BuilderTransition": "INSERT builder -> immutable INSERT builder",
+      "BuilderTransition": "Replace the selected conflict flag. Enabling ignore clears previous assignments and conflict-update predicates.",
       "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
       "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
       "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
-      "ResultShapeRule": "Retain the mutation result unless an explicit RETURNING projection is appended.",
-      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore",
-      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "ResultShapeRule": "Independent conflict options. The terminal selects the resulting INSERT action.",
+      "SemanticConstructor": "Korda.Orm.InsertConflictOptions..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.option-flags",
       "ValidatorIds": [
         "mutation.scope",
@@ -4368,7 +4402,7 @@
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
       "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
       "ResultShapeRule": "Retain the mutation result unless an explicit RETURNING projection is appended.",
-      "SemanticConstructor": "Korda.Orm.InsertConflictOptions.AddConditions",
+      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
       "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
       "AvailabilityId": "insert.option-update-where",
       "ValidatorIds": [
@@ -5346,7 +5380,7 @@
         "ordered-rows",
         "ordered-cells"
       ],
-      "BuilderTransition": "INSERT builder -> immutable INSERT builder",
+      "BuilderTransition": "Append each ordered, degree-checked row to an immutable INSERT source.",
       "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
       "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
@@ -6098,7 +6132,37 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRowsN"
-        },
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert"
+      ]
+    },
+    {
+      "OperationId": "insert.rows.as-insert",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "row builder"
+      ],
+      "BuilderTransition": "Return the retained INSERT with its existing source rows and captures.",
+      "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
+      "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
+      "ConversionRule": "Preserve declared projection and cell conversion identities.",
+      "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
+      "ResultShapeRule": "Return the retained INSERT with its existing source rows and captures.",
+      "SemanticConstructor": "Korda.Orm.InsertRowSet`1.get_Command",
+      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "AvailabilityId": "insert.rows.as-insert",
+      "ValidatorIds": [
+        "mutation.scope",
+        "mutation.profile",
+        "insert.input"
+      ],
+      "ValuePolicy": "Preserve row and cell order, capture input values with the target type, and keep runtime slots outside the tree.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.InsertRowSet`1",
@@ -6109,8 +6173,7 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert"
+        "Insert/ModelCases.cs#ConstructorCases"
       ]
     },
     {
@@ -6603,14 +6666,14 @@
         "target-column",
         "assignment-value"
       ],
-      "BuilderTransition": "INSERT builder -> immutable INSERT builder",
+      "BuilderTransition": "Replace a touched target field in the current row and preserve first insertion order.",
       "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
       "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
       "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
-      "ResultShapeRule": "Retain the mutation result unless an explicit RETURNING projection is appended.",
+      "ResultShapeRule": "An immutable touched-row builder, completed by AsInsert.",
       "SemanticConstructor": "Korda.Orm.InsertAssignments.Put",
-      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.set",
       "ValidatorIds": [
         "mutation.scope",
@@ -7128,7 +7191,37 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertSetRows"
-        },
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert"
+      ]
+    },
+    {
+      "OperationId": "insert.set.as-insert",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "ordered touched rows"
+      ],
+      "BuilderTransition": "Materialize the first-seen column order and pad absent, nullable cells with SQL NULL.",
+      "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
+      "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
+      "ConversionRule": "Preserve declared projection and cell conversion identities.",
+      "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
+      "ResultShapeRule": "Materialize the first-seen column order and pad absent, nullable cells with SQL NULL.",
+      "SemanticConstructor": "Korda.Orm.ValuesSource..ctor",
+      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "AvailabilityId": "insert.set.as-insert",
+      "ValidatorIds": [
+        "mutation.scope",
+        "mutation.profile",
+        "insert.input"
+      ],
+      "ValuePolicy": "Preserve row and cell order, capture input values with the target type, and keep runtime slots outside the tree.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.InsertSetRows",
@@ -7139,8 +7232,7 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert"
+        "Insert/ModelCases.cs#ConstructorCases"
       ]
     },
     {
@@ -7150,14 +7242,14 @@
       "OrderedChildRoles": [
         "command"
       ],
-      "BuilderTransition": "Open or materialize the independent DEFAULT VALUES selection, retaining alternative input only on the editable model.",
+      "BuilderTransition": "Open independent source options, retaining original explicit inputs for later restoration.",
       "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
       "NullRule": "Keep the nullability declared on each input.",
       "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
       "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
-      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
-      "SemanticConstructor": "Korda.Orm.InsertSourceOptions.AsInsert, Korda.Orm.MutationModel.SourceOptions",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "ResultShapeRule": "An independent model of source selection with the previous rows retained.",
+      "SemanticConstructor": "Korda.Orm.InsertSourceOptions..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.source-options",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7165,14 +7257,6 @@
       "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
       "Upstream": "Korda typed model adapter for InsertSourceOptions. No separate declaration in the pinned source.",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.InsertSourceOptions",
-          "MethodName": "AsInsert",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.InsertBuilder"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.MutationModel",
@@ -7195,20 +7279,108 @@
       ]
     },
     {
+      "OperationId": "insert.source-options.as-insert",
+      "FamilyId": "M01",
+      "NodeKind": "InsertSourceOptions",
+      "OrderedChildRoles": [
+        "insert source options"
+      ],
+      "BuilderTransition": "Materialize DEFAULT VALUES or return the original explicit input and its captures.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Materialize DEFAULT VALUES or return the original explicit input and its captures.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithDefaultValues",
+      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "AvailabilityId": "insert.source-options.as-insert",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSourceOptions",
+          "MethodName": "AsInsert",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "Insert/ModelCases.cs#ConstructorCases"
+      ]
+    },
+    {
+      "OperationId": "insert.source.apply-default-values",
+      "FamilyId": "M01",
+      "NodeKind": "Insert",
+      "OrderedChildRoles": [
+        "insert",
+        "enabled"
+      ],
+      "BuilderTransition": "Set or clear the physical DEFAULT VALUES source and drop captures unreachable from the resulting INSERT.",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Set or clear the physical DEFAULT VALUES source and drop captures unreachable from the resulting INSERT.",
+      "SemanticConstructor": "Korda.Orm.InsertNode.set_Source",
+      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "AvailabilityId": "insert.source.apply-default-values",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "Insert/ModelCases.cs#ConstructorCases"
+      ]
+    },
+    {
       "OperationId": "insert.start-row",
       "FamilyId": "M01",
       "NodeKind": "Insert",
       "OrderedChildRoles": [
         "touched-record"
       ],
-      "BuilderTransition": "INSERT builder -> immutable INSERT builder",
+      "BuilderTransition": "Start an empty touched-row builder or mark the next record boundary on an existing builder. Consecutive boundaries add no empty row.",
       "TypeRule": "Check the ordered declared SQL descriptors and carrier types at the input boundary.",
       "NullRule": "Freeze CLR null according to each input descriptor. Preserve SQL NULL and DEFAULT as separate values.",
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
       "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
-      "ResultShapeRule": "Retain the mutation result unless an explicit RETURNING projection is appended.",
-      "SemanticConstructor": "Korda.Orm.InsertSetRows.NewRecord",
-      "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
+      "ResultShapeRule": "A touched-row builder with the next assignment writing to a new record.",
+      "SemanticConstructor": "Korda.Orm.InsertSetRows..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "insert.start-row",
       "ValidatorIds": [
         "mutation.scope",
@@ -7315,7 +7487,7 @@
       "ConversionRule": "Preserve declared projection and cell conversion identities.",
       "ScopeRule": "Bind physical target columns to the target relation. Validate query sources and conflict predicates in their own lexical scopes.",
       "ResultShapeRule": "Retain the mutation result unless an explicit RETURNING projection is appended.",
-      "SemanticConstructor": "Korda.Orm.DmlOperations.DeclareInsertColumns",
+      "SemanticConstructor": "Korda.Orm.DmlValidator.Columns",
       "Renderer": "Korda.Orm.InsertStatementRenderer.Write",
       "AvailabilityId": "insert.target-columns",
       "ValidatorIds": [
@@ -8173,7 +8345,7 @@
       "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
       "ScopeRule": "Every child retains its lexical relation scope.",
       "ResultShapeRule": "One scalar field.",
-      "SemanticConstructor": "Korda.Orm.Sql.Overlay",
+      "SemanticConstructor": "Korda.Orm.Sql.Overlay | Korda.Orm.Sql.OverlayNullable",
       "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
       "AvailabilityId": "insert.text-overlay",
       "ValidatorIds": [
@@ -16812,23 +16984,66 @@
       "FamilyId": "M01",
       "NodeKind": "MutationField",
       "OrderedChildRoles": [
-        "type",
         "field"
       ],
-      "BuilderTransition": "Wrap or recover the field with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "BuilderTransition": "Wrap an existing SQL scalar and retain its exact type and referenced captures.",
       "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
       "NullRule": "Keep the nullability declared on each input.",
       "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
       "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
-      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
-      "SemanticConstructor": "Korda.Orm.MutationField.AsField, Korda.Orm.MutationField.From",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "ResultShapeRule": "An immutable scalar operand exposing the retained SQL descriptor and captures.",
+      "SemanticConstructor": "Korda.Orm.MutationField..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "mutation.model-field",
       "ValidatorIds": [
         "model.operand-identity"
       ],
       "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
       "Upstream": "Korda typed model adapter for MutationField. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationField",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationField"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-field.as-field",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation field",
+        "expected SQL type"
+      ],
+      "BuilderTransition": "Recover a typed expression with its original node and captures after checking the complete descriptor.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Recover a typed expression with its original node and captures after checking the complete descriptor.",
+      "SemanticConstructor": "Korda.Orm.Field`1..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-field.as-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -16845,23 +17060,34 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.MutationField",
-          "MethodName": "From",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "field",
-              "Type": "Korda.Orm.IField",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.MutationField"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Insert/ModelCases.cs#ConstructorCases"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-field.type",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation field"
+      ],
+      "BuilderTransition": "Read the exact physical type descriptor of the retained field.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the exact physical type descriptor of the retained field.",
+      "SemanticConstructor": "Korda.Orm.MutationField.get_Type",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-field.type",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.MutationField",
@@ -16872,7 +17098,7 @@
         }
       ],
       "Fixtures": [
-        "Insert/verify.py"
+        "Insert/ModelCases.cs#ConstructorCases"
       ]
     },
     {
@@ -16882,14 +17108,14 @@
       "OrderedChildRoles": [
         "fields"
       ],
-      "BuilderTransition": "Wrap or recover the row with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "BuilderTransition": "Freeze the supplied SQL fields in physical row order.",
       "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
       "NullRule": "Keep the nullability declared on each input.",
       "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
       "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
-      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
-      "SemanticConstructor": "Korda.Orm.MutationRow.From",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "ResultShapeRule": "An immutable row of ordered SQL operands.",
+      "SemanticConstructor": "Korda.Orm.MutationRow..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "mutation.model-row",
       "ValidatorIds": [
         "model.operand-identity"
@@ -16912,7 +17138,34 @@
             }
           ],
           "ReturnType": "Korda.Orm.MutationRow"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-row.fields",
+      "FamilyId": "M01",
+      "NodeKind": "MutationRow",
+      "OrderedChildRoles": [
+        "mutation row"
+      ],
+      "BuilderTransition": "Read the frozen field operands in their physical row order.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the frozen field operands in their physical row order.",
+      "SemanticConstructor": "Korda.Orm.MutationRow.get_Fields",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-row.fields",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.MutationRow",
@@ -16923,7 +17176,7 @@
         }
       ],
       "Fixtures": [
-        "Insert/verify.py"
+        "Insert/ModelCases.cs#ConstructorCases"
       ]
     },
     {
@@ -16976,14 +17229,14 @@
       "OrderedChildRoles": [
         "key"
       ],
-      "BuilderTransition": "Wrap or recover the sort with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "BuilderTransition": "Freeze the original typed sort expression, direction and null placement.",
       "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
       "NullRule": "Keep the nullability declared on each input.",
       "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
       "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
-      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
-      "SemanticConstructor": "Korda.Orm.MutationSort.From",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "ResultShapeRule": "An immutable sort operand with its expression, direction and null placement.",
+      "SemanticConstructor": "Korda.Orm.MutationSort..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "mutation.model-sort",
       "ValidatorIds": [
         "model.operand-identity"
@@ -17006,7 +17259,34 @@
             }
           ],
           "ReturnType": "Korda.Orm.MutationSort"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-sort.field",
+      "FamilyId": "M01",
+      "NodeKind": "MutationSort",
+      "OrderedChildRoles": [
+        "mutation sort"
+      ],
+      "BuilderTransition": "Read the original typed expression of this ordering term.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the original typed expression of this ordering term.",
+      "SemanticConstructor": "Korda.Orm.MutationSort.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-sort.field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda public mutation adapter. No additional pinned jOOQ signature.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.MutationSort",
@@ -17017,7 +17297,7 @@
         }
       ],
       "Fixtures": [
-        "Insert/verify.py"
+        "Insert/ModelCases.cs#ConstructorCases"
       ]
     }
   ],

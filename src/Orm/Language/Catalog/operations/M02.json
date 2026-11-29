@@ -4590,7 +4590,7 @@
       "ConversionRule": "Retain all source conversion IDs and typed captured operands.",
       "ScopeRule": "Only the target and admitted relation sources are visible. Nested queries validate their own scope.",
       "ResultShapeRule": "Retain the mutation result or its explicitly declared returning projection.",
-      "SemanticConstructor": "Korda.Orm.MutationPredicates.Combine",
+      "SemanticConstructor": "Korda.Orm.UpdateNode.set_Where",
       "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
       "AvailabilityId": "update.structure",
       "ValidatorIds": [

@@ -2,6 +2,53 @@ using Korda.Orm;
 
 internal static partial class Program
 {
+    private static void ConstructorCases()
+    {
+        var captured = Sql.Value(31L);
+        var row = Sql.InsertInto(Books).Columns(Id).Values(captured);
+        var source = row.AsInsert();
+        Check(ReferenceEquals(source.Node, row.Node) && ReferenceEquals(source.Captured, row.Captured));
+
+        var pending = Sql.InsertInto(Books).NewRecord().Set(Id, captured);
+        var materialized = pending.AsInsert();
+        Check(((InsertNode)materialized.Node).Source is ValuesSource { Rows: [[var item]] } && ReferenceEquals(item, captured.Node));
+        var empty = Sql.InsertInto(Books).NewRecord();
+        Fail("KORM-QUERY-002", () => empty.AsInsert());
+
+        var arbiter = source.OnConflict(Id);
+        var stage = arbiter.BeginUpdate();
+        Fail("KORM-QUERY-002", () => stage.AsInsert());
+        var replacement = Sql.Value(4L);
+        var direct = arbiter.DoUpdate(Sql.Set(Sku, replacement));
+        var staged = stage.Set(Sku, replacement).AsInsert();
+        Check(((InsertNode)staged.Node).Conflict!.Assignments[0].Value == replacement.Node &&
+              ((InsertNode)direct.Node).Conflict!.Assignments[0].Value == replacement.Node);
+        var options = arbiter.ConflictOptions();
+        Check(((InsertNode)options.AsInsert().Node).Conflict is null);
+        var ignored = options.OnDuplicateKeyIgnore(true).AsInsert();
+        Check(((InsertNode)ignored.Node).Conflict is { Action: ConflictAction.DoNothing, Assignments.Length: 0 });
+        Check(((InsertNode)source.Node).Conflict is null);
+
+        var selected = source.SourceOptions().WithDefaultValues(true);
+        Check(selected.AsInsert().GetDefaultValues() && !source.GetDefaultValues());
+        var restored = selected.WithDefaultValues(false).AsInsert();
+        Check(((InsertNode)restored.Node).Source is ValuesSource { Rows: [[var saved]] } && ReferenceEquals(saved, captured.Node));
+        var applied = source.WithDefaultValues(true);
+        Check(applied.GetDefaultValues() && ((InsertNode)applied.WithDefaultValues(false).Node).Source is null);
+
+        var field = MutationField.From(captured);
+        Check(field.Type == SqlTypes.Int64.Descriptor && ReferenceEquals(field.AsField(SqlTypes.Int64).Node, captured.Node));
+        Fail("KORM-QUERY-002", () => field.AsField(SqlTypes.Int32));
+        IField[] input = [captured, replacement];
+        var values = MutationRow.From(input);
+        input[0] = replacement;
+        Check(values.Fields is [var first, var second] &&
+              first.AsField(SqlTypes.Int64).Node == captured.Node && second.AsField(SqlTypes.Int64).Node == replacement.Node);
+        var sort = MutationSort.From(captured.Desc(NullOrder.Last));
+        Check(sort.Field.Type == SqlTypes.Int64.Descriptor && sort.Field.AsField(SqlTypes.Int64).Node == captured.Node &&
+              sort.Direction == SortDirection.Descending && sort.Nulls == NullOrder.Last);
+    }
+
     private static void ModelCases()
     {
         static Param<long> Slot(Field<long> f) => new(((ParameterNode)f.Node).Slot, "test", SqlTypes.Int64);

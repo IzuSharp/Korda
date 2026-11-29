@@ -22,6 +22,7 @@ internal static partial class Program
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported);
         ModelCases();
+        ConstructorCases();
         bool ran = false;
         Degrees(Enumerable.Range(1, 22).Select(i => Books.Column("c" + i, SqlTypes.Int64)).ToArray(), ref ran);
         Check(ran);
