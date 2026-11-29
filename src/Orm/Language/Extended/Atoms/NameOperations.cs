@@ -12,9 +12,15 @@ public sealed class DerivedColumnList
     {
         name = NameOperations.Segment(relation);
         this.aliases = aliases.Select(SqlName.Segment).ToImmutableArray();
-        if (this.aliases.IsEmpty || this.aliases.Distinct(StringComparer.Ordinal).Count() != this.aliases.Length)
-            throw new KordaOrmException("KORM-SCOPE-002", "DerivedColumnList", "Column aliases must be nonempty and unique.");
+        if (this.aliases.Distinct(StringComparer.Ordinal).Count() != this.aliases.Length)
+            throw new KordaOrmException("KORM-SCOPE-002", "DerivedColumnList", "Explicit column aliases must be unique.");
     }
+
+    /// <summary>Gets the unqualified relation name of the declaration.</summary>
+    public SqlName GetTableName() => Sql.Name(name);
+
+    /// <summary>Gets the explicit aliases, or an empty list when the query supplies its own names.</summary>
+    public ImmutableArray<SqlName> GetColumnNames() => [.. aliases.Select(alias => Sql.Name(alias))];
 
     /// <summary>Defines a CTE whose query returns the same number of scalar columns.</summary>
     public Cte<T> As<T>(Query<T> query) => Bind(query, CteMaterialization.Default);
@@ -27,12 +33,14 @@ public sealed class DerivedColumnList
 
     internal Cte<T> Bind<T>(Query<T> query, CteMaterialization materialization)
     {
+        ArgumentNullException.ThrowIfNull(query);
+        if (aliases.IsEmpty) return Sql.Cte(name, query).Materialize(materialization);
         SqlSemanticBuilder.RequireFlat(query.Projection.Shape, aliases.Length);
         var columns = query.Projection.Shape.Columns.Select((column, index) => column with { Alias = aliases[index] }).ToImmutableArray();
         var shape = ResultShape.Flat(columns);
         var projection = new Projection<T>(shape, query.Projection.Fields);
         var definition = SqlSemanticBuilder.DefineCte(CteId.Allocate(), name, shape, query.Node, false);
-        return new(definition with { Materialization = materialization }, projection, query.Captured);
+        return new(definition with { Materialization = materialization, HasDeclaredColumnNames = true }, projection, query.Captured, query.Projection);
     }
 }
 

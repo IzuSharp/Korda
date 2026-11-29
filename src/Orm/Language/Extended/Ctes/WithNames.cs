@@ -2,7 +2,7 @@ namespace Korda.Orm;
 
 public static partial class Sql
 {
-    private static WithClause EmptyWith(bool recursive) => new(recursive, [], ParameterValues.Empty);
+    private static WithClause EmptyWith(bool recursive) => new(recursive, [], [], ParameterValues.Empty);
 
     /// <summary>Begins a WITH clause from predeclared common table expressions.</summary>
     public static WithClause With(params Cte[] definitions) => EmptyWith(false).With(definitions);

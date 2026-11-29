@@ -6895,6 +6895,57 @@
       ]
     },
     {
+      "OperationId": "cte.change-recursive",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect or replace a WITH option, retaining exactly the declarations and captures that survive the edit.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.WithClause.WithRecursive",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.change-recursive",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "WithRecursive",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "recursive",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
       "OperationId": "cte.delete",
       "FamilyId": "Q05",
       "NodeKind": "Delete",
@@ -9207,6 +9258,331 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithMergeTarget"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.model-body",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect the frozen CTE declaration and original statement without executing its body.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.CteModel.GetQuery",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.model-body",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteModel",
+          "MethodName": "GetQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CteQueryBody`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.model-columns",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect the frozen CTE declaration and original statement without executing its body.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.CteModel.GetDerivedColumnList",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.model-columns",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteModel",
+          "MethodName": "GetDerivedColumnList",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedColumnList"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.model-definitions",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect or replace a WITH option, retaining exactly the declarations and captures that survive the edit.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.WithClause.GetCommonTableExpressions",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.model-definitions",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "GetCommonTableExpressions",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Cte>"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.model-materialization",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect the frozen CTE declaration and original statement without executing its body.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.CteModel.GetMaterialized",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.model-materialization",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteModel",
+          "MethodName": "GetMaterialized",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CteMaterialization"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.model-name",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect the frozen CTE declaration and original statement without executing its body.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.DerivedColumnList.GetTableName",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.model-name",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DerivedColumnList",
+          "MethodName": "GetTableName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.model-names",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect the frozen CTE declaration and original statement without executing its body.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.DerivedColumnList.GetColumnNames",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.model-names",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DerivedColumnList",
+          "MethodName": "GetColumnNames",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlName>"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.model-recursive",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect or replace a WITH option, retaining exactly the declarations and captures that survive the edit.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.WithClause.GetRecursive",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.model-recursive",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "GetRecursive",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
         }
       ],
       "Fixtures": [
@@ -13690,6 +14066,57 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithAsStep"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
+      "OperationId": "cte.replace-definitions",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Inspect or replace a WITH option, retaining exactly the declarations and captures that survive the edit.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.WithClause.WithCommonTableExpressions",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.replace-definitions",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "WithCommonTableExpressions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "definitions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Cte>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
         }
       ],
       "Fixtures": [
@@ -22515,8 +22942,25 @@
       "DeclaringType": "org.jooq.CommonTableExpression",
       "File": "jOOQ/src/main/java/org/jooq/CommonTableExpression.java",
       "Signature": "DerivedColumnList $derivedColumnList()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.model-columns",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteModel",
+          "MethodName": "GetDerivedColumnList",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedColumnList"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -22524,8 +22968,25 @@
       "DeclaringType": "org.jooq.CommonTableExpression",
       "File": "jOOQ/src/main/java/org/jooq/CommonTableExpression.java",
       "Signature": "Materialized $materialized()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.model-materialization",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteModel",
+          "MethodName": "GetMaterialized",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CteMaterialization"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -22533,8 +22994,25 @@
       "DeclaringType": "org.jooq.CommonTableExpression",
       "File": "jOOQ/src/main/java/org/jooq/CommonTableExpression.java",
       "Signature": "ResultQuery<R> $query()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.model-body",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteModel",
+          "MethodName": "GetQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CteQueryBody`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -32518,8 +32996,17 @@
       "DeclaringType": "org.jooq.DerivedColumnList",
       "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList.java",
       "Signature": "UnmodifiableList<? extends Name> $columnNames()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.model-names",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DerivedColumnList",
+          "MethodName": "GetColumnNames",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlName>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -32527,8 +33014,17 @@
       "DeclaringType": "org.jooq.DerivedColumnList",
       "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList.java",
       "Signature": "Name $tableName()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.model-name",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DerivedColumnList",
+          "MethodName": "GetTableName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -58477,8 +58973,17 @@
       "DeclaringType": "org.jooq.impl.QOM.With",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends CommonTableExpression<?>> $commonTableExpressions()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.model-definitions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "GetCommonTableExpressions",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Cte>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -58487,8 +58992,25 @@
       "DeclaringType": "org.jooq.impl.QOM.With",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "With $commonTableExpressions(UnmodifiableList<? extends CommonTableExpression<?>> commonTableExpressions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.replace-definitions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "WithCommonTableExpressions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "definitions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Cte>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -58497,8 +59019,25 @@
       "DeclaringType": "org.jooq.impl.QOM.With",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "With $recursive(boolean recursive)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.change-recursive",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "WithRecursive",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "recursive",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -58507,8 +59046,17 @@
       "DeclaringType": "org.jooq.impl.QOM.With",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $recursive()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.model-recursive",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "GetRecursive",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

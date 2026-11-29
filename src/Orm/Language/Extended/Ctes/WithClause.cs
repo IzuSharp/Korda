@@ -7,13 +7,28 @@ namespace Korda.Orm;
 public partial class WithClause
 {
     private readonly bool recursiveKeyword;
+    private readonly ImmutableArray<Cte> declarations;
     internal ImmutableArray<CteDefinitionNode> Definitions { get; }
     internal ParameterValues Captured { get; }
 
-    internal WithClause(bool recursive, ImmutableArray<CteDefinitionNode> definitions, ParameterValues captured) =>
-        (recursiveKeyword, Definitions, Captured) = (recursive, definitions, captured);
+    internal WithClause(bool recursive, ImmutableArray<Cte> declarations, ImmutableArray<CteDefinitionNode> definitions, ParameterValues captured) =>
+        (recursiveKeyword, this.declarations, Definitions, Captured) = (recursive, declarations, definitions, captured);
 
-    internal WithClause(WithClause source) : this(source.recursiveKeyword, source.Definitions, source.Captured) { }
+    internal WithClause(WithClause source) : this(source.recursiveKeyword, source.declarations, source.Definitions, source.Captured) { }
+
+    /// <summary>Gets the common table handles in declaration order.</summary>
+    public ImmutableArray<Cte> GetCommonTableExpressions() => declarations;
+
+    /// <summary>Replaces the entire common table list and its captured values.</summary>
+    public WithClause WithCommonTableExpressions(IEnumerable<Cte> definitions) =>
+        new WithClause(recursiveKeyword, [], [], ParameterValues.Empty).With(definitions);
+
+    /// <summary>Gets the explicit request for a recursive WITH header.</summary>
+    public bool GetRecursive() => recursiveKeyword;
+
+    /// <summary>Changes the explicit recursive header while preserving each CTE's own recursion rules.</summary>
+    public WithClause WithRecursive(bool recursive) =>
+        new WithClause(recursive, [], [], ParameterValues.Empty).With(declarations);
 
     /// <summary>Appends a snapshot of the supplied common table expressions in declaration order.</summary>
     public WithClause With(params Cte[] definitions)
@@ -21,7 +36,7 @@ public partial class WithClause
         var (nodes, captured) = SqlSemanticBuilder.AppendCtes(Definitions, Captured, definitions);
         if (recursiveKeyword && Definitions.IsEmpty && !nodes.IsEmpty)
             nodes = nodes.SetItem(0, nodes[0] with { ExplicitRecursiveKeyword = true });
-        return new(recursiveKeyword, nodes, captured);
+        return new(recursiveKeyword, declarations.AddRange(definitions), nodes, captured);
     }
 
     /// <summary>Appends a collection of common table expressions.</summary>

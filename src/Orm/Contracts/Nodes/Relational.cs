@@ -6,6 +6,7 @@ internal sealed record CteDefinitionNode(CteId Id, string Name,
     ResultShape Columns, SqlNode Body, bool Recursive,
     CteMaterialization Materialization) : SqlNode(NodeKind.CteDefinition)
 {
+    internal bool HasDeclaredColumnNames { get; init; }
     internal bool ExplicitRecursiveKeyword { get; init; }
     internal bool UsesRecursiveKeyword => Recursive || ExplicitRecursiveKeyword;
 }

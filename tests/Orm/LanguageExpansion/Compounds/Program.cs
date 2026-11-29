@@ -33,8 +33,22 @@ var callback = Sql.With("one-based", (field, ordinal) => { visits.Add(ordinal); 
     .As(Sql.Select(Sql.Literal(3), Sql.Literal(5)));
 var callbackRef = callback.Definition.As("r");
 var byCallback = callback.Select(callbackRef.Column("c2", SqlTypes.Int32)).From(callbackRef);
+var declared = named.Definition.GetDerivedColumnList();
+if (declared.GetTableName().Last() != "first" ||
+    !declared.GetColumnNames().Select(name => name.Last()).SequenceEqual(["renamed", "other"]) ||
+    !named.Definition.GetQuery().Select!.Projection.Shape.Columns.Select(column => column.Alias).SequenceEqual(["before", "after"]) ||
+    named.Definition.GetQuery().Returning is not null || !cte.GetDerivedColumnList().GetColumnNames().IsEmpty ||
+    cte.Materialize(CteMaterialization.Materialized).GetMaterialized() != CteMaterialization.Materialized)
+    throw new InvalidOperationException("CTE model accessors lost the distinction between original and declared columns.");
+if (!next.GetRecursive() || next.WithRecursive(false).GetRecursive() ||
+    ((SelectNode)next.WithRecursive(false).SelectZero().Node).Ctes[0].ExplicitRecursiveKeyword ||
+    !next.GetCommonTableExpressions().SequenceEqual(new Cte[] { named.Definition, next.Definition }))
+    throw new InvalidOperationException("Replaying the WITH model changed its list, order or keyword.");
 var dmlTarget = Table.Define(Sql.Name("dst"));
 var col = dmlTarget.Column("id", SqlTypes.Int32);
+var changed = Sql.Cte("changed", next.DeleteFrom(dmlTarget).AllRows().Returning(Sql.Project<int>(col)));
+if (changed.GetQuery().Returning?.Projection.Shape.Columns[0].Alias != "id" || changed.GetQuery().Select is not null)
+    throw new InvalidOperationException("The CTE accessor lost its returning statement or shape.");
 if (((UpdateNode)next.Update(dmlTarget).Node).Ctes.Length != 2 ||
     ((DeleteNode)next.DeleteFrom(dmlTarget).Node).Ctes.Length != 2 ||
     ((InsertNode)next.InsertInto(dmlTarget, col).Values(3).Node).Ctes.Length != 2 ||
@@ -85,6 +99,13 @@ if (!visits.SequenceEqual([0, 1]))
 var cteInput = Sql.Value(17, SqlTypes.Int32);
 var queryInput = Sql.Value(19, SqlTypes.Int32);
 var parameterized = Sql.With("captured", "value").As(Sql.Select(cteInput)).Select(queryInput);
+var replacement = Sql.With(Sql.Cte("old", Sql.Select(cteInput))).WithCommonTableExpressions([Sql.Cte("kept", Sql.Select(queryInput))]);
+var newOwner = replacement.SelectOne();
+ParameterOccurrence Occurrence(Field<int> field) => new(((ParameterNode)field.Node).Slot, -1, 0, "value", field.TypeDescriptor);
+newOwner.Captured.ValidateBinding([], [Occurrence(queryInput)]);
+Reject("KORM-BIND-001", () => newOwner.Captured.ValidateBinding([], [Occurrence(cteInput)]));
+if (replacement.GetCommonTableExpressions()[0].GetDerivedColumnList().GetTableName().Last() != "kept")
+    throw new InvalidOperationException("Replacing the definition list retained captures owned only by a removed CTE.");
 var captureWriter = new FixtureWriter(DatabaseFamily.Sqlite);
 captureWriter.Visit(parameterized.Node, 0);
 if (!captureWriter.Slots.SequenceEqual(new[] { ((ParameterNode)cteInput.Node).Slot, ((ParameterNode)queryInput.Node).Slot }))
