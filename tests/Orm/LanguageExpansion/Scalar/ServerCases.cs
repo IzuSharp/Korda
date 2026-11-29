@@ -23,6 +23,18 @@ internal static partial class Program
             }
             else
             {
+                Add("portable-translate", Sql.Translate("a🎉b🎉c", "🎉acab", "😀X"), "X😀😀");
+                Add("portable-translate-nul", Sql.Translate("a\0b","\0","★"), "a★b");
+                Add("portable-translate-overlap", Sql.Translate("abBAab","abBA","baAB"), "baABba");
+                Add("portable-translate-empty", Sql.Translate("","x","y"), "");
+                Add("portable-translate-remove", Sql.Translate("axb🎉","ab🎉",""), "x");
+                Add("portable-translate-long", Sql.Translate(new string('a', 1500),"a","🎉"), string.Concat(Enumerable.Repeat("🎉",1500)));
+                var fixtureColumn = Table.Define(new SqlName(["fixture"])).Column("scalar_value", SqlTypes.Text);
+                Add("portable-translate-correlated-static", Sql.Translate(fixtureColumn,Sql.Literal("ab",SqlTypes.Text),Sql.Literal("ba",SqlTypes.Text)),"ba😀");
+                if (family == DatabaseFamily.MySql)
+                    Add("portable-translate-correlated-dynamic",Sql.Translate(fixtureColumn,"ab","ba"),"ba😀");
+                Add("portable-translate-recursion-limit", Sql.Translate("q", "aaab", "x"), family == DatabaseFamily.MySql ? "error-3636" : "error-1242");
+                Add("portable-translate-static", Sql.Translate(ExpressionOperand.Capture("ba🎉a",SqlTypes.Text), Sql.Literal("a🎉ba",SqlTypes.Text), Sql.Literal("😀Y",SqlTypes.Text)), "😀Y😀");
                 Add("portable-split", Sql.SplitPart("a::😀::::c","::",2),"😀");
                 Add("portable-split-outside", Sql.SplitPart("a::b","::",4),"");
                 Add("portable-binary-ltrim", Sql.BinaryLtrim(new byte[]{0,255,65,255,0},new byte[]{255,0}),"41ff00");

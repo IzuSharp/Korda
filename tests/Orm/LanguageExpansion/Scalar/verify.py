@@ -39,7 +39,7 @@ def main():
         subprocess.run(["python3", HERE / "sqlite_math_checks.py", work / "sqlite-math.json",
                         *(["require"] if math_lib else [])], env=math_env, check=True)
         expected = {
-            "portable-ascii": 128512, "portable-ascii-empty": 0, "portable-reverse": "ç\0😀A",
+            "portable-trunc": -2.0, "portable-trunc-integral": 1e150, "portable-trunc-null": None, "portable-ascii": 128512, "portable-ascii-empty": 0, "portable-reverse": "ç\0😀A",
             "portable-translate": "X😀😀", "portable-translate-nul": "axb", "portable-split-negative": "",
             "portable-split-last": "z", "portable-split-alignment": "AA", "portable-split-alignment-be": "䄀䄀", "portable-split-empty": "abc", "portable-index-nul": "a\0b",
             "portable-index-negative": "::c", "portable-index-over": "abc",
@@ -92,7 +92,7 @@ def main():
             "uuid-bytes": bytes.fromhex("00112233445566778899aabbccddeeff"),
             "uuid-roundtrip": "00112233-4455-6677-8899-aabbccddeeff", "uuid-null": None,
         }
-        clocks = {"server-clock-precision": "CURRENT_TIMESTAMP", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
+        clocks = {"server-instant": "UNIXEPOCH(CURRENT_TIMESTAMP)*1000000", "server-clock-precision": "CURRENT_TIMESTAMP", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
                   "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
         expected.update(dict.fromkeys(clocks, True))
         encoded_cases = [case for case in json.loads(cases.read_text())
@@ -106,6 +106,9 @@ def main():
                     if value != expected[case["case"]]:
                         raise AssertionError(f"{encoding} {case['case']} returned {value!r}")
         with sqlite3.connect(":memory:") as connection:
+            functions = {row[0].lower() for row in connection.execute("PRAGMA function_list")}
+            if {"md5", "regexp_replace"} & functions:
+                raise AssertionError("The default profile fixtures require SQLite without digest or regexp-replacement extensions.")
             results = {}
             for case in json.loads(cases.read_text()):
                 values = [bytes.fromhex(arg["value"]) if arg["type"] == "binary" and arg["value"] is not None

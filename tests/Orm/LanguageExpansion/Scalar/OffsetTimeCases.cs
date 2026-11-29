@@ -62,7 +62,7 @@ internal static partial class Program
             };
             return new("fixture", "fixture", profile, [
                 Row("duration.localDateTimeDiff", durationCodec), Row("duration.timestampDiff", durationCodec),
-                Row("scalar.currentOffsetDateTime"), Row("scalar.currentOffsetTime", "postgresql.timetz.exact.v1"),
+                Row("scalar.currentInstant"), Row("scalar.currentOffsetDateTime"), Row("scalar.currentOffsetTime", "postgresql.timetz.exact.v1"),
                 Row("scalar.offsetDateTime"), Row("scalar.offsetTime", "postgresql.timetz.exact.v1"),
                 Row("scalar.timezone", "postgresql.timetz.exact.v1"), Row("scalar.timezoneHour", "postgresql.timetz.exact.v1"),
                 Row("scalar.timezoneMinute", "postgresql.timetz.exact.v1"), Row("temporal.extract", "postgresql.timetz.exact.v1", "temporal.extract.timetz"),

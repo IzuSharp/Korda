@@ -6,7 +6,7 @@ internal static class PortableScalarWriter
 {
     internal static bool TryWrite(FunctionNode field, ISqlWriter writer)
     {
-        if (PortableTextWriter.TryWrite(field, writer)) return true;
+        if (PortableTextWriter.TryWrite(field, writer) || ServerTranslateWriter.TryWrite(field, writer)) return true;
         var family = writer.Profile.Family;
         if (family == DatabaseFamily.Sqlite && Sqlite(field, writer)) return true;
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && MySql(field, writer)) return true;
@@ -34,6 +34,8 @@ internal static class PortableScalarWriter
             FunctionId.Deg => "a*57.29577951308232", FunctionId.Rad => "a*0.017453292519943295",
             FunctionId.Sign => "SIGN(a)", FunctionId.Ascii => "COALESCE(UNICODE(SUBSTR(a,1,1)),0)",
             FunctionId.Ceil => $"CASE WHEN {integral} THEN a ELSE CAST(CAST(a AS INTEGER)+(a>CAST(a AS INTEGER)) AS REAL) END",
+            FunctionId.Trunc when field.ResultType.Id.Value == "float64" && field.Arguments.Length == 1 =>
+                $"CASE WHEN {integral} THEN a ELSE CAST(CAST(a AS INTEGER) AS REAL) END",
             FunctionId.Floor => $"CASE WHEN {integral} THEN a ELSE CAST(CAST(a AS INTEGER)-(a<CAST(a AS INTEGER)) AS REAL) END",
             FunctionId.Left => "SUBSTR(a,1,b)", FunctionId.Right => "SUBSTR(a,-b)",
             FunctionId.Repeat => "REPLACE(HEX(ZEROBLOB(b)),'00',a)",
@@ -74,7 +76,7 @@ internal static class PortableScalarWriter
             _ => null
         };
         if (formula is null) return false;
-        if (writer.Profile.Family == DatabaseFamily.MariaDb && field.Arguments.Any(HasRelation))
+        if (writer.Profile.Family == DatabaseFamily.MariaDb && field.Arguments.Any(ReferencesRelation))
         {
             // MariaDB cannot correlate a materialized derived input. Pure fields
             // can be repeated in place; other evaluation policies fail before dispatch.
@@ -100,8 +102,8 @@ internal static class PortableScalarWriter
         return "CASE WHEN OCTET_LENGTH(b)=0 THEN a ELSE UNHEX(REGEXP_REPLACE(CONVERT(HEX(a) USING utf8mb4),CONCAT(" + pattern + "),'')) END";
     }
 
-    private static bool HasRelation(SqlNode node) => node is ColumnNode or SqlFragmentNode or QueryNode ||
-        QueryExpressions.Children(node).Any(HasRelation);
+    internal static bool ReferencesRelation(SqlNode node) => node is ColumnNode or SqlFragmentNode or QueryNode ||
+        QueryExpressions.Children(node).Any(ReferencesRelation);
 
     internal static void WithArgs(FunctionNode field, ISqlWriter writer, string formula, string materialization, bool preventMerge = false)
     {
