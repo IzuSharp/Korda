@@ -2315,18 +2315,18 @@
       ],
       "BuilderTransition": "Create a typed SQL expression from ordered operands.",
       "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
-      "NullRule": "Nullable on empty input.",
+      "NullRule": "Ignore SQL NULL; empty or all-NULL groups yield NULL and any non-NULL zero gives zero.",
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
-      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ScopeRule": "Materialize factors at the original SELECT grouping or window phase; fold the projected collection once per result.",
       "ResultShapeRule": "One typed scalar result.",
       "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
-      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "Renderer": "Korda.Orm.ProductSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.product",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "ValuePolicy": "Evaluate the numeric input once per participating row. DISTINCT compares signed normalized numeric values. Multiply exact coefficients and signal invalid transport or an unrepresentable decimal.",
       "Upstream": "org.jooq.impl.DSL.product",
       "CSharpMethods": [
         {
@@ -2363,7 +2363,8 @@
         }
       ],
       "Fixtures": [
-        "AGG-E07"
+        "AGG-E07",
+        "tests/Orm/LanguageExpansion/Aggregates/product_cases.py"
       ]
     },
     {
@@ -2375,18 +2376,18 @@
       ],
       "BuilderTransition": "Create a typed SQL expression from ordered operands.",
       "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
-      "NullRule": "Nullable on empty input.",
+      "NullRule": "Ignore SQL NULL; empty or all-NULL groups yield NULL and any non-NULL zero gives zero.",
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
-      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ScopeRule": "Materialize factors at the original SELECT grouping or window phase; fold the projected collection once per result.",
       "ResultShapeRule": "One typed scalar result.",
       "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
-      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "Renderer": "Korda.Orm.ProductSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.productDistinct",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "ValuePolicy": "Evaluate the numeric input once per participating row. DISTINCT compares signed normalized numeric values. Multiply exact coefficients and signal invalid transport or an unrepresentable decimal.",
       "Upstream": "org.jooq.impl.DSL.productDistinct",
       "CSharpMethods": [
         {
@@ -2423,7 +2424,8 @@
         }
       ],
       "Fixtures": [
-        "AGG-E07"
+        "AGG-E07",
+        "tests/Orm/LanguageExpansion/Aggregates/product_cases.py"
       ]
     },
     {

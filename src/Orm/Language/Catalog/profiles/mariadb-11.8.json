@@ -967,6 +967,20 @@
     {
       "OperationId": "aggregate.product",
       "AvailabilityId": "aggregate.product",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.product.exact-group-fold",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.product",
+      "AvailabilityId": "aggregate.product.having-before-window",
       "State": "Unimplemented",
       "ValidatorIds": [
         "aggregate.operand-type",
@@ -974,13 +988,69 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "product.having-before-window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.product",
+      "AvailabilityId": "aggregate.product.independent-order-inside-window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "product.independent-aggregate-order",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.product",
+      "AvailabilityId": "aggregate.product.nested-window-group",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "product.nested-group-and-window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.product",
+      "AvailabilityId": "aggregate.product.window",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "product.mariadb.window-collection",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.productDistinct",
       "AvailabilityId": "aggregate.productDistinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.product.exact-group-fold",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.productDistinct",
+      "AvailabilityId": "aggregate.productDistinct.having-before-window",
       "State": "Unimplemented",
       "ValidatorIds": [
         "aggregate.operand-type",
@@ -988,7 +1058,49 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "product.having-before-window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.productDistinct",
+      "AvailabilityId": "aggregate.productDistinct.independent-order-inside-window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "product.independent-aggregate-order",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.productDistinct",
+      "AvailabilityId": "aggregate.productDistinct.nested-window-group",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "product.nested-group-and-window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.productDistinct",
+      "AvailabilityId": "aggregate.productDistinct.window",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "product.mariadb.window-collection",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

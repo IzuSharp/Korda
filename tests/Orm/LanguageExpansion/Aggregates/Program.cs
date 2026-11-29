@@ -90,6 +90,7 @@ File.WriteAllLines(output + ".pg", [
     pgFragments.Render(lag.Node), pgFragments.Render(Sql.Mode(price).Node)
 ]);
 ProfileCases.Write(output);
+ProductCases.Write(output);
 Console.WriteLine("Aggregate shapes, profile guards and window checks passed.");
 
 static void Check(bool condition, string message)
@@ -105,7 +106,7 @@ static void Expect(string code, Action op)
 
 // The product emitter handles every aggregate and window. The outer fixture owns only
 // its known column, literal, comparison and window-order leaves.
-internal sealed class LeafWriter(DatabaseFamily family) : ISqlWriter
+internal sealed partial class LeafWriter(DatabaseFamily family) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
     public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered,
@@ -118,6 +119,7 @@ internal sealed class LeafWriter(DatabaseFamily family) : ISqlWriter
     public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
     public void Visit(SqlNode node, int parentPrecedence)
     {
+        if (ProductSqlWriter.TryWrite(node, this, parentPrecedence) || ProductQueryCore(node)) return;
         if (AggregateSqlWriter.TryWrite(node, this)) return;
         switch (node)
         {

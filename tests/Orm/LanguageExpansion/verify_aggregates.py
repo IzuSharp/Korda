@@ -19,6 +19,7 @@ def main():
         sql = out / "fragments"
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
         subprocess.run([sys.executable, HERE / "Aggregates" / "profile_cases.py", sql], check=True)
+        subprocess.run([sys.executable, HERE / "Aggregates" / "product_cases.py", str(sql) + ".product"], check=True)
         total, count, nothing, titles, distinct, lag = sql.read_text().splitlines()
         with sqlite3.connect(":memory:") as db:
             db.execute("CREATE TABLE books(price INTEGER, title TEXT)")
