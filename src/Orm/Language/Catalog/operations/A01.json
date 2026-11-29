@@ -8464,7 +8464,7 @@
       "ConversionRule": "Preserve the conversion of the original SQL field.",
       "ScopeRule": "Validate relation ownership, field identity and checked identifier segments.",
       "ResultShapeRule": "Preserve the complete declared name, carrier, SQL descriptor, and order of the selected metadata. Reject missing or ambiguous declarations.",
-      "SemanticConstructor": "Korda.Orm.NamedFieldOperations.GetAlias",
+      "SemanticConstructor": "Korda.Orm.NamedFieldOperations.GetAlias|Korda.Orm.TableAliases.GetAlias",
       "Renderer": "Korda.Orm.NamedFieldOperations.GetAlias",
       "AvailabilityId": "metadata.a01.alias.getalias",
       "ValidatorIds": [
@@ -8524,7 +8524,7 @@
       "ConversionRule": "Preserve the conversion of the original SQL field.",
       "ScopeRule": "Validate relation ownership, field identity and checked identifier segments.",
       "ResultShapeRule": "Preserve the complete declared name, carrier, SQL descriptor, and order of the selected metadata. Reject missing or ambiguous declarations.",
-      "SemanticConstructor": "Korda.Orm.NamedFieldOperations.GetAliased",
+      "SemanticConstructor": "Korda.Orm.NamedFieldOperations.GetAliased|Korda.Orm.TableAliases.GetAliased",
       "Renderer": "Korda.Orm.NamedFieldOperations.GetAliased",
       "AvailabilityId": "metadata.a01.alias.getaliased",
       "ValidatorIds": [
@@ -8627,7 +8627,7 @@
       "ConversionRule": "Preserve the conversion of the original SQL field.",
       "ScopeRule": "Validate relation ownership, field identity and checked identifier segments.",
       "ResultShapeRule": "Preserve the complete declared name, carrier, SQL descriptor, and order of the selected metadata. Reject missing or ambiguous declarations.",
-      "SemanticConstructor": "Korda.Orm.Asterisk.Except",
+      "SemanticConstructor": "Korda.Orm.Asterisk.Except|Korda.Orm.Asterisk.get_ExcludedFields",
       "Renderer": "Korda.Orm.Asterisk.Except",
       "AvailabilityId": "metadata.a01.asterisk.except",
       "ValidatorIds": [
@@ -8636,6 +8636,14 @@
       "ValuePolicy": "Keep surviving capture identities. Snapshot names and declarations in their original order.",
       "Upstream": "org.jooq.Asterisk.$except, org.jooq.Asterisk.except, org.jooq.QualifiedAsterisk.$except, org.jooq.QualifiedAsterisk.except",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Asterisk",
+          "MethodName": "Except",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Asterisk"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Asterisk",
@@ -8687,10 +8695,67 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Asterisk",
+          "MethodName": "Except",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Asterisk"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Asterisk",
           "MethodName": "get_ExcludedFields",
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
+      "Fixtures": [
+        "AtomMetadata"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.asterisk.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Expose the original checked identifier and declared shape in its original order.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Expose the original checked identifier and declared shape in its original order.",
+      "SemanticConstructor": "Korda.Orm.Asterisk.get_Fields|Korda.Orm.Asterisk.get_HasKnownShape",
+      "Renderer": "Korda.Orm.Asterisk.get_Fields",
+      "AvailabilityId": "metadata.a01.asterisk.projection",
+      "ValidatorIds": [
+        "atom.metadata-context"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.Asterisk.except and org.jooq.QualifiedAsterisk.except (statically declared result fields)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Asterisk",
+          "MethodName": "get_Fields",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Asterisk",
+          "MethodName": "get_HasKnownShape",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
         }
       ],
       "Fixtures": [
@@ -8847,6 +8912,1044 @@
       ],
       "Fixtures": [
         "AtomMetadata"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.autoIncrement",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.AutoIncrement",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.autoIncrement",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.autoIncrement",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "AutoIncrement",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.computed",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.Computed",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.computed",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.computed",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Computed",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.computedOnServer",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.ComputedOnServer",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.computedOnServer",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.computedOnServer",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "ComputedOnServer",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.defaulted",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.Defaulted",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.defaulted",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.defaulted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Defaulted",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.generatedAlwaysAsIdentity",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.GeneratedAlwaysAsIdentity",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.generatedAlwaysAsIdentity",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.generatedAlwaysAsIdentity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedAlwaysAsIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.generatedByDefaultAsIdentity",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.GeneratedByDefaultAsIdentity",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.generatedByDefaultAsIdentity",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.generatedByDefaultAsIdentity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedByDefaultAsIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.getCharacterSet",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.GetCharacterSet",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.getCharacterSet",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.characterSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetCharacterSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCharacterSet"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.getCollation",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.GetCollation",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.getCollation",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.collation",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetCollation",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Collation"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.getDefaultValue",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.GetDefaultValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.getDefaultValue",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.defaultValue, org.jooq.DataType.default_",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetDefaultValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.getGeneratedAlwaysAs",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.GetGeneratedAlwaysAs",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.getGeneratedAlwaysAs",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.generatedAlwaysAs",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetGeneratedAlwaysAs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.getGenerationOption",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.GetGenerationOption",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.getGenerationOption",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.generationOption",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetGenerationOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlGenerationOption>"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.getIdentityMode",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.GetIdentityMode",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.getIdentityMode",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.identityMode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetIdentityMode",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlIdentityMode>"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.identity",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column",
+        "enabled"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.Identity",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.identity",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.identity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Identity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Identity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.stored",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.Stored",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.stored",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.stored",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Stored",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.virtual",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.Virtual",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.virtual",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.virtual",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Virtual",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.withCharacterSet",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column",
+        "characterSet"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.WithCharacterSet",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.withCharacterSet",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.characterSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithCharacterSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "characterSet",
+              "Type": "Korda.Orm.SqlCharacterSet",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.withCollation",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column",
+        "collation"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.WithCollation",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.withCollation",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.collation",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithCollation",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "collation",
+              "Type": "Korda.Orm.Collation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.withDefaultValue",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column",
+        "value",
+        "type"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.WithDefaultValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.withDefaultValue",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.defaultValue, org.jooq.DataType.default_",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithDefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithDefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.withGeneratedAlwaysAs",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column",
+        "value",
+        "type",
+        "expression"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.WithGeneratedAlwaysAs",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.withGeneratedAlwaysAs",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.generatedAlwaysAs",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithGeneratedAlwaysAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithGeneratedAlwaysAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.withGenerationOption",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column",
+        "option"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.WithGenerationOption",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.withGenerationOption",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.generationOption",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithGenerationOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "option",
+              "Type": "System.Nullable`1<Korda.Orm.SqlGenerationOption>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.column.withIdentityMode",
+      "FamilyId": "A01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "column",
+        "mode"
+      ],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Retain the declared column descriptor, explicit identity or generated storage policy, and surviving expression captures.",
+      "SemanticConstructor": "Korda.Orm.ColumnDataTypeModel.WithIdentityMode",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "metadata.a01.column.withIdentityMode",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.DataType.identityMode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithIdentityMode",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "System.Nullable`1<Korda.Orm.SqlIdentityMode>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "ColumnTypeCases"
       ]
     },
     {
@@ -10098,7 +11201,7 @@
       "ConversionRule": "Preserve the conversion of the original SQL field.",
       "ScopeRule": "Validate relation ownership, field identity and checked identifier segments.",
       "ResultShapeRule": "Preserve the complete declared name, carrier, SQL descriptor, and order of the selected metadata. Reject missing or ambiguous declarations.",
-      "SemanticConstructor": "Korda.Orm.DataTypeOperations.GetDataType",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.GetDataType|Korda.Orm.Sql.GetDataType",
       "Renderer": "Korda.Orm.DataTypeOperations.GetDataType",
       "AvailabilityId": "metadata.a01.field.dataType",
       "ValidatorIds": [
@@ -10279,6 +11382,532 @@
       ],
       "Fixtures": [
         "AtomMetadata"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.asEnumDataType",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.AsEnumDataType",
+      "Renderer": "Korda.Orm.LogicalDataTypes.AsEnumDataType",
+      "AvailabilityId": "metadata.a01.logical.asEnumDataType",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.asEnumDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsEnumDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.domainDeclaration",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "domain",
+        "codecId"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.AsDomainDataType",
+      "Renderer": "Korda.Orm.LogicalDataTypes.AsDomainDataType",
+      "AvailabilityId": "metadata.a01.logical.domainDeclaration",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.getDomain (closed schema declaration adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsDomainDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "domain",
+              "Type": "Korda.Orm.SqlDomain`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "codecId",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.getDomain",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.GetDomain",
+      "Renderer": "Korda.Orm.LogicalDataTypes.GetDomain",
+      "AvailabilityId": "metadata.a01.logical.getDomain",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.getDomain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetDomain",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDomain"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.getRecordType",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.GetRecordType",
+      "Renderer": "Korda.Orm.LogicalDataTypes.GetRecordType",
+      "AvailabilityId": "metadata.a01.logical.getRecordType",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.getRecordType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetRecordType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Type"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.getRow",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.GetRow",
+      "Renderer": "Korda.Orm.LogicalDataTypes.GetRow",
+      "AvailabilityId": "metadata.a01.logical.getRow",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.getRow",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlRecordType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RowExpressionN"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.getSQLType",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type",
+        "profile"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.GetSqlTypeCode",
+      "Renderer": "Korda.Orm.LogicalDataTypes.GetSqlTypeCode",
+      "AvailabilityId": "metadata.a01.logical.getSQLType",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.getSQLType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetSqlTypeCode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetSqlTypeCode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.notNull",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.AsNotNull|Korda.Orm.LogicalDataTypes.AsNotNullReference",
+      "Renderer": "Korda.Orm.LogicalDataTypes.AsNotNull",
+      "AvailabilityId": "metadata.a01.logical.notNull",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.notNull",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNotNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNotNullReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.null",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.AsNullable|Korda.Orm.LogicalDataTypes.AsNullableReference",
+      "Renderer": "Korda.Orm.LogicalDataTypes.AsNullable",
+      "AvailabilityId": "metadata.a01.logical.null",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.null_",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNullableReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.nullability",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type",
+        "nullability",
+        "result"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.WithNullability",
+      "Renderer": "Korda.Orm.LogicalDataTypes.WithNullability",
+      "AvailabilityId": "metadata.a01.logical.nullability",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.nullability",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "WithNullability",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullability",
+              "Type": "Korda.Orm.SqlNullability",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.logical.nullable",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "type",
+        "nullable",
+        "result"
+      ],
+      "BuilderTransition": "Inspect or derive the declared CLR and SQL type.",
+      "TypeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "NullRule": "Require representable SQL NULL with compatible result evidence.",
+      "ConversionRule": "Preserve static conversions and qualified type identity.",
+      "ScopeRule": "Use explicitly supplied schema and carrier declarations.",
+      "ResultShapeRule": "Preserve the complete SQL descriptor and the closed value ownership policy; distinguish absent schema metadata and exact CLR nullability.",
+      "SemanticConstructor": "Korda.Orm.LogicalDataTypes.WithNullable",
+      "Renderer": "Korda.Orm.LogicalDataTypes.WithNullable",
+      "AvailabilityId": "metadata.a01.logical.nullable",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "ValuePolicy": "Keep private snapshots and original declared field order.",
+      "Upstream": "org.jooq.DataType.nullable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "WithNullable",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullable",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "LogicalTypeCases"
       ]
     },
     {
@@ -11259,6 +12888,47 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlNamedType"
+        }
+      ],
+      "Fixtures": [
+        "AtomMetadata"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.type.reference",
+      "FamilyId": "A01",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read or derive the immutable SQL declaration.",
+      "TypeRule": "Expose the original checked identifier and declared shape in its original order.",
+      "NullRule": "An absent option is distinct from a structural SQL NULL expression.",
+      "ConversionRule": "Preserve declared SQL type and conversion.",
+      "ScopeRule": "Keep the original SQL declaration and expression ownership.",
+      "ResultShapeRule": "Expose the original checked identifier and declared shape in its original order.",
+      "SemanticConstructor": "Korda.Orm.SqlNamedType.get_DataType|Korda.Orm.SqlNamedType.get_Name",
+      "Renderer": "Korda.Orm.SqlNamedType.get_DataType",
+      "AvailabilityId": "metadata.a01.type.reference",
+      "ValidatorIds": [
+        "atom.metadata-context"
+      ],
+      "ValuePolicy": "Freeze new runtime inputs and keep surviving slots.",
+      "Upstream": "org.jooq.impl.DSL.type (immutable declared type reference)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedType",
+          "MethodName": "get_DataType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedType",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
         }
       ],
       "Fixtures": [
@@ -18805,7 +20475,7 @@
           "Parameters": [
             {
               "Name": "names",
-              "Type": "Korda.Orm.SqlName[]",
+              "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false
@@ -19113,8 +20783,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "<E extends EnumType> DataType<E> asEnumDataType(Class<E> enumDataType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.asEnumDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsEnumDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19122,8 +20809,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> autoIncrement()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.autoIncrement",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "AutoIncrement",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19131,8 +20835,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "CharacterSet characterSet()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.getCharacterSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetCharacterSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCharacterSet"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19140,8 +20861,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> characterSet(CharacterSet characterSet)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withCharacterSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithCharacterSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "characterSet",
+              "Type": "Korda.Orm.SqlCharacterSet",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19149,8 +20894,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Collation collation()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.getCollation",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetCollation",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Collation"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19158,8 +20920,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> collation(Collation collation)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withCollation",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithCollation",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "collation",
+              "Type": "Korda.Orm.Collation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19167,8 +20953,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean computed()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.computed",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Computed",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19257,8 +21060,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean computedOnServer()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.computedOnServer",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "ComputedOnServer",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19266,8 +21086,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> defaultValue(Field<T> defaultValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withDefaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithDefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19275,8 +21119,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Field<T> defaultValue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.getDefaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetDefaultValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19284,8 +21145,39 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> defaultValue(T defaultValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withDefaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithDefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19293,8 +21185,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> default_(Field<T> defaultValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withDefaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithDefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19302,8 +21218,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Field<T> default_()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.getDefaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetDefaultValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19311,8 +21244,39 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> default_(T defaultValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withDefaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithDefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19320,8 +21284,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean defaulted()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.defaulted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Defaulted",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19329,8 +21310,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Field<T> generatedAlwaysAs()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.getGeneratedAlwaysAs",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetGeneratedAlwaysAs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19347,8 +21345,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> generatedAlwaysAs(Field<T> generatedAlwaysAsValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withGeneratedAlwaysAs",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithGeneratedAlwaysAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19356,8 +21378,39 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> generatedAlwaysAs(T generatedAlwaysAsValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withGeneratedAlwaysAs",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithGeneratedAlwaysAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19374,8 +21427,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> generatedAlwaysAsIdentity()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.generatedAlwaysAsIdentity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedAlwaysAsIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19383,8 +21453,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> generatedByDefaultAsIdentity()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.generatedByDefaultAsIdentity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedByDefaultAsIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19410,8 +21497,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "GenerationOption generationOption()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.getGenerationOption",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetGenerationOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlGenerationOption>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19419,8 +21523,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> generationOption(GenerationOption generationOption)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withGenerationOption",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithGenerationOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "option",
+              "Type": "System.Nullable`1<Korda.Orm.SqlGenerationOption>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19670,8 +21798,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Domain<T> getDomain()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.getDomain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetDomain",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDomain"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19721,8 +21866,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Class<? extends Record> getRecordType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.getRecordType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetRecordType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Type"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19730,8 +21892,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Row getRow()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.getRow",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlRecordType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RowExpressionN"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19748,8 +21927,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "int getSQLType(Configuration configuration)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.getSQLType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetSqlTypeCode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19757,8 +21960,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "int getSQLType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.getSQLType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "GetSqlTypeCode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19974,8 +22194,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean identity()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.identity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Identity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19983,8 +22220,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> identity(boolean identity)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.identity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Identity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -19992,8 +22253,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> identityMode(GenerationMode identity)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.withIdentityMode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "WithIdentityMode",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "System.Nullable`1<Korda.Orm.SqlIdentityMode>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20001,8 +22286,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "GenerationMode identityMode()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.getIdentityMode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "GetIdentityMode",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlIdentityMode>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20910,8 +23212,41 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> notNull()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.notNull",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNotNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNotNullReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20919,8 +23254,41 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> null_()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.null",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "AsNullableReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20954,8 +23322,39 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> nullability(Nullability nullability)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.nullability",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "WithNullability",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullability",
+              "Type": "Korda.Orm.SqlNullability",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -20963,8 +23362,39 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> nullable(boolean nullable)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.logical.nullable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.LogicalDataTypes",
+          "MethodName": "WithNullable",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullable",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21262,8 +23692,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> stored()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.stored",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Stored",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21271,8 +23718,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> virtual()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.column.virtual",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ColumnDataTypeModel",
+          "MethodName": "Virtual",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -29243,7 +31707,7 @@
           "Parameters": [
             {
               "Name": "names",
-              "Type": "Korda.Orm.SqlName[]",
+              "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false

@@ -44,6 +44,24 @@ def main():
             ("MySql", args.mysql_container, ["mysql", "-uroot", "-BN"]),
             ("MariaDb", args.mariadb_container, ["mariadb", "-uroot", "-BN"]),
         ):
+            ddl = (out / (family + ".column-metadata.sql")).read_text()
+            insert = "INSERT INTO typed_metadata (title) VALUES ('ok');"
+            select = "SELECT x, g, title FROM typed_metadata;"
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    connection.executescript(ddl + ";" + insert)
+                    result = connection.execute(select).fetchone()
+                    if result != (3, 7, "ok"):
+                        raise AssertionError((family, "column metadata", result))
+            elif container:
+                preamble = "USE mysql;" if family in ("MySql", "MariaDb") else ""
+                statements = preamble + ddl + ";" + insert + select
+                if family == "PostgreSql":
+                    statements += (out / "identity-metadata.sql").read_text() + "; INSERT INTO typed_identity DEFAULT VALUES; SELECT x FROM typed_identity;"
+                result = server_query(container, client, statements)
+                expected = ["3\t7\tok", "1"] if family == "PostgreSql" else ["3\t7\tok"]
+                if result != expected:
+                    raise AssertionError((family, "column metadata", result))
             expressions = (out / (family + ".nested-atoms.sql")).read_text().splitlines()
             sql = "SELECT " + ", ".join(expressions) + ";"
             if family == "Sqlite":

@@ -10,6 +10,8 @@ ValueCarrierCases.Verify(directory);
 ParameterModeCases.Verify();
 ComparisonCases.Verify(directory);
 MetadataCases.Verify(directory);
+ColumnTypeCases.Verify(directory);
+LogicalTypeCases.Verify();
 ProfileCases.Write(directory);
 Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
 Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);
@@ -180,7 +182,8 @@ internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules 
     {
         DatabaseFamily.MySql => new(8,4), DatabaseFamily.MariaDb => new(11,8),
         DatabaseFamily.Sqlite => new(3,45), _ => new(18,0)
-    }, new(19,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty) { Rules = rules };
+    }, family switch { DatabaseFamily.MySql => new(8,5), DatabaseFamily.MariaDb => new(11,9),
+        DatabaseFamily.Sqlite => new(4,0), _ => new(19,0) }, PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty) { Rules = rules };
     public string Render(SqlNode n) { result.Clear(); Visit(n, 0); return result.ToString(); }
     public void Write(string text) => result.Append(text);
     public string Quote(SqlName name)
@@ -193,6 +196,7 @@ internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules 
     public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
     public void Visit(SqlNode node, int precedence)
     {
+        if (node is DdlCommandNode && DdlStatementRenderer.TryWrite(node, this)) return;
         if (node is NestedRowNode row) { MultisetAggregateWriter.WriteRow(row, this); return; }
         if (AtomSqlWriter.TryWrite(node, this) || AggregateSqlWriter.TryWrite(node, this)) return;
         if (node is FunctionNode { Function: FunctionId.Replace } replace && ScalarFunctionWriter.TryWrite(replace, this)) return;

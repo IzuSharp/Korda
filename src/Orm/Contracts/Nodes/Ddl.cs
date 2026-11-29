@@ -34,6 +34,8 @@ internal sealed record DdlColumn(SqlName Name, SqlTypeDescriptor Type, SqlNode? 
     DdlIdentity Identity, DdlGeneration Generation, SqlNode? GeneratedExpression)
 {
     internal ColumnNode? SourceField { get; init; }
+    internal SqlName? CharacterSet { get; init; }
+    internal SqlName? Collation { get; init; }
 }
 internal sealed record DdlConstraint(SqlName? Name, DdlConstraintKind Kind, ImmutableArray<SqlName> Columns,
     SqlNode? Check, SqlName? ReferencedTable, ImmutableArray<SqlName> ReferencedColumns,

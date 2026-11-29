@@ -259,7 +259,20 @@ internal sealed partial class DdlStatementRenderer
     private void Column(DdlColumn column)
     {
         Name(column.Name); Text(" "); TypeName(column.Type);
-        if (column.Type.Nullability == SqlNullability.NonNull) Text(" NOT NULL");
+        if (column.CharacterSet is { } charset)
+        {
+            Need(Mysql, "column.character-set");
+            Text(" CHARACTER SET "); Name(charset);
+        }
+        if (column.Collation is { } collation)
+        {
+            Need(Pg || collation.Segments.Length == 1, "column.qualified-collation");
+            Text(" COLLATE "); Name(collation);
+        }
+        bool required = column.Type.Nullability == SqlNullability.NonNull;
+        bool mysqlGenerated = family == DatabaseFamily.MySql && column.GeneratedExpression is not null;
+        Need(family != DatabaseFamily.MariaDb || !required || column.GeneratedExpression is null, "column.generated-not-null");
+        if (required && !mysqlGenerated) Text(" NOT NULL");
         if (column.Identity != DdlIdentity.Default)
         {
             Need(Pg, "column.identity-mode");
@@ -270,6 +283,7 @@ internal sealed partial class DdlStatementRenderer
         {
             Text(" GENERATED ALWAYS AS ("); Child(expression); Text(")");
             Text(column.Generation == DdlGeneration.Virtual ? " VIRTUAL" : " STORED");
+            if (mysqlGenerated && required) Text(" NOT NULL");
         }
     }
 

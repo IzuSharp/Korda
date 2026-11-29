@@ -14932,6 +14932,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "metadata.a01.asterisk.projection",
+      "AvailabilityId": "metadata.a01.asterisk.projection",
+      "State": "Native",
+      "ValidatorIds": [
+        "atom.metadata-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "metadata.a01.asterisk.qualifier",
       "AvailabilityId": "metadata.a01.asterisk.qualifier",
       "State": "Native",
@@ -14980,6 +14993,344 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.autoIncrement",
+      "AvailabilityId": "metadata.a01.column.autoIncrement",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.autoIncrement",
+      "AvailabilityId": "metadata.a01.column.autoIncrement.stored-ddl",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "column.identity-mode",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.computed",
+      "AvailabilityId": "metadata.a01.column.computed",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.computedOnServer",
+      "AvailabilityId": "metadata.a01.column.computedOnServer",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.defaulted",
+      "AvailabilityId": "metadata.a01.column.defaulted",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.generatedAlwaysAsIdentity",
+      "AvailabilityId": "metadata.a01.column.generatedAlwaysAsIdentity",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.generatedAlwaysAsIdentity",
+      "AvailabilityId": "metadata.a01.column.generatedAlwaysAsIdentity.stored-ddl",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "column.identity-mode",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.generatedByDefaultAsIdentity",
+      "AvailabilityId": "metadata.a01.column.generatedByDefaultAsIdentity",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.generatedByDefaultAsIdentity",
+      "AvailabilityId": "metadata.a01.column.generatedByDefaultAsIdentity.stored-ddl",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "column.identity-mode",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.getCharacterSet",
+      "AvailabilityId": "metadata.a01.column.getCharacterSet",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.getCollation",
+      "AvailabilityId": "metadata.a01.column.getCollation",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.getDefaultValue",
+      "AvailabilityId": "metadata.a01.column.getDefaultValue",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.getGeneratedAlwaysAs",
+      "AvailabilityId": "metadata.a01.column.getGeneratedAlwaysAs",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.getGenerationOption",
+      "AvailabilityId": "metadata.a01.column.getGenerationOption",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.getIdentityMode",
+      "AvailabilityId": "metadata.a01.column.getIdentityMode",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.identity",
+      "AvailabilityId": "metadata.a01.column.identity",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.stored",
+      "AvailabilityId": "metadata.a01.column.stored",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.virtual",
+      "AvailabilityId": "metadata.a01.column.virtual",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withCharacterSet",
+      "AvailabilityId": "metadata.a01.column.withCharacterSet",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withCharacterSet",
+      "AvailabilityId": "metadata.a01.column.withCharacterSet.stored-ddl",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "column.character-set",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withCollation",
+      "AvailabilityId": "metadata.a01.column.withCollation",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withDefaultValue",
+      "AvailabilityId": "metadata.a01.column.withDefaultValue",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withGeneratedAlwaysAs",
+      "AvailabilityId": "metadata.a01.column.withGeneratedAlwaysAs",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withGenerationOption",
+      "AvailabilityId": "metadata.a01.column.withGenerationOption",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withIdentityMode",
+      "AvailabilityId": "metadata.a01.column.withIdentityMode",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.column.withIdentityMode",
+      "AvailabilityId": "metadata.a01.column.withIdentityMode.stored-ddl",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "metadata.column-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "column.identity-mode",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -15361,6 +15712,136 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "metadata.a01.logical.asEnumDataType",
+      "AvailabilityId": "metadata.a01.logical.asEnumDataType",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.domainDeclaration",
+      "AvailabilityId": "metadata.a01.logical.domainDeclaration",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.getDomain",
+      "AvailabilityId": "metadata.a01.logical.getDomain",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.getRecordType",
+      "AvailabilityId": "metadata.a01.logical.getRecordType",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.getRow",
+      "AvailabilityId": "metadata.a01.logical.getRow",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.getSQLType",
+      "AvailabilityId": "metadata.a01.logical.getSQLType",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.notNull",
+      "AvailabilityId": "metadata.a01.logical.notNull",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.null",
+      "AvailabilityId": "metadata.a01.logical.null",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.nullability",
+      "AvailabilityId": "metadata.a01.logical.nullability",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.logical.nullable",
+      "AvailabilityId": "metadata.a01.logical.nullable",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.logical-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "metadata.a01.name.compareto",
       "AvailabilityId": "metadata.a01.name.compareto",
       "State": "Native",
@@ -15507,6 +15988,19 @@
     {
       "OperationId": "metadata.a01.type.named",
       "AvailabilityId": "metadata.a01.type.named",
+      "State": "Native",
+      "ValidatorIds": [
+        "atom.metadata-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.type.reference",
+      "AvailabilityId": "metadata.a01.type.reference",
       "State": "Native",
       "ValidatorIds": [
         "atom.metadata-context"

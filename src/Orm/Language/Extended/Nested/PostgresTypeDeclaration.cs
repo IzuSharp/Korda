@@ -32,6 +32,7 @@ public sealed class PostgresTypeDeclaration<T>
     public SqlType<T> Type { get; }
     /// <summary>The schema-declared codec required when binding or reading this carrier.</summary>
     public string CodecId { get; }
+    internal SqlDomain<T>? DeclaredDomain { get; init; }
 
     /// <summary>The closed subtype required by this range, including CLR identity and facets.</summary>
     public SqlTypeDescriptor? RangeElement { get; }
