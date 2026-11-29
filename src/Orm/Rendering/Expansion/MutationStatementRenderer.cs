@@ -22,7 +22,7 @@ internal static class MutationStatementRenderer
         var ctes = DmlValidator.Ctes(command);
         if (!ctes.IsEmpty)
         {
-            writer.Write(ctes.Any(cte => cte.Recursive) ? "WITH RECURSIVE " : "WITH ");
+            writer.Write(ctes.Any(cte => cte.UsesRecursiveKeyword) ? "WITH RECURSIVE " : "WITH ");
             Relations(ctes, ", ");
             writer.Write(" ");
         }

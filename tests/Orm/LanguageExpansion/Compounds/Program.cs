@@ -12,6 +12,34 @@ var duplicate = one.UnionAll(one);
 var cte = Sql.Cte("source", two);
 var source = cte.As("src");
 var from = Sql.Select(source.Column("v", SqlTypes.Int32)).From(source);
+var named = Sql.WithRecursive("first", "renamed", "other")
+    .As(Sql.Select(Sql.Literal(4).As("before"), Sql.Literal(8).As("after")));
+var front = named.Definition.As("f");
+var aliases = new[] { "value" };
+var next = named.With("second", aliases)
+    .As(Sql.Select(front.Column("other", SqlTypes.Int32)).From(front));
+aliases[0] = "modified";
+var end = next.Definition.As("s");
+var staged = next.SelectDistinct(end.Column("value", SqlTypes.Int32)).From(end);
+var ordered = (SelectNode)staged.Node;
+if (ordered.Ctes.Length != 2 || !ordered.Ctes[0].ExplicitRecursiveKeyword || ordered.Ctes[0].Recursive ||
+    named.Definition.Node.ExplicitRecursiveKeyword || ordered.Ctes[1].Columns.Columns[0].Alias != "value")
+    throw new InvalidOperationException("The recursive header, definition identity or frozen names changed.");
+Reject("KORM-SCOPE-002", () => named.With(named.Definition));
+Reject("KORM-QUERY-002", () => Sql.With("bad", new[] { "a", "b" }).As(one));
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.WithRecursive(next.Definition, named.Definition).SelectOne().Node));
+var visits = new List<int>();
+var callback = Sql.With("one-based", (field, ordinal) => { visits.Add(ordinal); return "c" + (ordinal + 1); })
+    .As(Sql.Select(Sql.Literal(3), Sql.Literal(5)));
+var callbackRef = callback.Definition.As("r");
+var byCallback = callback.Select(callbackRef.Column("c2", SqlTypes.Int32)).From(callbackRef);
+var dmlTarget = Table.Define(Sql.Name("dst"));
+var col = dmlTarget.Column("id", SqlTypes.Int32);
+if (((UpdateNode)next.Update(dmlTarget).Node).Ctes.Length != 2 ||
+    ((DeleteNode)next.DeleteFrom(dmlTarget).Node).Ctes.Length != 2 ||
+    ((InsertNode)next.InsertInto(dmlTarget, col).Node).Ctes.Length != 2 ||
+    next.MergeInto(dmlTarget).Using(end).On(col.Eq(end.Column("value", SqlTypes.Int32))).Merge.Ctes.Length != 2)
+    throw new InvalidOperationException("A mutation lost its leading common table expressions.");
 foreach (var family in Enum.GetValues<DatabaseFamily>())
 {
     var path = Path.Combine(args[0], family.ToString());
@@ -23,6 +51,11 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
         w.Visit(query.Node, 0);
         File.WriteAllText(Path.Combine(path, name + ".sql"), w.ToString());
     }
+    Save("ordered-named-ctes", staged);
+    Save("named-by-callback", byCallback);
+    var written = File.ReadAllText(Path.Combine(path, "ordered-named-ctes.sql"));
+    if (!written.StartsWith("WITH RECURSIVE ", StringComparison.Ordinal))
+        throw new InvalidOperationException("The explicit WITH RECURSIVE keyword was lost.");
     Save("intersect-left", one.UnionAll(two).IntersectDistinct(two));
     Save("except-right", one.ExceptDistinct(one.UnionDistinct(two)));
     Save("local-limit", one.LimitLiteral(0).UnionAll(two));
@@ -44,6 +77,16 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
         Reject("KORM-DIALECT-001", () => new FixtureWriter(family).Visit(hinted.Node, 0));
     else Save("materialized", hinted);
 }
+if (!visits.SequenceEqual([0, 1]))
+    throw new InvalidOperationException("The column callback must run exactly once per field before rendering.");
+var cteInput = Sql.Value(17, SqlTypes.Int32);
+var queryInput = Sql.Value(19, SqlTypes.Int32);
+var parameterized = Sql.With("captured", "value").As(Sql.Select(cteInput)).Select(queryInput);
+var captureWriter = new FixtureWriter(DatabaseFamily.Sqlite);
+captureWriter.Visit(parameterized.Node, 0);
+if (!captureWriter.Slots.SequenceEqual(new[] { ((ParameterNode)cteInput.Node).Slot, ((ParameterNode)queryInput.Node).Slot }))
+    throw new InvalidOperationException("CTE and terminal SELECT parameter occurrences were reordered.");
+File.WriteAllText(Path.Combine(args[0], "cte-parameters.sql"), captureWriter.ToString());
 var a = Sql.Value(2, SqlTypes.Int32);
 var b = Sql.Value(1, SqlTypes.Int32);
 var bound = Sql.Select(a.As("v")).UnionAll(Sql.Select(b.As("v"))).Limit(2).Offset(0);
@@ -58,6 +101,7 @@ Console.WriteLine("Set scopes, operand grouping, physical occurrences and profil
 static void Reject(string code, Action action)
 {
     try { action(); } catch (KordaOrmException e) when (e.Code == code) { return; }
+    catch (ArgumentException e) when (Equals(e.Data["KordaCode"], code)) { return; }
     throw new InvalidOperationException("Expected " + code);
 }
 
@@ -76,11 +120,18 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
                 foreach (var cte in set.Ctes) ctes[cte.Id] = cte.Name;
                 CompoundQueryWriter.Write(set, this);
                 break;
+            case SelectNode { Ctes.IsEmpty: false } s:
+                foreach (var cte in s.Ctes) ctes[cte.Id] = cte.Name;
+                CteClauseWriter.WriteSelect(s, this, precedence);
+                break;
             case SelectNode s:
-                Write("SELECT ");
-                if (s.Projection.Length != 1) throw new InvalidOperationException("Expected a one-column fixture.");
-                Visit(s.Projection[0].Expression, 0);
-                Write(" AS " + Name(s.Projection[0].Alias));
+                Write(s.Distinct.Kind == SelectDistinctKind.All ? "SELECT " : "SELECT DISTINCT ");
+                for (var i = 0; i < s.Projection.Length; ++i)
+                {
+                    if (i > 0) Write(", ");
+                    Visit(s.Projection[i].Expression, 0);
+                    Write(" AS " + Name(s.Projection[i].Alias));
+                }
                 if (s.From is not null) { Write(" FROM "); Visit(s.From, 0); }
                 if (s.Limit is not null) { Write(" LIMIT "); Visit(s.Limit, 0); }
                 break;

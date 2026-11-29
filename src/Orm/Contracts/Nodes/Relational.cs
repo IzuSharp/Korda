@@ -4,7 +4,11 @@ namespace Korda.Orm;
 
 internal sealed record CteDefinitionNode(CteId Id, string Name,
     ResultShape Columns, SqlNode Body, bool Recursive,
-    CteMaterialization Materialization) : SqlNode(NodeKind.CteDefinition);
+    CteMaterialization Materialization) : SqlNode(NodeKind.CteDefinition)
+{
+    internal bool ExplicitRecursiveKeyword { get; init; }
+    internal bool UsesRecursiveKeyword => Recursive || ExplicitRecursiveKeyword;
+}
 internal sealed record CteReferenceNode(CteId Cte, RelationId Relation,
     string Alias) : SqlNode(NodeKind.CteReference);
 internal sealed record DerivedTableNode(QueryNode Query, RelationId Relation,

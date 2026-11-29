@@ -9,7 +9,7 @@ internal static class MergeRenderer
         DmlValidator.Validate(merge, [], "Merge");
         if (!merge.Ctes.IsEmpty)
         {
-            writer.Write(merge.Ctes.Any(cte => cte.Recursive) ? "WITH RECURSIVE " : "WITH ");
+            writer.Write(merge.Ctes.Any(cte => cte.UsesRecursiveKeyword) ? "WITH RECURSIVE " : "WITH ");
             Separated(merge.Ctes, node => writer.Visit(node, 0));
             writer.Write(" ");
         }

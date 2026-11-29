@@ -22,6 +22,9 @@ internal static class ExpansionSqlWriter
             case WindowNode window:
                 WindowSpecificationWriter.Write(window, writer);
                 return true;
+            case SelectNode { Ctes.IsEmpty: false } select:
+                CteClauseWriter.WriteSelect(select, writer, parentPrecedence);
+                return true;
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
                 return true;
