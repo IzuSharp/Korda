@@ -15,7 +15,7 @@
       "ConversionRule": "Capture inputs using the closed target carrier; preserve derived query conversion IDs.",
       "ScopeRule": "The query source has its own lexical scope. VALUES may not reference an unbound target.",
       "ResultShapeRule": "A nonquery row count without a RETURNING projection.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.KeyedMerge",
+      "SemanticConstructor": "Korda.Orm.KeyedMergeOperations.Columns",
       "Renderer": "Korda.Orm.KeyedMergeRenderer.Write",
       "AvailabilityId": "keyed-merge.pg18",
       "ValidatorIds": [
@@ -2215,7 +2215,7 @@
       "ConversionRule": "Capture inputs using the closed target carrier; preserve derived query conversion IDs.",
       "ScopeRule": "The query source has its own lexical scope. VALUES may not reference an unbound target.",
       "ResultShapeRule": "A nonquery row count without a RETURNING projection.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.KeyedMerge",
+      "SemanticConstructor": "Korda.Orm.KeyedMergeColumns.CopyKeys",
       "Renderer": "Korda.Orm.KeyedMergeRenderer.Write",
       "AvailabilityId": "keyed-merge.pg18",
       "ValidatorIds": [
@@ -2853,7 +2853,7 @@
       "ConversionRule": "Capture inputs using the closed target carrier; preserve derived query conversion IDs.",
       "ScopeRule": "The query source has its own lexical scope. VALUES may not reference an unbound target.",
       "ResultShapeRule": "A nonquery row count without a RETURNING projection.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.KeyedMerge",
+      "SemanticConstructor": "Korda.Orm.Sql.MergeInto",
       "Renderer": "Korda.Orm.KeyedMergeRenderer.Write",
       "AvailabilityId": "keyed-merge.pg18",
       "ValidatorIds": [
@@ -9422,7 +9422,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Only the target is in scope.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.WhenNotMatchedBySource",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -9625,7 +9625,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Only the source is in scope.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.WhenNotMatchedByTarget",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -9829,7 +9829,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Replace the last action predicate.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.Where",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -10115,7 +10115,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "A unique ordered target list fixes value carrier types.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.ThenInsert",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -16698,7 +16698,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Source and target are in scope.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.WhenMatched",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -16949,7 +16949,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Start a matched UPDATE assignment list.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.ThenUpdate",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -18361,7 +18361,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Start an absent-target INSERT action.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.ThenInsert",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -21681,7 +21681,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Caller-declared physical identity receives the supplied value.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.MergeInsertRow",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.Override",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -21734,7 +21734,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Caller-declared physical identity receives its generated value.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.MergeInsertRow",
+      "SemanticConstructor": "Korda.Orm.MergeOperations.Override",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -21935,7 +21935,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Append checked assignments in order.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AssignColumn",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AssignColumn | Korda.Orm.MergeOperations.Set",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -22585,7 +22585,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "One physical target.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Merge",
+      "SemanticConstructor": "Korda.Orm.Sql.MergeInto",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -22631,7 +22631,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "Check unique physical assignments and old values.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendMergeClause | Korda.Orm.MergeOperations.ThenUpdate",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [
@@ -22700,7 +22700,7 @@
       "ConversionRule": "Preserve field descriptors, conversion IDs and projected types.",
       "ScopeRule": "One typed, standalone source relation.",
       "ResultShapeRule": "Explicit RETURNING projection or nonquery affected-row count.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Merge",
+      "SemanticConstructor": "Korda.Orm.MergeTarget.Using | Korda.Orm.WithMergeTarget.Using",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "merge.pg18",
       "ValidatorIds": [

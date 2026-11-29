@@ -152,7 +152,7 @@
       "ConversionRule": "Preserve the declared result type and explicit conversion options.",
       "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
       "ResultShapeRule": "One typed expression or an intermediate constructor member.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.LambdaBody",
+      "SemanticConstructor": "Korda.Orm.Sql.Variable",
       "Renderer": "Korda.Orm.ArrayLambdaLowering.Lower",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -161,22 +161,6 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.Lambda1.$arg1",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlLambda`2",
-          "MethodName": "get_Argument",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlPredicateLambda`1",
-          "MethodName": "get_Argument",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -220,11 +204,11 @@
       "ConversionRule": "Preserve the declared result type and explicit conversion options.",
       "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
       "ResultShapeRule": "One typed expression or an intermediate constructor member.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.LambdaBody",
-      "Renderer": "Korda.Orm.ArrayLambdaLowering.Lower",
+      "SemanticConstructor": "Korda.Orm.SqlLambda`2.get_Result | Korda.Orm.SqlPredicateLambda`1.get_Result",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
-        "array.lambda-scope"
+        "model.operand-identity"
       ],
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.Lambda1.$result",
@@ -249,6 +233,47 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py"
       ]
+    },
+    {
+      "OperationId": "model.e12.lambda1.read-arg1",
+      "FamilyId": "E12",
+      "NodeKind": "SQLLambda",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the Lambda1.arg1 component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlLambda`2.get_Argument | Korda.Orm.SqlPredicateLambda`1.get_Argument",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e12.lambda1.read-arg1",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.Lambda1.$arg1",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlLambda`2",
+          "MethodName": "get_Argument",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlPredicateLambda`1",
+          "MethodName": "get_Argument",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
     }
   ],
   "Signatures": [
@@ -257,7 +282,7 @@
       "DeclaringType": "org.jooq.Lambda1",
       "File": "jOOQ/src/main/java/org/jooq/Lambda1.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": "array.lambda-argument",
+      "OperationId": "model.e12.lambda1.read-arg1",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
