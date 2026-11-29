@@ -6,6 +6,33 @@ internal static class ExpansionSqlWriter
 {
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
+        if (DdlStatementRenderer.TryWrite(node, writer) || AtomSqlWriter.TryWrite(node, writer)) return true;
+        if (node is KeyedMergeNode keyed)
+        {
+            KeyedMergeRenderer.Write(keyed, writer);
+            return true;
+        }
+        if (node is JsonConstructionNode json)
+        {
+            JsonFunctionWriter.Write(json, writer);
+            return true;
+        }
+        if (node is XmlConstructionNode xml)
+        {
+            XmlFunctionWriter.Write(xml, writer);
+            return true;
+        }
+        if (node is PredicateNode { Operation: PredicateOperation.IsJson or PredicateOperation.IsDocument } predicate)
+        {
+            DocumentPredicateWriter.Write(predicate, writer);
+            return true;
+        }
+        if (node is AggregateCallNode { Operation: AggregateId.JsonArrayAgg or AggregateId.JsonbArrayAgg or
+            AggregateId.JsonObjectAgg or AggregateId.JsonbObjectAgg or AggregateId.Xmlagg } aggregate)
+        {
+            DocumentAggregateWriter.Write(aggregate, writer);
+            return true;
+        }
         if (node is MergeNode merge)
         {
             MergeRenderer.Write(merge, writer);
@@ -18,6 +45,11 @@ internal static class ExpansionSqlWriter
         }
         if (node is FunctionNode function)
         {
+            if (function.Function is FunctionId.Xmlcomment or FunctionId.Xmlconcat)
+            {
+                XmlFunctionWriter.Write(function, writer);
+                return true;
+            }
             if (function.Function == FunctionId.Grouping)
             {
                 GroupingRenderer.WriteIndicator(function, writer);
@@ -26,7 +58,7 @@ internal static class ExpansionSqlWriter
             if (function.Function is FunctionId.Array or FunctionId.ArrayGet or FunctionId.ArrayContains or
                 FunctionId.ArrayOverlap or FunctionId.ArrayConcat or FunctionId.ArrayAppend or FunctionId.ArrayPrepend or
                 FunctionId.Cardinality or FunctionId.ArrayRemove or FunctionId.ArrayReplace or
-                FunctionId.ArrayToString or FunctionId.StringToArray)
+                FunctionId.ArrayToString or FunctionId.StringToArray or FunctionId.ArrayLength or FunctionId.ArrayFill)
             {
                 ArrayFunctionWriter.Write(function, writer);
                 return true;

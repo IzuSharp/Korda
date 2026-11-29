@@ -75,7 +75,7 @@ internal static class ExpansionLowering
         protected override SqlNode RewriteNode(SqlNode node)
         {
             var result = Children(node);
-            if (result is QuantifiedComparisonNode quantifier &&
+            if (result is QuantifiedComparisonNode { Source: ComparisonSource.Query } quantifier &&
                 Emulated(capabilities, quantifier.Left is RowValueNode ? "row.quantified" : "comparison.quantified", "subquery", "quantifier.indicators", ExpansionPhase.BeforeDialect))
                 return QuantifiedComparisons.Lower(quantifier, profile);
             if (result is not SelectNode select) return result;
