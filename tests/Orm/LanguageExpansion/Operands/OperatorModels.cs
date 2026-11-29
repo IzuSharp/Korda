@@ -1,0 +1,54 @@
+using Korda.Orm;
+
+internal static class OperatorModels
+{
+    internal static void Run()
+    {
+        var x = Sql.Value(2D, SqlTypes.Float64);
+        var y = Sql.Value(3D, SqlTypes.Float64);
+        var empty = Sql.Pi().GetScalarOperator();
+        if (!empty.GetArguments().IsEmpty || empty.GetConstructor()(default).Node is not FunctionNode { Function: FunctionId.Pi })
+            throw new InvalidOperationException("A zero-operand SQL constructor changed identity.");
+        var model = Sql.Power(x, x).GetScalarOperator(SqlTypes.Float64, SqlTypes.Float64);
+        if (model.GetArguments().Length != 2 || model.GetArg1().Node != model.GetArg2().Node)
+            throw new InvalidOperationException("The model merged a repeated operand.");
+        var replacement = model.WithArg1(y);
+        var rebuilt = model.GetConstructor()((y, y));
+        var left = (ParameterNode)x.Node;
+        var right = (ParameterNode)y.Node;
+        if (replacement.Node is not FunctionNode { Arguments: [var first, var second] } || first != right || second != left ||
+            rebuilt.Node is not FunctionNode { Arguments: [var a, var b] } || a != right || b != right)
+            throw new InvalidOperationException("Reconstruction changed the operator's positions or parameters.");
+        var removed = new Param<double>(left.Slot, "removed", SqlTypes.Float64);
+        try
+        {
+            rebuilt.Captured.GetCaptured(removed);
+            throw new InvalidOperationException("The constructor kept a replaced capture.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-001") { }
+        if (model.GetConstructor()((x, x)).Captured.GetCaptured(removed).Value != 2D)
+            throw new InvalidOperationException("The operator stopped owning its original value.");
+        var bucket = Sql.WidthBucket(x, Sql.Value(0D, SqlTypes.Float64), Sql.Value(10D, SqlTypes.Float64), Sql.Value(2, SqlTypes.Int32))
+            .GetScalarOperator(SqlTypes.Float64, SqlTypes.Float64, SqlTypes.Float64, SqlTypes.Int32);
+        if (bucket.GetArguments().Length != 4 || bucket.WithArg4(Sql.Literal(3)).Node is not FunctionNode { Function: FunctionId.WidthBucket })
+            throw new InvalidOperationException("The fourth SQL operand was lost.");
+        try
+        {
+            Sql.Power(x, y).GetScalarOperator(SqlTypes.Int32, SqlTypes.Float64);
+            throw new InvalidOperationException("An incorrect closed operand type was accepted.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003") { }
+        var compare = (CompareNode)x.Gt(y).Converse().Node;
+        var eq = (CompareNode)x.Eq(y).Converse().Node;
+        var both = (JunctionNode)x.Gt(y).And(y.Gt(x)).Swap().Node;
+        if (compare.Comparison != ComparisonKind.Lt || compare.Left != y.Node || eq.Left != y.Node ||
+            both.Left is not CompareNode { Left: var originalRight } || originalRight != y.Node)
+            throw new InvalidOperationException("The converse did not preserve comparison semantics and operand order.");
+        try
+        {
+            x.Gt(y).Swap();
+            throw new InvalidOperationException("An asymmetric operator accepted a commutative swap.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002") { }
+    }
+}

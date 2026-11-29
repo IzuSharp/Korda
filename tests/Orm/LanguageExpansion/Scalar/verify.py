@@ -66,7 +66,7 @@ def main():
             "arithmetic-add": 2, "arithmetic-subtract": -10, "arithmetic-multiply": -21, "arithmetic-float-divide": 3.5,
             "nand": 2147483647, "xnor": -6, "popcount": 32, "popcount-null": None, "bit-get": 1,
             "bit-set": -2147483648, "bit-clear": 2147483647, "invalid-bit-value": None,
-            "negative": -3.5, "square": 12.25, "round": 1.23, "upper": "MIXED", "concat-null": None,
+            "model-operator-upper": "AFTER", "model-operator-bit-swap": 6, "negative": -3.5, "square": 12.25, "round": 1.23, "upper": "MIXED", "concat-null": None,
             "position-offset": 5, "position-absent": 0, "overlay": "azc", "binary-overlay": bytes.fromhex("00600041"),
             "binary-position": 4, "binary-trim": b"A", "binary-ltrim": b"A\0", "binary-rtrim": bytes.fromhex("00ff41"),
             "bits": 2, "signed-and": -2147483648, "signed-xor": 2147483647,

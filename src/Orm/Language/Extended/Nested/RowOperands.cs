@@ -86,17 +86,18 @@ public static partial class ExtendedRowOperations
     {
         var original = predicate.Node switch
         {
-            RowCompareNode row => row.Comparison,
+            RowCompareNode row => (ComparisonKind?)row.Comparison,
             CompareNode scalar => scalar.Comparison,
-            _ => throw InvalidOperand("Converse")
+            _ => null
         };
+        if (original is not (ComparisonKind.Ge or ComparisonKind.Gt or ComparisonKind.Le or ComparisonKind.Lt))
+            return predicate.Swap();
         var op = original switch
         {
             ComparisonKind.Ge => ComparisonKind.Le,
             ComparisonKind.Gt => ComparisonKind.Lt,
             ComparisonKind.Le => ComparisonKind.Ge,
-            ComparisonKind.Lt => ComparisonKind.Gt,
-            _ => throw InvalidOperand("Converse")
+            _ => ComparisonKind.Gt
         };
         SqlNode swapped = predicate.Node is RowCompareNode rowSource
             ? rowSource with { Comparison = op, Left = rowSource.Right, Right = rowSource.Left }
