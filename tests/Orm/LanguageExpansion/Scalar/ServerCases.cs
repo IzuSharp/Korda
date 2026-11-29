@@ -14,6 +14,15 @@ internal static partial class Program
         var guid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
+            var integer = ExpressionOperand.Capture(-7, SqlTypes.Int32);
+            Add("arithmetic-divide", integer.IntegerDivide(2), "-3");
+            Add("arithmetic-zero", integer.IntegerDivide(0), family == DatabaseFamily.PostgreSql ? "error-22012" : null);
+            Add("arithmetic-remainder", integer.Modulo(2), "-1");
+            Add("arithmetic-negative", integer.Negate(), "7");
+            Add("arithmetic-add", integer.Add(9), "2");
+            Add("arithmetic-subtract", integer.Subtract(3), "-10");
+            Add("arithmetic-multiply", integer.Multiply(3), "-21");
+            Add("arithmetic-float-divide", ExpressionOperand.Capture(7D, SqlTypes.Float64).Divide(2D), "3.5");
             Add("power", Sql.Power(2D, 3D), "8");
             Add("atan2", Sql.Atan2(0D, 4D), "0");
             Add("round", Sql.Round(1.125, 2), "1.13");
