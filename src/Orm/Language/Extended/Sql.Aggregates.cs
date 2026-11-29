@@ -20,8 +20,8 @@ public static partial class Sql
         AggregateField(AggregateId.Count, SqlTypes.Int64, true, null, value);
 
     /// <summary>Counts distinct non-NULL values.</summary>
-    public static Field<int> ApproxCountDistinct<T>(Field<T> value) =>
-        AggregateField(AggregateId.ApproxCountDistinct, SqlTypes.Int32, false, null, value);
+    public static Field<long> ApproxCountDistinct<T>(Field<T> value) =>
+        AggregateField(AggregateId.ApproxCountDistinct, SqlTypes.Int64, false, null, value);
 
     /// <summary>Counts distinct non-NULL values.</summary>
     public static Field<long> ApproxCountLargeDistinct<T>(Field<T> value) =>
@@ -216,232 +216,232 @@ public static partial class Sql
         NumericSetAggregate(AggregateId.RegrCount, SqlTypes.Int64, false, y, x);
 
     /// <summary>Computes the SQL Corr aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> Corr<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> Corr<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL Corr aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> Corr<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> Corr<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL Corr aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> Corr<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> Corr<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL Corr aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> Corr<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> Corr<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.Corr, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarPop aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarPop<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> CovarPop<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarPop aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarPop<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> CovarPop<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarPop aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarPop<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> CovarPop<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarPop aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarPop<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> CovarPop<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarPop, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarSamp aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarSamp<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> CovarSamp<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarSamp aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarSamp<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> CovarSamp<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarSamp aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarSamp<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> CovarSamp<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL CovarSamp aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> CovarSamp<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> CovarSamp<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.CovarSamp, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgX<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrAvgX<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgX<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrAvgX<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgX<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrAvgX<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgX<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrAvgX<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgY<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrAvgY<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgY<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrAvgY<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgY<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrAvgY<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrAvgY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrAvgY<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrAvgY<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrAvgY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrIntercept aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrIntercept<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrIntercept<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrIntercept aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrIntercept<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrIntercept<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrIntercept aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrIntercept<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrIntercept<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrIntercept aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrIntercept<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrIntercept<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrIntercept, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrR2 aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrR2<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrR2<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrR2 aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrR2<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrR2<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrR2 aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrR2<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrR2<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrR2 aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrR2<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrR2<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrR2, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSlope aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSlope<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrSlope<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSlope aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSlope<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrSlope<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSlope aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSlope<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrSlope<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSlope aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSlope<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrSlope<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSlope, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXX<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrSXX<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXX<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrSXX<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXX<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrSXX<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXX aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXX<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrSXX<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXX, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXY<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrSXY<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXY<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrSXY<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXY<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrSXY<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSXY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSXY<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrSXY<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSXY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSYY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSYY<TY, TX>(Field<TY> y, Field<TX> x)
+    public static Field<double?> RegrSYY<TY, TX>(Field<TY> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSYY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSYY<TY, TX>(Field<TY> y, Field<TX?> x)
+    public static Field<double?> RegrSYY<TY, TX>(Field<TY> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSYY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSYY<TY, TX>(Field<TY?> y, Field<TX> x)
+    public static Field<double?> RegrSYY<TY, TX>(Field<TY?> y, Field<TX> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL RegrSYY aggregate over paired numeric inputs.</summary>
-    public static Field<decimal?> RegrSYY<TY, TX>(Field<TY?> y, Field<TX?> x)
+    public static Field<double?> RegrSYY<TY, TX>(Field<TY?> y, Field<TX?> x)
         where TY : struct, INumber<TY> where TX : struct, INumber<TX> =>
-        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableDecimal, false, y, x);
+        NumericSetAggregate(AggregateId.RegrSYY, SqlTypes.NullableFloat64, false, y, x);
 
     /// <summary>Computes the SQL Median aggregate over numeric inputs.</summary>
-    public static Field<decimal?> Median<T>(Field<T> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.Median, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> Median<T>(Field<T> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.Median, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL Median aggregate over numeric inputs.</summary>
-    public static Field<decimal?> Median<T>(Field<T?> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.Median, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> Median<T>(Field<T?> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.Median, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL Product aggregate over numeric inputs.</summary>
     public static Field<decimal?> Product<T>(Field<T> value) where T : struct, INumber<T> =>
@@ -460,52 +460,52 @@ public static partial class Sql
         NumericSetAggregate(AggregateId.Product, SqlTypes.NullableDecimal, true, value);
 
     /// <summary>Computes the SQL StddevPop aggregate over numeric inputs.</summary>
-    public static Field<decimal?> StddevPop<T>(Field<T> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.StddevPop, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> StddevPop<T>(Field<T> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.StddevPop, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL StddevPop aggregate over numeric inputs.</summary>
-    public static Field<decimal?> StddevPop<T>(Field<T?> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.StddevPop, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> StddevPop<T>(Field<T?> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.StddevPop, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL StddevSamp aggregate over numeric inputs.</summary>
-    public static Field<decimal?> StddevSamp<T>(Field<T> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.StddevSamp, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> StddevSamp<T>(Field<T> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.StddevSamp, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL StddevSamp aggregate over numeric inputs.</summary>
-    public static Field<decimal?> StddevSamp<T>(Field<T?> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.StddevSamp, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> StddevSamp<T>(Field<T?> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.StddevSamp, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL VarPop aggregate over numeric inputs.</summary>
-    public static Field<decimal?> VarPop<T>(Field<T> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.VarPop, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> VarPop<T>(Field<T> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.VarPop, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL VarPop aggregate over numeric inputs.</summary>
-    public static Field<decimal?> VarPop<T>(Field<T?> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.VarPop, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> VarPop<T>(Field<T?> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.VarPop, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL VarSamp aggregate over numeric inputs.</summary>
-    public static Field<decimal?> VarSamp<T>(Field<T> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.VarSamp, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> VarSamp<T>(Field<T> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.VarSamp, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Computes the SQL VarSamp aggregate over numeric inputs.</summary>
-    public static Field<decimal?> VarSamp<T>(Field<T?> value) where T : struct, INumber<T> =>
-        NumericSetAggregate(AggregateId.VarSamp, SqlTypes.NullableDecimal, false, value);
+    public static Field<double?> VarSamp<T>(Field<T?> value) where T : struct, INumber<T> =>
+        NumericSetAggregate(AggregateId.VarSamp, SqlTypes.NullableFloat64, false, value);
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
-    public static Field<decimal?> PercentileCont<T>(Field<T> percentile) where T : struct, INumber<T> =>
-        PercentileField(AggregateId.PercentileCont, percentile);
+    public static Field<double?> PercentileCont<T>(Field<T> percentile) where T : struct, INumber<T> =>
+        PercentileField(AggregateId.PercentileCont, percentile, SqlTypes.NullableFloat64);
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
-    public static Field<decimal?> PercentileCont<T>(T percentile) where T : struct, INumber<T> =>
+    public static Field<double?> PercentileCont<T>(T percentile) where T : struct, INumber<T> =>
         PercentileCont(ExpressionOperand.Capture(percentile, SqlTypes.Define<T>(ExtendedNumeric.TypeFor<T>())));
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
-    public static Field<decimal?> PercentileCont<T>(Param<T> percentile) where T : struct, INumber<T> =>
+    public static Field<double?> PercentileCont<T>(Param<T> percentile) where T : struct, INumber<T> =>
         PercentileCont(ExpressionOperand.Parameter(percentile));
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
     public static Field<decimal?> PercentileDisc<T>(Field<T> percentile) where T : struct, INumber<T> =>
-        PercentileField(AggregateId.PercentileDisc, percentile);
+        PercentileField(AggregateId.PercentileDisc, percentile, SqlTypes.NullableDecimal);
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
     public static Field<decimal?> PercentileDisc<T>(T percentile) where T : struct, INumber<T> =>
@@ -516,20 +516,20 @@ public static partial class Sql
         PercentileDisc(ExpressionOperand.Parameter(percentile));
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
-    public static Field<decimal?> ApproxPercentileCont<T>(Field<T> percentile) where T : struct, INumber<T> =>
-        PercentileField(AggregateId.ApproxPercentileCont, percentile);
+    public static Field<double?> ApproxPercentileCont<T>(Field<T> percentile) where T : struct, INumber<T> =>
+        PercentileField(AggregateId.ApproxPercentileCont, percentile, SqlTypes.NullableFloat64);
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
-    public static Field<decimal?> ApproxPercentileCont<T>(T percentile) where T : struct, INumber<T> =>
+    public static Field<double?> ApproxPercentileCont<T>(T percentile) where T : struct, INumber<T> =>
         ApproxPercentileCont(ExpressionOperand.Capture(percentile, SqlTypes.Define<T>(ExtendedNumeric.TypeFor<T>())));
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
-    public static Field<decimal?> ApproxPercentileCont<T>(Param<T> percentile) where T : struct, INumber<T> =>
+    public static Field<double?> ApproxPercentileCont<T>(Param<T> percentile) where T : struct, INumber<T> =>
         ApproxPercentileCont(ExpressionOperand.Parameter(percentile));
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
     public static Field<decimal?> ApproxPercentileDisc<T>(Field<T> percentile) where T : struct, INumber<T> =>
-        PercentileField(AggregateId.ApproxPercentileDisc, percentile);
+        PercentileField(AggregateId.ApproxPercentileDisc, percentile, SqlTypes.NullableDecimal);
 
     /// <summary>Declares a percentile as an ordered-set aggregate with a separate ordering key.</summary>
     public static Field<decimal?> ApproxPercentileDisc<T>(T percentile) where T : struct, INumber<T> =>
@@ -777,7 +777,7 @@ public static partial class Sql
         return AggregateField(id, result, distinct, null, values);
     }
 
-    private static Field<decimal?> PercentileField<T>(AggregateId id, Field<T> value) where T : struct, INumber<T>
+    private static Field<TResult> PercentileField<T, TResult>(AggregateId id, Field<T> value, SqlType<TResult> result) where T : struct, INumber<T>
     {
         ExtendedNumeric.Check(value.TypeDescriptor);
         if (value.Node is LiteralNode literal)
@@ -793,7 +793,7 @@ public static partial class Sql
             };
             if (invalid) throw SqlSemanticBuilder.InvalidAggregate("Percentile is outside the closed interval zero to one.");
         }
-        return NumericSetAggregate(id, SqlTypes.NullableDecimal, false, value);
+        return NumericSetAggregate(id, result, false, value);
     }
 
     private static Field<bool?> AggregateCondition(AggregateId id, Condition condition) =>

@@ -57,6 +57,15 @@ internal static class AggregateSqlWriter
             w.Write(")[1]");
             return;
         }
+        if (node.Operation == AggregateId.Median && profile == DatabaseFamily.PostgreSql)
+        {
+            w.Write("percentile_cont(0.5) WITHIN GROUP (ORDER BY ");
+            w.Visit(node.Arguments[0], 0); w.Write(")");
+            Filter(node, w);
+            return;
+        }
+        bool inverseBits = node.Operation is AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitXNorAgg;
+        if (inverseBits) w.Write("(~");
         bool mode = node.Operation == AggregateId.Mode;
         var order = node.WithinGroup;
         if (mode && order.IsEmpty && node.Arguments.Length == 1) order = [new(node.Arguments[0], SortDirection.Ascending, NullOrder.Unspecified)];
@@ -69,13 +78,24 @@ internal static class AggregateSqlWriter
         bool approximateCount = node.Operation is AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct;
         w.Write(name + "(");
         if (node.Distinct || approximateCount) w.Write("DISTINCT ");
-        if (mode) { /* MODE() has no direct arguments. */ }
-        else if (node.Operation == AggregateId.Count && node.Arguments.IsEmpty) w.Write("*");
-        else Arguments(node.Arguments, w);
+        if (node.Operation == AggregateId.Count && node.Arguments.IsEmpty) w.Write("*");
+        else if (node.Operation == AggregateId.Count && node.Arguments is [TableNode table])
+            TableCount(table, node.Distinct, w);
+        else if (!mode)
+        {
+            if (node.ResultType.Id.Value == "float64" && profile == DatabaseFamily.PostgreSql && !orderedSet &&
+                node.Operation is AggregateId.VarPop or AggregateId.VarSamp or AggregateId.StddevPop or AggregateId.StddevSamp)
+            {
+                // PostgreSQL chooses its numeric or float8 result from the input carrier.
+                w.Write("CAST("); w.Visit(node.Arguments[0], 0); w.Write(" AS double precision)");
+            }
+            else Arguments(node.Arguments, w);
+        }
         if (!orderedSet && !order.IsEmpty) { w.Write(" ORDER BY "); WriteOrder(order, w); }
         w.Write(")");
         if (orderedSet) { w.Write(" WITHIN GROUP (ORDER BY "); WriteOrder(order, w); w.Write(")"); }
         Filter(node, w);
+        if (inverseBits) w.Write(")");
     }
 
     private static string? Name(AggregateId id, DatabaseFamily family)
@@ -86,12 +106,12 @@ internal static class AggregateSqlWriter
         {
             AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct or AggregateId.Count => "count",
             AggregateId.Min => "min", AggregateId.Max => "max", AggregateId.Sum => "sum", AggregateId.Avg => "avg",
-            AggregateId.AnyValue => pg || family == DatabaseFamily.MySql ? "any_value" : "min",
+            AggregateId.AnyValue => pg ? "any_value" : "min",
             AggregateId.ArrayAgg when pg => "array_agg",
             AggregateId.BoolAnd or AggregateId.Every => pg ? "bool_and" : "min",
             AggregateId.BoolOr => pg ? "bool_or" : "max",
-            AggregateId.BitAndAgg when !sqlite => "bit_and", AggregateId.BitOrAgg when !sqlite => "bit_or",
-            AggregateId.BitXorAgg when !sqlite => "bit_xor",
+            AggregateId.BitAndAgg or AggregateId.BitNandAgg when !sqlite => "bit_and", AggregateId.BitOrAgg or AggregateId.BitNorAgg when !sqlite => "bit_or",
+            AggregateId.BitXorAgg or AggregateId.BitXNorAgg when !sqlite => "bit_xor",
             AggregateId.VarPop when !sqlite => "var_pop", AggregateId.VarSamp when !sqlite => "var_samp",
             AggregateId.StddevPop when !sqlite => "stddev_pop", AggregateId.StddevSamp when !sqlite => "stddev_samp",
             AggregateId.Mode when pg => "mode", AggregateId.Corr when pg => "corr",
@@ -101,11 +121,32 @@ internal static class AggregateSqlWriter
             AggregateId.RegrR2 when pg => "regr_r2", AggregateId.RegrSlope when pg => "regr_slope",
             AggregateId.RegrSXX when pg => "regr_sxx", AggregateId.RegrSXY when pg => "regr_sxy",
             AggregateId.RegrSYY when pg => "regr_syy",
-            AggregateId.PercentileCont when pg => "percentile_cont", AggregateId.PercentileDisc when pg => "percentile_disc",
+            AggregateId.PercentileCont or AggregateId.ApproxPercentileCont when pg => "percentile_cont", AggregateId.PercentileDisc or AggregateId.ApproxPercentileDisc when pg => "percentile_disc",
             AggregateId.Rank when pg => "rank", AggregateId.DenseRank when pg => "dense_rank",
             AggregateId.CumeDist when pg => "cume_dist", AggregateId.PercentRank when pg => "percent_rank",
             _ => null
         };
+    }
+
+    private static void TableCount(TableNode table, bool distinct, ISqlWriter w)
+    {
+        var name = table.Alias is string alias ? new SqlName([alias]) : table.Name;
+        var prefix = w.Quote(name);
+        if (w.Profile.Family == DatabaseFamily.PostgreSql)
+        {
+            w.Write(prefix + ".*");
+            return;
+        }
+        var key = table.Keys.SingleOrDefault(k => k.IsPrimary && k.AllNotNull && !k.IsPartial);
+        if (key is null || (distinct && key.Columns.Length > 1 && w.Profile.Family == DatabaseFamily.Sqlite))
+            throw Unsupported(AggregateId.Count, w, "count.table.nonnull-key");
+        // Any non-NULL component is a presence witness for an outer-joined row.
+        // DISTINCT instead needs the complete key to distinguish rows.
+        for (int i = 0; i < (distinct ? key.Columns.Length : 1); i++)
+        {
+            if (i > 0) w.Write(", ");
+            w.Write(prefix + "." + w.Quote(new SqlName([key.Columns[i]])));
+        }
     }
 
     private static void Concat(AggregateCallNode node, ISqlWriter w)
@@ -175,9 +216,9 @@ internal static class AggregateSqlWriter
         w.Write(w.Profile.Family switch
         {
             DatabaseFamily.Sqlite => " AS REAL) / sum(",
-            DatabaseFamily.PostgreSql => " AS numeric) / sum(",
-            _ => throw new KordaOrmException("KORM-DIALECT-001", "ratio-to-report.precision",
-                "A lossless decimal spelling is required for this ratio.") { Profile = w.Profile }
+            DatabaseFamily.PostgreSql => " AS double precision) / sum(",
+            DatabaseFamily.MySql or DatabaseFamily.MariaDb => " AS DOUBLE) / sum(",
+            _ => throw new ArgumentOutOfRangeException(nameof(w))
         });
         w.Visit(argument, 0); w.Write(")"); Over(name, specification, w); w.Write(")");
     }
