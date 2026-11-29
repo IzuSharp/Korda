@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "8fe15da09ae0b83858f252c84b362d8b4caf869b8d91ae1adf041598b9de4c8a";
+    internal const string Hash = "f55d675cf885dd0e3af969d6489237ce783fca00ef8a5f1c0240e48cc2256536";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2821,6 +2821,10 @@ internal static class ExpansionCatalog
             ["nested.shape"], null, ExpansionPhase.None, "nested.variant-admission-pending", [], CommandTransportRequirement.Any),
         new("nested.xml-table", "default", SqlCapabilityState.Native,
             ["document.table-shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("order.key", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("order.preference", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("pg-type.cidr", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "nested.variant-admission-pending", [], CommandTransportRequirement.Any),
         new("pg-type.citext", "default", SqlCapabilityState.Unimplemented,
@@ -2869,6 +2873,8 @@ internal static class ExpansionCatalog
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("query.order", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.qualify", "default", SqlCapabilityState.Emulated,
             ["scope.lexical", "sql.stability.duplicate"], "qualify.window-filter", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("query.seek", "default", SqlCapabilityState.Emulated,
@@ -6388,6 +6394,10 @@ internal static class ExpansionCatalog
             ["nested.shape"], null, ExpansionPhase.None, "nested.variant-admission-pending", [], CommandTransportRequirement.Any),
         new("nested.xml-table", "default", SqlCapabilityState.Unsupported,
             ["document.table-shape"], null, ExpansionPhase.None, "nested.postgresql-type", [], CommandTransportRequirement.Any),
+        new("order.key", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("order.preference", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("pg-type.cidr", "default", SqlCapabilityState.Unsupported,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "nested.postgresql-type", [], CommandTransportRequirement.Any),
         new("pg-type.citext", "default", SqlCapabilityState.Unsupported,
@@ -6436,6 +6446,8 @@ internal static class ExpansionCatalog
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("query.order", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.qualify", "default", SqlCapabilityState.Emulated,
             ["scope.lexical", "sql.stability.duplicate"], "qualify.window-filter", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("query.seek", "default", SqlCapabilityState.Emulated,
@@ -9960,6 +9972,10 @@ internal static class ExpansionCatalog
             ["nested.shape"], null, ExpansionPhase.None, "nested.variant-admission-pending", [], CommandTransportRequirement.Any),
         new("nested.xml-table", "default", SqlCapabilityState.Unsupported,
             ["document.table-shape"], null, ExpansionPhase.None, "nested.postgresql-type", [], CommandTransportRequirement.Any),
+        new("order.key", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("order.preference", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("pg-type.cidr", "default", SqlCapabilityState.Unsupported,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "nested.postgresql-type", [], CommandTransportRequirement.Any),
         new("pg-type.citext", "default", SqlCapabilityState.Unsupported,
@@ -10008,6 +10024,8 @@ internal static class ExpansionCatalog
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("query.order", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.qualify", "default", SqlCapabilityState.Emulated,
             ["scope.lexical", "sql.stability.duplicate"], "qualify.window-filter", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("query.seek", "default", SqlCapabilityState.Emulated,
@@ -13535,6 +13553,10 @@ internal static class ExpansionCatalog
             ["nested.shape"], null, ExpansionPhase.None, "nested.variant-admission-pending", [], CommandTransportRequirement.Any),
         new("nested.xml-table", "default", SqlCapabilityState.Unsupported,
             ["document.table-shape"], null, ExpansionPhase.None, "nested.postgresql-type", [], CommandTransportRequirement.Any),
+        new("order.key", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("order.preference", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("pg-type.cidr", "default", SqlCapabilityState.Unsupported,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "nested.postgresql-type", [], CommandTransportRequirement.Any),
         new("pg-type.citext", "default", SqlCapabilityState.Unsupported,
@@ -13583,6 +13605,8 @@ internal static class ExpansionCatalog
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("query.order", "default", SqlCapabilityState.Native,
+            ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.qualify", "default", SqlCapabilityState.Emulated,
             ["scope.lexical", "sql.stability.duplicate"], "qualify.window-filter", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("query.seek", "default", SqlCapabilityState.Emulated,
