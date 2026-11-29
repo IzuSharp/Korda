@@ -53,6 +53,23 @@ def ordered_ids(rows, key):
     return set(ids)
 
 
+def public_method_key(method):
+    required = {"Assembly", "DeclaringType", "MethodName", "GenericArity", "Parameters", "ReturnType"}
+    require(set(method) == required, "Incomplete C# method identity")
+    for key in ("Assembly", "DeclaringType", "MethodName", "ReturnType"):
+        require(isinstance(method[key], str) and method[key], f"Missing C# metadata {key}")
+    require(type(method["GenericArity"]) is int and method["GenericArity"] >= 0, "Invalid C# generic arity")
+    require(isinstance(method["Parameters"], list), "Invalid C# parameters")
+    for parameter in method["Parameters"]:
+        require(set(parameter) == {"Name", "Type", "RefKind", "Params", "Optional"} and
+                isinstance(parameter["Name"], str) and parameter["Name"] and
+                isinstance(parameter["Type"], str) and parameter["Type"] and
+                parameter["RefKind"] in {"none", "in", "out", "ref", "ref-readonly"} and
+                type(parameter["Params"]) is bool and type(parameter["Optional"]) is bool, "Invalid C# parameter metadata")
+    return (method["Assembly"], method["DeclaringType"], method["MethodName"], method["GenericArity"],
+            tuple((p["Type"], p["RefKind"]) for p in method["Parameters"]), method["ReturnType"])
+
+
 def verify(root=ROOT):
     manifest, _ = read(root / "catalog.json")
     keys(manifest, "FormatVersion", "Kind", "ContractVersion", "RulesVersion", "Upstream", "Files")
@@ -71,6 +88,7 @@ def verify(root=ROOT):
     renderer_files = set()
     counts = Counter()
     operations = set()
+    operation_methods = {}
     states = Counter()
     for entry in files:
         keys(entry, "Path", "Sha256")
@@ -94,13 +112,18 @@ def verify(root=ROOT):
                 require(state != "Unsupported" or row["ReasonId"], f"Missing capability restriction in {path}")
             pairs = [(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]]
             require(pairs == sorted(set(pairs)), f"Invalid capability order or duplicate in {path}")
-            require(all(op in operations for op, _ in pairs), f"Unknown capability operation in {path}")
+            require({op for op, _ in pairs} == operations, f"Missing or unknown capability operation in {path}")
             continue
         keys(data, "FormatVersion", "FamilyId", "Operations", "Signatures", "SourceEntries")
         require(data["FamilyId"] == path.stem, f"Misplaced family {path.stem}")
         local_ops = ordered_ids(data["Operations"], "OperationId")
         require(operations.isdisjoint(local_ops), "Operation ID reused across families")
         operations.update(local_ops)
+        for operation in data["Operations"]:
+            op = operation["OperationId"]
+            methods = {public_method_key(m): m for m in operation["CSharpMethods"]}
+            require(len(methods) == len(operation["CSharpMethods"]), f"Duplicate C# method identity on {op}")
+            operation_methods[op] = methods
         ordered_ids(data["Signatures"], "Id")
         for row in data["Signatures"]:
             keys(row, "Id", "DeclaringType", "File", "Signature", "OperationId", "CSharpMethods", "Disposition")
@@ -111,6 +134,10 @@ def verify(root=ROOT):
             require(row["File"] == "jOOQ/src/main/java/" + owner.replace(".", "/") + ".java", f"Wrong declaring file {identity}")
             require(identity not in signatures and row["Disposition"] in DISPOSITIONS, f"Invalid signature row {identity}")
             require(row["OperationId"] is None or row["OperationId"] in local_ops, f"Unresolved operation on {identity}")
+            for method in row["CSharpMethods"]:
+                op = row["OperationId"]
+                require(op and operation_methods[op].get(public_method_key(method)) == method,
+                        f"Source method metadata differs from owning operation on {identity}")
             if row["Disposition"] in {"accepted", "alias"}:
                 require(row["OperationId"] and row["CSharpMethods"], f"Missing public binding on {identity}")
             if path.stem in {"X02", "X03", "X04"}:

@@ -1,7 +1,84 @@
 {
   "FormatVersion": 1,
   "FamilyId": "Q04",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "subquery.scalar",
+      "FamilyId": "Q04",
+      "NodeKind": "ScalarSubquery",
+      "OrderedChildRoles": [
+        "source-query"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.ScalarSubquery",
+      "TypeRule": "Require exactly one scalar member; empty results become typed NULL and SQLite additionally requires proof of at most one output row.",
+      "NullRule": "Require exactly one scalar member; empty results become typed NULL and SQLite additionally requires proof of at most one output row.",
+      "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
+      "ScopeRule": "Outer references must resolve in the containing query. Window definitions are lexical to the owning SELECT.",
+      "ResultShapeRule": "Require exactly one scalar member; empty results become typed NULL and SQLite additionally requires proof of at most one output row.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarSubquery",
+      "Renderer": "Korda.Orm.RelationalValidator.ValidateProfile",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "ValuePolicy": "SQL identifiers and option keywords are structural. Scalar bind occurrences use the active writer.",
+      "Upstream": "org.jooq.impl.ScalarSubquery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Scalar",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Scalar",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ScalarReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CARDINALITY"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.373c57f1a929bb7d9ca85f73",
@@ -593,8 +670,57 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(Select<? extends Record1<T>> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.scalar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Scalar",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Scalar",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ScalarReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

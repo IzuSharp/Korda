@@ -1343,6 +1343,103 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "arithmetic.add",
+      "AvailabilityId": "arithmetic.add",
+      "State": "Native",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "arithmetic.divide",
+      "AvailabilityId": "arithmetic.divide",
+      "State": "Native",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "arithmetic.modulo",
+      "AvailabilityId": "arithmetic.modulo",
+      "State": "Native",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "arithmetic.multiply",
+      "AvailabilityId": "arithmetic.multiply",
+      "State": "Native",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "arithmetic.negate",
+      "AvailabilityId": "arithmetic.negate",
+      "State": "Native",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "arithmetic.subtract",
+      "AvailabilityId": "arithmetic.subtract",
+      "State": "Native",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "arithmetic.unaryPlus",
+      "AvailabilityId": "arithmetic.unaryPlus",
+      "State": "Native",
+      "ValidatorIds": [
+        "identity.operand"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "array.all-match",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -1746,6 +1843,32 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a01.dataType.projection",
+      "AvailabilityId": "atom.a01.dataType.projection",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.dataTypes.projection",
+      "AvailabilityId": "atom.a01.dataTypes.projection",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a01.equalsIgnoreCase",
       "AvailabilityId": "atom.a01.equalsIgnoreCase",
       "State": "Unimplemented",
@@ -1787,6 +1910,32 @@
     {
       "OperationId": "atom.a01.field.position",
       "AvailabilityId": "atom.a01.field.position",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.field.projection",
+      "AvailabilityId": "atom.a01.field.projection",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.fieldStream.projection",
+      "AvailabilityId": "atom.a01.fieldStream.projection",
       "State": "Unimplemented",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2084,8 +2233,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a01.fields.projection",
+      "AvailabilityId": "atom.a01.fields.projection",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a01.fields.variable",
       "AvailabilityId": "atom.a01.fields.variable",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.fieldsRow.projection",
+      "AvailabilityId": "atom.a01.fieldsRow.projection",
       "State": "Unimplemented",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2110,6 +2285,305 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a01.hasLength.descriptor",
+      "AvailabilityId": "atom.a01.hasLength.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.hasPrecision.descriptor",
+      "AvailabilityId": "atom.a01.hasPrecision.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.hasScale.descriptor",
+      "AvailabilityId": "atom.a01.hasScale.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.indexOf.projection",
+      "AvailabilityId": "atom.a01.indexOf.projection",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isArray.descriptor",
+      "AvailabilityId": "atom.a01.isArray.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isBinary.descriptor",
+      "AvailabilityId": "atom.a01.isBinary.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isBoolean.descriptor",
+      "AvailabilityId": "atom.a01.isBoolean.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isDate.descriptor",
+      "AvailabilityId": "atom.a01.isDate.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isDateTime.descriptor",
+      "AvailabilityId": "atom.a01.isDateTime.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isDecimal.descriptor",
+      "AvailabilityId": "atom.a01.isDecimal.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isFloat.descriptor",
+      "AvailabilityId": "atom.a01.isFloat.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isInteger.descriptor",
+      "AvailabilityId": "atom.a01.isInteger.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isInterval.descriptor",
+      "AvailabilityId": "atom.a01.isInterval.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isJson.descriptor",
+      "AvailabilityId": "atom.a01.isJson.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isNumeric.descriptor",
+      "AvailabilityId": "atom.a01.isNumeric.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isString.descriptor",
+      "AvailabilityId": "atom.a01.isString.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isTemporal.descriptor",
+      "AvailabilityId": "atom.a01.isTemporal.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isTime.descriptor",
+      "AvailabilityId": "atom.a01.isTime.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isTimeWithTimeZone.descriptor",
+      "AvailabilityId": "atom.a01.isTimeWithTimeZone.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isTimestamp.descriptor",
+      "AvailabilityId": "atom.a01.isTimestamp.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isTimestampWithTimeZone.descriptor",
+      "AvailabilityId": "atom.a01.isTimestampWithTimeZone.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isUuid.descriptor",
+      "AvailabilityId": "atom.a01.isUuid.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.isXml.descriptor",
+      "AvailabilityId": "atom.a01.isXml.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a01.last",
       "AvailabilityId": "atom.a01.last",
       "State": "Unimplemented",
@@ -2123,8 +2597,60 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a01.length.descriptor",
+      "AvailabilityId": "atom.a01.length.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.lengthDefined.descriptor",
+      "AvailabilityId": "atom.a01.lengthDefined.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a01.name",
       "AvailabilityId": "atom.a01.name",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.nullability.descriptor",
+      "AvailabilityId": "atom.a01.nullability.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.nullable.descriptor",
+      "AvailabilityId": "atom.a01.nullable.descriptor",
       "State": "Unimplemented",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2151,6 +2677,32 @@
     {
       "OperationId": "atom.a01.partsCount",
       "AvailabilityId": "atom.a01.partsCount",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.precision.descriptor",
+      "AvailabilityId": "atom.a01.precision.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.precisionDefined.descriptor",
+      "AvailabilityId": "atom.a01.precisionDefined.descriptor",
       "State": "Unimplemented",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2203,6 +2755,32 @@
     {
       "OperationId": "atom.a01.quotedName",
       "AvailabilityId": "atom.a01.quotedName",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.scale.descriptor",
+      "AvailabilityId": "atom.a01.scale.descriptor",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a01.scaleDefined.descriptor",
+      "AvailabilityId": "atom.a01.scaleDefined.descriptor",
       "State": "Unimplemented",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2437,6 +3015,32 @@
     {
       "OperationId": "atom.a04.false",
       "AvailabilityId": "atom.a04.false",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a04.isFalse",
+      "AvailabilityId": "atom.a04.isFalse",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a04.isTrue",
+      "AvailabilityId": "atom.a04.isTrue",
       "State": "Unimplemented",
       "ValidatorIds": [
         "atom.operand-context"
@@ -5764,6 +6368,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d03.create-type.as",
+      "AvailabilityId": "d03.create-type.as",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d03.create-type.as-enum",
       "AvailabilityId": "d03.create-type.as-enum",
       "State": "Unimplemented",
@@ -7924,6 +8542,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "delete.add-order",
+      "AvailabilityId": "delete.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "delete.and",
       "AvailabilityId": "delete.structure",
       "State": "Native",
@@ -8014,6 +8649,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "delete.limit",
+      "AvailabilityId": "delete.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "delete.or",
       "AvailabilityId": "delete.structure",
       "State": "Native",
@@ -8069,6 +8721,40 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "delete.order",
+      "AvailabilityId": "delete.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "delete.order-position",
+      "AvailabilityId": "delete.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -10129,6 +10815,90 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "r01.parameter.is-defaulted",
+      "AvailabilityId": "r01.parameter.is-defaulted",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r01.parameter.is-unnamed",
+      "AvailabilityId": "r01.parameter.is-unnamed",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r01.routine.get-in-parameters",
+      "AvailabilityId": "r01.routine.get-in-parameters",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r01.routine.get-out-parameters",
+      "AvailabilityId": "r01.routine.get-out-parameters",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r01.routine.get-parameters",
+      "AvailabilityId": "r01.routine.get-parameters",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r01.routine.get-return-parameter",
+      "AvailabilityId": "r01.routine.get-return-parameter",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "r02.entry.commit",
       "AvailabilityId": "r02.entry.commit",
       "State": "Native",
@@ -10261,6 +11031,20 @@
       "ValidatorIds": [
         "ddl.r02.shape",
         "ddl.r02.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r03.block.statements",
+      "AvailabilityId": "r03.block.statements",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -12558,7 +13342,8 @@
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
-        "scalar.result"
+        "scalar.result",
+        "vendor.have-compress"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -12679,7 +13464,8 @@
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
-        "scalar.result"
+        "scalar.result",
+        "vendor.have-compress"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -12694,7 +13480,8 @@
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
-        "scalar.result"
+        "scalar.result",
+        "vendor.have-compress"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -12742,6 +13529,141 @@
         "scalar.result"
       ],
       "LoweringRuleId": "scalar.year.postgresql",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "set.except",
+      "AvailabilityId": "set.except",
+      "State": "Native",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "set.exceptall",
+      "AvailabilityId": "set.exceptall",
+      "State": "Native",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "set.intersect",
+      "AvailabilityId": "set.intersect",
+      "State": "Native",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "set.intersectall",
+      "AvailabilityId": "set.intersectall",
+      "State": "Native",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "set.union",
+      "AvailabilityId": "set.union",
+      "State": "Native",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "set.unionall",
+      "AvailabilityId": "set.unionall",
+      "State": "Native",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "subquery.scalar",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.trunc",
+      "AvailabilityId": "temporal.trunc",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.trunc.unit",
+        "temporal.trunc.type"
+      ],
+      "LoweringRuleId": "temporal.trunc.postgresql",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "update.add-order",
+      "AvailabilityId": "update.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -12838,6 +13760,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "update.limit",
+      "AvailabilityId": "update.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "update.or",
       "AvailabilityId": "update.structure",
       "State": "Native",
@@ -12893,6 +13832,40 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "update.order",
+      "AvailabilityId": "update.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "update.order-position",
+      "AvailabilityId": "update.tail",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "LoweringRuleId": "mutation.bounded-keyset",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -13048,6 +14021,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "window.definition",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "window.denseRank",
       "AvailabilityId": "window.denseRank",
       "State": "Native",
@@ -13066,6 +14053,76 @@
       "State": "Native",
       "ValidatorIds": [
         "window.function-arguments"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "window.frame",
+      "AvailabilityId": "direct-offset",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "window.frame",
+      "AvailabilityId": "exclude",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "window.frame",
+      "AvailabilityId": "groups",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "window.frame",
+      "AvailabilityId": "range",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "window.frame",
+      "AvailabilityId": "rows",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
       ],
       "LoweringRuleId": null,
       "Phase": "None",

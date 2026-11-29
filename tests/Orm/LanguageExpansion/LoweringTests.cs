@@ -50,6 +50,7 @@ static class LoweringTests
         var templateWriter = new LockWriter(Pg);
         Expect(ExpansionSqlWriter.TryWrite(Sql.Fragment(Pg, "1").AsField(SqlTypes.Int32).Node, templateWriter,
             0, ExpansionCatalog.Describe(Pg)) && templateWriter.Text == "(1)", "Trusted fragment dispatch failed.");
+        WindowFrameSql();
         WindowAndDistinct();
         JoinsAndLocks();
         ValuesAndJoins();
@@ -74,6 +75,50 @@ static class LoweringTests
     }
 
     static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
+
+    static void WindowFrameSql()
+    {
+        var offset = Sql.Param("offset", SqlTypes.Int64);
+        var frame = Sql.Window().OrderBy(Id.Asc()).RowsBetween(WindowBound.Preceding(offset)).And(WindowBound.CurrentRow);
+        var writer = new FrameWriter(Pg);
+        Expect(ExpansionSqlWriter.TryWrite(frame.Node, writer, 0, ExpansionCatalog.Describe(Pg)) &&
+            writer.Text == "ORDER BY \"Id\" ASC ROWS BETWEEN $1 PRECEDING AND CURRENT ROW" &&
+            writer.Occurrences.SequenceEqual([(offset.Id, ParameterValueConstraint.NonNegativeInt64)]),
+            "Frame offset must carry its validated constraint through the active physical writer.");
+        var child = Sql.Window().OrderBy(Id.Asc()).As("base");
+        var derived = Sql.Window(child).Rows(WindowBound.Preceding(1)).As("dependent");
+        var named = new FrameWriter(Pg);
+        WindowSpecificationWriter.WriteDefinitions([derived.Node, child.Node], named);
+        Expect(named.Text.IndexOf("\"base\" AS", StringComparison.Ordinal) < named.Text.IndexOf("\"dependent\" AS", StringComparison.Ordinal) &&
+            named.Text.Contains("\"dependent\" AS (\"base\" ROWS", StringComparison.Ordinal),
+            "Window declaration order and copy semantics must reflect the dependency graph.");
+        var excluded = Sql.Window().OrderBy(Id.Asc()).GroupsBetween(WindowBound.Preceding(1), WindowBound.CurrentRow).Exclude(WindowExclusion.Ties);
+        var sqlite = new FrameWriter(Sqlite);
+        WindowSpecificationWriter.Write(excluded.Node, sqlite);
+        Expect(sqlite.Text.Contains("GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW EXCLUDE TIES", StringComparison.Ordinal),
+            "GROUPS and EXCLUDE must retain peer semantics.");
+        Reject(() => WindowSpecificationWriter.Write(excluded.Node, new FrameWriter(Maria)), "KORM-DIALECT-001");
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_FRAME_SQL") is { } path)
+            File.WriteAllText(path, "WITH x(\"Id\") AS (VALUES (1), (2), (2)), d AS (SELECT \"Id\", " +
+                "SUM(\"Id\") OVER (" + sqlite.Text + ") AS s FROM x) SELECT \"Id\", s FROM d ORDER BY 1, 2;");
+    }
+
+    private sealed class FrameWriter(SqlProfile profile) : ISqlWriter
+    {
+        private readonly System.Text.StringBuilder text = new();
+        public SqlProfile Profile => profile;
+        internal string Text => text.ToString();
+        internal List<(SlotId, ParameterValueConstraint)> Occurrences { get; } = [];
+        public void Write(string value) => text.Append(value);
+        public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+        public void Visit(SqlNode node, int precedence) => Write(Quote(((ColumnNode)node).Name));
+        public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        {
+            Occurrences.Add((slot, constraint));
+            return "$" + Occurrences.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+    }
 
     static void WindowAndDistinct()
     {
