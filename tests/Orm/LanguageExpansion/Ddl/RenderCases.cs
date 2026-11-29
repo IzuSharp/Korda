@@ -371,6 +371,7 @@ internal static partial class RenderCases
     internal static void Run()
     {
         CheckTableOperands();
+        DeclarationGetterCases();
         TableOptionDeclarations();
         TableModel();
         SequenceModel();

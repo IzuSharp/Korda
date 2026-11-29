@@ -6527,6 +6527,176 @@
       ]
     },
     {
+      "OperationId": "public.d03.constraint-reference.get-definition",
+      "FamilyId": "D03",
+      "NodeKind": "SqlConstraintReference",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the original complete typed constraint when present. An identifier-only reference has no definition.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the original complete typed constraint when present. An identifier-only reference has no definition.",
+      "SemanticConstructor": "Korda.Orm.SqlConstraintReference.get_Definition",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.constraint-reference.get-definition",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlConstraintReference",
+          "MethodName": "get_Definition",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d03.constraint-reference.get-name",
+      "FamilyId": "D03",
+      "NodeKind": "SqlConstraintReference",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the unqualified constraint identifier named by the ALTER DOMAIN reference.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the unqualified constraint identifier named by the ALTER DOMAIN reference.",
+      "SemanticConstructor": "Korda.Orm.SqlConstraintReference.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.constraint-reference.get-name",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlConstraintReference",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d03.domain-declaration.get-base-type",
+      "FamilyId": "D03",
+      "NodeKind": "SqlDomainDeclaration",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the declared base descriptor of the domain, or absence when the schema supplied only its name.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the declared base descriptor of the domain, or absence when the schema supplied only its name.",
+      "SemanticConstructor": "Korda.Orm.SqlDomainDeclaration.get_BaseType",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.domain-declaration.get-base-type",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDomainDeclaration",
+          "MethodName": "get_BaseType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d03.domain-declaration.get-checks",
+      "FamilyId": "D03",
+      "NodeKind": "SqlDomainDeclaration",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the frozen ordered sequence of original domain CHECK declarations, preserving their predicates and captures.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the frozen ordered sequence of original domain CHECK declarations, preserving their predicates and captures.",
+      "SemanticConstructor": "Korda.Orm.SqlDomainDeclaration.get_Checks",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.domain-declaration.get-checks",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDomainDeclaration",
+          "MethodName": "get_Checks",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraint>"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d03.domain-declaration.get-name",
+      "FamilyId": "D03",
+      "NodeKind": "SqlDomainDeclaration",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the declared qualified domain identifier.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the declared qualified domain identifier.",
+      "SemanticConstructor": "Korda.Orm.SqlDomainDeclaration.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.domain-declaration.get-name",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDomainDeclaration",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
       "OperationId": "public.d03.domain.checks",
       "FamilyId": "D03",
       "NodeKind": "SqlDomain",
@@ -6568,6 +6738,74 @@
       ],
       "Fixtures": [
         "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d03.named-type.get-data-type",
+      "FamilyId": "D03",
+      "NodeKind": "SqlNamedType",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the exact optional schema-declared descriptor of the named SQL type.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the exact optional schema-declared descriptor of the named SQL type.",
+      "SemanticConstructor": "Korda.Orm.SqlNamedType.get_DataType",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.named-type.get-data-type",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedType",
+          "MethodName": "get_DataType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d03.named-type.get-name",
+      "FamilyId": "D03",
+      "NodeKind": "SqlNamedType",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the qualified user-defined SQL type identifier.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the qualified user-defined SQL type identifier.",
+      "SemanticConstructor": "Korda.Orm.SqlNamedType.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.named-type.get-name",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedType",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
       ]
     }
   ],
