@@ -412,6 +412,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Default",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
         }
       ],
       "Fixtures": [
@@ -483,6 +513,36 @@
             {
               "Name": "value",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -808,6 +868,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
         }
       ],
       "Fixtures": [
@@ -879,6 +969,36 @@
             {
               "Name": "value",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetGeneratedAlwaysAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1710,6 +1830,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.SqlColumnDefinition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
         }
       ],
       "Fixtures": [
@@ -1854,6 +1997,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AddColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
         }
       ],
       "Fixtures": [
@@ -1992,6 +2158,29 @@
             {
               "Name": "type",
               "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AddColumnIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -5216,6 +5405,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Column",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
         }
       ],
       "Fixtures": [
@@ -5332,6 +5544,59 @@
             },
             {
               "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Columns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.SqlColumnDefinition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Columns",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "first",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "others",
               "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
@@ -10460,6 +10725,14 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlQueryOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "GetSelect",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -10839,6 +11112,377 @@
       "Fixtures": [
         "D01-TABLE-MODEL",
         "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column.declare",
+      "FamilyId": "D01",
+      "NodeKind": "DdlColumn",
+      "OrderedChildRoles": [
+        "name",
+        "type",
+        "defaultValue"
+      ],
+      "BuilderTransition": "Declare a column with its SQL descriptor, nullability and optional typed default.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Declare a column with its SQL descriptor, nullability and optional typed default.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.Sql.Column",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column.declare",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "defaultValue",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column.default",
+      "FamilyId": "D01",
+      "NodeKind": "DdlColumn",
+      "OrderedChildRoles": [
+        "column",
+        "value"
+      ],
+      "BuilderTransition": "Replace a declared column default with the supplied typed expression.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Replace a declared column default with the supplied typed expression.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Default",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column.default",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Default",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column.generated-always-as-identity",
+      "FamilyId": "D01",
+      "NodeKind": "DdlColumn",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Set the column generation mode and retain its typed expression, if specified.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Set the column generation mode and retain its typed expression, if specified.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.GeneratedAlwaysAsIdentity",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column.generated-always-as-identity",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedAlwaysAsIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column.generated-by-default-as-identity",
+      "FamilyId": "D01",
+      "NodeKind": "DdlColumn",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "Set the column generation mode and retain its typed expression, if specified.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Set the column generation mode and retain its typed expression, if specified.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.GeneratedByDefaultAsIdentity",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column.generated-by-default-as-identity",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedByDefaultAsIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column.generated-stored",
+      "FamilyId": "D01",
+      "NodeKind": "DdlColumn",
+      "OrderedChildRoles": [
+        "column",
+        "expression"
+      ],
+      "BuilderTransition": "Set the column generation mode and retain its typed expression, if specified.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Set the column generation mode and retain its typed expression, if specified.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.GeneratedStored",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column.generated-stored",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedStored",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d01.column.generated-virtual",
+      "FamilyId": "D01",
+      "NodeKind": "DdlColumn",
+      "OrderedChildRoles": [
+        "column",
+        "expression"
+      ],
+      "BuilderTransition": "Set the column generation mode and retain its typed expression, if specified.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Set the column generation mode and retain its typed expression, if specified.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.GeneratedVirtual",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.column.generated-virtual",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "GeneratedVirtual",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.SqlColumnDefinition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlColumnDefinition"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d01.complete-command",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "builder"
+      ],
+      "BuilderTransition": "Validate the complete immutable grammar and return the command handle.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Validate the complete immutable grammar and return the command handle.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.ToCommand",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.complete-command",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ToCommand",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlCommand"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
       ]
     }
   ],

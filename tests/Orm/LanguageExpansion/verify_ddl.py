@@ -14,6 +14,7 @@ from privilege_profiles import verify_comments_and_privileges
 from sequence_profiles import verify_sequence_options
 from view_profiles import verify_view_options
 from constraint_profiles import verify_constraints
+from ddl_public_profiles import verify_public_adapters
 
 import table_profile_checks
 
@@ -106,6 +107,7 @@ def server_cases(family, client, statements, controls, domain_statements, routin
         scope = "DATABASE()"
         kind = "bigint"
     try:
+        verify_public_adapters(family, fixture_directory, execute, prefix, namespace)
         verify_constraints(family, fixture_directory, execute, prefix)
         verify_view_options(family, fixture_directory, execute, prefix)
         verify_controls(family, fixture_directory, namespace, execute, prefix)
@@ -214,6 +216,7 @@ def main():
         subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
         verify_view_options("Sqlite", directory)
         verify_constraints("Sqlite", directory)
+        verify_public_adapters("Sqlite", directory)
         sqlite_cases((directory / "Sqlite.sql").read_text().splitlines(),
                      (directory / "Sqlite.tx.sql").read_text().splitlines(),
                      (directory / "Sqlite.raw-view.sql").read_text().splitlines(),

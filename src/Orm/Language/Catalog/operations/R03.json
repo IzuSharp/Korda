@@ -3,6 +3,101 @@
   "FamilyId": "R03",
   "Operations": [
     {
+      "OperationId": "public.r03.block.null-statement",
+      "FamilyId": "R03",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Construct an explicit procedural no-op. The enclosing block selects the profile grammar.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Construct an explicit procedural no-op. The enclosing block selects the profile grammar.",
+      "ResultShapeRule": "A completed nonquery statement or component of its typed definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.NullStatement",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "public.r03.block.null-statement",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NullStatement",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-SQL"
+      ]
+    },
+    {
+      "OperationId": "public.r03.block.statement",
+      "FamilyId": "R03",
+      "NodeKind": "SqlStatement",
+      "OrderedChildRoles": [
+        "command",
+        "mutation"
+      ],
+      "BuilderTransition": "Adapt a completed DDL command or nonreturning mutation to a block child without replacing its graph or captures.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Adapt a completed DDL command or nonreturning mutation to a block child without replacing its graph or captures.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.Sql.Statement",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.r03.block.statement",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Statement",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlCommand",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Statement",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "mutation",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
       "OperationId": "r03.block.statements",
       "FamilyId": "R03",
       "NodeKind": "StatementBlock",

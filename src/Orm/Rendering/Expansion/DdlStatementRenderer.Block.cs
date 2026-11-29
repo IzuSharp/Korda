@@ -21,25 +21,31 @@ internal sealed partial class DdlStatementRenderer
 
     private void WrapPostgreSqlBody()
     {
-        // A PostgreSQL DO body is a string constant. Choose its delimiter after all
-        // nested identifier tokens and literal contents have been validated.
-        for (int i = 0; i < parts.Count; i++)
+        // Include the complete rendered text: dialect literal grammars and quoted
+        // identifiers can contain delimiter tokens absent from the source value.
+        var sql = new System.Text.StringBuilder();
+        foreach (var (text, child) in parts)
         {
-            if (parts[i].Child is not { } child || child is LiteralNode { Value: TypedLiteral.TextValue or
-                    TypedLiteral.IntegerValue or TypedLiteral.UnsignedValue or TypedLiteral.BooleanValue or TypedLiteral.NullValue })
-                continue;
-            if (writer is IStaticSqlBuffer buffer)
-                parts[i] = (buffer.RenderWithoutParameters(child), null);
+            if (child is null) sql.Append(text);
+            else if (writer is IStaticSqlBuffer buffer) sql.Append(buffer.RenderWithoutParameters(child));
+            else if (child is LiteralNode { Value: TypedLiteral.TextValue value, Type.Id.Value: "text" })
+            {
+                Need(!value.Value.Contains('\0'), "postgresql.text.nul");
+                sql.Append("E'").Append(value.Value.Replace("\\", "\\\\", StringComparison.Ordinal)
+                    .Replace("'", "''", StringComparison.Ordinal)).Append("'");
+            }
+            else if (child is LiteralNode { Value: TypedLiteral.IntegerValue integer })
+                sql.Append(integer.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
             else
                 Missing("postgresql.block.embedded-query-writer");
         }
+        var body = sql.ToString();
         var delimiter = "$$";
         var suffix = 0;
-        while (parts.Any(p => p.Text?.Contains(delimiter, StringComparison.Ordinal) == true ||
-            p.Child is LiteralNode { Value: TypedLiteral.TextValue text } && text.Value.Contains(delimiter, StringComparison.Ordinal)))
+        while (body.Contains(delimiter, StringComparison.Ordinal))
             delimiter = "$korda" + (++suffix).ToString(System.Globalization.CultureInfo.InvariantCulture) + "$";
-        parts.Insert(0, ("DO " + delimiter + " ", null));
-        Text(" " + delimiter);
+        parts.Clear();
+        Text("DO " + delimiter + " " + body + " " + delimiter);
     }
 
     private void BlockBody(StatementBlockNode block, bool outer)
