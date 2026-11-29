@@ -198,6 +198,7 @@ internal class ExpansionTree
         WindowNode n => RewriteWindowNode(n),
         XmlConstructionNode n => RewriteXmlConstructionNode(n),
         XmlTableNode n => RewriteXmlTableNode(n),
+        ProductFold or ProductCollection or MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey => node,
         _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
     };
 

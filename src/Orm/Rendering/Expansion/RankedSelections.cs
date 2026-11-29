@@ -70,14 +70,16 @@ internal static class RankedSelections
     // that projected value from outside, including for literal and volatile operands.
     internal static SelectNode Product(SelectNode source, SqlProfile profile)
     {
+        if (source.Qualify is not null)
+            throw ExpansionSelect.Unsupported(profile, "product.qualify-requires-prior-lowering");
         RequireMovable(source, profile);
         var layers = new Layers(source, profile, product: true);
         var outer = layers.Final(layers.InnerId);
         var having = source.Having;
         if (ProductSqlWriter.Contains(having))
         {
-            if (source.Projection.Any(item => QueryExpressions.ContainsWindow(item.Expression)) ||
-                source.OrderBy.Any(sort => QueryExpressions.ContainsWindow(sort.Expression)))
+            if (source.Projection.Any(item => ProductSqlWriter.ContainsWindow(item.Expression)) ||
+                source.OrderBy.Any(sort => ProductSqlWriter.ContainsWindow(sort.Expression)))
                 throw ExpansionSelect.Unsupported(profile, "product.having-before-window");
             outer = outer with { Where = layers.Translate(having!, layers.InnerId) };
             having = null;
@@ -86,10 +88,24 @@ internal static class RankedSelections
         return outer with { From = new DerivedTableNode(inner, layers.InnerId, layers.Names.Take("__korda_products")) };
     }
 
-    private sealed class Layers(SelectNode source, SqlProfile profile, bool product = false)
+    internal static SelectNode ProductWindowInputs(SelectNode source, SqlProfile profile)
+    {
+        RequireMovable(source,profile);
+        var layers = new Layers(source,profile,windowInputs:true);
+        var outer = layers.Final(layers.InnerId);
+        // A real window boundary prevents a derived-table merge from re-evaluating
+        // a volatile operand for every overlapping frame.
+        layers.Items.Add(new(new ProductGroupNumber(),layers.Names.Take("__korda_window_barrier"),ExpansionSelect.Long));
+        var inner = layers.Inner() with { Windows=[] };
+        return outer with { From=new DerivedTableNode(inner,layers.InnerId,layers.Names.Take("__korda_window_input")) };
+    }
+
+    private sealed class Layers(SelectNode source, SqlProfile profile, bool product = false, bool windowInputs = false)
     {
         internal readonly SqlProfile Profile = profile;
         internal readonly bool Product = product;
+        internal readonly bool WindowInputs = windowInputs;
+        internal readonly WindowResolver? WindowDefinitions = windowInputs ? new(source.Windows) : null;
         internal readonly ProjectionItem[] Visible = [.. source.Projection];
         internal readonly ExpansionNames Names = new(source);
         internal readonly RelationId InnerId = RelationId.Allocate();
@@ -115,11 +131,14 @@ internal static class RankedSelections
             return ExpansionSelect.From(null, [.. source.Projection.Select(p => p with { Expression = rewriter.Visit(p.Expression) })]) with
             {
                 Distinct = source.Distinct with { Keys = [.. source.Distinct.Keys.Select(rewriter.Visit)] },
-                OrderBy = [.. source.OrderBy.Select(sort => sort with { Expression = rewriter.Visit(sort.Expression) })],
+                OrderBy = [.. source.OrderBy.Select(sort => sort with { Expression = OrderKey(rewriter.Visit(sort.Expression)) })],
                 ViewAccess = source.ViewAccess, LimitPercent = source.LimitPercent, LimitWithTies = source.LimitWithTies,
                 Limit = source.Limit, Offset = source.Offset, Ctes = source.Ctes
             };
         }
+
+        private SqlNode OrderKey(SqlNode value) =>
+            Product && Profile.Family == DatabaseFamily.Sqlite && ProductSqlWriter.IsFold(value) ? new SqliteProductKey(value) : value;
 
         internal SelectNode Inner() => source with
         {
@@ -135,6 +154,30 @@ internal static class RankedSelections
                     return new Lift(layers, into, locals.Except(ExpansionSelect.Locals(nested)), false).Children(nested);
                 if (node is SetNode set)
                     return new Lift(layers, into, locals, false).Children(set);
+                if (phase && layers.WindowInputs && node is OverNode over)
+                {
+                    SqlNode function = over.Function;
+                    if (function is AggregateCallNode { Operation: AggregateId.Product } call)
+                    {
+                        var value = call.Arguments[0];
+                        var type = SqlSemanticBuilder.RelationalFieldType(value)!;
+                        if (call.Filter is { } filter)
+                        {
+                            type = AggregateFilterLowering.NullableType(type);
+                            value = SqlSemanticBuilder.Case(CaseKind.Searched,null,[new(filter,value)],null,type,
+                                SqlSemanticBuilder.EffectiveConversion(value));
+                        }
+                        var factor = ExpansionSelect.Column(into,layers.Add(value,type,"__korda_factor"));
+                        function = call with { Arguments=[factor],Filter=null };
+                    }
+                    else function = Children(function);
+                    return over with { Function=function,InlineWindow=Window(over.InlineWindow,over.WindowName),
+                        WindowName=null,DeclaredWindow=null };
+                }
+                if (phase && layers.WindowInputs && node is WindowCallNode wc)
+                    return wc with { Function=Children(wc.Function),InlineWindow=Window(wc.InlineWindow,wc.WindowName),
+                        WindowName=null,DeclaredWindow=null,Offset=wc.Offset is null ? null : Visit(wc.Offset),
+                        Default=wc.Default is null ? null : Visit(wc.Default) };
                 if (phase && layers.Product && ProductSqlWriter.Match(node) is { } product)
                 {
                     var collect = new ProductCollection(product, node as OverNode);
@@ -170,6 +213,19 @@ internal static class RankedSelections
                     return ExpansionSelect.Column(into, layers.Add(node, type, "__korda_value"));
                 }
                 return Children(node);
+            }
+
+            private WindowNode Window(WindowNode? inline,string? name)
+            {
+                var resolver = layers.WindowDefinitions!;
+                var window = inline is not null ? resolver.Resolve(inline) : resolver.Resolve(name!);
+                SqlNode Project(SqlNode key)
+                {
+                    var type = SqlSemanticBuilder.RelationalFieldType(key) ?? throw SqlSemanticBuilder.InvalidWindow("Missing window key type.");
+                    return ExpansionSelect.Column(into,layers.Add(key,type,"__korda_key"));
+                }
+                return window with { Partition=[..window.Partition.Select(Project)],
+                    Order=[..window.Order.Select(s => s with { Expression=Project(s.Expression) })] };
             }
         }
     }

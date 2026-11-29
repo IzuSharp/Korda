@@ -16,10 +16,10 @@ internal static class MariaProductWriter
         var derived = (DerivedTableNode)outer.From!;
         var inner = (SelectNode)derived.Query;
         var group = new ColumnNode(derived.Relation, new SqlName([groupId]), ExpansionSelect.Long, null);
+        var frames = new MariaProductFrames(names,groupId);
+        inner = frames.Prepare(inner);
         var replace = new Replace(names, group);
         outer = (SelectNode)replace.Visit(outer with { From = null, Ctes = [] });
-        var resultTable = new TableNode(derived.Relation,new SqlName([groupName]),derived.Alias,[]);
-        outer = outer with { From = resultTable };
         writer.Write("WITH RECURSIVE ");
         if (!source.Ctes.IsEmpty)
         {
@@ -28,15 +28,15 @@ internal static class MariaProductWriter
         }
         string qname = writer.Quote(new SqlName([groupName]));
         writer.Write(qname + " AS (");
-        writer.Visit(inner with
-        {
-            Projection = inner.Projection.Add(new(new ProductGroupNumber(), groupId, ExpansionSelect.Long))
-        }, 0);
+        writer.Visit(inner, 0);
         writer.Write(" UNION ALL SELECT * FROM " + qname + " WHERE FALSE)");
+        string rows = frames.Write(groupName,writer);
+        var resultTable = new TableNode(derived.Relation,new SqlName([rows]),derived.Alias,[]);
+        outer = outer with { From = resultTable };
         foreach (var (fold, prefix) in replace.Folds)
         {
             writer.Write(", ");
-            DecimalProductFold.Write(fold, writer, groupName, groupId, prefix);
+            DecimalProductFold.Write(fold, writer, rows, groupId, prefix, frames.Find(fold.Factors.Name.Segments[0]));
         }
         writer.Write(" ");
         writer.Visit(outer, precedence);
@@ -49,7 +49,7 @@ internal static class MariaProductWriter
         protected override SqlNode RewriteNode(SqlNode node)
         {
             if (node is not ProductFold fold) return node is QueryNode and not SelectNode ? node : Children(node);
-            string prefix = names.Take("__korda_product") + "_";
+            string prefix = names.TakePrefix("__korda_product_", "payload","doc","raw","signed","exp","digits","norm","stats","f","mul","final","val","result");
             Folds.Add((fold,prefix));
             return new MariaProductResult(prefix+"result",group);
         }

@@ -5,7 +5,8 @@ namespace Korda.Orm;
 // restores a representable result. SQLite has no native arbitrary-precision NUMERIC.
 internal static class DecimalProductFold
 {
-    internal static void Write(ProductFold fold, ISqlWriter w, string? groups = null, string? groupId = null, string prefix = "k_")
+    internal static void Write(ProductFold fold, ISqlWriter w, string? groups = null, string? groupId = null, string prefix = "k_",
+        MariaProductFrames.Frame? frame = null)
     {
         bool lite = w.Profile.Family == DatabaseFamily.Sqlite;
         bool maria = w.Profile.Family == DatabaseFamily.MariaDb;
@@ -25,13 +26,21 @@ internal static class DecimalProductFold
         else
         {
             Sql("k_payload(h,p) AS (SELECT ");
-            w.Write(Q(groupId!) + "," + w.Quote(fold.Factors.Name) + " FROM " + Q(groups));
+            w.Write(Q(groupId!) + "," + (frame is null ? w.Quote(fold.Factors.Name) : "NULL") + " FROM " + Q(groups));
         }
         Sql("), ");
         if (lite)
         {
             Sql("k_raw(h,s,bad) AS (SELECT h,CAST(j.value AS TEXT),j.type NOT IN ('integer','text','null') " +
                 "FROM k_payload LEFT JOIN json_each(p) j ON true WHERE j.type IS NOT NULL), ");
+        }
+        else if (frame is not null)
+        {
+            Sql("k_raw(h,s,bad) AS (SELECT ");
+            w.Write("r." + Q(groupId!) + ",f." + Q(frame.Factor) + ",0 FROM " + Q(groups!) + " r JOIN " + Q(groups!) +
+                " f ON f." + Q(frame.Partition) + "=r." + Q(frame.Partition) + " AND f." + Q(frame.Position) + " BETWEEN r." +
+                Q(frame.Low) + " AND r." + Q(frame.High));
+            Sql("), ");
         }
         else if (maria)
         {
@@ -90,7 +99,7 @@ internal static class DecimalProductFold
         string asResult = lite ? rendered : $"CAST({rendered} AS DECIMAL(65,28))";
         if (groups is not null) Sql(", k_result(h,v) AS (");
         Sql(groups is null ? "SELECT CASE " : "SELECT s.h, CASE ");
-        if (maria)
+        if (maria && frame is null)
             Sql($"WHEN (SELECT NOT JSON_VALID(j) OR n<>(SELECT COUNT(*) FROM k_raw WHERE h=s.h) FROM k_doc WHERE h=s.h) THEN {nines} ");
         string zero = lite ? "'0'" : "CAST(0 AS DECIMAL(65,28))";
         string min = lite ? "min(sc,0)" : "LEAST(sc,0)";

@@ -56,6 +56,21 @@ internal sealed class ExpansionNames : ExpansionTree
         return candidate;
     }
 
+    internal string TakePrefix(string stem, params string[] suffixes)
+    {
+        int number = 0;
+        while (true)
+        {
+            string prefix = number == 0 ? stem : stem + number.ToString(System.Globalization.CultureInfo.InvariantCulture) + "_";
+            if (suffixes.All(suffix => !used.Contains(prefix + suffix)))
+            {
+                foreach (string suffix in suffixes) used.Add(prefix + suffix);
+                return prefix;
+            }
+            number++;
+        }
+    }
+
     protected override SqlNode RewriteNode(SqlNode node)
     {
         switch (node)

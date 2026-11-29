@@ -40,6 +40,13 @@ def verify(path):
             body = sql[family,name]
             query = (f'WITH RECURSIVE pv(id,g,v) AS ({data}), ' + body.removeprefix('WITH RECURSIVE ')
                      if body.startswith('WITH RECURSIVE ') else f'WITH pv(id,g,v) AS ({data}) ' + body)
+            # The table is a physical source in the logical query. MariaDB resolves
+            # nested recursive CTEs against the selected database, not a detached
+            # WITH prefix around the test SQL.
+            if family=='MariaDb':
+                data = data.replace('SELECT 1,1,','SELECT 1 AS id,1 AS g,',1) if not values else data
+                table = f'CREATE TEMPORARY TABLE pv(id INT,g INT,v {dtype if decimal else "BIGINT"}); '
+                query = 'USE mysql; ' + table + 'INSERT INTO pv ' + data + '; ' + body
             actual = execute(query,limits=limits)
             convert = lambda rows: [tuple(None if v is None else Decimal(str(v)) for v in row) for row in rows]
             if convert(actual) != convert(expected):
@@ -50,6 +57,11 @@ def verify(path):
         check('plain',mixed,[(24,)])
         check('distinct',mixed,[(-12,)])
         check('both',mixed,[(24,-12)])
+        ordered = [(1,'-2'),(2,'10'),(3,'-100'),(4,'0'),(5,'2'),(6,'1.0000000000000000000000000002'),
+                   (7,'1.0000000000000000000000000001')]
+        check('sort-products',ordered,[ordered[i] for i in (2,0,3,6,5,4,1)],decimal=True)
+        check('having-window',mixed,[(2,1)])
+        check('nested-sum',mixed,[(1,10),(2,10)])
         check('plain',[(1,None),(1,0),(2,-3)],[(0,)])
         check('plain',[(1,None)],[(None,)])
         check('plain',[],[(None,)])
@@ -62,8 +74,10 @@ def verify(path):
                          (1,'100000000000000000000')],[('0.00000000000000000001',)],decimal=True)
         check('distinct-decimal',[(1,'-2'),(1,'-2.000'),(1,'2.00'),(1,'-3')],[(12,)],decimal=True)
         check('decimal',[(1,'79228162514264337593543950335')],[('79228162514264337593543950335',)],decimal=True)
-        if family!='MariaDb':
-            check('window',mixed,[(1,-2),(2,-2),(3,-4),(4,6),(5,3)])
+        check('empty-frame',mixed,[(1,6),(2,3),(3,None),(4,None),(5,None)])
+        check('window',mixed,[(1,-2),(2,-2),(3,-4),(4,6),(5,3)])
+        check('partition',mixed,[(1,4),(2,4),(3,6),(4,6),(5,6)])
+        check('range',mixed,[(1,4),(2,4),(3,24),(4,24),(5,24)])
         def fails(name, values, expected, **opts):
             try:
                 check(name,values,[],**opts)
@@ -78,8 +92,11 @@ def verify(path):
             fails('plain',[(1,7),(1,7),(1,7),(1,7)],'1242',limits='SET SESSION max_recursive_iterations=2;')
         if family=='MySql':
             fails('plain',[(1,7),(1,7),(1,7),(1,7)],'3636',limits='SET SESSION cte_max_recursion_depth=2;')
-        if not pg:
-            fails('decimal',[(1,'79228162514264337593543950336')],'integer overflow' if lite else '1242',decimal=True)
+        overflow = 'integer overflow' if lite else 'more than one row' if pg else '1242'
+        for test in ('decimal','decimal-predicate'):
+            fails(test,[(1,'79228162514264337593543950335'),(1,'2')],overflow,decimal=True)
+        fails('decimal',[(1,'0.0000000000000000000000000001'),(1,'0.1')],overflow,decimal=True)
+        check('decimal',[(1,'79228162514264337593543950335'),(1,2),(1,0)],[(0,)],decimal=True)
 
         # Each call mutates a session-scoped counter. The group contains a NULL input,
         # so neither duplicated expression evaluation nor NULL elimination can pass.
@@ -90,11 +107,14 @@ def verify(path):
                 return x
             database.create_function("product_tick",1,tick)
             check('volatile',mixed,[(24,)])
+            if len(ticks)!=len(mixed): raise AssertionError(('SQLite volatile group',ticks))
+            ticks.clear()
+            check('volatile-window',mixed,[(1,-2),(2,4),(3,-4),(4,6),(5,3)])
             if len(ticks)!=len(mixed): raise AssertionError(('SQLite volatile evaluations',ticks))
             database.close()
         else:
             vals=', '.join(str(v) if v is not None else 'NULL' for _,v in mixed)
-            rows=' UNION ALL '.join(f'SELECT {v} AS v' for v in vals.split(', '))
+            rows=' UNION ALL '.join(f'SELECT {i} AS id,{v} AS v' for i,v in enumerate(vals.split(', '),1))
             query=sql[family,'volatile']
             table='CREATE TEMPORARY TABLE pv AS '+rows+'; '
             schema='korda_product_'+uuid4().hex
@@ -108,6 +128,10 @@ def verify(path):
                 vals=execute(setup+query+counter)
                 if [(Decimal(v[0])) for v in vals]!=[Decimal(24),Decimal(5)]:
                     raise AssertionError(f'{family} volatile product did not evaluate each factor once: {vals}')
+                if not pg: execute(f'DROP DATABASE {schema}')
+                vals = execute(setup + sql[family,'volatile-window'] + counter)
+                if [tuple(Decimal(x) for x in row) for row in vals] != [(1,-2),(2,4),(3,-4),(4,6),(5,3),(5,)]:
+                    raise AssertionError(f'{family} repeated a volatile window input: {vals}')
             finally:
                 if not pg: execute(f'DROP DATABASE IF EXISTS {schema}')
         print(f'{family} verified exact grouped PRODUCT, DISTINCT, FILTER, decimal cancellation and null cardinality.',flush=True)

@@ -46,7 +46,7 @@ internal static class AggregateFilterLowering
         return node with { Arguments = [filtered], Filter = null };
     }
 
-    private static SqlTypeDescriptor NullableType(SqlTypeDescriptor original)
+    internal static SqlTypeDescriptor NullableType(SqlTypeDescriptor original)
     {
         if (original.Nullability == SqlNullability.Nullable) return original;
         // This hidden CASE is an intermediate database value. Preserve the declared

@@ -8,6 +8,8 @@ internal static class AggregateSqlWriter
 {
     internal static bool TryWrite(SqlNode node, ISqlWriter writer)
     {
+        if (ProductSqlWriter.Match(node) is not null)
+            throw ExpansionSelect.Unsupported(writer.Profile, "product.requires-owning-select");
         if (node is AggregateCallNode a && a.Operation is not (AggregateId.Aggregate or AggregateId.AggregateDistinct
             or AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct or AggregateId.Xmlagg
             or AggregateId.JsonArrayAgg or AggregateId.JsonObjectAgg or AggregateId.JsonbArrayAgg or AggregateId.JsonbObjectAgg))

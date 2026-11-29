@@ -970,7 +970,12 @@
       "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "product.decimal.bounds",
+        "product.sql-null-on-empty",
+        "product.freeze-window-input",
+        "product.mariadb.complete-json-budget",
+        "product.mariadb.recursion-complete"
       ],
       "LoweringRuleId": "aggregate.product.exact-group-fold",
       "Phase": "Dialect",
@@ -981,14 +986,14 @@
     {
       "OperationId": "aggregate.product",
       "AvailabilityId": "aggregate.product.having-before-window",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "product.having-before-window",
+      "LoweringRuleId": "aggregate.product.freeze-window-input",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1009,28 +1014,28 @@
     {
       "OperationId": "aggregate.product",
       "AvailabilityId": "aggregate.product.nested-window-group",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "product.nested-group-and-window",
+      "LoweringRuleId": "aggregate.product.freeze-window-input",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.product",
       "AvailabilityId": "aggregate.product.window",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "product.mariadb.window-collection",
+      "LoweringRuleId": "aggregate.product.mariadb-native-frame-bounds",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1040,7 +1045,12 @@
       "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
-        "aggregate.modifier"
+        "aggregate.modifier",
+        "product.decimal.bounds",
+        "product.sql-null-on-empty",
+        "product.freeze-window-input",
+        "product.mariadb.complete-json-budget",
+        "product.mariadb.recursion-complete"
       ],
       "LoweringRuleId": "aggregate.product.exact-group-fold",
       "Phase": "Dialect",
@@ -1051,14 +1061,14 @@
     {
       "OperationId": "aggregate.productDistinct",
       "AvailabilityId": "aggregate.productDistinct.having-before-window",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "product.having-before-window",
+      "LoweringRuleId": "aggregate.product.freeze-window-input",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1079,28 +1089,28 @@
     {
       "OperationId": "aggregate.productDistinct",
       "AvailabilityId": "aggregate.productDistinct.nested-window-group",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "product.nested-group-and-window",
+      "LoweringRuleId": "aggregate.product.freeze-window-input",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.productDistinct",
       "AvailabilityId": "aggregate.productDistinct.window",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "product.mariadb.window-collection",
+      "LoweringRuleId": "aggregate.product.mariadb-native-frame-bounds",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
