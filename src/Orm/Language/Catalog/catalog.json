@@ -15,7 +15,7 @@
     },
     {
       "Path": "operations/A01.json",
-      "Sha256": "9800fd629de6f35c44ac43c57bde35598c568483f5db36f1946edd5899d323f3"
+      "Sha256": "c4a3556f7a245bc04cd56c616c67c03bbd824af482b9551f573c61c5f0ed19f4"
     },
     {
       "Path": "operations/A02.json",
@@ -143,7 +143,7 @@
     },
     {
       "Path": "operations/M01.json",
-      "Sha256": "b416535b4d1eb9b4a57602e50286337b948f882cf3ef79bda331a0228cf1e536"
+      "Sha256": "052c792cf2b053ba42a31534011e8f6c011f9a1d68753a69eef2ece42dc160c1"
     },
     {
       "Path": "operations/M02.json",

@@ -1,6 +1,6 @@
 Family	NodeKind	Operations	Renderer
 A00	Field	*	none (static metadata)
-A00	Immutable SQL operator model	model.operator-arguments model.operator-constructor model.operator-get	none (static metadata)
+A00	Immutable SQL operator model	model.a00.inspect-json-query model.a00.inspect-json-value model.a00.inspect-sample model.operator-arguments model.operator-constructor model.operator-get	none (static metadata)
 A00	Immutable SQL operator model	model.operator-converse model.operator-replace model.operator-swap	The reconstructed SQL node uses its registered expression or relation renderer.
 A00	ImmutableArray	*	none (static metadata)
 A00	Model	*	none (static metadata)
@@ -32,15 +32,16 @@ A01	NamedWindow	*	Korda.Orm.SqlSemanticBuilder
 A01	NestedRow	*	Korda.Orm.MultisetAggregateWriter.WriteRow
 A01	NoTable	*	Normalize via Korda.Orm.SqlSemanticBuilder.OmitAbsentSources before rendering SELECT.
 A01	Nullability	*	Korda.Orm.SqlSemanticBuilder
+A01	Ordered SQL fields	metadata.record.ordered-fields	none (static metadata)
 A01	Projection	*	Korda.Orm.SqlSemanticBuilder
 A01	ScalarSubquery	*	Core scalar subquery and field alias renderers
 A01	SchemaMetadata	*	none (static metadata)
 A01	Select	*	Korda.Orm.Sql.Select
 A01	SqlCatalog	*	none (static metadata)
 A01	SqlCharacterSet	*	none (static metadata)
-A01	SqlConstraintMetadata	*	none (static metadata)
-A01	SqlDomain	*	none (static metadata)
-A01	SqlEnumLabel	*	none (static metadata)
+A01	SqlConstraintMetadata	* metadata.constraint.name	none (static metadata)
+A01	SqlDomain	* metadata.domain.typed-type	none (static metadata)
+A01	SqlEnumLabel	* metadata.enum-label.value	none (static metadata)
 A01	SqlEnumLabels	*	none (static metadata)
 A01	SqlIdentity	*	none (static metadata)
 A01	SqlNamedDeclaration	*	none (static metadata)
@@ -217,13 +218,15 @@ M01	InsertSourceOptions	*	The reconstructed SQL node uses its registered express
 M01	InsertSourceOptions	insert.source-options	none (static metadata)
 M01	InsertSourceOptions	insert.source-options.as-insert	Korda.Orm.InsertStatementRenderer.Write
 M01	MutationAssignment	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	MutationAssignment	mutation.model-assignment.select mutation.model-assignment.targets mutation.model-assignment.uses-select mutation.model-assignment.values	none (static metadata)
 M01	MutationField	*	The reconstructed SQL node uses its registered expression or relation renderer.
-M01	MutationField	mutation.model-field mutation.model-field.as-field mutation.model-field.type	none (static metadata)
+M01	MutationField	mutation.model-field mutation.model-field.as-field mutation.model-field.column-name mutation.model-field.type	none (static metadata)
 M01	MutationRow	*	The reconstructed SQL node uses its registered expression or relation renderer.
 M01	MutationRow	mutation.model-row mutation.model-row.fields	none (static metadata)
 M01	MutationSelect	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	MutationSelect	mutation.model-select.aliases mutation.model-select.fields	none (static metadata)
 M01	MutationSort	*	The reconstructed SQL node uses its registered expression or relation renderer.
-M01	MutationSort	mutation.model-sort mutation.model-sort.field	none (static metadata)
+M01	MutationSort	mutation.model-sort mutation.model-sort.direction mutation.model-sort.field mutation.model-sort.nulls	none (static metadata)
 M02	AssignmentNode	*	The reconstructed SQL node uses its registered expression or relation renderer.
 M02	Update	update.add-order update.and update.and-exists update.and-not update.and-not-exists update.append-conditions update.append-source update.limit update.or update.or-exists update.or-not update.or-not-exists update.order update.order-position update.source update.target update.where update.where-exists update.where-not-exists	Korda.Orm.MutationStatementRenderer.Write
 M02	Update	update.model-update-get-from update.model-update-get-limit update.model-update-get-order-by update.model-update-get-set update.model-update-get-table update.model-update-get-where update.model-update-get-with update.model-update-returning-get-returning update.model-update-returning-get-update update.model-update-returning-with-returning update.model-update-returning-with-update update.model-update-with-from update.model-update-with-limit update.model-update-with-order-by update.model-update-with-set update.model-update-with-table update.model-update-with-where	Core.Update
@@ -369,4 +372,3 @@ X01	SqlFragmentQuery	*	Korda.Orm.SqlFragmentWriter.WriteQuery
 X01	SqlFragmentStorage	*	Korda.Orm.SqlFragmentWriter.WriteComplete
 X01	SqlFragmentTable	*	Korda.Orm.SqlFragmentWriter.WriteTable
 X01	SqlPartList	*	Korda.Orm.SqlFragmentWriter.WriteParts
-A00	Immutable SQL operator model	model.a00.inspect-json-query model.a00.inspect-json-value model.a00.inspect-sample	none (static metadata)

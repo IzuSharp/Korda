@@ -16982,7 +16982,7 @@
     {
       "OperationId": "mutation.model-assignment.select",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationAssignment",
       "OrderedChildRoles": [
         "mutation assignment"
       ],
@@ -17017,7 +17017,7 @@
     {
       "OperationId": "mutation.model-assignment.targets",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationAssignment",
       "OrderedChildRoles": [
         "mutation assignment"
       ],
@@ -17052,7 +17052,7 @@
     {
       "OperationId": "mutation.model-assignment.uses-select",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationAssignment",
       "OrderedChildRoles": [
         "mutation assignment"
       ],
@@ -17087,7 +17087,7 @@
     {
       "OperationId": "mutation.model-assignment.values",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationAssignment",
       "OrderedChildRoles": [
         "mutation assignment"
       ],
@@ -17400,7 +17400,7 @@
     {
       "OperationId": "mutation.model-select.aliases",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationSelect",
       "OrderedChildRoles": [
         "mutation select"
       ],
@@ -17435,7 +17435,7 @@
     {
       "OperationId": "mutation.model-select.fields",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationSelect",
       "OrderedChildRoles": [
         "mutation select"
       ],
@@ -17513,7 +17513,7 @@
     {
       "OperationId": "mutation.model-sort.direction",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationSort",
       "OrderedChildRoles": [
         "mutation sort"
       ],
@@ -17583,7 +17583,7 @@
     {
       "OperationId": "mutation.model-sort.nulls",
       "FamilyId": "M01",
-      "NodeKind": "MutationField",
+      "NodeKind": "MutationSort",
       "OrderedChildRoles": [
         "mutation sort"
       ],

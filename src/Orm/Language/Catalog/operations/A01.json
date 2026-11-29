@@ -15774,7 +15774,7 @@
     {
       "OperationId": "metadata.constraint.name",
       "FamilyId": "A01",
-      "NodeKind": "SqlDomain",
+      "NodeKind": "SqlConstraintMetadata",
       "OrderedChildRoles": [
         "constraint metadata"
       ],
@@ -18409,7 +18409,7 @@
     {
       "OperationId": "metadata.enum-label.value",
       "FamilyId": "A01",
-      "NodeKind": "SqlDomain",
+      "NodeKind": "SqlEnumLabel",
       "OrderedChildRoles": [
         "enum label"
       ],
@@ -20466,7 +20466,7 @@
     {
       "OperationId": "metadata.record.ordered-fields",
       "FamilyId": "A01",
-      "NodeKind": "SqlDomain",
+      "NodeKind": "Ordered SQL fields",
       "OrderedChildRoles": [
         "field collection"
       ],
