@@ -79,27 +79,27 @@
     "includes": ["orm-execution-core", "orm-batch", "orm-multiresult", "orm-rawsql"]
   },
   "orm-execution-core": {
-    "sources": ["src/Orm/Execution/OrmSession.cs", "src/Orm/Execution/QueryExecutionExtensions.cs", "src/Orm/Execution/Mapping.cs", "src/Orm/Execution/LayoutCommandFactory.cs", "src/Orm/Execution/InvocationLease.cs", "src/Orm/Execution/CommandOptions.cs", "src/Orm/Execution/ProviderCodecCatalog.cs", "src/Orm/Execution/ProviderCodecCatalogBuilder.cs", "src/Orm/Execution/ProviderCodecs.cs", "src/Orm/Execution/AssemblyInfo.cs", "src/Orm/Execution/Compiled/", "src/Orm/Execution/Metadata/", "src/Orm/Execution/ProviderServices.cs", "src/Orm/Execution/BoundArguments.cs", "src/Orm/Execution/MutationExecutionExtensions.cs", "src/Orm/Execution/MappingAttributes.cs", "src/Orm/Execution/ScalarCompiledMapping.cs", "src/Orm/Execution/BuiltInMapping.cs", "src/Orm/Execution/RowMappings.cs", "src/Orm/Execution/DynamicRecordCompiledMapping.cs", "src/Orm/Execution/SingleUseStream.cs", "src/Orm/Execution/ExecutionResultExtensions.cs"],
+    "sources": ["src/Orm/Execution/OrmSession.cs", "src/Orm/Execution/QueryExecutionExtensions.cs", "src/Orm/Execution/Mapping.cs", "src/Orm/Execution/LayoutCommandFactory.cs", "src/Orm/Execution/InvocationLease.cs", "src/Orm/Execution/CommandOptions.cs", "src/Orm/Execution/ProviderCodecCatalog.cs", "src/Orm/Execution/ProviderCodecCatalogBuilder.cs", "src/Orm/Execution/ProviderCodecs.cs", "src/Orm/Execution/AssemblyInfo.cs", "src/Orm/Execution/Compiled/", "src/Orm/Execution/Metadata/", "src/Orm/Execution/ProviderServices.cs", "src/Orm/Execution/BoundArguments.cs", "src/Orm/Execution/MutationExecutionExtensions.cs", "src/Orm/Execution/MappingAttributes.cs", "src/Orm/Execution/ScalarCompiledMapping.cs", "src/Orm/Execution/BuiltInMapping.cs", "src/Orm/Execution/RowMappings.cs", "src/Orm/Execution/DynamicRecordCompiledMapping.cs", "src/Orm/Execution/SingleUseStream.cs"],
     "tests": ["tests/Orm/Execution/"],
     "depends": ["orm-contracts", "orm-types", "orm-language", "orm-render", "orm-schema"]
   },
   "orm-batch": {
-    "sources": ["src/Orm/Execution/Batch/"],
+    "sources": ["src/Orm/Execution/Batch/", "src/Orm/Execution/Batch/BatchPlan.cs", "src/Orm/Execution/Batch/BatchOptions.cs", "src/Orm/Execution/Batch/BatchResult.cs"],
     "tests": ["tests/Orm/Batch/"],
     "depends": ["orm-execution-core", "orm-types", "orm-render"]
   },
   "orm-multiresult": {
-    "sources": ["src/Orm/Execution/MultipleResults/"],
+    "sources": ["src/Orm/Execution/MultipleResults/", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs", "src/Orm/Execution/MultipleResults/ResultReader.cs", "src/Orm/Execution/MultipleResults/ExecutionResultExtensions.cs"],
     "tests": ["tests/Orm/MultipleResults/"],
     "depends": ["orm-execution-core", "orm-batch"]
   },
   "orm-rawsql": {
-    "sources": ["src/Orm/Execution/Raw/"],
+    "sources": ["src/Orm/Execution/Raw/", "src/Orm/Execution/Raw/RawExecutionExtensions.cs", "src/Orm/Execution/Raw/RawParameters.cs", "src/Orm/Execution/Raw/RawParameterBuilder.cs", "src/Orm/Execution/Raw/RawParameterBindings.cs", "src/Orm/Execution/Raw/RawBindingAttributes.cs"],
     "tests": ["tests/Orm/RawSql/"],
     "depends": ["orm-execution-core", "orm-multiresult", "orm-types"]
   },
   "orm-generator": {
-    "sources": ["src/Orm/Generation/"],
+    "sources": ["src/Orm/Generation/", "src/Orm/Generation/Raw/RowGenerator.Raw.cs"],
     "tests": ["tests/Orm/Generation/"],
     "depends": ["orm-schema", "orm-contracts", "orm-execution"],
     "shared_inputs": ["Directory.Build.props", "global.json", "NuGet.Config"]

@@ -160,7 +160,17 @@ class OrmImpactTests(unittest.TestCase):
         p = self.plan("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
         self.assertIn("orm-multiresult", p["reasons"])
         git(self.repo, "rm", "--quiet", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
-        self.assertIn("orm-multiresult", self.plan()["reasons"])
+        self.commit()
+        result = self.output("HEAD^", check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("deleted explicitly registered source", result.stderr)
+        spec = json.loads(self.registry.read_bytes())
+        spec["orm-multiresult"]["sources"].remove("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
+        self.registry.write_text(json.dumps(spec))
+        self.commit()
+        repaired = json.loads(self.output("HEAD~2").stdout)
+        self.assertIn("orm-multiresult", repaired["reasons"])
+        self.assertIn("orm.multiresult.contracts.native", actions(repaired))
         for kind, expected in [("project", "missing referenced project"), ("fixture-ref", "missing referenced project"),
                                ("solution", "missing referenced project"), ("identity", "registered package identity"),
                                ("unknown", "Unregistered CI path"),
@@ -322,6 +332,13 @@ class OrmImpactTests(unittest.TestCase):
         self.registry.write_text(json.dumps(s))
         p = self.plan()
         self.assertIn("orm.precompile.postgres.native", actions(p))
+        s["orm-types"]["resources"] = ["dotnet"]
+        s["orm-postgres-driver"]["api_checks"] = ["orm.postgres.driver"]
+        self.registry.write_text(json.dumps(s))
+        p = self.plan()
+        self.assertIn("orm.postgres.driver", actions(p))
+        self.assertIn("orm-types", p["modules"])
+        self.assertEqual(p["module_resources"]["orm-types"], ["dotnet"])
         s["orm-types"]["resources"] = ["orm-unregistered-service"]
         self.registry.write_text(json.dumps(s))
         self.commit()

@@ -43,6 +43,9 @@ def classify(paths, catalog, entries, previous):
     for path in paths:
         graph = catalog if path in entries else previous
         module, kind = graph.owner(path)
+        if (path not in entries and path.endswith(".cs") and module.startswith("orm-")
+                and path in catalog.modules.get(module, {}).get("sources", ())):
+            raise ValueError(f"{module}: deleted explicitly registered source {path}; update its registration")
         role = purpose(path, kind)
         reasons.setdefault(module, []).append(path)
         if role == "documentation":
