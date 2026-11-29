@@ -126,6 +126,7 @@ public static partial class DdlOperations
     public static DdlBuilder<D.Create, D.Index> On(this DdlBuilder<D.Create, D.Index> b, Table table, params SortField[] keys)
     {
         var index = State<DefineIndex>(b.Node);
+        keys = PreferenceSort.Present(keys);
         Require(index.Table is null && keys.Length > 0 && table.Node.Alias is null, "An unnamed or aliased index target or missing keys are invalid.");
         var result = ImmutableArray.CreateBuilder<SortNode>(keys.Length);
         var captures = b.Captured;

@@ -21682,6 +21682,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "order.key",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "order.field",
+        "order.position",
+        "order.cursor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "order.preference",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "order.field",
+        "order.position",
+        "order.cursor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.cidr",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -22005,6 +22035,21 @@
         "fetch.count",
         "fetch.order",
         "fetch.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "query.order",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "order.field",
+        "order.position",
+        "order.cursor"
       ],
       "LoweringRuleId": null,
       "Phase": "None",

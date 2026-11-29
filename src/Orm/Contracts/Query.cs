@@ -68,5 +68,14 @@ public enum JoinKind
     /// <summary>Require the database to respect the declared join order.</summary>
     Straight,
 }
+/// <summary>A scalar expression or explicitly directed SQL ordering key.</summary>
+public interface IOrderField { }
+
+/// <summary>An order field retaining its declared scalar CLR carrier.</summary>
+public interface IOrderField<T> : IOrderField { }
+
 /// <summary>An order key, direction and explicit or default NULL placement.</summary>
-public sealed record SortField(IField Field, SortDirection Direction, NullOrder Nulls);
+public sealed record SortField(IField Field, SortDirection Direction, NullOrder Nulls) : IOrderField
+{
+    internal bool Omit { get; init; }
+}

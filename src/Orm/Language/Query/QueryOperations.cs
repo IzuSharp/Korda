@@ -60,6 +60,7 @@ public static partial class QueryOperations
     internal static (ImmutableArray<SortNode> Nodes, ParameterValues Captures) OrderTerms(SortField[] fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
+        fields = PreferenceSort.Present(fields);
         var nodes = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captures = ParameterValues.Empty;
         foreach (var field in fields)

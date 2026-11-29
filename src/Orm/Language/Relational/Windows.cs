@@ -47,6 +47,7 @@ public static partial class RelationalOperations
     public static WindowSpec OrderBy(this WindowSpec window, params SortField[] fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
+        fields = PreferenceSort.Present(fields);
         var order = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captured = window.Captured;
         foreach (var sort in fields)
