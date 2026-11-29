@@ -387,12 +387,19 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Documents/maria_json.py"], {"documents.mariadb"}),
             ([user+"Scalar/ServerCases.cs", user+"Scalar/server_checks.py"],
              {"scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            ([user+"Documents/Program.cs", user+"Documents/Documents.csproj"],
+             {"documents", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MariaJsonAggregateWriter.cs"],
+             {"documents", "documents.mariadb"}),
+            ([user+"Scalar/Program.cs", user+"Scalar/Scalar.Tests.csproj"],
+             {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
             ([user+"Scalar/SqliteMathCases.cs"], {"scalar"}),
             ([user+"server_fixture.py"], {"documents.mariadb", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
         ]:
             with self.subTest(paths=paths):
                 plan = self.plan(*paths)
-                self.assertEqual(actions(plan), {"orm.language." + job for job in jobs})
+                language = {action for action in actions(plan) if action.startswith("orm.language.")}
+                self.assertEqual(language, {"orm.language." + job for job in jobs})
                 for job in jobs:
                     key = "orm.language." + job
                     expected = FAMILIES[job.split(".")[1]][2] if "." in job else NATIVE
