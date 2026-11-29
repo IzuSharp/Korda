@@ -52,8 +52,8 @@ public static partial class DmlOperations
     public static InsertBuilder DoNothing(this ConflictBuilder conflict)
     {
         ArgumentNullException.ThrowIfNull(conflict);
-        var clause = new ConflictNode(conflict.Target, ConflictAction.DoNothing, [], null);
-        return new(conflict.Node with { Conflict = clause }, conflict.Captured);
+        return new(SqlSemanticBuilder.InsertConflict(conflict.Node, conflict.Target, ConflictAction.DoNothing, []),
+            conflict.Captured);
     }
 
     /// <summary>Updates a conflicting row in the supplied assignment order.</summary>
@@ -61,8 +61,6 @@ public static partial class DmlOperations
     {
         ArgumentNullException.ThrowIfNull(conflict);
         ArgumentNullException.ThrowIfNull(assignments);
-        if (assignments.Length == 0)
-            throw DmlValidator.Invalid(nameof(DoUpdate), "A conflict update requires assignments.");
         var captured = conflict.Captured;
         var nodes = ImmutableArray.CreateBuilder<AssignmentNode>(assignments.Length);
         foreach (var assignment in assignments)
@@ -71,10 +69,8 @@ public static partial class DmlOperations
             nodes.Add(assignment.Node);
             captured = ParameterValues.MergeCaptured(captured, assignment.Captured);
         }
-        var ordered = nodes.MoveToImmutable();
-        DmlValidator.Assignments(conflict.Node.Target, ordered, nameof(DoUpdate));
-        var clause = new ConflictNode(conflict.Target, ConflictAction.DoUpdate, ordered, null);
-        return new(conflict.Node with { Conflict = clause }, captured);
+        return new(SqlSemanticBuilder.InsertConflict(conflict.Node, conflict.Target, ConflictAction.DoUpdate,
+            nodes.MoveToImmutable()), captured);
     }
 
     /// <summary>Filters the UPDATE action independently of the conflict target predicate.</summary>

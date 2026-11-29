@@ -18,9 +18,8 @@ public static partial class DmlOperations
     {
         ArgumentNullException.ThrowIfNull(command);
         var node = (UpdateNode)command.Node;
-        var ordered = node.Assignments.Add(assignment.Node);
-        DmlValidator.Assignments(node.Target, ordered, nameof(Set));
-        return new(node with { Assignments = ordered }, ParameterValues.MergeCaptured(command.Captured, assignment.Captured));
+        return new(SqlSemanticBuilder.AppendAssignment(node, assignment.Node),
+            ParameterValues.MergeCaptured(command.Captured, assignment.Captured));
     }
 
     /// <summary>Replaces the ordered UPDATE FROM sources.</summary>

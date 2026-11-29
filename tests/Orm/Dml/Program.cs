@@ -71,9 +71,10 @@ internal static class Program
     private static void OldRowAndFilters()
     {
         var original = Sql.Update(Users);
+        var increment = Sql.Value(1L, SqlTypes.Int64);
         var bumped = new Field<long>(SqlTypes.Int64,
-            SqlSemanticBuilder.Arithmetic(ArithmeticKind.Add, Score.Node, Sql.Value(1L, SqlTypes.Int64).Node,
-                Score.TypeDescriptor, null), ParameterValues.Empty);
+            SqlSemanticBuilder.Arithmetic(ArithmeticKind.Add, Score.Node, increment.Node,
+                Score.TypeDescriptor, null), increment.Captured);
         var update = original.Set(Score, bumped).AllRows();
         Validate(update);
         Profile(update.Node, DatabaseFamily.MySql);

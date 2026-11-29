@@ -67,6 +67,7 @@ internal static partial class DmlValidator
         InsertNode insert => insert.Target,
         UpdateNode update => update.Target,
         DeleteNode delete => delete.Target,
+        MergeNode merge => merge.Target,
         _ => throw Invalid("Mutation", "Expected an INSERT, UPDATE or DELETE.")
     };
 
@@ -75,6 +76,7 @@ internal static partial class DmlValidator
         InsertNode insert => insert.Ctes,
         UpdateNode update => update.Ctes,
         DeleteNode delete => delete.Ctes,
+        MergeNode merge => merge.Ctes,
         _ => throw Invalid("With", "Expected an INSERT, UPDATE or DELETE.")
     };
 
@@ -83,12 +85,20 @@ internal static partial class DmlValidator
         InsertNode insert => insert.Returning,
         UpdateNode update => update.Returning,
         DeleteNode delete => delete.Returning,
+        MergeNode merge => merge.Returning,
         _ => throw Invalid("Returning", "Expected an INSERT, UPDATE or DELETE.")
     };
 
     // Called at statement finalization. Fluent UPDATE and DELETE may still acquire their WHERE later.
     internal static void Validate(DmlNode node, ImmutableHashSet<CteId> visibleCtes, string path)
     {
+        if (node is MergeNode merge)
+        {
+            bool validated = false;
+            ValidateMerge(merge, visibleCtes, path, ref validated);
+            if (!validated) throw Invalid("Merge", "The MERGE semantic validator is unavailable.");
+            return;
+        }
         var ctes = QueryValidator.ValidateCtes(Ctes(node), visibleCtes, path);
         var target = Target(node);
         var scope = ImmutableHashSet.Create(target.Relation);
@@ -120,6 +130,8 @@ internal static partial class DmlValidator
                 QueryValidator.ValidateExpression(item.Expression, scope, ctes, path + ".Returning");
         }
     }
+
+    static partial void ValidateMerge(MergeNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated);
 
     private static ImmutableHashSet<RelationId> SourceScope(TableNode target, ImmutableArray<SqlNode> sources,
         ImmutableHashSet<CteId> ctes, string path)
@@ -195,4 +207,17 @@ internal static partial class QueryValidator
         DmlValidator.Validate(node, visibleCtes, path);
         validated = true;
     }
+}
+
+internal static partial class QueryExpressions
+{
+    static partial void DmlChildren(DmlNode node, ref IEnumerable<SqlNode>? children)
+    {
+        if (node is InsertNode or UpdateNode or DeleteNode)
+            children = DmlValidator.Children(node);
+        else if (node is MergeNode merge)
+            MergeChildren(merge, ref children);
+    }
+
+    static partial void MergeChildren(MergeNode node, ref IEnumerable<SqlNode>? children);
 }

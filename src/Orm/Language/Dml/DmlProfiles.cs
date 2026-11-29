@@ -38,15 +38,13 @@ internal static partial class DmlValidator
                 throw Unsupported(profile, "KORM-DIALECT-005", node.Kind + "Returning");
             if (family == DatabaseFamily.Sqlite)
                 foreach (var item in returning.Items)
-                    foreach (var expression in Descendants(item.Expression))
-                    {
-                        if (expression is ColumnNode column && column.Relation != returning.Target)
-                            throw Unsupported(profile, "KORM-DIALECT-005", "NonTargetRelation");
-                        if (expression is AggregateCallNode or WindowCallNode or OverNode ||
-                            expression is NamedFunctionNode { Category: FunctionCategory.Aggregate or FunctionCategory.Window } ||
-                            expression is FunctionNode { Function: FunctionId.Count or FunctionId.Avg or FunctionId.Sum or FunctionId.Min or FunctionId.Max })
-                            throw Unsupported(profile, "KORM-DIALECT-005", "AggregateOrWindowReturning");
-                    }
+                {
+                    if (QueryExpressions.ContainsAggregate(item.Expression) || QueryExpressions.ContainsWindow(item.Expression))
+                        throw Unsupported(profile, "KORM-DIALECT-005", "AggregateOrWindowReturning");
+                    if (Descendants(item.Expression, enterQueries: false).Any(expression =>
+                        expression is ColumnNode column && column.Relation != returning.Target))
+                        throw Unsupported(profile, "KORM-DIALECT-005", "NonTargetRelation");
+                }
         }
 
         if (node is DeleteNode { Using.IsEmpty: false } && family == DatabaseFamily.Sqlite)
@@ -99,11 +97,12 @@ internal static partial class DmlValidator
     private static KordaOrmException Unsupported(SqlProfile profile, string code, string feature) =>
         new(code, feature, $"{feature} is unavailable for {profile.Family}.") { Profile = profile };
 
-    private static IEnumerable<SqlNode> Descendants(SqlNode root)
+    private static IEnumerable<SqlNode> Descendants(SqlNode root, bool enterQueries = true)
     {
         yield return root;
+        if (!enterQueries && root is QueryNode) yield break;
         foreach (var child in Children(root))
-            foreach (var descendant in Descendants(child))
+            foreach (var descendant in Descendants(child, enterQueries))
                 yield return descendant;
     }
 

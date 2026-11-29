@@ -1,4 +1,3 @@
-
 namespace Korda.Orm;
 
 public static partial class DmlOperations
@@ -8,14 +7,7 @@ public static partial class DmlOperations
     {
         ArgumentNullException.ThrowIfNull(command);
         ArgumentNullException.ThrowIfNull(projection);
-        var result = new ReturningProjectionNode(DmlValidator.Target(command.Node).Relation, QueryProjection.Items(projection));
-        DmlNode returning = command.Node switch
-        {
-            InsertNode insert => insert with { Returning = result },
-            UpdateNode update => update with { Returning = result },
-            DeleteNode delete => delete with { Returning = result },
-            _ => throw DmlValidator.Invalid(nameof(Returning), "Unexpected mutation type.")
-        };
+        var returning = SqlSemanticBuilder.Returning(command.Node, QueryProjection.Items(projection));
         return new(returning, ParameterValues.MergeCaptured(command.Captured, projection.Captured), projection);
     }
 
@@ -56,6 +48,7 @@ public static partial class DmlOperations
             InsertNode insert => insert with { Ctes = ctes },
             UpdateNode update => update with { Ctes = ctes },
             DeleteNode delete => delete with { Ctes = ctes },
+            MergeNode merge => merge with { Ctes = ctes },
             _ => throw DmlValidator.Invalid(nameof(With), "Unexpected mutation type.")
         };
         return new(with, captured, command.Projection);

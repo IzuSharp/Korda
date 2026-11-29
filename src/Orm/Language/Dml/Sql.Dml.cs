@@ -1,6 +1,5 @@
 namespace Korda.Orm;
 
-/// <summary>Factories for typed SQL statements and expressions.</summary>
 public static partial class Sql
 {
     /// <summary>Starts an INSERT with an ordered list of columns belonging to the target table.</summary>
