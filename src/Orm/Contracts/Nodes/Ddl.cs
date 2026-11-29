@@ -34,6 +34,11 @@ internal sealed record DdlColumn(SqlName Name, SqlTypeDescriptor Type, SqlNode? 
     DdlIdentity Identity, DdlGeneration Generation, SqlNode? GeneratedExpression)
 {
     internal ColumnNode? SourceField { get; init; }
+    internal SqlGenerationLocation? GenerationLocation { get; init; }
+    internal SqlGeneratorStatement GeneratorStatements { get; init; } = SqlGeneratorStatement.All;
+    internal bool Hidden { get; init; }
+    internal bool Redacted { get; init; }
+    internal bool ReadOnly { get; init; }
     internal SqlName? CharacterSet { get; init; }
     internal SqlName? Collation { get; init; }
 }

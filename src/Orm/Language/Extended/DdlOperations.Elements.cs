@@ -60,7 +60,10 @@ public sealed class SqlColumnDefinition : SqlTableElement
     internal override TableElement Definition => new TableColumnElement(Column);
     internal DdlColumn Column { get; }
     internal override ParameterValues Captured { get; }
-    internal SqlColumnDefinition(DdlColumn column, ParameterValues captured) => (Column, Captured) = (column, captured);
+    internal object? Generator { get; }
+    internal SqlColumnDefinition(DdlColumn column, ParameterValues captured, object? generator = null) =>
+        (Column, Captured, Generator) = (column, captured, generator);
+    internal SqlColumnDefinition Derive(DdlColumn column) => new(column, Captured, Generator);
 }
 
 /// <summary>An immutable, named or unnamed SQL constraint.</summary>
@@ -170,7 +173,7 @@ public static partial class DdlOperations
     {
         CheckColumnGenerator(column);
         Require(column.Column.Type == expression.TypeDescriptor, "The generated result has an incompatible SQL type.");
-        return new(column.Column with { Generation = generation, GeneratedExpression = expression.Node },
+        return new(column.Column with { Generation = generation, GeneratedExpression = expression.Node, ReadOnly = true },
             ParameterValues.MergeCaptured(column.Captured, expression.Captured));
     }
 

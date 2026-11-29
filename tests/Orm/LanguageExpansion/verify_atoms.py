@@ -44,6 +44,18 @@ def main():
             ("MySql", args.mysql_container, ["mysql", "-uroot", "-BN"]),
             ("MariaDb", args.mariadb_container, ["mariadb", "-uroot", "-BN"]),
         ):
+            client_ddl, client_value, flat_record = (out / (family + ".generation.sql")).read_text().splitlines()
+            insert_client = f"INSERT INTO client_model (stored_value) VALUES ({client_value});"
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    connection.executescript(client_ddl + ";" + insert_client)
+                    if connection.execute("SELECT * FROM client_model").fetchone() != (9,) or connection.execute(flat_record).fetchone() != (5, "a"):
+                        raise AssertionError((family, "client generation or flat embedded record"))
+            elif container:
+                prefix = "USE mysql;" if family in ("MySql", "MariaDb") else ""
+                result = server_query(container, client, prefix + client_ddl + ";" + insert_client + " SELECT * FROM client_model;" + flat_record + ";")
+                if result != ["9", "5\ta"]:
+                    raise AssertionError((family, "client generation or flat embedded record", result))
             type_ddl, cast, null_cast, zero, one, two = (out / (family + ".type-names.sql")).read_text().splitlines()
             insert_value = "INSERT INTO type_spelling VALUES (" + cast + ");"
             actual_types = f"SELECT n, {null_cast} IS NULL, {zero}, {one}, {two} FROM type_spelling;"

@@ -49,7 +49,7 @@ public static class ColumnDataTypeModel
     public static bool Computed(this SqlColumnDefinition column) => column.Column.GeneratedExpression is not null;
 
     /// <summary>Returns whether a generated SQL expression is evaluated by the database.</summary>
-    public static bool ComputedOnServer(this SqlColumnDefinition column) => column.Computed();
+    public static bool ComputedOnServer(this SqlColumnDefinition column) => column.Computed() && !column.ComputedOnClient();
 
     /// <summary>Replaces the generated SQL expression and removes any previous column default.</summary>
     public static SqlColumnDefinition WithGeneratedAlwaysAs<T>(this SqlColumnDefinition column, Field<T>? expression)
@@ -57,7 +57,7 @@ public static class ColumnDataTypeModel
         if (expression is null)
             return column.Computed() ? new(column.Column with { GeneratedExpression = null }, ParameterValues.Empty) : column;
         RequireExpression(column, expression);
-        return new(column.Column with { GeneratedExpression = expression.Node, Default = null }, expression.Captured);
+        return new(column.Column with { GeneratedExpression = expression.Node, Default = null, ReadOnly = true, GeneratorStatements = SqlGeneratorStatement.All }, expression.Captured);
     }
 
     /// <summary>Captures a typed input for a generated expression.</summary>
@@ -86,7 +86,7 @@ public static class ColumnDataTypeModel
             SqlGenerationOption.Stored => DdlGeneration.Stored, SqlGenerationOption.Virtual => DdlGeneration.Virtual,
             null => DdlGeneration.Default, _ => throw new ArgumentOutOfRangeException(nameof(option))
         };
-        return new(column.Column with { Generation = generation }, column.Captured);
+        return column.Derive(column.Column with { Generation = generation });
     }
 
     /// <summary>Stores the generated column.</summary>
@@ -118,7 +118,7 @@ public static class ColumnDataTypeModel
             SqlIdentityMode.Always => DdlIdentity.Always, SqlIdentityMode.ByDefault => DdlIdentity.ByDefault,
             null => DdlIdentity.Default, _ => throw new ArgumentOutOfRangeException(nameof(mode))
         };
-        return new(column.Column with { Identity = identity }, column.Captured);
+        return column.Derive(column.Column with { Identity = identity });
     }
 
     /// <summary>Declares an identity whose value may be supplied explicitly.</summary>
@@ -133,7 +133,7 @@ public static class ColumnDataTypeModel
     {
         RequireText(column);
         if (characterSet is not null) DdlOperations.One(characterSet.Name);
-        return new(column.Column with { CharacterSet = characterSet?.Name }, column.Captured);
+        return column.Derive(column.Column with { CharacterSet = characterSet?.Name });
     }
 
     /// <summary>Reads this column's explicit database collation.</summary>
@@ -144,7 +144,7 @@ public static class ColumnDataTypeModel
     public static SqlColumnDefinition WithCollation(this SqlColumnDefinition column, Collation? collation)
     {
         RequireText(column);
-        return new(column.Column with { Collation = collation?.Name }, column.Captured);
+        return column.Derive(column.Column with { Collation = collation?.Name });
     }
 
     private static void RequireText(SqlColumnDefinition column)
