@@ -158,6 +158,7 @@ internal sealed record JsonConstructionNode(FunctionId Operation, ImmutableArray
     ImmutableArray<SqlNode> Arguments, DocumentNullPolicy NullPolicy, SqlTypeDescriptor ResultType,
     JsonWrapper Wrapper, DocumentOutcome OnEmpty, DocumentOutcome OnError) : SqlNode(NodeKind.JsonConstruction)
 {
+    internal SqlTypeDescriptor BaseType { get; init; } = ResultType;
     internal SqlTypeDescriptor? Returning { get; init; }
     /// <summary>The logical result members in projection order.</summary>
     public ImmutableArray<DocumentMemberNode> Members { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Members);

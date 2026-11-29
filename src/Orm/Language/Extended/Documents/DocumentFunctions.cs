@@ -106,8 +106,9 @@ public static partial class Sql
             throw DocumentOption("This operation does not support an empty or error policy.");
         if (fallback is not null) SqlSemanticBuilder.RequireMatch(field.TypeDescriptor, fallback.TypeDescriptor, "Json.Default");
         var outcome = new DocumentOutcome(policy, fallback?.Node);
-        return new(field.Type, empty ? call with { OnEmpty = outcome } : call with { OnError = outcome },
-            fallback is null ? field.Captured : ParameterValues.MergeCaptured(field.Captured, fallback.Captured));
+        var updated = empty ? call with { OnEmpty = outcome } : call with { OnError = outcome };
+        return new(field.Type, updated, ParameterValues.MergeCaptured(ModelCaptures.From(field.Captured, [updated]),
+            fallback?.Captured ?? ParameterValues.Empty));
     }
 
     private static Field<T> DocumentArray<T>(FunctionId operation, SqlType<T> result, IField[] fields)

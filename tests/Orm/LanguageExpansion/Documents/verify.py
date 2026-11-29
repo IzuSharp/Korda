@@ -13,6 +13,11 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 
 
+def json_model_sql(directory, profile):
+    return ("WITH json_rows(n) AS (SELECT 3 UNION ALL SELECT NULL UNION ALL SELECT 2 UNION ALL SELECT 3) " +
+            (directory / (profile + "-json-model.sql")).read_text())
+
+
 def verify_sqlite(directory):
     with sqlite3.connect(":memory:") as db:
         result = db.execute((directory / "sqlite.sql").read_text()).fetchone()
@@ -24,6 +29,8 @@ def verify_sqlite(directory):
         number = 12345678901234567890123456789
         db.execute("INSERT INTO json_source VALUES (?)", (json.dumps({'a."b': number}),))
         assert db.execute((directory / "sqlite-exact.sql").read_text()).fetchone() == (str(number), str(number), "2")
+        model = [json.loads(v) for v in db.execute(json_model_sql(directory, "sqlite")).fetchone()]
+        assert model == [[3, 3, 2, None], [3, 3, 2], []], model
     print(f"SQLite {sqlite3.sqlite_version} verified JSON null, missing and quoted keys, nesting, mutation and empty aggregates.")
 
 
@@ -43,6 +50,8 @@ def verify_postgres(psql, directory):
     assert xml == ['<r id="12">12</r>', '<?target 12?>', True, True, '12', '<text>new</text>'], xml
     arrays = json.loads(run((directory / "postgres-array-model.sql").read_text()))
     assert arrays == ['[-1:0]', 1, ['x', None, 'y'], [2, 1, 2], False], arrays
+    model = [json.loads(v) for v in run(json_model_sql(directory, "postgres")).split("|")]
+    assert model == [[None, 3, 3, 2], [3, 3, 2], [], [3, 3, 2], 2, {}], model
     print("PostgreSQL 18 verified document null policies, wrapping, XML escaping/passing, ordered aggregates and arrays.")
 
 
@@ -56,6 +65,9 @@ def verify_mysql(client, family, version, directory):
     assert row[:10] == ["null", "NULL", "NULL", "A", "B", "1", "3", "null", "0", "NULL"], row
     assert json.loads(row[10]) == {"id": 2, "n": None, "a.b": "A", 'a"b': "B"}, row
     assert json.loads(row[11]) == [1, None], row
+    if family == "mysql":
+        model = [json.loads(v) for v in run(json_model_sql(directory, "mysql")).split("\t")]
+        assert model == [[3, 3, 2, None], [3, 3, 2], []], model
     print(f"{family} {version} verified JSON null, missing and quoted keys, nesting, mutation and predicates.")
 
 
