@@ -49,6 +49,9 @@ internal static partial class Program
             Add("arithmetic-subtract", integer.Subtract(3), "-10");
             Add("arithmetic-multiply", integer.Multiply(3), "-21");
             Add("arithmetic-float-divide", ExpressionOperand.Capture(7D, SqlTypes.Float64).Divide(2D), "3.5");
+            var op = Sql.Power(2D, 3D).GetScalarOperator(SqlTypes.Float64, SqlTypes.Float64);
+            Add("model-operator-power", op.GetConstructor()((op.GetArg2(), Sql.Value(2D, SqlTypes.Float64))), "9");
+            Add("model-operator-bit-swap", Sql.BitXor(5, 3).Swap(), "6");
             Add("power", Sql.Power(2D, 3D), "8");
             Add("atan2", Sql.Atan2(0D, 4D), "0");
             Add("round", Sql.Round(1.125, 2), "1.13");

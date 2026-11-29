@@ -43,6 +43,9 @@ internal static partial class Program
         Sqlite("arithmetic-subtract", integer.Subtract(3));
         Sqlite("arithmetic-multiply", integer.Multiply(3));
         Sqlite("arithmetic-float-divide", ExpressionOperand.Capture(7D, SqlTypes.Float64).Divide(2D));
+        var upperModel = Sql.Upper("before").GetScalarOperator(SqlTypes.Text);
+        Sqlite("model-operator-upper", upperModel.WithArg1(Sql.Value("after", SqlTypes.Text)));
+        Sqlite("model-operator-bit-swap", Sql.BitXor(5, 3).Swap());
         Sqlite("bits", Sql.BitAnd(6, 3));
         Sqlite("signed-and", Sql.BitAnd(int.MinValue, -1));
         Sqlite("signed-xor", Sql.BitXor(int.MinValue, -1));

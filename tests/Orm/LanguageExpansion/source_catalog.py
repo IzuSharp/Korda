@@ -185,8 +185,9 @@ def verify(root=ROOT):
                 keys(row, *base_keys, "TypeParameters", "SuperTypes")
                 qom_edges.add(json.dumps([row["Symbol"], row["TypeParameters"], row["SuperTypes"]], separators=(",", ":"), ensure_ascii=False))
                 if row["Kind"] == "qom-helper":
+                    expected = "non-language" if row["Id"] in {"qom-helper.UOperator7", "qom-helper.UProxy"} else "required-planned"
                     require(row["Id"] not in helper_ids and row["Id"].startswith("qom-helper.") and
-                            row["Disposition"] == "required-planned" and path.stem == "A00", f"Invalid QOM helper {row['Id']}")
+                            row["Disposition"] == expected and path.stem == "A00", f"Invalid QOM helper {row['Id']}")
                     helper_ids.add(row["Id"])
                     continue
             else:

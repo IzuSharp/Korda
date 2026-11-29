@@ -53,6 +53,7 @@ Fail("KORM-QUERY-004",()=>lag.WithWindowDefault(null));
 var profile=new SqlProfile(DatabaseFamily.PostgreSql,new(18,0),new(19,0),PlaceholderStyle.Numbered,ImmutableDictionary<string,string>.Empty);
 Check(Sql.Sum(id).FilterWhere(profile,"{0} > {1}",SqlTemplatePart.From(id),SqlTemplatePart.From(captured)).GetFilterWhere()!.Node is SqlFragmentNode,"Profile-owned filter template");
 AtomModels.Run();
+OperatorModels.Run();
 Console.WriteLine("PASS immutable aggregate, window, pattern, CASE and collection operands");
 static void Check(bool ok,string why) { if(!ok)throw new InvalidOperationException(why); }
 static bool Same<T>(Field<T> a,Field<T> b)=>QueryExpressions.Equivalent(a.Node,b.Node);

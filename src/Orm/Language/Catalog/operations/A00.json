@@ -549,6 +549,1409 @@
       "Fixtures": [
         "AtomModels"
       ]
+    },
+    {
+      "OperationId": "model.operator-arguments",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "fixed operand tuple in pinned source order"
+      ],
+      "BuilderTransition": "Inspect the ordered, immutable argument sequence.",
+      "TypeRule": "The SQL operation owns the closed field, relation and metadata types of its reconstruction function.",
+      "NullRule": "Optional operands remain independently absent; a typed SQL NULL field remains a present operand.",
+      "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
+      "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
+      "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel.GetArguments",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.operator-arguments",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "ValuePolicy": "Preserve position, repeat occurrences and rebuild from the replacement inputs only.",
+      "Upstream": "org.jooq.impl.QOM",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels",
+        "Scalar.model-operator-power",
+        "Scalar.model-operator-bit-swap",
+        "Scalar.model-operator-upper"
+      ]
+    },
+    {
+      "OperationId": "model.operator-constructor",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "fixed operand tuple in pinned source order"
+      ],
+      "BuilderTransition": "Recover the original typed construction rule.",
+      "TypeRule": "The SQL operation owns the closed field, relation and metadata types of its reconstruction function.",
+      "NullRule": "Optional operands remain independently absent; a typed SQL NULL field remains a present operand.",
+      "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
+      "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
+      "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel.GetConstructor",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.operator-constructor",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "ValuePolicy": "Preserve position, repeat occurrences and rebuild from the replacement inputs only.",
+      "Upstream": "org.jooq.impl.QOM",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels",
+        "Scalar.model-operator-power",
+        "Scalar.model-operator-bit-swap",
+        "Scalar.model-operator-upper"
+      ]
+    },
+    {
+      "OperationId": "model.operator-converse",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "fixed operand tuple in pinned source order"
+      ],
+      "BuilderTransition": "Swap comparison direction or the operands of a commutative operation.",
+      "TypeRule": "The SQL operation owns the closed field, relation and metadata types of its reconstruction function.",
+      "NullRule": "Optional operands remain independently absent; a typed SQL NULL field remains a present operand.",
+      "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
+      "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
+      "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Converse",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.operator-converse",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "ValuePolicy": "Preserve position, repeat occurrences and rebuild from the replacement inputs only.",
+      "Upstream": "org.jooq.impl.QOM",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CommutativeOperators",
+          "MethodName": "Converse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels",
+        "Scalar.model-operator-power",
+        "Scalar.model-operator-bit-swap",
+        "Scalar.model-operator-upper"
+      ]
+    },
+    {
+      "OperationId": "model.operator-get",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "fixed operand tuple in pinned source order"
+      ],
+      "BuilderTransition": "Read one of the statically typed positions.",
+      "TypeRule": "The SQL operation owns the closed field, relation and metadata types of its reconstruction function.",
+      "NullRule": "Optional operands remain independently absent; a typed SQL NULL field remains a present operand.",
+      "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
+      "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
+      "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorPositions",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.operator-get",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "ValuePolicy": "Preserve position, repeat occurrences and rebuild from the replacement inputs only.",
+      "Upstream": "org.jooq.impl.QOM",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<!!0>,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg5",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg5",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg6",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg5",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg6",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg7",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg8",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!7"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels",
+        "Scalar.model-operator-power",
+        "Scalar.model-operator-bit-swap",
+        "Scalar.model-operator-upper"
+      ]
+    },
+    {
+      "OperationId": "model.operator-replace",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "fixed operand tuple in pinned source order"
+      ],
+      "BuilderTransition": "Replace one position and reconstruct through the same operation.",
+      "TypeRule": "The SQL operation owns the closed field, relation and metadata types of its reconstruction function.",
+      "NullRule": "Optional operands remain independently absent; a typed SQL NULL field remains a present operand.",
+      "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
+      "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
+      "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorPositions",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.operator-replace",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "ValuePolicy": "Preserve position, repeat occurrences and rebuild from the replacement inputs only.",
+      "Upstream": "org.jooq.impl.QOM",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<!!0>,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg5",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!4",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg5",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!4",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg6",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!5",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg5",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!4",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg6",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!5",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg7",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!6",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg8",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!7",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels",
+        "Scalar.model-operator-power",
+        "Scalar.model-operator-bit-swap",
+        "Scalar.model-operator-upper"
+      ]
+    },
+    {
+      "OperationId": "model.operator-swap",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "fixed operand tuple in pinned source order"
+      ],
+      "BuilderTransition": "Swap a registered commutative operator.",
+      "TypeRule": "The SQL operation owns the closed field, relation and metadata types of its reconstruction function.",
+      "NullRule": "Optional operands remain independently absent; a typed SQL NULL field remains a present operand.",
+      "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
+      "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
+      "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
+      "SemanticConstructor": "Korda.Orm.CommutativeOperators.Swap",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.operator-swap",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "ValuePolicy": "Preserve position, repeat occurrences and rebuild from the replacement inputs only.",
+      "Upstream": "org.jooq.impl.QOM",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CommutativeOperators",
+          "MethodName": "Swap",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CommutativeOperators",
+          "MethodName": "Swap",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands.OperatorModels",
+        "Scalar.model-operator-power",
+        "Scalar.model-operator-bit-swap",
+        "Scalar.model-operator-upper"
+      ]
     }
   ],
   "Signatures": [
@@ -559,8 +1962,8 @@
       "Signature": "void accept(Context<?> ctx)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.QueryPartInternal.clauses.5fb86f6787e5a6586d23ee21",
@@ -569,8 +1972,8 @@
       "Signature": "Clause[] clauses(Context<?> ctx)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.QueryPartInternal.declaresCTE.9f5dd075864f59cb7687a4c3",
@@ -579,8 +1982,8 @@
       "Signature": "boolean declaresCTE()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.QueryPartInternal.declaresFields.716ad9d3d17e6203609c7245",
@@ -589,8 +1992,8 @@
       "Signature": "boolean declaresFields()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.QueryPartInternal.declaresTables.2c2b2d533fecc68e0468f641",
@@ -599,8 +2002,8 @@
       "Signature": "boolean declaresTables()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.QueryPartInternal.declaresWindows.418215e825bf8b196bdf40e0",
@@ -609,8 +2012,8 @@
       "Signature": "boolean declaresWindows()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.QueryPartInternal.generatesCast.8df360d94edb16be07650a5c",
@@ -619,8 +2022,8 @@
       "Signature": "boolean generatesCast()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.QueryPartInternal.rendersContent.2aee83c24a3af249ff37019c",
@@ -629,8 +2032,8 @@
       "Signature": "boolean rendersContent(Context<?> ctx)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pure model visitor, declared output and renderer helper reachability."
+      "Disposition": "non-language",
+      "DispositionReason": "QueryPartInternal.java is explicitly @Internal. Its Context/Clause visitor and declaration/rendering flags are renderer infrastructure. The corresponding SQL operations retain separate public source IDs."
     },
     {
       "Id": "org.jooq.impl.QOM.Tuple2.$1.16de0ba472ec1e05fcaa1963",
@@ -729,8 +2132,41 @@
       "DeclaringType": "org.jooq.impl.QOM.UCommutativeOperator",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-converse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CommutativeOperators",
+          "MethodName": "Converse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -739,8 +2175,41 @@
       "DeclaringType": "org.jooq.impl.QOM.UCommutativeOperator",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $swap()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-swap",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CommutativeOperators",
+          "MethodName": "Swap",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CommutativeOperators",
+          "MethodName": "Swap",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -749,8 +2218,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UConvertibleOperator",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "C $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-converse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -759,8 +2245,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -769,8 +2264,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator0",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -779,8 +2283,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator0",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function0<? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -789,8 +2302,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator1",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg1(Q1 newArg1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<!!0>,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -799,8 +2336,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator1",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<!!0>,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -809,8 +2363,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator1",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -819,8 +2382,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator1",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function1<? super Q1, ? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -829,8 +2401,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg1(Q1 newArg1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -839,8 +2435,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -849,8 +2462,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q2 $arg2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -859,8 +2489,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg2(Q2 newArg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -869,8 +2523,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -879,8 +2542,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function2<? super Q1, ? super Q2, ? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -889,8 +2561,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg1(Q1 newArg1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -899,8 +2595,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -909,8 +2622,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q2 $arg2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -919,8 +2649,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg2(Q2 newArg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -929,8 +2683,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg3(Q3 newArg3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -939,8 +2717,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q3 $arg3()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -949,8 +2744,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -959,8 +2763,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator3",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function3<? super Q1, ? super Q2, ? super Q3, ? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -969,8 +2782,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg1(Q1 newArg1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -979,8 +2816,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -989,8 +2843,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q2 $arg2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -999,8 +2870,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg2(Q2 newArg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1009,8 +2904,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg3(Q3 newArg3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1019,8 +2938,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q3 $arg3()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1029,8 +2965,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg4(Q4 newArg4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1039,8 +2999,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q4 $arg4()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1049,8 +3026,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1059,8 +3045,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator4",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function4<? super Q1, ? super Q2, ? super Q3, ? super Q4, ? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1069,8 +3064,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg1(Q1 newArg1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1079,8 +3098,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1089,8 +3125,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q2 $arg2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1099,8 +3152,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg2(Q2 newArg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1109,8 +3186,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg3(Q3 newArg3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1119,8 +3220,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q3 $arg3()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1129,8 +3247,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg4(Q4 newArg4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1139,8 +3281,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q4 $arg4()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1149,8 +3308,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg5(Q5 newArg5)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg5",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!4",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1159,8 +3342,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q5 $arg5()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg5",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1169,8 +3369,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1179,8 +3388,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator5",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function5<? super Q1, ? super Q2, ? super Q3, ? super Q4, ? super Q5, ? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1189,8 +3407,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg1(Q1 newArg1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1199,8 +3441,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1209,8 +3468,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q2 $arg2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1219,8 +3495,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg2(Q2 newArg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1229,8 +3529,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg3(Q3 newArg3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1239,8 +3563,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q3 $arg3()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1249,8 +3590,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg4(Q4 newArg4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1259,8 +3624,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q4 $arg4()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1269,8 +3651,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg5(Q5 newArg5)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg5",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!4",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1279,8 +3685,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q5 $arg5()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg5",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1289,8 +3712,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q6 $arg6()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg6",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1299,8 +3739,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg6(Q6 newArg6)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg6",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!5",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1309,8 +3773,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1319,8 +3792,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator6",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function6<? super Q1, ? super Q2, ? super Q3, ? super Q4, ? super Q5, ? super Q6, ? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1331,8 +3813,8 @@
       "Signature": "R $arg1(Q1 newArg1)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg1.d9f9636c9571edbe87b78139",
@@ -1341,8 +3823,8 @@
       "Signature": "Q1 $arg1()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg2.411e7da2621644106af00e38",
@@ -1351,8 +3833,8 @@
       "Signature": "Q2 $arg2()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg2.7972f77f58890227ca91321c",
@@ -1361,8 +3843,8 @@
       "Signature": "R $arg2(Q2 newArg2)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg3.63c727070b6feee6d41a7a1c",
@@ -1371,8 +3853,8 @@
       "Signature": "R $arg3(Q3 newArg3)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg3.d268cfc826bcd542fe9fc1f4",
@@ -1381,8 +3863,8 @@
       "Signature": "Q3 $arg3()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg4.06a75fb60c6984cfabdfd52f",
@@ -1391,8 +3873,8 @@
       "Signature": "R $arg4(Q4 newArg4)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg4.3b8be8e93709821fa74e8b67",
@@ -1401,8 +3883,8 @@
       "Signature": "Q4 $arg4()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg5.13ee97a6ce8175aa858262fb",
@@ -1411,8 +3893,8 @@
       "Signature": "R $arg5(Q5 newArg5)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg5.e854e43ab9f8fd924713d474",
@@ -1421,8 +3903,8 @@
       "Signature": "Q5 $arg5()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg6.296654eda1d23084f24057a8",
@@ -1431,8 +3913,8 @@
       "Signature": "Q6 $arg6()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg6.800f64ce68ed10566f7c615b",
@@ -1441,8 +3923,8 @@
       "Signature": "R $arg6(Q6 newArg6)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg7.bccaa8911ad5f1ea4ac3ae2b",
@@ -1451,8 +3933,8 @@
       "Signature": "Q7 $arg7()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$arg7.d96956cd06b4400d1b493861",
@@ -1461,8 +3943,8 @@
       "Signature": "R $arg7(Q7 newArg7)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$args.cf77a702affb44e6263f204d",
@@ -1471,8 +3953,8 @@
       "Signature": "List<?> $args()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator7.$constructor.d412bb8e7c0b41edeafae75f",
@@ -1481,16 +3963,40 @@
       "Signature": "Function7<? super Q1, ? super Q2, ? super Q3, ? super Q4, ? super Q5, ? super Q6, ? super Q7, ? extends R> $constructor()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UOperator7 is package-private and has no public inheritor or implementation in the pinned Java sources; the definition itself is retained in the source inventory."
     },
     {
       "Id": "org.jooq.impl.QOM.UOperator8.$arg1.c7593bbd720f033ecdc5f907",
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg1(Q1 newArg1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg1",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1499,8 +4005,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $arg1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg1",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1509,8 +4032,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q2 $arg2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg2",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!1"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1519,8 +4059,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg2(Q2 newArg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg2",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1529,8 +4093,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg3(Q3 newArg3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg3",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!2",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1539,8 +4127,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q3 $arg3()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg3",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!2"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1549,8 +4154,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg4(Q4 newArg4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg4",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!3",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1559,8 +4188,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q4 $arg4()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg4",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!3"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1569,8 +4215,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg5(Q5 newArg5)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg5",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!4",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1579,8 +4249,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q5 $arg5()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg5",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!4"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1589,8 +4276,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q6 $arg6()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg6",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!5"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1599,8 +4303,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg6(Q6 newArg6)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg6",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!5",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1609,8 +4337,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q7 $arg7()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg7",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!6"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1619,8 +4364,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg7(Q7 newArg7)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg7",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!6",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1629,8 +4398,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q8 $arg8()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "GetArg8",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!7"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1639,8 +4425,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "R $arg8(Q8 newArg8)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+          "MethodName": "WithArg8",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!7",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!8"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1649,8 +4459,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "List<?> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-arguments",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetArguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1659,8 +4478,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UOperator8",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Function8<? super Q1, ? super Q2, ? super Q3, ? super Q4, ? super Q5, ? super Q6, ? super Q7, ? super Q8, ? extends R> $constructor()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.operator-constructor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+          "MethodName": "GetConstructor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Func`2<!0,!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1671,8 +4499,8 @@
       "Signature": "Q $delegate()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "non-language",
+      "DispositionReason": "QOM.UProxy is package-private. FieldProxy, QualifiedAsteriskProxy, AbstractDelegatingQuery and ConditionProviderImpl use its delegate internally. No public QOM interface inherits this helper."
     },
     {
       "Id": "org.jooq.impl.QOM.UnmodifiableList.$collect.439f95e75415f0e7193b4916",
@@ -2458,7 +5286,7 @@
       "Kind": "public-type",
       "File": "jOOQ/src/main/java/org/jooq/QueryPartInternal.java",
       "Symbol": "org.jooq.QueryPartInternal",
-      "Disposition": "required-planned",
+      "Disposition": "non-language",
       "RelatedFamilies": [
         "X02"
       ],
@@ -2960,7 +5788,7 @@
       "Kind": "qom-helper",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.UOperator7",
-      "Disposition": "required-planned",
+      "Disposition": "non-language",
       "RelatedFamilies": [],
       "TypeParameters": [
         "Q1",
@@ -3003,7 +5831,7 @@
       "Kind": "qom-helper",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.UProxy",
-      "Disposition": "required-planned",
+      "Disposition": "non-language",
       "RelatedFamilies": [],
       "TypeParameters": [
         "Q extends org.jooq.QueryPart"
