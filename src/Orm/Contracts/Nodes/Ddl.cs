@@ -50,7 +50,12 @@ internal sealed record DdlConstraint(SqlName? Name, DdlConstraintKind Kind, Immu
     public ImmutableArray<SqlName> ReferencedColumns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ReferencedColumns);
 }
 internal sealed record DdlPosition(DdlPositionKind Kind, SqlName? RelativeTo);
-internal sealed record SequenceOption(DdlSequenceChoice Choice, SqlNode? Value);
+internal sealed record SequenceOption(DdlSequenceChoice Choice, SqlNode? Value)
+{
+    // The model can retain both an explicit value and the independent negative flag.
+    internal bool AlsoNo { get; init; }
+    internal bool IsNo => Choice == DdlSequenceChoice.None || AlsoNo;
+}
 internal abstract record TableElement;
 internal sealed record TableColumnElement(DdlColumn Column) : TableElement;
 internal sealed record TableConstraintElement(DdlConstraint Constraint) : TableElement;
@@ -112,7 +117,12 @@ internal sealed record DefineComposite(ImmutableArray<DdlColumn> Attributes) : D
     public ImmutableArray<DdlColumn> Attributes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Attributes);
 }
 internal sealed record DefineSequence(SqlTypeDescriptor? Type, SequenceOption Start, SequenceOption Increment,
-    SequenceOption Min, SequenceOption Max, SequenceOption Cache, bool? Cycle, SqlName? Owner) : DdlAction;
+    SequenceOption Min, SequenceOption Max, SequenceOption Cache, bool? Cycle, SqlName? Owner) : DdlAction
+{
+    internal SqlName? RenameTo { get; init; }
+    internal bool Restart { get; init; }
+    internal SqlNode? RestartWith { get; init; }
+}
 internal sealed record DefineNamespace(SqlName? Authorization) : DdlAction;
 internal sealed record RenameObject(SqlName OldName, SqlName NewName) : DdlAction;
 internal sealed record ChangeOwner(SqlName NewOwner) : DdlAction;

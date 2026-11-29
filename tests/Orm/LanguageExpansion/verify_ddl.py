@@ -112,12 +112,13 @@ def server_cases(family, client, statements, controls, domain_statements, routin
             sql.append("ROLLBACK;")
         assert execute("\n".join(sql)) == ["0"]
         if sequence_statements:
-            create, restart = sequence_statements
+            create, restart, rename = sequence_statements
             next_value = "SELECT nextval('ddl_seq');" if postgres else "SELECT NEXT VALUE FOR ddl_seq;"
-            sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value]
+            sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value, rename + ";",
+                   next_value.replace("ddl_seq", "ddl_renamed_seq")]
             if postgres:
                 sql.append("ROLLBACK;")
-            assert execute("\n".join(sql)) == ["3", "5", "9"]
+            assert execute("\n".join(sql)) == ["3", "5", "9", "11"]
         tx = [stmt + ";" for stmt in transaction_sequence(controls)]
         if not postgres:
             tx.insert(0, prefix)

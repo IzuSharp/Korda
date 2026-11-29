@@ -78,7 +78,7 @@ public static partial class DdlOperations
     private static DdlBuilder<V, O> With<V, O>(DdlBuilder<V, O> builder, DdlAction action,
         ParameterValues? captures = null, SqlName? target = null) =>
         new(builder.Node with { Actions = [action], Name = target ?? builder.Node.Name },
-            captures is null ? builder.Captured : ParameterValues.MergeCaptured(builder.Captured, captures));
+            captures is null ? builder.Captured : ParameterValues.MergeCaptured(builder.Captured, captures), sequenceSource: builder.SequenceSource);
 
     private static DdlBuilder<D.Alter, O> AlterAction<O>(DdlBuilder<D.Alter, O> builder, DdlAction action,
         ParameterValues? captures = null)
@@ -94,6 +94,8 @@ public static partial class DdlOperations
         ArgumentNullException.ThrowIfNull(builder);
         if (!PairMatches<TVerb, TObject>(builder.Node))
             throw Invalid("The DDL node does not match its closed builder type.");
+        if (builder.Node.Actions is [DefineSequence sequence] && builder.Node.Verb == DdlVerb.Alter)
+            return DdlModel.CompleteAlterSequence(builder.Node, sequence, builder.Captured);
         SqlSemanticBuilder.CompleteDdl(builder.Node);
         return new(builder.Node, builder.Captured);
     }

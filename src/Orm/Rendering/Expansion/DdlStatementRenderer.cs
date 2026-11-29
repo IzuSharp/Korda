@@ -344,26 +344,47 @@ internal sealed class DdlStatementRenderer
         Child(node);
     }
 
-    private void Sequence(DefineSequence s)
+    private void Sequence(DefineSequence s, bool alter = false)
     {
         if (s.Type is not null) { Text(" AS "); TypeName(s.Type); }
-        foreach (var (option, keyword, negative) in new[] { (s.Start, " START WITH ", ""), (s.Increment, " INCREMENT BY ", ""),
-            (s.Min, " MINVALUE ", " NO MINVALUE"), (s.Max, " MAXVALUE ", " NO MAXVALUE"), (s.Cache, " CACHE ", " NOCACHE") })
+        if (!alter) SequenceOption(s.Start, "START WITH");
+        SequenceOption(s.Increment, "INCREMENT BY");
+        SequenceOption(s.Min, "MINVALUE");
+        SequenceOption(s.Max, "MAXVALUE");
+        if (alter)
         {
-            if (option.Choice == DdlSequenceChoice.None)
-            {
-                if (keyword == " CACHE ") Need(family == DatabaseFamily.MariaDb, "sequence.no-cache");
-                Text(negative);
-            }
-            if (option.Choice == DdlSequenceChoice.Explicit)
-            {
-                Need(option.Value is LiteralNode { Value: TypedLiteral.IntegerValue }, "sequence.literal-option");
-                Text(keyword); Child(option.Value!);
-            }
+            SequenceOption(s.Start, "START WITH");
+            if (s.Restart) Text(" RESTART");
+            else if (s.RestartWith is { } restart) SequenceValue("RESTART WITH", restart);
         }
-        if (s.Cycle.HasValue) Text(s.Cycle.Value ? " CYCLE" : " NO CYCLE");
+        if (!alter && s.Cycle.HasValue) SequenceCycle(s.Cycle.Value);
+        if (s.Cache.Choice == DdlSequenceChoice.None && Pg)
+        {
+            // PostgreSQL CREATE defaults to CACHE 1. ALTER must explicitly restore that value.
+            if (alter) Text(" CACHE 1");
+        }
+        else SequenceOption(s.Cache, "CACHE");
+        if (alter && s.Cycle.HasValue) SequenceCycle(s.Cycle.Value);
         if (s.Owner is not null) { Need(Pg, "sequence.owner"); Words(" OWNED BY ", s.Owner); }
     }
+
+    private void SequenceOption(SequenceOption option, string keyword)
+    {
+        if (option.Choice == DdlSequenceChoice.Explicit) SequenceValue(keyword, option.Value!);
+        else if (option.Choice == DdlSequenceChoice.None)
+        {
+            Text(family == DatabaseFamily.MariaDb ? " NO" : " NO "); Text(keyword);
+        }
+    }
+
+    private void SequenceValue(string keyword, SqlNode value)
+    {
+        Need(value is LiteralNode { Value: TypedLiteral.IntegerValue }, "sequence.literal-option");
+        Text(" "); Text(keyword); Text(" "); Child(value);
+    }
+
+    private void SequenceCycle(bool enabled) =>
+        Text(enabled ? " CYCLE" : family == DatabaseFamily.MariaDb ? " NOCYCLE" : " NO CYCLE");
 
     private void Dependency(DdlDependencyMode d)
     {
@@ -406,14 +427,21 @@ internal sealed class DdlStatementRenderer
         if (d.Object == DdlObject.Domain) Need(Pg, "alter.domain");
         if (Mysql && d.Object != DdlObject.Table && !(family == DatabaseFamily.MariaDb && d.Object == DdlObject.Sequence))
             Missing("mysql.alter.object");
+        if (family == DatabaseFamily.MariaDb && d.Object == DdlObject.Sequence && a is RenameObject rename)
+        {
+            Need(d.Existence == DdlExistence.Default, "mariadb.sequence.conditional-rename");
+            Words("ALTER TABLE ", d.Name!); Words(" RENAME TO ", new SqlName([rename.NewName.Segments[^1]]));
+            return;
+        }
         if (d.Existence != DdlExistence.Default)
         {
-            if (!Pg) Missing("alter.if-exists");
+            if (!Pg && !(d.Object == DdlObject.Sequence && family == DatabaseFamily.MariaDb)) Missing("alter.if-exists");
             Need(d.Object is DdlObject.Table or DdlObject.Index or DdlObject.MaterializedView or DdlObject.View
                 or DdlObject.Sequence, "postgresql.alter.if-exists");
         }
         Text("ALTER "); Text(ObjectName(d.Object)); Text(" "); Existence(d.Existence); Name(d.Name!);
-        if (a is AlterTableActions list)
+        if (a is DefineSequence seq) Sequence(seq, true);
+        else if (a is AlterTableActions list)
         {
             Need(!Lite, "sqlite.alter.multiple-actions");
             Text(" "); Items(list.Actions, input => AlterAction(input, d.Object));
@@ -478,7 +506,6 @@ internal sealed class DdlStatementRenderer
             case ChangeNamespace n: Words("SET SCHEMA ", n.NewNamespace); break;
             case RestartSequence s:
                 Text("RESTART"); if (s.WithValue is not null) { Text(" WITH "); Child(s.WithValue); } break;
-            case DefineSequence s: Sequence(s); break;
             case ChangeTableComment c when Mysql && kind == DdlObject.Table && c.Comment is not null:
                 Text("COMMENT "); Literal(c.Comment); break;
             default: Missing("alter.typed-action"); break;
