@@ -135,6 +135,65 @@
       ]
     },
     {
+      "OperationId": "insert.any-key-target",
+      "FamilyId": "M01",
+      "NodeKind": "ConflictTarget",
+      "OrderedChildRoles": [
+        "command"
+      ],
+      "BuilderTransition": "Open a conflict target accepting any declared unique key. Validate the selected action and backend when the command is rendered.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.OnAnyUniqueKey, Korda.Orm.InsertRowSet`1.OnAnyUniqueKey, Korda.Orm.InsertSetRows.OnAnyUniqueKey",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "insert.any-key-target",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for ConflictTarget. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OnAnyUniqueKey",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertRowSet`1",
+          "MethodName": "OnAnyUniqueKey",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSetRows",
+          "MethodName": "OnAnyUniqueKey",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
       "OperationId": "insert.any-update",
       "FamilyId": "M01",
       "NodeKind": "Insert",
@@ -2451,6 +2510,38 @@
             }
           ],
           "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertRowSet`1",
+          "MethodName": "OnConflict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSetRows",
+          "MethodName": "OnConflict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
       "Fixtures": [
@@ -2527,6 +2618,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertRowSet`1",
+          "MethodName": "OnConflictConstraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
       "Fixtures": [
@@ -2581,6 +2688,74 @@
       ]
     },
     {
+      "OperationId": "insert.conflict-options",
+      "FamilyId": "M01",
+      "NodeKind": "InsertConflictOptions",
+      "OrderedChildRoles": [
+        "arbiter",
+        "command"
+      ],
+      "BuilderTransition": "Open or materialize the independently editable conflict target, action, predicate and assignments.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.ConflictOptions, Korda.Orm.InsertConflictOptions.AsInsert",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "insert.conflict-options",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for InsertConflictOptions. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "ConflictOptions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "arbiter",
+              "Type": "Korda.Orm.ConflictBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "ConflictOptions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertConflictOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictOptions",
+          "MethodName": "AsInsert",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
       "OperationId": "insert.conflict-update",
       "FamilyId": "M01",
       "NodeKind": "Insert",
@@ -2620,6 +2795,37 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "DoUpdate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "conflict",
+              "Type": "Korda.Orm.ConflictBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "assignments",
+              "Type": "Korda.Orm.Assignment[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictUpdate",
+          "MethodName": "AsInsert",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Fixtures": [
@@ -2894,6 +3100,22 @@
           "MethodName": "GetDefaultValues",
           "GenericArity": 0,
           "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
           "ReturnType": "System.Boolean"
         }
       ],
@@ -3604,6 +3826,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertSourceOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Fixtures": [
@@ -4211,6 +4456,112 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Fixtures": [
@@ -5747,6 +6098,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRowsN"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertRowSet`1",
+          "MethodName": "AsInsert",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Fixtures": [
@@ -6199,6 +6558,29 @@
             },
             {
               "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "FromSelect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
               "Type": "Korda.Orm.Query`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -6746,11 +7128,70 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertSetRows"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSetRows",
+          "MethodName": "AsInsert",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Fixtures": [
         "LANGX-10",
         "Insert"
+      ]
+    },
+    {
+      "OperationId": "insert.source-options",
+      "FamilyId": "M01",
+      "NodeKind": "InsertSourceOptions",
+      "OrderedChildRoles": [
+        "command"
+      ],
+      "BuilderTransition": "Open or materialize the independent DEFAULT VALUES selection, retaining alternative input only on the editable model.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.InsertSourceOptions.AsInsert, Korda.Orm.MutationModel.SourceOptions",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "insert.source-options",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for InsertSourceOptions. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSourceOptions",
+          "MethodName": "AsInsert",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "SourceOptions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertSourceOptions"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
       ]
     },
     {
@@ -7680,6 +8121,29 @@
             {
               "Name": "predicates",
               "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ConflictBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -9348,6 +9812,45 @@
             {
               "Name": "table",
               "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictUpdate",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -14108,11 +14611,2389 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRowsN"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "row",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 8,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 10,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 11,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 12,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 13,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 14,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 15,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 16,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 17,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 18,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 19,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 20,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 21,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 22,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value22",
+              "Type": "Korda.Orm.Field`1<!!21>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Fixtures": [
         "LANGX-10",
         "Insert"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-assignment",
+      "FamilyId": "M01",
+      "NodeKind": "MutationAssignment",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Wrap or recover the assignment with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.MutationAssignment.From",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "mutation.model-assignment",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for MutationAssignment. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationAssignment",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Assignment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationAssignment"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-field",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "type",
+        "field"
+      ],
+      "BuilderTransition": "Wrap or recover the field with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.MutationField.AsField, Korda.Orm.MutationField.From",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "mutation.model-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for MutationField. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationField",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationField",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationField"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-row",
+      "FamilyId": "M01",
+      "NodeKind": "MutationRow",
+      "OrderedChildRoles": [
+        "fields"
+      ],
+      "BuilderTransition": "Wrap or recover the row with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.MutationRow.From",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "mutation.model-row",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for MutationRow. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationRow",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationRow"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-select",
+      "FamilyId": "M01",
+      "NodeKind": "MutationSelect",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Wrap or recover the select with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.MutationSelect.From",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "mutation.model-select",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for MutationSelect. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationSelect",
+          "MethodName": "From",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationSelect"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-sort",
+      "FamilyId": "M01",
+      "NodeKind": "MutationSort",
+      "OrderedChildRoles": [
+        "key"
+      ],
+      "BuilderTransition": "Wrap or recover the sort with its checked SQL descriptor, ordered operands and referenced capture cells.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.MutationSort.From",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "mutation.model-sort",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for MutationSort. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationSort",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SortField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationSort"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
       ]
     }
   ],
@@ -16301,6 +19182,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ConflictBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -16461,6 +19365,45 @@
             },
             {
               "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictUpdate",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
               "Type": "Korda.Orm.Condition",
               "RefKind": "none",
               "Params": false,
@@ -17159,6 +20102,38 @@
             }
           ],
           "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertRowSet`1",
+          "MethodName": "OnConflict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSetRows",
+          "MethodName": "OnConflict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -17244,6 +20219,22 @@
             },
             {
               "Name": "constraint",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ConflictBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertRowSet`1",
+          "MethodName": "OnConflictConstraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
               "Type": "Korda.Orm.SqlName",
               "RefKind": "none",
               "Params": false,
@@ -17369,6 +20360,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -17421,6 +20442,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -17447,6 +20491,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -17513,6 +20580,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertConflictOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicates",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -21486,6 +24583,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -21820,6 +24940,92 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`10<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 10,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -22150,6 +25356,99 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`11<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 11,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -22608,6 +25907,106 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`12<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 12,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -23088,6 +26487,113 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`13<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 13,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -23387,6 +26893,120 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`14<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 14,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -24012,6 +27632,127 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`15<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 15,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -24430,6 +28171,134 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`16<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14,!15>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 16,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -24802,6 +28671,141 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`17<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14,!15,!16>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 17,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -25464,6 +29468,148 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`18<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14,!15,!16,!17>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 18,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -25976,6 +30122,155 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`19<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14,!15,!16,!17,!18>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 19,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -26224,6 +30519,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`2<!0,!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -26776,6 +31101,162 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`20<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14,!15,!16,!17,!18,!19>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 20,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -27290,6 +31771,169 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`21<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14,!15,!16,!17,!18,!19,!20>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 21,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -27870,6 +32514,176 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`22<!0,!1,!2,!3,!4,!5,!6,!7,!8,!9,!10,!11,!12,!13,!14,!15,!16,!17,!18,!19,!20,!21>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 22,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value22",
+              "Type": "Korda.Orm.Field`1<!!21>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -28040,6 +32854,43 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`3<!0,!1,!2>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -28408,6 +33259,50 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`4<!0,!1,!2,!3>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -28670,6 +33565,57 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`5<!0,!1,!2,!3,!4>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -28967,6 +33913,64 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`6<!0,!1,!2,!3,!4,!5>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -29450,6 +34454,71 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`7<!0,!1,!2,!3,!4,!5,!6>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -29782,6 +34851,78 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`8<!0,!1,!2,!3,!4,!5,!6,!7>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 8,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -30046,6 +35187,85 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRows`9<!0,!1,!2,!3,!4,!5,!6,!7,!8>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -30388,6 +35608,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.InsertRowsN"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Values",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "row",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
       "Disposition": "required-planned"
@@ -31852,6 +37095,22 @@
           "MethodName": "GetDefaultValues",
           "GenericArity": 0,
           "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetDefaultValues",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.InsertBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
           "ReturnType": "System.Boolean"
         }
       ],

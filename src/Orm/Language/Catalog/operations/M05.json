@@ -3,6 +3,100 @@
   "FamilyId": "M05",
   "Operations": [
     {
+      "OperationId": "data-change.alias",
+      "FamilyId": "M05",
+      "NodeKind": "DataChangeDeltaNode",
+      "OrderedChildRoles": [
+        "alias"
+      ],
+      "BuilderTransition": "Allocate a fresh relation identity for the aliased row image.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.DataChangeDeltaTable`1.As",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "data-change.alias",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for DataChangeDeltaNode. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "verify_returning.py"
+      ]
+    },
+    {
+      "OperationId": "data-change.column",
+      "FamilyId": "M05",
+      "NodeKind": "ColumnNode",
+      "OrderedChildRoles": [
+        "alias",
+        "type"
+      ],
+      "BuilderTransition": "Resolve a visible delta column against its projected SQL type and conversion.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.DataChangeDeltaTable`1.Column",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "data-change.column",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for ColumnNode. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "verify_returning.py"
+      ]
+    },
+    {
       "OperationId": "data-change.command",
       "FamilyId": "M05",
       "NodeKind": "DataChangeDelta",
@@ -3178,6 +3272,38 @@
             }
           ],
           "ReturnType": "Korda.Orm.ReturningMutation`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertConflictUpdate",
+          "MethodName": "Returning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InsertSetRows",
+          "MethodName": "Returning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
         }
       ],
       "Fixtures": [
