@@ -52,6 +52,13 @@ internal static class DocumentCases
             s.Render(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Str("nested"), Sql.JsonArray(one, nil))), Str("nested")).Node));
         File.WriteAllText(Path.Combine(directory, "sqlite-aggregate.sql"), "SELECT " + s.Render(Sql.JsonArrayAgg(one).Node) +
             ", " + s.Render(Sql.JsonObjectAgg(Str("k"), one).Node) + " FROM (SELECT 1 WHERE FALSE)");
+        foreach (var (family, name) in new[] { (DatabaseFamily.MySql, "mysql"), (DatabaseFamily.MariaDb, "mariadb") })
+        {
+            var w = new TestWriter(pg with { Family = family });
+            File.WriteAllText(Path.Combine(directory, name + ".sql"), "SELECT " + string.Join(", ", common.Select(w.Render)) + ", " +
+                w.Render(Sql.JsonSet(document, Str("$.id"), two).Node) + ", " +
+                w.Render(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Str("nested"), Sql.JsonArray(one, nil))), Str("nested")).Node));
+        }
         var p = new TestWriter(pg);
         File.WriteAllText(Path.Combine(directory, "postgres.sql"), "SELECT json_build_array(" +
             string.Join(", ", common.Concat(new SqlNode[] {
@@ -62,6 +69,8 @@ internal static class DocumentCases
                 doc.IsDocument().Node, Sql.XmlComment(Str("safe"), xml).Node,
                 Sql.ArrayReverse(integerArray, input).Node, Sql.Cardinality(integerArray, input).Node,
                 Sql.ArrayRemove(integerArray, input, one).Node,
+                Sql.ArrayLength(integerArray, Sql.Array(integerArray)).Node, Sql.Cardinality(integerArray, Sql.Array(integerArray)).Node,
+                Sql.ArrayGet(integerArray, Sql.ArrayFill(integerArray, two, two, Sql.Literal(-1, SqlTypes.Int32)), Sql.Literal(-1, SqlTypes.Int32), SqlTypes.NullableInt32).Node,
             }).Select(p.Render)) + ");");
         var distinct = Sql.JsonArrayAggDistinct(one);
         var aggregate = (AggregateCallNode)distinct.Node;
