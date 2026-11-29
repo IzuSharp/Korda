@@ -288,6 +288,19 @@ class OrmImpactTests(unittest.TestCase):
             self.assertEqual(p["module_resources"], {key: ["dotnet"]})
             self.assertFalse(actions(p))
             self.assertFalse(p["modules"])
+        manifest = self.repo / "packaging/orm/Korda.Orm.json"
+        record = json.loads(manifest.read_text())
+        record["description"] = "New description without a managed input change"
+        manifest.write_text(json.dumps(record))
+        p = self.plan()
+        self.assertEqual(p["module_metadata_only"], ["orm-package-core"])
+        self.assertEqual(p["module_packages"], ["orm-package-core"])
+        self.assertFalse(actions(p))
+        record["assemblies"] = ["Korda.Orm.Contracts"]
+        manifest.write_text(json.dumps(record))
+        p = self.plan()
+        self.assertFalse(p["module_metadata_only"])
+        self.assertIn("orm-package-execution", p["module_packages"])
         p = self.plan("packaging/orm/assets/Providers/PostgreSql/Korda.Orm.PostgreSql.props")
         self.assertEqual(p["module_packages"], ["orm-package-postgres"])
         self.assertFalse(p["module_metadata_only"])

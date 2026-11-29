@@ -1,5 +1,6 @@
 """Read immutable Git and NuGet data for the CI planner and package verifier."""
 
+from functools import lru_cache
 import hashlib
 import json
 import sys
@@ -19,6 +20,21 @@ def files(tree):
     }
 
 
+@lru_cache(maxsize=256)
+def manifest_payload(blob):
+    """Only descriptive archive metadata can be removed from a managed-input fingerprint."""
+    data = json.loads(git("cat-file", "blob", blob))
+    for key in ("description", "readme", "license", "licenseExpression"):
+        data.pop(key, None)
+    return json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+
+
+def manifest_payload_entry(entry):
+    header, path = entry.split(b"\t", 1)
+    mode, kind, blob = header.split()
+    return b" ".join((mode, kind, hashlib.sha256(manifest_payload(blob.decode())).hexdigest().encode())) + b"\t" + path
+
+
 def fingerprints(catalog, entries, *, include_metadata=True):
     digests = {p: hashlib.sha256() for p in catalog.packages}
     for path, entry in entries.items():
@@ -31,7 +47,10 @@ def fingerprints(catalog, entries, *, include_metadata=True):
             if role == "metadata" and catalog.modules[module].get("package_manifest") and name != module:
                 continue
             if owners & catalog.dependencies(name):
-                digest.update(entry + b"\0")
+                item = entry
+                if path == catalog.modules[module].get("package_manifest") and (not include_metadata or name != module):
+                    item = manifest_payload_entry(entry)
+                digest.update(item + b"\0")
     for name, digest in digests.items():
         digest.update(catalog.packages[name].encode() + b"\0")
         for module in sorted(catalog.dependencies(name)):

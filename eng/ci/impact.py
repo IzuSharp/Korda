@@ -10,6 +10,7 @@ from catalog import DIRECTORY, git, load_catalog
 from registry import next_preview, public_heads
 
 from facts import IDS as IDS, PROVIDERS, files, fingerprints, inputs as inputs
+from facts import manifest_payload_entry
 from language import language, purpose
 from database_plan import plan_actions
 
@@ -37,7 +38,7 @@ def solution_projects(path, entry):
     return projects, ET.canonicalize(ET.tostring(root, encoding="unicode"), strip_text=True)
 
 
-def classify(paths, catalog, entries, previous):
+def classify(paths, catalog, entries, previous, old_entries=None):
     direct, affected_packages, affected_modules, reasons = set(), set(), set(), {}
     owners, payload_changes, product_changes = set(), set(), set()
     for path in paths:
@@ -47,6 +48,10 @@ def classify(paths, catalog, entries, previous):
                 and path in catalog.modules.get(module, {}).get("sources", ())):
             raise ValueError(f"{module}: deleted explicitly registered source {path}; update its registration")
         role = purpose(path, kind)
+        if (old_entries is not None and path in old_entries and path in entries
+                and path == graph.modules[module].get("package_manifest")
+                and manifest_payload_entry(old_entries[path]) == manifest_payload_entry(entries[path])):
+            role = "metadata"
         reasons.setdefault(module, []).append(path)
         if role == "documentation":
             continue
@@ -110,7 +115,7 @@ def make_plan(
     reconcile=False,
 ):
     direct, consumers, touched, payload_changes, product_changes, reasons = classify(
-        paths, catalog, entries, previous
+        paths, catalog, entries, previous, old_entries
     )
     if old_entries is not None:
         # The solution is an index shared by otherwise independent products.

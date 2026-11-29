@@ -216,7 +216,7 @@ def load_catalog(tree=None, *, historical=False):
                 if path not in tracked:
                     raise ValueError(f"{module}: missing registered manifest {path}")
                 manifest = json.loads(git("show", f"{tree}:{path}"))
-                if (manifest.get("module"), manifest.get("id")) != (module, spec["package"]):
+                if not isinstance(manifest, dict) or (manifest.get("module"), manifest.get("id")) != (module, spec["package"]):
                     raise ValueError(f"{path}: registered package identity or module does not match {module}")
         project_inputs = (p for p in projects if p.endswith(".csproj") and
                           (catalog.owner(p)[1] == "sources" or p.startswith(("tests/Orm/", "samples/orm/", "packaging/orm/"))))
