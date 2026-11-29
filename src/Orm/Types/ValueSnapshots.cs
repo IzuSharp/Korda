@@ -1,0 +1,43 @@
+namespace Korda.Orm;
+
+/// <summary>Snapshot policies for mutable typed SQL values.</summary>
+public static class ValueSnapshots
+{
+    /// <summary>Creates an array copier that applies the declared element policy in input order.</summary>
+    public static Func<TElement[], TElement[]> Array<TElement>(SqlType<TElement> elementType)
+    {
+        ArgumentNullException.ThrowIfNull(elementType);
+        return source =>
+        {
+            ArgumentNullException.ThrowIfNull(source);
+            var copy = new TElement[source.Length];
+            for (int i = 0; i < source.Length; i++)
+                copy[i] = ParameterCapture.Capture(elementType, source[i]).Value;
+            return copy;
+        };
+    }
+
+    internal static Func<T, T>? Default<T>()
+    {
+        var type = typeof(T);
+        if (type == typeof(byte[]))
+            return (Func<T, T>)(object)(Func<byte[], byte[]>)(static bytes => (byte[])bytes.Clone());
+
+        if (type == typeof(string) ||
+            type == typeof(short) || type == typeof(short?) ||
+            type == typeof(int) || type == typeof(int?) ||
+            type == typeof(long) || type == typeof(long?) ||
+            type == typeof(ulong) || type == typeof(ulong?) ||
+            type == typeof(bool) || type == typeof(bool?) ||
+            type == typeof(float) || type == typeof(float?) ||
+            type == typeof(double) || type == typeof(double?) ||
+            type == typeof(decimal) || type == typeof(decimal?) ||
+            type == typeof(Guid) || type == typeof(Guid?) ||
+            type == typeof(DateOnly) || type == typeof(DateOnly?) ||
+            type == typeof(TimeOnly) || type == typeof(TimeOnly?) ||
+            type == typeof(DateTime) || type == typeof(DateTime?) ||
+            type == typeof(DateTimeOffset) || type == typeof(DateTimeOffset?))
+            return static value => value;
+        return null;
+    }
+}
