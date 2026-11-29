@@ -6,28 +6,37 @@ using System.Text;
 
 namespace Korda.Orm;
 
-internal static class SqlFragmentLexer
+internal static partial class SqlFragmentLexer
 {
-    internal static SqlFragmentNode Parse(SqlProfile profile, string text, ImmutableArray<SqlNode> children)
+    internal static SqlFragmentNode Parse(SqlProfile profile, string text, ImmutableArray<SqlNode> children, bool requireQuery = false)
     {
-        var lexer = new Scanner(profile, text, children.Length);
+        var lexer = new Scanner(profile, text, children.Length, requireQuery);
         lexer.Read();
-        return new(profile, lexer.TextSegments.ToImmutable(), lexer.Slots.ToImmutable(), children, null);
+        var fragment = new SqlFragmentNode(profile, lexer.TextSegments.ToImmutable(), lexer.Slots.ToImmutable(), children, null)
+            { HasResultQueryRole = lexer.HasResultQueryRole };
+        return lexer.Finish(fragment);
     }
 
-    private sealed class Scanner
+    internal static KordaOrmException InvalidQuery() =>
+        new("KORM-QUERY-002", "SqlFragment.AsQuery", "A declared result query requires one SELECT body without a statement delimiter or data-changing destination.");
+
+    private sealed partial class Scanner
     {
         private readonly string text;
         private readonly bool postgres, mysql, sqlite, stringBackslashes, ansiQuotes;
         private readonly bool[] used;
         private readonly StringBuilder literal = new();
-        private int position, nextChild, literalStart;
+        private readonly bool requireQuery;
+        private int position, nextChild, literalStart, queryDepth;
+        private bool started, withClause, mainSelect, invalidQuery, openedGroup, groupStart;
+        internal bool HasResultQueryRole => mainSelect && !invalidQuery && queryDepth == 0;
         internal ImmutableArray<string>.Builder TextSegments { get; } = ImmutableArray.CreateBuilder<string>();
         internal ImmutableArray<int>.Builder Slots { get; } = ImmutableArray.CreateBuilder<int>();
 
-        internal Scanner(SqlProfile profile, string text, int childCount)
+        internal Scanner(SqlProfile profile, string text, int childCount, bool requireQuery)
         {
             this.text = text;
+            this.requireQuery = requireQuery;
             used = new bool[childCount];
             postgres = profile.Family == DatabaseFamily.PostgreSql;
             mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
@@ -49,9 +58,18 @@ internal static class SqlFragmentLexer
             {
                 char c = text[position];
                 if ((Start("--") && (!mysql || position + 2 == text.Length || char.IsWhiteSpace(text[position + 2]))) ||
-                    (mysql && c == '#')) SkipLine();
-                else if (Start("/*")) SkipComment();
-                else if (postgres && (c is 'e' or 'E') && At(position + 1) == '\'') { position++; SkipQuote('\'', true); }
+                    (mysql && c == '#')) { SkipLine(); continue; }
+                if (Start("/*")) { SkipComment(); continue; }
+                if (char.IsWhiteSpace(c)) { position++; continue; }
+                bool escapedLiteral = postgres && (c is 'E' or 'e') && At(position + 1) == '\'';
+                if (escapedLiteral || !IdentifierStart(c))
+                    OnRoleSymbol(escapedLiteral ? '\'' : c, queryDepth);
+                groupStart = openedGroup;
+                openedGroup = c == '(';
+                if (!started && (!IdentifierStart(c) || escapedLiteral)) { invalidQuery = true; started = true; }
+                if (c == '(') queryDepth++;
+                else if (c == ')' && --queryDepth < 0) invalidQuery = true;
+                if (postgres && (c is 'e' or 'E') && At(position + 1) == '\'') { position++; SkipQuote('\'', true); }
                 else if (c == '\'') SkipQuote('\'', stringBackslashes);
                 else if (c == '"') SkipQuote('"', mysql && !ansiQuotes && stringBackslashes);
                 else if ((mysql || sqlite) && c == '\u0060') SkipQuote('\u0060', false);
@@ -62,22 +80,52 @@ internal static class SqlFragmentLexer
                 else if (c == ':' && At(position + 1) == ':') position += 2;
                 else if (c == ':' && IdentifierPart(At(position + 1))) Named();
                 else if (c == '{') Brace();
+                else if (c == ';' && requireQuery) throw InvalidQuery();
                 else if (c is '\0' or ';') throw Error("A fragment requires a single SQL expression.");
                 else if ((c is '@' or '$') && (IdentifierStart(At(position + 1)) || char.IsAsciiDigit(At(position + 1))))
                     throw Error("Native parameter markers must be supplied as typed holes.");
                 else if (IdentifierStart(c)) SkipIdentifier();
                 else position++;
             }
+            if (requireQuery && !HasResultQueryRole) throw InvalidQuery();
             if (used.Contains(false)) throw Error("One or more typed children have no hole in the template.");
             FlushText();
             TextSegments.Add(literal.ToString());
         }
 
+        internal SqlFragmentNode Finish(SqlFragmentNode fragment)
+        {
+            CompleteRoles(ref fragment);
+            return fragment;
+        }
+
+        partial void OnRoleWord(ReadOnlySpan<char> word, int depth);
+        partial void OnRoleSymbol(char symbol, int depth);
+        partial void CompleteRoles(ref SqlFragmentNode node);
+
         private void SkipIdentifier()
         {
-            position++;
+            int start = position++;
             while (position < text.Length && (IdentifierPart(text[position]) || (!sqlite && text[position] == '$')))
                 position++;
+            var word = text.AsSpan(start, position - start);
+            OnRoleWord(word, queryDepth);
+            if (!started)
+            {
+                started = true;
+                withClause = word.Equals("WITH", StringComparison.OrdinalIgnoreCase);
+                mainSelect = word.Equals("SELECT", StringComparison.OrdinalIgnoreCase);
+                invalidQuery = !withClause && !mainSelect;
+            }
+            else if (word.Equals("INTO", StringComparison.OrdinalIgnoreCase)) invalidQuery = true;
+            else if (withClause)
+            {
+                if ((groupStart || queryDepth == 0 && !mainSelect) && (word.Equals("INSERT", StringComparison.OrdinalIgnoreCase) ||
+                    word.Equals("UPDATE", StringComparison.OrdinalIgnoreCase) ||
+                    word.Equals("DELETE", StringComparison.OrdinalIgnoreCase) ||
+                    word.Equals("MERGE", StringComparison.OrdinalIgnoreCase))) invalidQuery = true;
+                else if (queryDepth == 0 && word.Equals("SELECT", StringComparison.OrdinalIgnoreCase)) mainSelect = true;
+            }
         }
 
         private void SkipLine()
@@ -93,7 +141,7 @@ internal static class SqlFragmentLexer
         private void SkipComment()
         {
             if (mysql && (Start("/*!") || Start("/*M!") || Start("/*m!")))
-                throw Error("Executable vendor comments require a separate declared statement.");
+                throw requireQuery ? InvalidQuery() : Error("Executable vendor comments require a separate declared statement.");
             position += 2;
             int depth = 1;
             while (position < text.Length)

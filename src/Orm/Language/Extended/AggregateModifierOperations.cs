@@ -71,6 +71,8 @@ public static class AggregateModifierOperations
 
     private static Field<T> Ordered<T>(Field<T> value, SortField[] fields, bool withinGroup)
     {
+        if (!withinGroup && value.Node is OverNode { InlineWindow: not null } or WindowCallNode { InlineWindow: not null })
+            return value.WithWindowSpecification(value.GetWindowSpecification()!.OrderBy(fields));
         ArgumentNullException.ThrowIfNull(fields);
         var order = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captured = value.Captured;

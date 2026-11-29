@@ -10,6 +10,15 @@ internal static class SubqueryWriter
         writer.Write(")");
     }
 
+    internal static void Membership(InSubqueryNode node, ISqlWriter writer)
+    {
+        writer.Write("(");
+        writer.Visit(node.Value, 0);
+        writer.Write(node.Negated ? " NOT IN (" : " IN (");
+        writer.Visit(node.Query, 0);
+        writer.Write("))");
+    }
+
     internal static void Exists(ExistsNode node, ISqlWriter writer)
     {
         writer.Write("EXISTS (");

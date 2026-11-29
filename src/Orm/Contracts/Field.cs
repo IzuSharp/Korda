@@ -1,13 +1,19 @@
 namespace Korda.Orm;
 
+/// <summary>A scalar expression or asterisk accepted in a returning projection.</summary>
+public interface IFieldOrAsterisk { }
+
 /// <summary>A SQL field or row expression accepted as a grouping element.</summary>
 public interface IFieldOrRow { }
 
 /// <summary>A field or structural grouping item in a GROUP BY clause.</summary>
 public interface IGroupField { }
 
+/// <summary>An SQL field or a statically expandable asterisk in a select list.</summary>
+public interface ISelectFieldOrAsterisk { }
+
 /// <summary>A SQL field whose type remains available in a variable-degree projection.</summary>
-public interface IField : IFieldOrRow, IGroupField
+public interface IField : IFieldOrRow, IGroupField, ISelectFieldOrAsterisk, IFieldOrAsterisk
 {
     /// <summary>The SQL descriptor of the expression.</summary>
     SqlTypeDescriptor TypeDescriptor { get; }
@@ -17,6 +23,8 @@ internal interface IFieldPayload
 {
     SqlNode Node { get; }
     ParameterValues Captured { get; }
+    SqlName? PhysicalColumnOwner { get; }
+    IField RebindProjectedColumn(RelationId relation, ResultColumn column);
     IField CaptureInput(object? input, IFieldInputFactory factory);
     IField CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory);
 }
@@ -38,6 +46,16 @@ public sealed class Field<T> : IField, IFieldPayload
     internal ParameterValues Captured { get; }
     SqlNode IFieldPayload.Node => Node;
     ParameterValues IFieldPayload.Captured => Captured;
+    SqlName? IFieldPayload.PhysicalColumnOwner => PhysicalColumnOwner;
+    private SqlName? PhysicalColumnOwner { get; }
+
+    IField IFieldPayload.RebindProjectedColumn(RelationId relation, ResultColumn column)
+    {
+        if (column.Type != Type.Descriptor)
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(column), "A projected column must keep the declared SQL type.");
+        return new Field<T>(Type, new ColumnNode(relation, new SqlName([column.Alias]), column.Type, column.ConversionId),
+            ParameterValues.Empty);
+    }
 
     IField IFieldPayload.CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory) =>
         factory.Capture(record.Get(ordinal, Type), Type);
@@ -55,6 +73,8 @@ public sealed class Field<T> : IField, IFieldPayload
         throw new KordaOrmException("KORM-QUERY-002", "MergeValues", "The value does not have the declared column carrier.");
     }
 
-    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured) =>
-        (Type, Node, Captured) = (type, node, captured);
+    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured) : this(type, node, captured, null) { }
+
+    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured, SqlName? physicalColumnOwner) =>
+        (Type, Node, Captured, PhysicalColumnOwner) = (type, node, captured, physicalColumnOwner);
 }

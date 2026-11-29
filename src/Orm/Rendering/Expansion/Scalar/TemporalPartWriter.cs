@@ -4,6 +4,11 @@ internal static class TemporalPartWriter
 {
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (node.Function is FunctionId.CurrentTimestamp or FunctionId.CurrentLocalDateTime or FunctionId.Now && node.Arguments.Length == 1)
+        {
+            WriteClock(node, writer);
+            return true;
+        }
         if (node.Function is FunctionId.TimestampDiff or FunctionId.LocalDateTimeDiff && node.Arguments.Length == 2)
         {
             WriteDuration(node, writer);
@@ -12,6 +17,11 @@ internal static class TemporalPartWriter
         if (TemporalParts.IsDifference(node.Function) && node.Arguments.Length == 3)
         {
             WriteDifference(node, writer, RequireUnit(node));
+            return true;
+        }
+        if (node.Arguments.Length == 2 && node.Function is FunctionId.TimestampAdd or FunctionId.TimestampSub or FunctionId.LocalDateTimeAdd or FunctionId.LocalDateTimeSub)
+        {
+            WriteShift(node, writer, SqlDatePart.Day);
             return true;
         }
         if (TemporalParts.IsShift(node.Function) && node.Arguments.Length == 3)
@@ -69,6 +79,36 @@ internal static class TemporalPartWriter
             type != SqlTypes.Int32.Descriptor || unit.Value is < 0 or > 5 || !TemporalParts.Truncatable((SqlDatePart)unit.Value))
             throw new KordaOrmException("KORM-QUERY-002", "TemporalUnit", "A structural temporal unit is required.");
         return (SqlDatePart)unit.Value;
+    }
+
+    private static void WriteClock(FunctionNode node, ISqlWriter writer)
+    {
+        if (writer.Profile.Family == DatabaseFamily.Sqlite)
+        {
+            // The pinned SQLite clock ignores precision and consumes no bind slot.
+            writer.Write("CURRENT_TIMESTAMP");
+            return;
+        }
+        bool pg = writer.Profile.Family == DatabaseFamily.PostgreSql;
+        if (!pg && writer.Profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb))
+            throw new KordaOrmException("KORM-DIALECT-001", "TemporalClock", "No clock grammar for this profile.");
+        string clock = pg ? "LOCALTIMESTAMP" : "CURRENT_TIMESTAMP";
+        if (node.Arguments[0] is LiteralNode { Value: TypedLiteral.IntegerValue { Value: >= 0 and <= 6 } n })
+        {
+            writer.Write(clock + "(" + n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")");
+            return;
+        }
+        // Native precision grammar accepts a constant. The simple CASE evaluates the
+        // field once; the two-row scalar subquery raises a cardinality error for an invalid value.
+        writer.Write("(CASE "); writer.Visit(node.Arguments[0], 0);
+        for (int p = 0; p <= 6; p++)
+        {
+            string digit = p.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            writer.Write(" WHEN " + digit + " THEN " + clock + "(" + digit + ")");
+        }
+        writer.Write(pg
+            ? " ELSE (SELECT v FROM (VALUES (CAST(NULL AS TIMESTAMP)), (NULL)) AS invalid_clock(v)) END)"
+            : " ELSE (SELECT v FROM (SELECT CAST(NULL AS DATETIME(6)) AS v UNION ALL SELECT NULL) invalid_clock) END)");
     }
 
     private static void WriteDuration(FunctionNode node, ISqlWriter writer)

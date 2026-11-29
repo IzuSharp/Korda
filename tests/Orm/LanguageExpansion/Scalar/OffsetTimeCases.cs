@@ -62,11 +62,15 @@ internal static partial class Program
             };
             return new("fixture", "fixture", profile, [
                 Row("duration.localDateTimeDiff", durationCodec), Row("duration.timestampDiff", durationCodec),
-                Row("scalar.currentOffsetTime", "postgresql.timetz.exact.v1"), Row("scalar.offsetTime", "postgresql.timetz.exact.v1")]);
+                Row("scalar.currentOffsetDateTime"), Row("scalar.currentOffsetTime", "postgresql.timetz.exact.v1"),
+                Row("scalar.offsetDateTime"), Row("scalar.offsetTime", "postgresql.timetz.exact.v1"),
+                Row("scalar.timezone", "postgresql.timetz.exact.v1"), Row("scalar.timezoneHour", "postgresql.timetz.exact.v1"),
+                Row("scalar.timezoneMinute", "postgresql.timetz.exact.v1"), Row("temporal.extract", "postgresql.timetz.exact.v1", "temporal.extract.timetz"),
+                Row("temporal.extractLarge", "postgresql.timetz.exact.v1", "temporal.extractLarge.timetz")]);
         }
-        private static DialectCapability Row(string id, string codec) =>
-            new(id, id, SqlCapabilityState.Native, [], null, ExpansionPhase.None, null,
-                [codec], CommandTransportRequirement.Any);
+        private static DialectCapability Row(string id, string? codec = null, string? availability = null) =>
+            new(id, availability ?? id, SqlCapabilityState.Native, [], null, ExpansionPhase.None, null,
+                codec is null ? [] : [codec], CommandTransportRequirement.Any);
         public SqlNode Lower(SqlNode root, SqlProfile profile) => throw new NotSupportedException();
         public void Write(SqlNode node, ISqlWriter writer, int precedence) => throw new NotSupportedException();
     }

@@ -194,7 +194,14 @@ public static partial class DdlOperations
     /// <summary>Appends a single inline index.</summary>
     public static DdlBuilder<D.Create, D.Table> Index(this DdlBuilder<D.Create, D.Table> b, DdlBuilder<D.Create, D.Index> index) => b.Indexes(index);
 
-    private static SqlNode SequenceLiteral(long value) => SqlSemanticBuilder.Literal(new TypedLiteral.IntegerValue(value), SqlTypes.Int64.Descriptor);
+    private static SqlNode SequenceLiteral(DdlCommandNode command, long value)
+    {
+        var type = command.DeclaredSequenceType ?? SqlTypes.Int64.Descriptor;
+        if (type.Id.Value == "int16" && (value < short.MinValue || value > short.MaxValue) ||
+            type.Id.Value == "int32" && (value < int.MinValue || value > int.MaxValue))
+            throw Invalid("A sequence option exceeds its declared base type.");
+        return SqlSemanticBuilder.Literal(new TypedLiteral.IntegerValue(value), type);
+    }
 
     private static SequenceOption Option(SequenceOption original, SqlNode? value)
     {
@@ -221,43 +228,43 @@ public static partial class DdlOperations
 
     /// <summary>Restarts a sequence at an explicit value.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> RestartWith(this DdlBuilder<D.Alter, D.Sequence> b, long value) =>
-        AlterAction(b, new RestartSequence(SequenceLiteral(value)));
+        AlterAction(b, new RestartSequence(SequenceLiteral(b.Node, value)));
 
     /// <summary>Sets the sequence StartWith option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> StartWith(this DdlBuilder<D.Create, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Start = Option(s.Start, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Start = Option(s.Start, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence StartWith option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> StartWith(this DdlBuilder<D.Create, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Start = Option(s.Start, value.Node) }, value.Captured);
+        b.StartWith<long>(value);
 
     /// <summary>Sets the sequence StartWith option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> StartWith(this DdlBuilder<D.Create, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Start = Option(s.Start, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.StartWith<long>(value);
 
     /// <summary>Sets the sequence IncrementBy option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> IncrementBy(this DdlBuilder<D.Create, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Increment = Option(s.Increment, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Increment = Option(s.Increment, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence IncrementBy option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> IncrementBy(this DdlBuilder<D.Create, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Increment = Option(s.Increment, value.Node) }, value.Captured);
+        b.IncrementBy<long>(value);
 
     /// <summary>Sets the sequence IncrementBy option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> IncrementBy(this DdlBuilder<D.Create, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Increment = Option(s.Increment, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.IncrementBy<long>(value);
 
     /// <summary>Sets the sequence MinValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> MinValue(this DdlBuilder<D.Create, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Min = Option(s.Min, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Min = Option(s.Min, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence MinValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> MinValue(this DdlBuilder<D.Create, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Min = Option(s.Min, value.Node) }, value.Captured);
+        b.MinValue<long>(value);
 
     /// <summary>Sets the sequence MinValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> MinValue(this DdlBuilder<D.Create, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Min = Option(s.Min, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.MinValue<long>(value);
 
     /// <summary>Explicitly disables the sequence MinValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> NoMinValue(this DdlBuilder<D.Create, D.Sequence> b) =>
@@ -265,15 +272,15 @@ public static partial class DdlOperations
 
     /// <summary>Sets the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> MaxValue(this DdlBuilder<D.Create, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Max = Option(s.Max, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Max = Option(s.Max, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> MaxValue(this DdlBuilder<D.Create, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Max = Option(s.Max, value.Node) }, value.Captured);
+        b.MaxValue<long>(value);
 
     /// <summary>Sets the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> MaxValue(this DdlBuilder<D.Create, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Max = Option(s.Max, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.MaxValue<long>(value);
 
     /// <summary>Explicitly disables the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> NoMaxValue(this DdlBuilder<D.Create, D.Sequence> b) =>
@@ -281,15 +288,15 @@ public static partial class DdlOperations
 
     /// <summary>Sets the sequence Cache option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> Cache(this DdlBuilder<D.Create, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Cache = Option(s.Cache, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Cache = Option(s.Cache, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence Cache option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> Cache(this DdlBuilder<D.Create, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Cache = Option(s.Cache, value.Node) }, value.Captured);
+        b.Cache<long>(value);
 
     /// <summary>Sets the sequence Cache option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> Cache(this DdlBuilder<D.Create, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Cache = Option(s.Cache, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.Cache<long>(value);
 
     /// <summary>Explicitly disables the sequence Cache option.</summary>
     public static DdlBuilder<D.Create, D.Sequence> NoCache(this DdlBuilder<D.Create, D.Sequence> b) =>
@@ -305,39 +312,39 @@ public static partial class DdlOperations
 
     /// <summary>Sets the sequence StartWith option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> StartWith(this DdlBuilder<D.Alter, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Start = Option(s.Start, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Start = Option(s.Start, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence StartWith option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> StartWith(this DdlBuilder<D.Alter, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Start = Option(s.Start, value.Node) }, value.Captured);
+        b.StartWith<long>(value);
 
     /// <summary>Sets the sequence StartWith option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> StartWith(this DdlBuilder<D.Alter, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Start = Option(s.Start, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.StartWith<long>(value);
 
     /// <summary>Sets the sequence IncrementBy option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> IncrementBy(this DdlBuilder<D.Alter, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Increment = Option(s.Increment, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Increment = Option(s.Increment, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence IncrementBy option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> IncrementBy(this DdlBuilder<D.Alter, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Increment = Option(s.Increment, value.Node) }, value.Captured);
+        b.IncrementBy<long>(value);
 
     /// <summary>Sets the sequence IncrementBy option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> IncrementBy(this DdlBuilder<D.Alter, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Increment = Option(s.Increment, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.IncrementBy<long>(value);
 
     /// <summary>Sets the sequence MinValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> MinValue(this DdlBuilder<D.Alter, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Min = Option(s.Min, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Min = Option(s.Min, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence MinValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> MinValue(this DdlBuilder<D.Alter, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Min = Option(s.Min, value.Node) }, value.Captured);
+        b.MinValue<long>(value);
 
     /// <summary>Sets the sequence MinValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> MinValue(this DdlBuilder<D.Alter, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Min = Option(s.Min, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.MinValue<long>(value);
 
     /// <summary>Explicitly disables the sequence MinValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> NoMinValue(this DdlBuilder<D.Alter, D.Sequence> b) =>
@@ -345,15 +352,15 @@ public static partial class DdlOperations
 
     /// <summary>Sets the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> MaxValue(this DdlBuilder<D.Alter, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Max = Option(s.Max, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Max = Option(s.Max, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> MaxValue(this DdlBuilder<D.Alter, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Max = Option(s.Max, value.Node) }, value.Captured);
+        b.MaxValue<long>(value);
 
     /// <summary>Sets the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> MaxValue(this DdlBuilder<D.Alter, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Max = Option(s.Max, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.MaxValue<long>(value);
 
     /// <summary>Explicitly disables the sequence MaxValue option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> NoMaxValue(this DdlBuilder<D.Alter, D.Sequence> b) =>
@@ -361,15 +368,15 @@ public static partial class DdlOperations
 
     /// <summary>Sets the sequence Cache option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> Cache(this DdlBuilder<D.Alter, D.Sequence> b, long value) =>
-        Sequence(b, s => s with { Cache = Option(s.Cache, SequenceLiteral(value)) });
+        Sequence(b, s => s with { Cache = Option(s.Cache, SequenceLiteral(b.Node, value)) });
 
     /// <summary>Sets the sequence Cache option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> Cache(this DdlBuilder<D.Alter, D.Sequence> b, Field<long> value) =>
-        Sequence(b, s => s with { Cache = Option(s.Cache, value.Node) }, value.Captured);
+        b.Cache<long>(value);
 
     /// <summary>Sets the sequence Cache option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> Cache(this DdlBuilder<D.Alter, D.Sequence> b, Param<long> value) =>
-        Sequence(b, s => s with { Cache = Option(s.Cache, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor)) });
+        b.Cache<long>(value);
 
     /// <summary>Explicitly disables the sequence Cache option.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> NoCache(this DdlBuilder<D.Alter, D.Sequence> b) =>

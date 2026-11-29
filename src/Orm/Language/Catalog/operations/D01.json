@@ -372,6 +372,29 @@
             },
             {
               "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Default",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
               "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -409,6 +432,29 @@
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
       "Upstream": "org.jooq.AlterTableAlterStep",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
@@ -708,6 +754,29 @@
             },
             {
               "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
               "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -745,6 +814,29 @@
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
       "Upstream": "org.jooq.AlterTableAlterStep",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetGeneratedAlwaysAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DdlOperations",
@@ -1386,6 +1478,75 @@
               "Type": "Korda.Orm.SqlConstraint",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlTableElement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableElement>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "Korda.Orm.SqlTableElement[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -2531,6 +2692,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Change",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
         }
       ],
       "Fixtures": [
@@ -2614,6 +2805,36 @@
             {
               "Name": "newName",
               "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ChangeColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -2709,6 +2930,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ChangeColumnIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
         }
       ],
       "Fixtures": [
@@ -2792,6 +3043,36 @@
             {
               "Name": "newName",
               "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ChangeIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -5067,6 +5348,133 @@
             {
               "Name": "constraints",
               "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d01.create-table-element-list.index",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "definition elements",
+        "AS source or ALTER action"
+      ],
+      "BuilderTransition": "CreateTableElementListStep -> DdlBuilder`2<Ddl.Create,Ddl.Table>",
+      "TypeRule": "Columns, keys and defaults retain their descriptors and declaration order.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Columns, keys and defaults retain their descriptors and declaration order.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Index",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d01.create-table-element-list.index",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CreateTableElementListStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Index",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "index",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d01.create-table-element-list.indexes",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "definition elements",
+        "AS source or ALTER action"
+      ],
+      "BuilderTransition": "CreateTableElementListStep -> DdlBuilder`2<Ddl.Create,Ddl.Table>",
+      "TypeRule": "Columns, keys and defaults retain their descriptors and declaration order.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Columns, keys and defaults retain their descriptors and declaration order.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Indexes",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d01.create-table-element-list.indexes",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CreateTableElementListStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Indexes",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "indexes",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Indexes",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "indexes",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false
@@ -7556,6 +7964,297 @@
       "Fixtures": [
         "LANGX-11"
       ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetIfNotExists",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetIfNotExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetIfNotExists",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIfNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithIfNotExists",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithIfNotExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithIfNotExists",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIfNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.GetCascade",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetCascade",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.GetCascade",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDependencyMode"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.GetIfExists",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.GetIfExists",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.WithCascade",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithCascade",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.WithCascade",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "Korda.Orm.SqlDependencyMode",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.WithIfExists",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.WithIfExists",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
     }
   ],
   "Signatures": [
@@ -7840,8 +8539,32 @@
       "DeclaringType": "org.jooq.AlterTableAlterStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
       "Signature": "AlterTableFinalStep defaultValue(T literal)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table-alter.default-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DefaultValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7915,8 +8638,32 @@
       "DeclaringType": "org.jooq.AlterTableAlterStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
       "Signature": "AlterTableFinalStep default_(T literal)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table-alter.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Default",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8061,8 +8808,32 @@
       "DeclaringType": "org.jooq.AlterTableAlterStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
       "Signature": "AlterTableFinalStep setDefault(T literal)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table-alter.set-default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8136,8 +8907,32 @@
       "DeclaringType": "org.jooq.AlterTableAlterStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
       "Signature": "AlterTableFinalStep setGeneratedAlwaysAs(T generatedAlwaysAsValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table-alter.set-generated-always-as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetGeneratedAlwaysAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8678,8 +9473,32 @@
       "DeclaringType": "org.jooq.AlterTableStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
       "Signature": "AlterTableAddStep add(TableElement... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table.add",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "Korda.Orm.SqlTableElement[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8760,8 +9579,55 @@
       "DeclaringType": "org.jooq.AlterTableStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
       "Signature": "AlterTableAddStep add(TableElement field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table.add",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlTableElement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "Korda.Orm.SqlTableElement[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8769,8 +9635,32 @@
       "DeclaringType": "org.jooq.AlterTableStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
       "Signature": "AlterTableAddStep add(Collection<? extends TableElement> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table.add",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableElement>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -9805,8 +10695,39 @@
       "DeclaringType": "org.jooq.AlterTableStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
       "Signature": "<T> AlterTableChangeStep<T> change(Field<?> oldName, Field<T> newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table.change",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Change",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -9934,8 +10855,39 @@
       "DeclaringType": "org.jooq.AlterTableStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
       "Signature": "<T> AlterTableChangeStep<T> changeColumn(Field<?> oldName, Field<T> newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table.change-column",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ChangeColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10023,8 +10975,39 @@
       "DeclaringType": "org.jooq.AlterTableStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
       "Signature": "<T> AlterTableChangeStep<T> changeColumnIfExists(Field<?> oldName, Field<T> newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table.change-column-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ChangeColumnIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10072,8 +11055,39 @@
       "DeclaringType": "org.jooq.AlterTableStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
       "Signature": "<T> AlterTableChangeStep<T> changeIfExists(Field<?> oldName, Field<T> newName)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.alter-table.change-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ChangeIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "oldName",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newName",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12561,8 +13575,32 @@
       "DeclaringType": "org.jooq.CreateTableElementListStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
       "Signature": "CreateTableElementListStep index(Index index)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.create-table-element-list.index",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Index",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "index",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12570,8 +13608,32 @@
       "DeclaringType": "org.jooq.CreateTableElementListStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
       "Signature": "CreateTableElementListStep indexes(Collection<? extends Index> indexes)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.create-table-element-list.indexes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Indexes",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "indexes",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -12579,8 +13641,32 @@
       "DeclaringType": "org.jooq.CreateTableElementListStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
       "Signature": "CreateTableElementListStep indexes(Index... indexes)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d01.create-table-element-list.indexes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Indexes",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "indexes",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17168,8 +18254,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $ifNotExists(boolean ifNotExists)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithIfNotExists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIfNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -17178,8 +18288,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $ifNotExists()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetIfNotExists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIfNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -17348,8 +18475,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DropTable $cascade(Cascade cascade)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.WithCascade",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "Korda.Orm.SqlDependencyMode",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -17358,8 +18509,25 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Cascade $cascade()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.GetCascade",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDependencyMode"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -17368,8 +18536,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DropTable $ifExists(boolean ifExists)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.WithIfExists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -17378,8 +18570,25 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $ifExists()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.GetIfExists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIfExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },

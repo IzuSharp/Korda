@@ -845,6 +845,50 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PostgresRange",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "codecId",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "snapshot",
+              "Type": "System.Func`2<!!0,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullability",
+              "Type": "Korda.Orm.SqlNullability",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "PostgresType",
           "GenericArity": 1,
           "Parameters": [

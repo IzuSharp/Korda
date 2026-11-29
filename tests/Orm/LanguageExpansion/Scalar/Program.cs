@@ -11,6 +11,23 @@ internal static partial class Program
     public static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        Expect("KORM-BIND-005", () => Sql.OffsetDateTime(DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(1))));
+        Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetDateTime(), DatabaseFamily.PostgreSql));
+        Expect("KORM-BIND-005", () => Sql.LocalTime("12:00:00.000000001"));
+        Expect("KORM-BIND-005", () => Sql.OffsetDateTime("2024-02-29T12:34:56+01:00"));
+        Expect("KORM-TYPE-001", () => Sql.Instant("2024-02-29 12:34:56"));
+        Expect("KORM-TYPE-001", () => Sql.LocalDateTime("2024-02-29T12:34:56Z"));
+        Expect("KORM-QUERY-002", () => Sql.CurrentTimestamp(7));
+        Expect("KORM-QUERY-002", () => Sql.Now(Sql.Literal(-1, SqlTypes.Int32)));
+        Check(Sql.CurrentLocalDateTime(Sql.Literal(2, SqlTypes.Int32)).TypeDescriptor.Facets.Precision == 2, "Structural clock precision");
+        var extractDate = Sql.Literal(new DateOnly(2024, 2, 29), SqlTypes.Date);
+        Check(extractDate.Extract(SqlDatePart.Day).Node is FunctionNode { Function: FunctionId.Extract }, "Receiver extract");
+        Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Hour));
+        Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Day, SqlTypes.Text));
+        Expect("KORM-QUERY-002", () => Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Day, SqlTypes.Int32));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new TimeOnly(1, 0), SqlDatePart.Nanosecond), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new DateOnly(2024, 1, 1), SqlDatePart.Year, SqlTypes.Decimal), DatabaseFamily.Sqlite));
+        VerifyScalarModelEdges();
         VerifyOffsetTimes();
         VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
@@ -103,6 +120,15 @@ internal static partial class Program
         Sqlite("century-boundary", Sql.Century(leapDay));
         Sqlite("millennium-boundary", Sql.Millennium(leapDay));
         Sqlite("decade", Sql.Decade(sunday));
+        Sqlite("extract-date-year", Sql.Extract(leapDay, SqlDatePart.Year));
+        Sqlite("extract-time-second", Sql.Extract(endOfDay, SqlDatePart.Second));
+        Sqlite("extract-leap-doy", Sql.ExtractLarge(leapDay, SqlDatePart.DayOfYear));
+        Sqlite("extract-iso-sunday", Sql.Extract(sunday, SqlDatePart.IsoDayOfWeek, SqlTypes.Float64));
+        Sqlite("extract-big-epoch", Sql.ExtractLarge(new DateOnly(2100, 1, 1), SqlDatePart.Epoch));
+        Sqlite("extract-null", Sql.ExtractNullable((DateTime?)null, SqlDatePart.Minute, SqlTypes.NullableInt16));
+        Sqlite("epoch32-negative", Sql.Epoch(new DateOnly(1969, 12, 31)));
+        Sqlite("epoch32-null", Sql.EpochNullable((DateOnly?)null));
+        Sqlite("epoch32-overflow", Sql.Epoch(new DateOnly(2100, 1, 1)));
         Sqlite("epoch-negative", Sql.EpochLarge(new DateOnly(1969, 12, 31)));
         Sqlite("epoch-large", Sql.EpochLarge(new DateOnly(2100, 1, 1)));
         Sqlite("last-hour", Sql.Hour(endOfDay));
@@ -133,6 +159,16 @@ internal static partial class Program
         Sqlite("trunc-timestamp-second", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Second));
         Sqlite("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Hour));
         Expect("KORM-QUERY-002", () => Sql.Trunc(leapDay, (SqlDatePart)1000));
+        Sqlite("text-date-abbreviated", Sql.Date("2024-2-9"));
+        Sqlite("text-date-prefix", Sql.LocalDate("2024-02-29 23:59:59"));
+        Sqlite("text-invalid-date", Sql.Date("2024-13-32"));
+        Sqlite("text-legacy-clock", Sql.Time("12:34:56.123456789"));
+        Sqlite("text-local-clock", Sql.LocalTime("1:2:03.000001000"));
+        Sqlite("text-timestamp", Sql.Timestamp("2024-02-29T23:59:59.000001"));
+        Sqlite("text-local-datetime", Sql.LocalDateTime("2024-2-3"));
+        Sqlite("text-instant", Sql.Instant("2024-02-29T23:59:59.123456-00:00:01"));
+        Sqlite("text-invalid-instant", Sql.Instant("no date"));
+        Sqlite("text-null-timestamp", Sql.Timestamp((string?)null));
         Sqlite("typed-date", Sql.Date(sunday));
         Sqlite("typed-local-date", Sql.LocalDate(leapDay));
         Sqlite("typed-time", Sql.Time(endOfDay));
@@ -142,6 +178,7 @@ internal static partial class Program
         Sqlite("server-date", Sql.CurrentLocalDate());
         Sqlite("server-time", Sql.CurrentTime());
         Sqlite("server-local-time", Sql.CurrentLocalTime());
+        Sqlite("server-clock-precision", Sql.CurrentTimestamp(5));
         Sqlite("server-timestamp", Sql.CurrentTimestamp());
         Sqlite("server-local-timestamp", Sql.CurrentLocalDateTime());
         Sqlite("server-now", Sql.Now());
@@ -213,6 +250,51 @@ internal static partial class Program
     }
 
     static partial void CheckDeclarations(ref int total);
+
+    private static void VerifyScalarModelEdges()
+    {
+        string[] tokens = ["year", "month", "day", "hour", "minute", "second", "millisecond", "microsecond", "nanosecond",
+            "millennium", "century", "decade", "epoch", "quarter", "week", "day_of_year", "day_of_week", "iso_day_of_week",
+            "timezone", "timezone_hour", "timezone_minute"];
+        foreach (var part in Enum.GetValues<SqlDatePart>())
+            Check(part.ToSql() == tokens[(int)part] && part.ToKeyword().Text == part.ToSql() && part.ToName().Segment == part.ToSql() &&
+                part.ToKeyword().Part == part && part.ToName().Part == part, "Date-part lexical identity");
+        Expect("KORM-QUERY-002", () => ((SqlDatePart)21).ToKeyword());
+        var first = ExpressionOperand.Capture(2D, SqlTypes.Float64);
+        var other = ExpressionOperand.Capture(3D, SqlTypes.Float64);
+        var repeated = Sql.Power(first, first);
+        var changed = repeated.WithPowerBase(other);
+        VerifyRole(changed.GetPowerBase(), other);
+        VerifyRole(changed.GetPowerExponent(), first);
+        Check(changed.Captured.SelectCaptured([((ParameterNode)first.Node).Slot]) != ParameterValues.Empty, "Retain repeated sibling input");
+        Expect("KORM-QUERY-002", () => repeated.GetAtan2Y());
+        Expect("KORM-QUERY-002", () => repeated.WithPowerBase(Sql.Literal("wrong", SqlTypes.Text)));
+        Expect("KORM-TYPE-003", () => repeated.GetPowerBase().AsField(SqlTypes.Int32));
+        var now = new DateTime(2024, 2, 29);
+        var noUnit = Sql.TimestampAdd(now, 1);
+        Check(noUnit.GetDateAddDatePart() is null && noUnit.WithDateAddDatePart(SqlDatePart.Day).GetDateAddDatePart() == SqlDatePart.Day &&
+            noUnit.WithDateAddDatePart(SqlDatePart.Month).WithDateAddDatePart(null).GetDateAddDatePart() is null,
+            "Omitted and stated timestamp shift unit remain independently inspectable");
+        Check(Sql.Year(new DateOnly(2024, 1, 1)).GetExtractDatePart() == SqlDatePart.Year, "Canonical extraction aliases retain their unit");
+    }
+
+    private static void VerifyRole<T>(SqlFieldOperand? operand, Field<T> expected)
+    {
+        if (operand is null || operand.Type != expected.TypeDescriptor || operand.AsField(expected.Type).Node != expected.Node)
+            throw new InvalidOperationException("Named getter returned the wrong scalar operand or descriptor.");
+        var slots = QueryExpressions.CapturedSlots(expected.Node);
+        foreach (var slot in slots)
+            Check(operand.Captured.SelectCaptured([slot]) != ParameterValues.Empty, "Getter must preserve the child's captures.");
+    }
+
+    private static void VerifyModelCaptures<TResult, TValue>(Field<TResult> original, Field<TResult> rebuilt, Field<TValue> removed, Field<TValue> added)
+    {
+        var oldSlot = ((ParameterNode)removed.Node).Slot;
+        var newSlot = ((ParameterNode)added.Node).Slot;
+        Check(original.Captured.SelectCaptured([oldSlot]) != ParameterValues.Empty && original.Captured.SelectCaptured([newSlot]) == ParameterValues.Empty &&
+            rebuilt.Captured.SelectCaptured([newSlot]) != ParameterValues.Empty && rebuilt.Captured.SelectCaptured([oldSlot]) == ParameterValues.Empty,
+            "Immutable replacement prunes removed captures and adds precisely the new field.");
+    }
 
     private static void CheckBinding<T>(Field<T> value, FunctionId operation, string roles, SqlType<T> type, ref int total)
     {
@@ -311,7 +393,7 @@ internal static partial class Program
             family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.MySql => new(8, 4), DatabaseFamily.MariaDb => new(11, 8), _ => new(3, 45) },
             family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
             PlaceholderStyle.Named, vendorSettings
-                ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
+                ? ImmutableDictionary<string, string>.Empty.Add("TimeZone", "UTC").Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
                 : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);
         public void Visit(SqlNode node, int parentPrecedence)

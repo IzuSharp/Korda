@@ -10,7 +10,7 @@ internal static class KeyedMergeRenderer
         if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             throw new KordaOrmException("KORM-DIALECT-004", "KeyedMerge", "This profile cannot honor the requested key.")
                 { Profile = writer.Profile };
-        DmlValidator.RequireMergeProfile(writer.Profile);
+        DmlValidator.RequireMergeProfile(writer.Profile, command.Source is QuerySource ? command.Ctes : []);
         DmlValidator.Validate(command, [], "KeyedMerge");
         var keys = KeyedMergeSemantics.KeyNames(command);
         if (command.Source is QuerySource query)
@@ -19,6 +19,7 @@ internal static class KeyedMergeRenderer
             return;
         }
 
+        CteClauseWriter.Write(command.Ctes, writer);
         var values = ((ValuesSource)command.Source).Rows[0];
         writer.Write("INSERT INTO ");
         writer.Visit(command.Target, 0);
@@ -74,7 +75,7 @@ internal static class KeyedMergeRenderer
         }
         var insert = SqlSemanticBuilder.MergeInsertRow(command.Columns, fields.Cast<SqlNode>().ToImmutableArray(),
             output.Select(item => item.Type).ToImmutableArray(), null, OverridingIdentity.Default);
-        var merge = SqlSemanticBuilder.Merge([], target, source, on!, [], null);
+        var merge = SqlSemanticBuilder.Merge(command.Ctes, target, source, on!, [], null);
         merge = SqlSemanticBuilder.AppendMergeClause(merge, new(MergeMatchKind.Matched, null,
             new MergeUpdate(assignments.DrainToImmutable())));
         return SqlSemanticBuilder.AppendMergeClause(merge, new(MergeMatchKind.NotMatchedByTarget, null, insert));

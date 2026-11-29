@@ -161,6 +161,11 @@ public static partial class Sql
     public static DdlBuilder<D.Create, D.View> CreateView(Table view, IEnumerable<IField> names) =>
         CreateView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
 
+    /// <summary>Accepts an ordered array of unqualified output names.</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static DdlBuilder<D.Create, D.View> CreateView(string view, params string[] names) =>
+        CreateView(view, (IEnumerable<string>)names);
+
     /// <summary>Supplies unqualified output names in declaration order.</summary>
     public static DdlBuilder<D.Create, D.View> CreateView(string view, string first, params string[] rest) =>
         CreateView(view, rest.Prepend(first));
@@ -176,6 +181,11 @@ public static partial class Sql
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.View> CreateOrReplaceView(Table view, IEnumerable<IField> names) =>
         CreateOrReplaceView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+
+    /// <summary>Accepts an ordered array of unqualified output names.</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static DdlBuilder<D.Create, D.View> CreateOrReplaceView(string view, params string[] names) =>
+        CreateOrReplaceView(view, (IEnumerable<string>)names);
 
     /// <summary>Supplies unqualified output names in declaration order.</summary>
     public static DdlBuilder<D.Create, D.View> CreateOrReplaceView(string view, string first, params string[] rest) =>
@@ -197,6 +207,11 @@ public static partial class Sql
     public static DdlBuilder<D.Create, D.View> CreateViewIfNotExists(Table view, IEnumerable<IField> names) =>
         CreateViewIfNotExists(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
 
+    /// <summary>Accepts an ordered array of unqualified output names.</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static DdlBuilder<D.Create, D.View> CreateViewIfNotExists(string view, params string[] names) =>
+        CreateViewIfNotExists(view, (IEnumerable<string>)names);
+
     /// <summary>Supplies unqualified output names in declaration order.</summary>
     public static DdlBuilder<D.Create, D.View> CreateViewIfNotExists(string view, string first, params string[] rest) =>
         CreateViewIfNotExists(view, rest.Prepend(first));
@@ -212,6 +227,11 @@ public static partial class Sql
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedView(Table view, IEnumerable<IField> names) =>
         CreateMaterializedView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+
+    /// <summary>Accepts an ordered array of unqualified output names.</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedView(string view, params string[] names) =>
+        CreateMaterializedView(view, (IEnumerable<string>)names);
 
     /// <summary>Supplies unqualified output names in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedView(string view, string first, params string[] rest) =>
@@ -229,6 +249,11 @@ public static partial class Sql
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedViewIfNotExists(Table view, IEnumerable<IField> names) =>
         CreateMaterializedViewIfNotExists(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
 
+    /// <summary>Accepts an ordered array of unqualified output names.</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedViewIfNotExists(string view, params string[] names) =>
+        CreateMaterializedViewIfNotExists(view, (IEnumerable<string>)names);
+
     /// <summary>Supplies unqualified output names in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedViewIfNotExists(string view, string first, params string[] rest) =>
         CreateMaterializedViewIfNotExists(view, rest.Prepend(first));
@@ -244,6 +269,11 @@ public static partial class Sql
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateOrReplaceMaterializedView(Table view, IEnumerable<IField> names) =>
         CreateOrReplaceMaterializedView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+
+    /// <summary>Accepts an ordered array of unqualified output names.</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static DdlBuilder<D.Create, D.MaterializedView> CreateOrReplaceMaterializedView(string view, params string[] names) =>
+        CreateOrReplaceMaterializedView(view, (IEnumerable<string>)names);
 
     /// <summary>Supplies unqualified output names in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateOrReplaceMaterializedView(string view, string first, params string[] rest) =>

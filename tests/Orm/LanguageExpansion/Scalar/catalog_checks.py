@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 import numeric_checks
 import vendor_checks
+import qom_checks
 
 
 def doc_type(metadata):
@@ -27,7 +28,7 @@ def verify(root, xml):
                 if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
                     raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
-            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "UnaryPlus"):
+            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "TemporalClock", "TemporalExtract", "UnaryPlus"):
                 continue
             for method in operation["CSharpMethods"]:
                 if method["Assembly"] != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
@@ -39,6 +40,19 @@ def verify(root, xml):
                     raise ValueError(f"Duplicate scalar method binding: {name}")
                 expected[name] = operation["OperationId"]
     members = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")}
+    model_members = set()
+    for i in range(1, 7):
+        doc = json.loads((library / "Catalog/operations" / f"E0{i}.json").read_text())
+        for operation in doc["Operations"]:
+            if not operation["OperationId"].startswith("model.scalar."):
+                continue
+            for m in operation["CSharpMethods"]:
+                args = ",".join(doc_type(p["Type"]) for p in m["Parameters"])
+                arity = f"``{m['GenericArity']}" if m["GenericArity"] else ""
+                model_members.add(f"M:{m['DeclaringType']}.{m['MethodName']}{arity}({args})")
+    actual_models = {name for name in members if name.startswith(("M:Korda.Orm.ScalarModelOperations.", "M:Korda.Orm.DatePartNames."))}
+    if model_members != actual_models or len(model_members) != 293:
+        raise ValueError(f"Scalar model metadata mismatch: {model_members ^ actual_models}")
     numeric = [m for o in json.loads((library / "Catalog/operations/E01.json").read_text())["Operations"]
                if o["SemanticConstructor"] == "Korda.Orm.SqlSemanticBuilder.PromotedArithmetic" for m in o["CSharpMethods"]]
     numeric_ids = {f"M:{m['DeclaringType']}.{m['MethodName']}(" +
@@ -140,6 +154,33 @@ def generate_consumer(root, target):
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
+    source += ["    private static void VerifyExtractBindings(ref int total)", "    {"]
+    for op in json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]:
+        if not op["SemanticConstructor"].endswith(".TemporalExtract"):
+            continue
+        for m in op["CSharpMethods"]:
+            p = m["Parameters"][0]["Type"]
+            arg, _, field = argument(p, False)
+            part = "Hour" if "TimeOnly" in p or "SqlOffsetTime" in p else "Year"
+            optional = "Nullable" in p
+            fn = m["MethodName"].removesuffix("Nullable")
+            result = ("Nullable" if optional else "") + ("Float64" if m["GenericArity"] else "Int32" if fn == "Extract" else "Int64")
+            args = [arg, "SqlDatePart." + part]
+            if m["GenericArity"]:
+                args += ["SqlTypes." + result]
+            call = "Sql." + m["MethodName"] + "(" + ", ".join(args) + ")"
+            source.append(f'        CheckBinding({call}, FunctionId.{fn}, "{"F" if field else "V"}F", SqlTypes.{result}, ref total);')
+    source += ["    }"]
+    source += ["    private static void VerifyClockBindings(ref int total)", "    {"]
+    for op in json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]:
+        if not op["SemanticConstructor"].endswith(".TemporalClock"):
+            continue
+        for m in op["CSharpMethods"]:
+            field = m["Parameters"][0]["Type"].startswith("Korda.Orm.Field")
+            arg = "Sql.Literal(6, SqlTypes.Int32)" if field else "6"
+            name = m["MethodName"]
+            source.append(f'        CheckBinding(Sql.{name}({arg}), FunctionId.{name}, "{"F" if field else "V"}", SqlTypes.Timestamp, ref total);')
+    source += ["    }"]
     source += ["    private static void VerifyDurationBindings(ref int total)", "    {"]
     for op in json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]:
         if not op["SemanticConstructor"].endswith(".TemporalDuration"):
@@ -152,11 +193,12 @@ def generate_consumer(root, target):
             roles = "".join("F" if x[2] else "V" for x in args)
             source.append(f'        CheckBinding({call}, FunctionId.{name.removesuffix("Nullable")}, "{roles}", SqlTypes.{result}, ref total);')
     source += ["    }"]
+    source.extend(qom_checks.consumer(root))
     source.extend(numeric_checks.consumer(root))
     source.extend(numeric_checks.temporal_consumer(root))
     source.extend(numeric_checks.shift_consumer(root))
     source.extend(vendor_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
+    source += ["        VerifyExtractBindings(ref total);", "        VerifyScalarModels(ref total);", "        VerifyClockBindings(ref total);", "        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

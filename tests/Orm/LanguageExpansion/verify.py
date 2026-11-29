@@ -1,7 +1,9 @@
 """Check the canonical SQL catalogue, public construction and shared lowering on Linux."""
 import argparse
+import os
 import platform
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -15,8 +17,8 @@ PROJECT = HERE / "Korda.Orm.LanguageExpansion.Tests.csproj"
 ROOT = HERE.parents[2]
 
 
-def run(*args):
-    subprocess.run(args, cwd=ROOT, check=True)
+def run(*args, env=None):
+    subprocess.run(args, cwd=ROOT, check=True, env=env)
 
 
 def main():
@@ -37,11 +39,24 @@ def main():
           f"{states['required-planned']} source signatures awaiting full semantics/bindings.", flush=True)
     only_lowerings = args.lowerings or args.truth_tables
     if not only_lowerings or args.generated_api:
-        for verifier in ["verify_rows.py", "verify_atoms.py", "verify_ddl.py", "verify_merge.py", "verify_update_rows.py", "Scalar/verify.py", "verify_aggregates.py", "verify_grouping.py", "Documents/verify.py", "Templates/verify.py", "Nested/verify.py", "Compounds/verify.py", "Insert/verify.py"]:
+        for verifier in ["verify_rows.py", "verify_atoms.py", "verify_ddl.py", "verify_merge.py", "verify_update_rows.py", "Scalar/verify.py", "verify_aggregates.py", "verify_grouping.py", "Documents/verify.py", "Templates/verify.py", "Nested/verify.py", "Compounds/verify.py", "Insert/verify.py", "verify_returning.py", "Fetch/verify.py"]:
             run(sys.executable, HERE / verifier)
     with tempfile.TemporaryDirectory(prefix="korda-expansion-") as output:
         run("dotnet", "publish", PROJECT, "-c", "Release", "-r", "linux-x64", "-p:PublishAot=true", "-o", output)
-        run(Path(output) / "Korda.Orm.LanguageExpansion.Tests")
+        run(Path(output) / "Korda.Orm.LanguageExpansion.Tests", env={**os.environ, "KORDA_EXPANSION_SQLITE_TABLES": output})
+        with sqlite3.connect(":memory:") as db:
+            assert db.execute((Path(output) / "query-membership.sql").read_text()).fetchall() == [(0,)]
+            series = (Path(output) / "series.sql").read_text()
+            for bounds, rows in [((2, 4), [(2, 1), (3, 2), (4, 3)]), ((5, 4), []),
+                                 ((2147483647, 2147483647), [(2147483647, 1)])]:
+                assert db.execute(series, bounds).fetchall() == rows
+            tree = (Path(output) / "tree.sql").read_text()
+            assert db.execute(tree, ('{"a":[0,{"b":null}]}', '$.a')).fetchall() == [
+                ('array', '$.a'), ('integer', '$.a[0]'), ('object', '$.a[1]'), ('null', '$.a[1].b')]
+            db.executescript("CREATE TABLE Book(Id INTEGER, document TEXT);")
+            db.executemany("INSERT INTO Book VALUES (?,?)", [(1, '[null,0]'), (2, '{}'), (3, '{"x":false}')])
+            assert db.execute((Path(output) / "each.sql").read_text()).fetchall() == [(1, "null"), (1, "integer"), (3, "false")]
+            print(f"SQLite {sqlite3.sqlite_version} executed typed JSON tree paths, correlated children and series boundaries.")
     if args.all_families and states["required-planned"]:
         raise SystemExit(f"Full-language acceptance pending: {states['required-planned']} required source signatures remain.")
     print("Implemented expansion checks passed.", flush=True)

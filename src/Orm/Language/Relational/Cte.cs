@@ -41,7 +41,7 @@ public static partial class RelationalOperations
             throw Diagnostics.Range("KORM-QUERY-004", nameof(materialization), "Unknown CTE materialization policy.");
         if (cte.Node.Body is DmlNode && materialization != CteMaterialization.Default)
             throw new KordaOrmException("KORM-DIALECT-001", "Materialize", "A mutation CTE cannot request materialization.");
-        return new(cte.Node with { Materialization = materialization }, cte.Projection, cte.Captured);
+        return new(cte.Node with { Materialization = materialization }, cte.Projection, cte.Captured, cte.BodyProjection);
     }
 
     /// <summary>Appends definitions in declaration order to this SELECT or compound query.</summary>
@@ -51,6 +51,7 @@ public static partial class RelationalOperations
         {
             SelectNode select => select.Ctes,
             SetNode set => set.Ctes,
+            SqlFragmentQueryNode => throw new KordaOrmException("KORM-QUERY-001", "With", "Apply CTEs to an outer SELECT."),
             _ => throw new KordaOrmException("KORM-MODEL-001", "With", "Unknown query node.")
         };
         var (nodes, captures) = SqlSemanticBuilder.AppendCtes(existing, query.Captured, definitions);
@@ -72,7 +73,7 @@ internal static partial class SqlSemanticBuilder
         if (References(union.Left, id) || !References(union.Right, id))
             throw new KordaOrmException("KORM-SCOPE-001", "RecursiveCte",
                 "The reserved reference belongs in the recursive term and is forbidden in the anchor.");
-        return DefineCte(id, name, declared, body, true);
+        return DefineCte(id, name, declared, body, true) with { HasDeclaredColumnNames = true };
     }
 
     private static bool References(SqlNode node, CteId id) =>

@@ -53,11 +53,16 @@ public enum SetOperationKind
     ExceptAll,
 }
 
-internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls);
+internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls)
+{
+    internal SqlTypeDescriptor? Type { get; init; }
+}
 internal sealed record ColumnNode(RelationId Relation, SqlName Name,
     SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column);
 internal sealed record DistinctSpecNode(SelectDistinctKind Kind, ImmutableArray<SqlNode> Keys)
 {
+    // DISTINCT ON takes precedence during rendering; clearing its keys restores the independent DISTINCT flag.
+    internal bool PlainDistinct { get; init; } = Kind == SelectDistinctKind.Distinct;
     public ImmutableArray<SqlNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
 internal sealed record LockClauseNode(LockStrength Strength,
@@ -74,6 +79,8 @@ internal sealed record SelectNode(
     DistinctSpecNode Distinct, ImmutableArray<CteDefinitionNode> Ctes,
     LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
 {
+    internal bool LimitPercent { get; init; }
+    internal bool LimitWithTies { get; init; }
     internal SeekNode? Seek { get; init; }
     internal bool GroupByDistinct { get; init; }
 
@@ -96,6 +103,8 @@ internal sealed record SetNode(SetOperationKind Operation, QueryNode Left,
     SqlNode? Offset, ImmutableArray<CteDefinitionNode> Ctes)
     : QueryNode(NodeKind.Set)
 {
+    internal bool LimitPercent { get; init; }
+    internal bool LimitWithTies { get; init; }
     public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }

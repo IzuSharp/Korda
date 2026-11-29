@@ -5,14 +5,9 @@ internal static class MergeRenderer
     // PostgreSQL 18 MERGE grammar. Delegate every identifier, nested expression and binding occurrence to the active writer.
     internal static void Write(MergeNode merge, ISqlWriter writer)
     {
-        DmlValidator.RequireMergeProfile(writer.Profile);
+        DmlValidator.RequireMergeProfile(writer.Profile, merge.Ctes);
         DmlValidator.Validate(merge, [], "Merge");
-        if (!merge.Ctes.IsEmpty)
-        {
-            writer.Write(merge.Ctes.Any(cte => cte.Recursive) ? "WITH RECURSIVE " : "WITH ");
-            Separated(merge.Ctes, node => writer.Visit(node, 0));
-            writer.Write(" ");
-        }
+        CteClauseWriter.Write(merge.Ctes, writer);
         writer.Write("MERGE INTO ");
         writer.Visit(merge.Target, 0);
         writer.Write(" USING ");

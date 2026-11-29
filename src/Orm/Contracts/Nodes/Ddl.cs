@@ -26,7 +26,7 @@ internal enum DdlValidation { Default, Validate, NoValidate }
 internal enum DdlTargetKind { Table, View, MaterializedView, Column, Function, Procedure, Index, Schema, Database, Domain, Type, Sequence, Constraint }
 internal enum DdlCommandRequirement { Native, Emulation }
 internal enum StatementPlanKind { Single, Sequence }
-internal enum StatementResultEffect { NoRows, Rows, AffectedCount }
+internal enum StatementResultEffect { NoRows, Rows, AffectedCount, Mixed }
 internal enum StatementTransactionEffect { None, Transactional, MayAutoCommit }
 internal enum DdlIdentityRestart { Default, Restart, Continue }
 
@@ -146,15 +146,19 @@ internal sealed record TruncateTables(ImmutableArray<SqlName> Tables, DdlIdentit
 {
     public ImmutableArray<SqlName> Tables { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Tables);
 }
+internal enum DdlParameterMode { Input, Output, InputOutput }
+internal sealed record DdlRoutineParameter(SqlName? Name, SqlTypeDescriptor Type, DdlParameterMode Mode, bool IsDefaulted, bool IsUnnamed);
 internal sealed record CommentOn(DdlTargetKind Target, ImmutableArray<SqlTypeDescriptor> ParameterTypes,
     bool HasValue, string? Comment) : DdlAction
 {
     public bool ParametersSpecified { get; init; }
+    internal ImmutableArray<DdlRoutineParameter> RoutineParameters { get; init => field = Frozen.Copy(value); } = [];
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
 }
 internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, DdlTargetKind Target,
     DdlPrincipalKind PrincipalKind, SqlName? Principal, bool WithGrantOption) : DdlAction
 {
+    internal bool AlsoPublic { get; init; }
     public ImmutableArray<DdlPrivilege> PrivilegeList { get; init => field = Frozen.Copy(value); } = Frozen.Copy(PrivilegeList);
 }
 
@@ -162,6 +166,7 @@ internal sealed record DdlCommandNode(DdlVerb Verb, DdlObject Object, SqlName? N
     ImmutableArray<DdlAction> Actions, DdlCommandRequirement Requirement) : SqlNode(NodeKind.DdlCommand)
 {
     internal SqlTypeDescriptor? DeclaredDomainBaseType { get; init; }
+    internal SqlTypeDescriptor? DeclaredSequenceType { get; init; }
     public ImmutableArray<DdlAction> Actions { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Actions);
 }
 internal sealed record DomainValueNode(SqlTypeDescriptor Type) : SqlNode(NodeKind.DomainValue);

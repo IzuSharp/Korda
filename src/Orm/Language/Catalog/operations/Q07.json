@@ -641,6 +641,447 @@
         "WINDOW-FRAME-CONSTRAINT",
         "WINDOW-INHERITANCE"
       ]
+    },
+    {
+      "OperationId": "window.specification-model",
+      "FamilyId": "Q07",
+      "NodeKind": "NamedWindow",
+      "OrderedChildRoles": [
+        "parent",
+        "partition",
+        "order",
+        "lower-bound",
+        "upper-bound",
+        "exclusion"
+      ],
+      "BuilderTransition": "Korda.Orm.WindowSpecificationModel",
+      "TypeRule": "Retain exact order descriptors, frame units and typed literal or captured bounds.",
+      "NullRule": "Optional frame, exclusion and named parent retain their distinct states.",
+      "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
+      "ScopeRule": "Outer references must resolve in the containing query. Window definitions are lexical to the owning SELECT.",
+      "ResultShapeRule": "Structural replacements preserve the output projection; removed window captures are discarded.",
+      "SemanticConstructor": "Korda.Orm.WindowSpecificationModel.Changed",
+      "Renderer": "Korda.Orm.WindowSpecificationWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
+      ],
+      "ValuePolicy": "SQL identifiers and option keywords are structural. Scalar bind occurrences use the active writer.",
+      "Upstream": "org.jooq.impl.WindowDefinitionImpl, org.jooq.impl.WindowSpecificationImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetWindows",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.NamedWindow>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithWindows",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "definitions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.NamedWindow>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.NamedWindow",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetSpecification",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.NamedWindow",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetWindowDefinition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.NamedWindow"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetPartitionBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSortOperand>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetFrameUnits",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.WindowFrameUnit>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetFrameStart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowBound"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetFrameEnd",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowBound"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetExclude",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.WindowExclusion>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithFrameUnits",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "unit",
+              "Type": "System.Nullable`1<Korda.Orm.WindowFrameUnit>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithFrameStart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.WindowBound",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithFrameEnd",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.WindowBound",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithExclude",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "exclusion",
+              "Type": "System.Nullable`1<Korda.Orm.WindowExclusion>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "PartitionBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "Over",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "Over",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "Over",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "PartitionBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
+      "Fixtures": [
+        "WINDOW-MODEL",
+        "WINDOW-PARENT",
+        "WINDOW-CAPTURE"
+      ]
     }
   ],
   "Signatures": [
@@ -649,8 +1090,25 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "UnmodifiableList<? extends WindowDefinition> $window()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetWindows",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.NamedWindow>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -658,8 +1116,32 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Select<R> $window(Collection<? extends WindowDefinition> newWindow)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithWindows",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "definitions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.NamedWindow>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -799,8 +1281,25 @@
       "DeclaringType": "org.jooq.WindowDefinition",
       "File": "jOOQ/src/main/java/org/jooq/WindowDefinition.java",
       "Signature": "Name $name()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.NamedWindow",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -808,8 +1307,25 @@
       "DeclaringType": "org.jooq.WindowDefinition",
       "File": "jOOQ/src/main/java/org/jooq/WindowDefinition.java",
       "Signature": "WindowSpecification $windowSpecification()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetSpecification",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.NamedWindow",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1015,8 +1531,32 @@
       "DeclaringType": "org.jooq.WindowOverStep",
       "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
       "Signature": "WindowFinalStep<T> over(String name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "Over",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1080,8 +1620,25 @@
       "DeclaringType": "org.jooq.WindowOverStep",
       "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
       "Signature": "WindowPartitionByStep<T> over()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "Over",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1145,8 +1702,32 @@
       "DeclaringType": "org.jooq.WindowOverStep",
       "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
       "Signature": "WindowFinalStep<T> over(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "Over",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2732,8 +3313,25 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "FrameExclude $exclude()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetExclude",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.WindowExclusion>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2741,8 +3339,32 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "WindowSpecification $exclude(FrameExclude exclude)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithExclude",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "exclusion",
+              "Type": "System.Nullable`1<Korda.Orm.WindowExclusion>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2750,8 +3372,25 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "Integer $frameEnd()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetFrameEnd",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowBound"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2759,8 +3398,32 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "WindowSpecification $frameEnd(Integer frameEnd)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithFrameEnd",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.WindowBound",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2768,8 +3431,32 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "WindowSpecification $frameStart(Integer frameStart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithFrameStart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.WindowBound",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2777,8 +3464,25 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "Integer $frameStart()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetFrameStart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowBound"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2786,8 +3490,25 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "FrameUnits $frameUnits()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetFrameUnits",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.WindowFrameUnit>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2795,8 +3516,32 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "WindowSpecification $frameUnits(FrameUnits frameUnits)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "WithFrameUnits",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "unit",
+              "Type": "System.Nullable`1<Korda.Orm.WindowFrameUnit>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2804,8 +3549,25 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "UnmodifiableList<? extends SortField<?>> $orderBy()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSortOperand>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2813,8 +3575,32 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "WindowSpecification $orderBy(Collection<? extends SortField<?>> orderBy)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2822,8 +3608,25 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "UnmodifiableList<? extends GroupField> $partitionBy()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetPartitionBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2831,8 +3634,32 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "WindowSpecification $partitionBy(Collection<? extends GroupField> partitionBy)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "PartitionBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "window",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WindowSpec"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2840,8 +3667,25 @@
       "DeclaringType": "org.jooq.WindowSpecification",
       "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
       "Signature": "WindowDefinition $windowDefinition()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "window.specification-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WindowSpecificationModel",
+          "MethodName": "GetWindowDefinition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "spec",
+              "Type": "Korda.Orm.WindowSpec",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.NamedWindow"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

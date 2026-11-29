@@ -51,8 +51,10 @@ static class LoweringTests
         Expect(ExpansionSqlWriter.TryWrite(Sql.Fragment(Pg, "1").AsField(SqlTypes.Int32).Node, templateWriter,
             0, ExpansionCatalog.Describe(Pg)) && templateWriter.Text == "(1)", "Trusted fragment dispatch failed.");
         WindowFrameSql();
+        WindowModels();
         WindowAndDistinct();
         JoinsAndLocks();
+        LockModel();
         ValuesAndJoins();
         TableFunctions();
         StarAndPaging();
@@ -76,6 +78,64 @@ static class LoweringTests
     }
 
     static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
+
+    static void LockModel()
+    {
+        var source = Sql.Select(Id).From(Book);
+        var locked = source.Of(Book).NoWait().SetForShare(true);
+        var changed = locked.Of(new[] { Id, Price }.Cast<IField>()).SetForKeyShare(true);
+        var clause = ((SelectNode)changed.Node).LockClause!;
+        Expect(clause.Of.SequenceEqual([Book.Id]) && clause.Wait == LockWait.NoWait && clause.Strength == LockStrength.KeyShare,
+            "Replacing only lock targets or strength must preserve the other lock operands.");
+        Expect(((SelectNode)changed.SetForNoKeyUpdate(false).Node).LockClause is null &&
+            ((SelectNode)source.Of(Id).Node).LockClause?.Strength == LockStrength.Update &&
+            ((SelectNode)changed.Of().Node).LockClause!.Of.IsEmpty, "Lock enable/disable/default rules.");
+        Reject(() => locked.Of(AuthorTable), "KORM-QUERY-002");
+        Reject(() => locked.Of(Sql.Literal(1)), "KORM-QUERY-002");
+        var writer = new LockWriter(Pg);
+        ExpansionSqlWriter.WriteLock((SelectNode)changed.Node, writer);
+        Expect(writer.Text.Contains("FOR KEY SHARE", StringComparison.Ordinal) && writer.Text.EndsWith(" NOWAIT", StringComparison.Ordinal),
+            "The PostgreSQL lock did not retain the replacement strength and wait mode.");
+    }
+
+    static void WindowModels()
+    {
+        var old = Sql.Value(7, SqlTypes.Int32);
+        var replacement = Sql.Value(8, SqlTypes.Int32);
+        var offset = Sql.Value(2L, SqlTypes.Int64);
+        var parent = Sql.Window().PartitionBy(old).As("parent");
+        var child = Sql.Window(parent).OrderBy(Id.Asc()).RowsBetween(WindowBound.Preceding(offset), WindowBound.CurrentRow);
+        var change = child.WithFrameStart(WindowBound.Preceding(1)).WithFrameEnd(WindowBound.Following(1))
+            .WithFrameUnits(WindowFrameUnit.Groups).WithExclude(WindowExclusion.Ties).WithExclude(null);
+        Expect(ReferenceEquals(change.GetWindowDefinition(), parent) && parent.GetName().Segments[0] == "parent" &&
+            parent.GetSpecification().GetPartitionBy()[0].AsField(SqlTypes.Int32).Node == old.Node &&
+            change.GetFrameUnits() == WindowFrameUnit.Groups && change.GetFrameStart()?.Offset == 1 &&
+            change.GetFrameEnd()?.Kind == WindowBoundKind.Following && change.GetExclude() is null &&
+            change.GetOrderBy()[0].AsSort(SqlTypes.Int32).Direction == SortDirection.Ascending,
+            "The declared parent, operands and frame edits must survive without stale offsets.");
+        ParameterOccurrence Use(ParameterNode p) => new(p.Slot, -1, 0, "p", p.Type);
+        change.Captured.ValidateBinding([], [Use((ParameterNode)old.Node)]);
+        Reject(() => change.Captured.ValidateBinding([], [Use((ParameterNode)offset.Node)]), "KORM-BIND-001");
+        Expect(change.WithFrameUnits(null).GetFrameStart() is null, "Removing a frame removes both bounds.");
+        Reject(() => child.WithFrameStart(WindowBound.UnboundedFollowing), "KORM-QUERY-004");
+        var baseQuery = Sql.Select(replacement);
+        var windows = baseQuery.WithWindows([child.As("child"), parent]);
+        var rehydrated = windows.GetWindows();
+        Expect(rehydrated[0].GetName().Segments[0] == "child" && ReferenceEquals(rehydrated[0].GetSpecification().GetWindowDefinition(), rehydrated[1]),
+            "Window inspection must preserve declaration order and parent identity.");
+        var cleared = windows.WithWindows([]);
+        cleared.Captured.ValidateBinding([], [Use((ParameterNode)replacement.Node)]);
+        Reject(() => cleared.Captured.ValidateBinding([], [Use((ParameterNode)old.Node)]), "KORM-BIND-001");
+        QueryValidator.Validate(Sql.Select(Sql.RowNumber().Over("p")).Window(Sql.Window().As("p")).Node);
+        QueryValidator.Validate(Sql.Select(Sql.RowNumber().Over()).Node);
+        var staged = Sql.RowNumber().Over().PartitionBy(Author).OrderBy(Id.Desc());
+        var stagedSpec = staged.GetWindowSpecification()!;
+        Expect(stagedSpec.GetPartitionBy().Length == 1 && stagedSpec.GetOrderBy()[0].Direction == SortDirection.Descending,
+            "Staged OVER ordering must target the inline window.");
+        QueryValidator.Validate(Sql.Select(staged).From(Book).Node);
+        Reject(() => Sql.RowNumber().Over(new SqlName(["schema", "p"])), "KORM-QUERY-004");
+        Reject(() => baseQuery.WithWindows([child.As("x")]), "KORM-SCOPE-001");
+    }
 
     static void WindowFrameSql()
     {
@@ -290,6 +350,35 @@ static class LoweringTests
                 " ORDER BY position; EXECUTE seq(3,-1,-2); EXECUTE seq(9,1,1); EXECUTE seq(2,2,1);");
         Reject(() => TableFunctionWriter.TryWrite(series.Node, new SeriesWriter(Sqlite)), "KORM-DIALECT-001");
 
+        var repeated = Sql.Value(1, SqlTypes.Int32);
+        var sequence = Sql.GenerateSeries(repeated, repeated).WithOrdinality().As("sequence", "item", "position");
+        var sqlite = new SeriesWriter(Sqlite);
+        TableFunctionWriter.TryWrite(sequence.Node, sqlite);
+        Expect(sqlite.Slots.Count == 2 && sqlite.Slots[0] == sqlite.Slots[1], "SQLite bounds must retain both occurrences of the same logical parameter.");
+        var document = Sql.Value("[]", SqlTypes.Text);
+        var rootPath = Sql.Value("$", SqlTypes.Text);
+        var tree = Sql.JsonTree(document, rootPath).As("tree");
+        Expect(tree.Shape.Columns.Length == 5 && tree.Column("parent", SqlTypes.NullableInt64).Type == SqlTypes.NullableInt64,
+            "The JSON tree must preserve the nullable parent and statically typed metadata.");
+        var scalar = new SeriesWriter(Sqlite);
+        TableFunctionWriter.TryWrite(tree.Node, scalar);
+        Reject(() => TableFunctionWriter.TryWrite(tree.WithOrdinality().Node, new SeriesWriter(Sqlite)), "KORM-DIALECT-001");
+        Reject(() => TableFunctionWriter.TryWrite(tree.Node, new SeriesWriter(Pg)), "KORM-DIALECT-001");
+        var jsonColumn = Book.Column("document", SqlTypes.Text);
+        var each = Sql.JsonEach(jsonColumn).As("entry");
+        QueryValidator.Validate(Sql.Select(each.Column("type", SqlTypes.Text)).From(Book).CrossJoin(each).Node);
+        var sibling = new SeriesWriter(Sqlite);
+        TableFunctionWriter.TryWrite(each.Node, sibling);
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SQLITE_TABLES") is { } directory)
+        {
+            var independent = new SeriesWriter(Sqlite);
+            TableFunctionWriter.TryWrite(Sql.GenerateSeries(0, 0).WithOrdinality().As("sequence", "item", "position").Node, independent);
+            Expect(independent.Slots.Distinct().Count() == 2, "The boundary execution fixture must bind independent inputs.");
+            File.WriteAllText(Path.Combine(directory, "series.sql"), "SELECT item, position FROM " + independent.Text + " ORDER BY position");
+            File.WriteAllText(Path.Combine(directory, "tree.sql"), "SELECT type, fullkey FROM " + scalar.Text + " ORDER BY id");
+            File.WriteAllText(Path.Combine(directory, "each.sql"), "SELECT Book.Id, entry.type FROM Book CROSS JOIN " + sibling.Text + " ORDER BY Book.Id, entry.id");
+        }
+
         var integers = Sql.ArrayType(SqlTypes.Int32);
         var input = Sql.Array(integers, Sql.Value(2, SqlTypes.Int32));
         var table = Sql.Unnest(integers, input).WithOrdinality();
@@ -312,13 +401,14 @@ static class LoweringTests
         public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
         public void Visit(SqlNode node, int precedence)
         {
+            if (node is ColumnNode c) { Write(Quote(c.Name)); return; }
             var p = (ParameterNode)node;
             Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
         }
         public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
         {
             Slots.Add(slot);
-            return "$" + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return (profile.Family == DatabaseFamily.Sqlite ? "?" : "$") + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
         public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
     }
@@ -376,6 +466,17 @@ static class LoweringTests
         exists.Visit(Sql.Exists(left).Node, 0);
         Expect(exists.Text == "EXISTS (SELECT 1)", "EXISTS must preserve its query grouping.");
 
+        var record = new DynamicRecord(left.Projection.Shape, [DynamicCells.Create(SqlTypes.Int32, 12)]);
+        var wrong = new DynamicRecord(Sql.Project<long>(Sql.Literal(12L, SqlTypes.Int64)).Shape, [DynamicCells.Create(SqlTypes.Int64, 12L)]);
+        Expect(left.Compare(ComparisonKind.Eq, record).Node is CompareNode { Left: ScalarSubqueryNode, Right: ParameterNode }, "A record comparison must capture its one typed cell.");
+        Reject(() => left.Compare(ComparisonKind.Eq, wrong), "KORM-MAP-002");
+        Expect(left.In(record, record).Node is PredicateNode { Arguments.Length: 3 }, "Each record contributes one scalar membership operand.");
+        Expect(left.NotIn(Array.Empty<DynamicRecord>()).Node is TruthNode { Value: true }, "Empty NOT IN returns TRUE.");
+        var listed = new QueryScalarWriter(Sqlite);
+        listed.Visit(left.LimitLiteral(1).NotIn(right).Node, 0);
+        Expect(listed.Text == "((SELECT 1) NOT IN (SELECT 1))", "Scalar subquery and membership brackets were lost.");
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SQLITE_TABLES") is { } directory)
+            File.WriteAllText(Path.Combine(directory, "query-membership.sql"), "SELECT " + listed.Text);
         var page = Sql.Select(Id, Price).From(Book).OrderBy(Id.Asc(), Price.Desc());
         var sought = page.SeekAfter(2, 4);
         var keys = ((SelectNode)sought.Node).Seek!.Keys;

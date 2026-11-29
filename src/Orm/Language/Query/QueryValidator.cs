@@ -12,6 +12,11 @@ internal static partial class QueryValidator
     internal static void Validate(QueryNode node, ImmutableHashSet<RelationId> outer,
         ImmutableHashSet<CteId> visibleCtes, string path)
     {
+        if (node is SqlFragmentQueryNode declared)
+        {
+            ValidateExpression(declared.Fragment, outer, visibleCtes, path + ".DeclaredQuery");
+            return;
+        }
         if (node is SetNode set)
         {
             var ctes = ValidateCtes(set.Ctes, visibleCtes, path);
@@ -156,6 +161,9 @@ internal static partial class QueryValidator
         switch (source)
         {
             case TableNode table: return (table.Relation, table.Alias ?? table.Name.Segments[^1]);
+            case DataChangeDeltaNode delta:
+                DmlValidator.Validate(delta.Mutation, visibleCtes, path + ".Mutation");
+                return (delta.Relation, delta.Alias);
             case CteReferenceNode cte:
                 if (!visibleCtes.Contains(cte.Cte)) throw Failure("KORM-SCOPE-001", path, "The referenced CTE is outside its lexical scope.");
                 return (cte.Relation, cte.Alias);

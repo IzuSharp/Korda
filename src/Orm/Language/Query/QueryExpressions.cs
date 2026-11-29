@@ -85,6 +85,7 @@ internal static partial class QueryExpressions
             or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
         TryCastNode n => [n.Value],
         SqlFragmentTableNode n => [n.Fragment],
+        SqlFragmentQueryNode n => [n.Fragment],
         SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),
         CollatedNode n => [n.Value],
         AliasNode n => [n.Expression],
@@ -110,6 +111,7 @@ internal static partial class QueryExpressions
         NamedWindowNode n => [n.Definition],
         WindowNode n => n.Partition.Concat(Order(n.Order)).Concat(Present(n.Frame?.Start.OffsetExpression, n.Frame?.End.OffsetExpression)),
         OverNode n => Present(n.Function, n.InlineWindow),
+        DataChangeDeltaNode n => [n.Mutation],
         ReturningProjectionNode n => Items(n.Items),
         DmlNode n => MutationChildren(n),
         SelectNode n => n.Ctes.Cast<SqlNode>().Concat(Items(n.Projection)).Concat(Present(n.From)).Concat(n.Joins)

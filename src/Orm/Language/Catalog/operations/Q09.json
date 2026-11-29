@@ -3,6 +3,555 @@
   "FamilyId": "Q09",
   "Operations": [
     {
+      "OperationId": "query.fetch-percent",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "order-by",
+        "limit",
+        "offset"
+      ],
+      "BuilderTransition": "Korda.Orm.SqlSemanticBuilder.Fetch",
+      "TypeRule": "A direct limit and offset are nonnegative Int32 or Int64. A bound percentage is Int32, 0 to 100 inclusive.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Preserve CTE, duplicate elimination and compound block boundaries. Check derived ordering and lock compatibility.",
+      "ResultShapeRule": "Preserve visible projection and row order, with percentage computed from total selected cardinality.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Fetch",
+      "Renderer": "Korda.Orm.FetchPageLowering.Apply",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "ValuePolicy": "Reuse SlotId and constrain only its direct limit, offset or percentage occurrence.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Percent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "GetLimitPercent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "SetLimitPercent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "percent",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "FETCH-PERCENT",
+        "FETCH-TIES",
+        "FETCH-OFFSET",
+        "FETCH-REBIND"
+      ]
+    },
+    {
+      "OperationId": "query.fetch-ties",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "order-by",
+        "limit",
+        "offset"
+      ],
+      "BuilderTransition": "Korda.Orm.SqlSemanticBuilder.Fetch",
+      "TypeRule": "A direct limit and offset are nonnegative Int32 or Int64. A bound percentage is Int32, 0 to 100 inclusive.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Preserve CTE, duplicate elimination and compound block boundaries. Check derived ordering and lock compatibility.",
+      "ResultShapeRule": "Preserve visible projection and row order, with percentage computed from total selected cardinality.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Fetch",
+      "Renderer": "Korda.Orm.FetchPageLowering.Apply",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "ValuePolicy": "Reuse SlotId and constrain only its direct limit, offset or percentage occurrence.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "WithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "GetLimitWithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "SetLimitWithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ties",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "FETCH-PERCENT",
+        "FETCH-TIES",
+        "FETCH-OFFSET",
+        "FETCH-REBIND"
+      ]
+    },
+    {
+      "OperationId": "query.limit",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "order-by",
+        "limit",
+        "offset"
+      ],
+      "BuilderTransition": "Korda.Orm.SqlSemanticBuilder.Page",
+      "TypeRule": "A direct limit and offset are nonnegative Int32 or Int64. A bound percentage is Int32, 0 to 100 inclusive.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Preserve CTE, duplicate elimination and compound block boundaries. Check derived ordering and lock compatibility.",
+      "ResultShapeRule": "Preserve visible projection and row order, with percentage computed from total selected cardinality.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Page",
+      "Renderer": "Korda.Orm.QueryTailWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "ValuePolicy": "Reuse SlotId and constrain only its direct limit, offset or percentage occurrence.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "LimitLiteral",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "FETCH-PERCENT",
+        "FETCH-TIES",
+        "FETCH-OFFSET",
+        "FETCH-REBIND"
+      ]
+    },
+    {
+      "OperationId": "query.offset",
+      "FamilyId": "Q09",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "order-by",
+        "limit",
+        "offset"
+      ],
+      "BuilderTransition": "Korda.Orm.SqlSemanticBuilder.Page",
+      "TypeRule": "A direct limit and offset are nonnegative Int32 or Int64. A bound percentage is Int32, 0 to 100 inclusive.",
+      "NullRule": "WITH TIES compares the complete ORDER BY key, including NULL peers. Row-number excludes skipped rows independently of peer rank.",
+      "ConversionRule": "Original ordered expressions retain their descriptors and read conversions.",
+      "ScopeRule": "Preserve CTE, duplicate elimination and compound block boundaries. Check derived ordering and lock compatibility.",
+      "ResultShapeRule": "Preserve visible projection and row order, with percentage computed from total selected cardinality.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Page",
+      "Renderer": "Korda.Orm.QueryTailWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "ValuePolicy": "Reuse SlotId and constrain only its direct limit, offset or percentage occurrence.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl, org.jooq.impl.Limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "FETCH-PERCENT",
+        "FETCH-TIES",
+        "FETCH-OFFSET",
+        "FETCH-REBIND"
+      ]
+    },
+    {
       "OperationId": "query.seek",
       "FamilyId": "Q09",
       "NodeKind": "Seek",
@@ -6624,8 +7173,32 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Select<R> $limitPercent(boolean newLimitPercent)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-percent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "SetLimitPercent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "percent",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6633,8 +7206,25 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "boolean $limitPercent()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-percent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "GetLimitPercent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6642,8 +7232,25 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "boolean $limitWithTies()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-ties",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "GetLimitWithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6651,8 +7258,32 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Select<R> $limitWithTies(boolean newLimitWithTies)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-ties",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "SetLimitWithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ties",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6696,8 +7327,55 @@
       "DeclaringType": "org.jooq.SelectLimitAfterOffsetStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitAfterOffsetStep.java",
       "Signature": "SelectLimitPercentAfterOffsetStep<R> limit(Number numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6705,8 +7383,55 @@
       "DeclaringType": "org.jooq.SelectLimitAfterOffsetStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitAfterOffsetStep.java",
       "Signature": "SelectLimitPercentAfterOffsetStep<R> limit(Field<? extends Number> numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6714,8 +7439,25 @@
       "DeclaringType": "org.jooq.SelectLimitPercentAfterOffsetStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitPercentAfterOffsetStep.java",
       "Signature": "SelectWithTiesAfterOffsetStep<R> percent()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-percent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Percent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6723,8 +7465,25 @@
       "DeclaringType": "org.jooq.SelectLimitPercentStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitPercentStep.java",
       "Signature": "SelectWithTiesStep<R> percent()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-percent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Percent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6759,8 +7518,55 @@
       "DeclaringType": "org.jooq.SelectLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitStep.java",
       "Signature": "SelectLimitPercentStep<R> limit(Number numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6777,8 +7583,55 @@
       "DeclaringType": "org.jooq.SelectLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitStep.java",
       "Signature": "SelectLimitPercentStep<R> limit(Field<? extends Number> numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6786,8 +7639,55 @@
       "DeclaringType": "org.jooq.SelectLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitStep.java",
       "Signature": "SelectLimitAfterOffsetStep<R> offset(Field<? extends Number> offset)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.offset",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6795,8 +7695,55 @@
       "DeclaringType": "org.jooq.SelectLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectLimitStep.java",
       "Signature": "SelectLimitAfterOffsetStep<R> offset(Number offset)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.offset",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6804,8 +7751,55 @@
       "DeclaringType": "org.jooq.SelectOffsetStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOffsetStep.java",
       "Signature": "SelectForUpdateStep<R> offset(Field<? extends Number> offset)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.offset",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6813,8 +7807,55 @@
       "DeclaringType": "org.jooq.SelectOffsetStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOffsetStep.java",
       "Signature": "SelectForUpdateStep<R> offset(Number offset)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.offset",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Offset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7047,8 +8088,55 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addLimit(Number numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7092,8 +8180,55 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addLimit(Field<? extends Number> numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7182,8 +8317,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setLimitPercent(boolean percent)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-percent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "SetLimitPercent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "percent",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7191,8 +8350,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setWithTies(boolean withTies)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-ties",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "SetLimitWithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ties",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7200,8 +8383,55 @@
       "DeclaringType": "org.jooq.SelectSeekLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectSeekLimitStep.java",
       "Signature": "SelectForUpdateStep<R> limit(Field<? extends Number> numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7209,8 +8439,55 @@
       "DeclaringType": "org.jooq.SelectSeekLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectSeekLimitStep.java",
       "Signature": "SelectForUpdateStep<R> limit(Number numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Limit",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16644,8 +17921,25 @@
       "DeclaringType": "org.jooq.SelectWithTiesAfterOffsetStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectWithTiesAfterOffsetStep.java",
       "Signature": "SelectForUpdateStep<R> withTies()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-ties",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "WithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16653,8 +17947,25 @@
       "DeclaringType": "org.jooq.SelectWithTiesStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectWithTiesStep.java",
       "Signature": "SelectOffsetStep<R> withTies()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.fetch-ties",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FetchOperations",
+          "MethodName": "WithTies",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

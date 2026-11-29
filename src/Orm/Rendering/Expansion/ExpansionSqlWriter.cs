@@ -8,6 +8,22 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case ParameterNode { Constraint: not ParameterValueConstraint.None } parameter:
+                writer.Write(writer.NextParameter(parameter.Slot, -1, parameter.Type, parameter.Constraint));
+                return true;
+            case SelectNode { LimitPercent: true }:
+                throw ExpansionSelect.Unsupported(writer.Profile, "fetch.percent-needs-ranking");
+            case SelectNode { LimitWithTies: true } page:
+                writer.Visit(page with { Limit = null, Offset = null, LimitWithTies = false, LockClause = null }, parentPrecedence);
+                QueryTailWriter.Write(page.Limit, page.Offset, true, writer);
+                WriteLock(page, writer);
+                return true;
+            case ReturningProjectionNode { Image: not null } returning:
+                DataChangeDeltaLowering.WriteProjection(returning, writer);
+                return true;
+            case NestedOptionalRowNode optional:
+                OptionalRowWriter.Write(optional, writer);
+                return true;
             case NestedMultisetNode nested:
                 MultisetQueryWriter.Write(nested, writer);
                 return true;
@@ -19,6 +35,9 @@ internal static class ExpansionSqlWriter
             case ArithmeticNode arithmetic:
                 ArithmeticScalarWriter.Write(arithmetic, writer);
                 return true;
+            case InSubqueryNode membership:
+                SubqueryWriter.Membership(membership, writer);
+                return true;
             case ScalarSubqueryNode scalar:
                 SubqueryWriter.Scalar(scalar, writer);
                 return true;
@@ -27,6 +46,9 @@ internal static class ExpansionSqlWriter
                 return true;
             case WindowNode window:
                 WindowSpecificationWriter.Write(window, writer);
+                return true;
+            case SelectNode { Ctes.IsEmpty: false } select:
+                CteClauseWriter.WriteSelect(select, writer, parentPrecedence);
                 return true;
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
@@ -58,6 +80,11 @@ internal static class ExpansionSqlWriter
             case SequenceValueNode sequence:
                 CompositeWriter.Write(sequence, writer);
                 return true;
+        }
+        if (node is SqlFragmentQueryNode queryFragment)
+        {
+            SqlFragmentWriter.WriteQuery(queryFragment, writer);
+            return true;
         }
         if (node is SqlFragmentTableNode tableFragment)
         {

@@ -872,6 +872,844 @@
       ]
     },
     {
+      "OperationId": "update.model-update-get-from",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "relation-sources"
+      ],
+      "BuilderTransition": "Read the immutable Update component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetFrom",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-get-from",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableLike>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-get-limit",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "row-limit"
+      ],
+      "BuilderTransition": "Read the immutable Update component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetLimit",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-get-limit",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationField"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-get-order-by",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-sort-keys"
+      ],
+      "BuilderTransition": "Read the immutable Update component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetOrderBy",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-get-order-by",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationSort>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-get-set",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Read the immutable Update component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetSet",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-get-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-get-table",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Read the immutable Update component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetTable",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-get-table",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-get-where",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Read the immutable Update component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWhere",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-get-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-get-with",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-ctes"
+      ],
+      "BuilderTransition": "Read the immutable Update component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetWith",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-get-with",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-returning-get-returning",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "returning-projection"
+      ],
+      "BuilderTransition": "Read the immutable UpdateReturning component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetReturning",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-returning-get-returning",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.UpdateReturning.$returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetReturning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Projection`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-returning-get-update",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "mutation-body"
+      ],
+      "BuilderTransition": "Read the immutable UpdateReturning component",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetUpdate",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-returning-get-update",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.UpdateReturning.$update",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-returning-with-returning",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "returning-projection"
+      ],
+      "BuilderTransition": "Replace the UpdateReturning component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithReturning",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-returning-with-returning",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.UpdateReturning.$returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithReturning",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-returning-with-update",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "mutation-body"
+      ],
+      "BuilderTransition": "Replace the UpdateReturning component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithUpdate",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-returning-with-update",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.UpdateReturning.$update",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "body",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-with-from",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "relation-sources"
+      ],
+      "BuilderTransition": "Replace the Update component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithFrom",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-with-from",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sources",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-with-limit",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "row-limit"
+      ],
+      "BuilderTransition": "Replace the Update component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithLimit",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-with-limit",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "limit",
+              "Type": "Korda.Orm.MutationField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-with-order-by",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-sort-keys"
+      ],
+      "BuilderTransition": "Replace the Update component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithOrderBy",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-with-order-by",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "terms",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationSort>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-with-set",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-assignments"
+      ],
+      "BuilderTransition": "Replace the Update component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithSet",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-with-set",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-with-table",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "target"
+      ],
+      "BuilderTransition": "Replace the Update component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithTable",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-with-table",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
+      "OperationId": "update.model-update-with-where",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Replace the Update component in an immutable copy",
+      "TypeRule": "Maintain typed descriptors for the selected component. Validate the complete statement at finalization.",
+      "NullRule": "A missing optional clause is distinct from SQL NULL. Required operands retain their nullability.",
+      "ConversionRule": "Physical values preserve their declared types and conversion identities.",
+      "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
+      "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithWhere",
+      "Renderer": "Core.Update",
+      "AvailabilityId": "update.model-update-with-where",
+      "ValidatorIds": [
+        "mutation.model",
+        "mutation.scope",
+        "mutation.profile"
+      ],
+      "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
+      "Upstream": "org.jooq.impl.QOM.Update.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "Insert.ModelCases"
+      ]
+    },
+    {
       "OperationId": "update.or",
       "FamilyId": "M02",
       "NodeKind": "Update",
@@ -10405,8 +11243,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Update<R> $from(Collection<? extends Table<?>> from)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-with-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sources",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.TableLike>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10415,8 +11277,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Table<?>> $from()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-get-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableLike>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10425,8 +11304,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $limit()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-get-limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MutationField"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10435,8 +11331,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Update<R> $limit(Field<? extends Number> limit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-with-limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithLimit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "limit",
+              "Type": "Korda.Orm.MutationField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10445,8 +11365,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends SortField<?>> $orderBy()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-get-order-by",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationSort>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10455,8 +11392,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Update<R> $orderBy(Collection<? extends SortField<?>> orderBy)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-with-order-by",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "terms",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationSort>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10465,8 +11426,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $set()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-get-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10475,8 +11453,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Update<R> $set(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> set)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-with-set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.MutationAssignment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10485,8 +11487,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<R> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-get-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10495,8 +11514,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Update<?> $table(Table<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-with-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10505,8 +11548,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $where()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-get-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10515,8 +11575,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Update<R> $where(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-with-where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithWhere",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10525,8 +11609,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Update",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "With $with()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-get-with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10535,8 +11636,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UpdateReturning<?> $returning(Collection<? extends SelectFieldOrAsterisk> returning)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-returning-with-returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithReturning",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10545,8 +11670,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends SelectFieldOrAsterisk> $returning()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-returning-get-returning",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetReturning",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Projection`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10555,8 +11697,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UpdateReturning<R> $update(Update<?> update)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-returning-with-update",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "body",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -10565,8 +11731,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UpdateReturning",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Update<?> $update()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.model-update-returning-get-update",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

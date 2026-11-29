@@ -90,5 +90,7 @@ def shift_consumer(root):
             fn = m["MethodName"].removesuffix("Nullable")
             call = f"Sql.{m['MethodName']}(" + ", ".join(values) + ")"
             result = ("Nullable" if nullable else "") + "Int32" if difference else "Nullable" + name
-            lines.append(f'        CheckBinding({call}, FunctionId.{fn}, "{roles}F", SqlTypes.{result}, ref total);')
+            if difference or len(params) == 3:
+                roles += "F"
+            lines.append(f'        CheckBinding({call}, FunctionId.{fn}, "{roles}", SqlTypes.{result}, ref total);')
     return [*lines, "    }"]

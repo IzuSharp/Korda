@@ -21,16 +21,17 @@ public sealed class SqlCompositeAttribute<T> : SqlCompositeAttribute
 }
 
 /// <summary>An immutable composite declaration that establishes member order and qualified SQL identity.</summary>
-public sealed class SqlComposite<T>
+public sealed class SqlComposite<T> : SqlCompositeDeclaration
 {
-    /// <summary>The SQL-qualified composite type name.</summary>
-    public SqlName Name { get; }
     /// <summary>The closed field and parameter type for this composite.</summary>
     public SqlType<T> Type { get; }
     private readonly ImmutableArray<UdtMemberDescriptor> members;
 
-    internal SqlComposite(SqlName name, SqlType<T> type, ImmutableArray<UdtMemberDescriptor> members) =>
-        (Name, Type, this.members) = (name, type, members);
+    internal SqlComposite(SqlName name, SqlType<T> type, ImmutableArray<UdtMemberDescriptor> members, bool synthetic)
+        : base(name, type.Descriptor, synthetic) => (Type, this.members) = (type, members);
+
+    /// <summary>Inspects the immutable constructor arguments, declaring type and validated SQL expression.</summary>
+    public SqlCompositeConstructor<T> Constructor(params IField[] arguments) => new(this, arguments);
 
     /// <summary>Constructs one SQL composite value in its declaration order.</summary>
     public Field<T> Construct(params IField[] values)
@@ -58,7 +59,40 @@ public sealed class SqlSequence<T>
     public SqlName Name { get; }
     /// <summary>The SQL type of each sequence result.</summary>
     public SqlType<T> Type { get; }
-    internal SqlSequence(SqlName name, SqlType<T> type) => (Name,Type) = (name,type);
+    /// <summary>The schema-declared initial value, when specified.</summary>
+    public Field<T>? StartWith { get; }
+    /// <summary>The schema-declared increment.</summary>
+    public Field<T>? IncrementBy { get; }
+    /// <summary>The declared minimum value.</summary>
+    public Field<T>? MinValue { get; }
+    /// <summary>The declared maximum value.</summary>
+    public Field<T>? MaxValue { get; }
+    /// <summary>The declared cache size.</summary>
+    public Field<T>? Cache { get; }
+    /// <summary>Whether the declared sequence cycles at its bound.</summary>
+    public bool Cycle { get; }
+
+    internal SqlSequence(SqlName name, SqlType<T> type, Field<T>? start = null, Field<T>? increment = null,
+        Field<T>? min = null, Field<T>? max = null, Field<T>? cache = null, bool cycle = false)
+    {
+        foreach (var option in new[] { start, increment, min, max, cache })
+            if (option != null) SqlSemanticBuilder.RequireMatch(type.Descriptor, option.TypeDescriptor, "Sequence.Option");
+        (Name, Type, StartWith, IncrementBy, MinValue, MaxValue, Cache, Cycle) = (name, type, start, increment, min, max, cache, cycle);
+    }
+
+    /// <summary>Describes the declared sequence options without reading or advancing the sequence.</summary>
+    public SqlSequence<T> WithOptions(Field<T>? start = null, Field<T>? increment = null, Field<T>? min = null,
+        Field<T>? max = null, Field<T>? cache = null, bool cycle = false) => new(Name, Type, start, increment, min, max, cache, cycle);
+
+    /// <summary>Advances once per generated row, binding the size as a typed integer parameter.</summary>
+    public Query<T> NextVals(int size) => NextVals(Sql.Value(size, SqlTypes.Int32));
+
+    /// <summary>Advances once per generated row up to the declared size.</summary>
+    public Query<T> NextVals(Field<int> size)
+    {
+        SqlSemanticBuilder.RequireMatch(SqlTypes.Int32.Descriptor, size.TypeDescriptor, "Sequence.Size");
+        return Sql.Select(NextVal().As("nextval")).From(Sql.GenerateSeries(Sql.Literal(1, SqlTypes.Int32), size).As("generate_series"));
+    }
 
     /// <summary>Obtains this session's current value from the SQL sequence.</summary>
     public Field<T> CurrVal() => new(Type, new SequenceValueNode(Name, SequenceAction.Current, Type.Descriptor, SqlVolatility.Volatile), ParameterValues.Empty);
@@ -73,7 +107,11 @@ public static partial class Sql
         new(new([name]), type, conversionId);
 
     /// <summary>Declares a composite type using a closed carrier, snapshot policy and ordered attributes.</summary>
-    public static SqlComposite<T> Composite<T>(SqlName name, Func<T,T> snapshot, params SqlCompositeAttribute[] attributes)
+    public static SqlComposite<T> Composite<T>(SqlName name, Func<T,T> snapshot, params SqlCompositeAttribute[] attributes) =>
+        Composite(name, snapshot, false, attributes);
+
+    /// <summary>Declares a named composite and its schema-provided synthetic flag.</summary>
+    public static SqlComposite<T> Composite<T>(SqlName name, Func<T,T> snapshot, bool synthetic, params SqlCompositeAttribute[] attributes)
     {
         ArgumentNullException.ThrowIfNull(attributes);
         var members = attributes.Select(a => a.Descriptor).ToImmutableArray();
@@ -81,7 +119,7 @@ public static partial class Sql
             throw new KordaOrmException("KORM-QUERY-002", "Composite", "Composite members require distinct names in declaration order.");
         var id = SqlSemanticBuilder.QualifiedTypeId("pg.composite", name);
         var type = SqlTypes.Define(new SqlTypeDescriptor(id, typeof(T), SqlNullability.NonNull, new()), snapshot);
-        return new(name, type, members);
+        return new(name, type, members, synthetic);
     }
 
     /// <summary>Looks up a database enum by its one-based declaration position in the generated label table.</summary>
@@ -95,7 +133,8 @@ public static partial class Sql
     public static SqlSequence<T> Sequence<T>(SqlName name, SqlType<T> type)
     {
         ArgumentNullException.ThrowIfNull(name);
-        if (type.Descriptor != SqlTypes.Int16.Descriptor && type.Descriptor != SqlTypes.Int32.Descriptor && type.Descriptor != SqlTypes.Int64.Descriptor)
+        if (type.Descriptor != SqlTypes.Int16.Descriptor && type.Descriptor != SqlTypes.Int32.Descriptor && type.Descriptor != SqlTypes.Int64.Descriptor &&
+            type.Descriptor != SqlTypes.NullableInt16.Descriptor && type.Descriptor != SqlTypes.NullableInt32.Descriptor && type.Descriptor != SqlTypes.NullableInt64.Descriptor)
             throw SqlSemanticBuilder.TypeMismatch("Sequence.Type");
         return new(name, type);
     }

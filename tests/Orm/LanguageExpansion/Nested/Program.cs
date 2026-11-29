@@ -39,7 +39,28 @@ File.WriteAllText(Path.Combine(output, "xml.sql"), "SELECT id,n FROM " + new Lea
 var idMember = Sql.CompositeAttribute("id", SqlTypes.Int32);
 var labelMember = Sql.CompositeAttribute("label", SqlTypes.Text, "fixture.label");
 var pair = Sql.Composite<(int,string)>(Sql.Name("pg_temp", "pair's type"), static p => p, idMember, labelMember);
+var pairMember = Sql.CompositeAttribute("pair", pair.Type);
+var organization = Sql.Composite<int>(Sql.Name("pg_temp", "entity"), static v=>v, true, pairMember);
+var hierarchy = Sql.CompositeHierarchy((pair, organization), (organization, null));
+Check(hierarchy.ParentOf(pair) == organization && hierarchy.SubtypesOf(organization) is [var sub] && sub == pair &&
+    hierarchy.IsAssignableFrom(organization, pair) && hierarchy.IsAssignableFrom(pair, pair) && !hierarchy.IsAssignableFrom(pair, organization) &&
+    organization.IsSqlUsable && organization.IsSynthetic, "closed declared composite hierarchy");
+Reject("KORM-TYPE-003", () => Sql.CompositeHierarchy((pair, organization), (organization, pair)));
+var owner = Table.Define(Sql.Name("entity_row"));
+var rootColumn = owner.Column("entity", organization.Type);
+var rootPath = Sql.CompositePath(organization, owner, rootColumn);
+var path = rootPath.Member(organization, pairMember);
+var valuePath = path.Member(pair, labelMember);
+Check(valuePath.TableField == rootColumn && valuePath.ParentField == path && valuePath.Declaration == pair &&
+    valuePath.Qualifier.Path == path && path.Qualifier.Path == rootPath && rootPath.Qualifier.Table == owner,
+    "UDT field qualifiers and root source identity");
+Reject("KORM-SCOPE-001", () => Sql.CompositePath(organization, Table.Define(Sql.Name("other")), rootColumn));
 var composite = pair.Construct(one, Sql.Literal("kept", SqlTypes.Text));
+IField[] arguments = [one, Sql.Literal("kept", SqlTypes.Text)];
+var constructor = pair.Constructor(arguments);
+arguments[0] = two;
+Check(constructor.Declaration == pair && constructor.Arguments[0] == one && constructor.Field.Node is UdtConstructorNode &&
+    constructor.Declaration.Package == null, "static composite qualifier and immutable constructor arguments");
 var label = pair.Member(composite, labelMember);
 Check(label.Node is UdtMemberNode { ConversionId: "fixture.label" } && pair.Type.Descriptor.Id.Value == "pg.composite|7:pg_temp|11:pair's type",
     "typed UDT and mapped attribute identity");
@@ -48,15 +69,29 @@ Reject("KORM-TYPE-003", () => pair.Member(composite, Sql.CompositeAttribute("ano
 Reject("KORM-DIALECT-001", () => new Leaf(DatabaseFamily.MySql).Render(label.Node));
 var sequence = Sql.Sequence(Sql.Name("pg_temp", "Book' sequence"), SqlTypes.Int32);
 Check(sequence.NextVal().Node is SequenceValueNode { Volatility: SqlVolatility.Volatile }, "sequence stays runtime volatile");
+var options = sequence.WithOptions(one, two, one, two, one, true);
+Check(options.Cycle && options.StartWith == one && options.IncrementBy == two && options.Cache == one &&
+    sequence.StartWith == null && !sequence.Cycle, "immutable sequence metadata");
+var generated = options.NextVals(2);
+Check(generated.Node is SelectNode {From:TableFunctionNode {Operation:TableFunctionKind.GenerateSeries}}, "set-returning sequence");
+var mariaSequence = Sql.Sequence(Sql.Name("nested_sequence"), SqlTypes.NullableInt64);
+var mariaWriter = new Leaf(DatabaseFamily.MariaDb);
+File.WriteAllText(Path.Combine(output, "maria-sequence.sql"), "USE mysql; CREATE TEMPORARY SEQUENCE nested_sequence START WITH 11; SELECT " +
+    mariaWriter.Render(mariaSequence.CurrVal().Node) + "; SELECT " + mariaWriter.Render(mariaSequence.NextVal().Node) + "; SELECT " + mariaWriter.Render(mariaSequence.CurrVal().Node) + "; SELECT " +
+    mariaWriter.Render(mariaSequence.NextVal().Node) + ";");
+Reject("KORM-DIALECT-001", () => mariaWriter.Render(sequence.NextVal().Node));
+Reject("KORM-DIALECT-001", () => mariaWriter.Render(Sql.Sequence(Sql.Name("n"), SqlTypes.Int64).CurrVal().Node));
 var pgWriter = new Leaf(DatabaseFamily.PostgreSql);
 File.WriteAllText(Path.Combine(output, "udt-sequence.sql"), "CREATE TEMP TABLE \"pair's type\"(id integer,label text); " +
     "CREATE TEMP SEQUENCE \"Book' sequence\" START 11; SELECT " + pgWriter.Render(label.Node) + "; SELECT " +
     pgWriter.Render(sequence.NextVal().Node) + "; SELECT " + pgWriter.Render(sequence.CurrVal().Node) + "; SELECT " +
-    pgWriter.Render(sequence.NextVal().Node) + ";");
+    pgWriter.Render(sequence.NextVal().Node) + "; " + pgWriter.Render(sequence.NextVals(two).Node) + ";");
 CollectionCases.Run(output);
 TypeCases.Run(output);
 RowCases.Run(output);
-Console.WriteLine("Native document table shapes, scoped column access and unsupported paths passed.");
+OptionalCases.Run(output);
+LexicalCases.Run(args[1]);
+Console.WriteLine("Native row operands, captures, collection shapes, optional presence, document tables, typed declarations and lexical reference vectors passed.");
 
 static void Check(bool value, string role) { if (!value) throw new Exception(role); }
 static void Reject(string code, Action check)
@@ -88,9 +123,11 @@ internal sealed partial class Leaf(DatabaseFamily family) : ISqlWriter
             case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''") + "'"); break;
             case JsonConstructionNode json: JsonFunctionWriter.Write(json, this); break;
             case XmlConstructionNode xml: XmlFunctionWriter.Write(xml, this); break;
+            case NestedOptionalRowNode optional: OptionalRowWriter.Write(optional,this); break;
             case RangeContainsNode r: PostgresTypeWriter.Write(r, this); break;
             case UdtConstructorNode c: CompositeWriter.Write(c, this); break;
             case UdtMemberNode m: CompositeWriter.Write(m, this); break;
+            case TableFunctionNode f when TableFunctionWriter.TryWrite(f, this): break;
             case SequenceValueNode sequence: CompositeWriter.Write(sequence, this); break;
             case JsonTableNode jt: DocumentTableWriter.Write(jt, this); break;
             case XmlTableNode xt: DocumentTableWriter.Write(xt, this); break;

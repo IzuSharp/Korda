@@ -6,12 +6,18 @@ internal abstract record SqlNode(NodeKind Kind);
 internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind);
 internal abstract record DmlNode(NodeKind Kind) : SqlNode(Kind);
 
-internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter);
+internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter)
+{
+    internal ParameterValueConstraint Constraint { get; init; }
+}
 internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal);
 internal sealed record AliasNode(SqlNode Expression, string Alias) : SqlNode(NodeKind.Alias);
 internal sealed record TableNode(RelationId Relation, SqlName Name, string? Alias,
     ImmutableArray<TableKeyDefinition> Keys) : SqlNode(NodeKind.Table)
 {
+    internal ImmutableArray<ColumnNode> DeclaredColumns { get; init => field = Frozen.Copy(value); } = [];
+    internal bool InsertImageIsFinal { get; init; }
+    internal bool UpdateImageIsFinal { get; init; }
     public ImmutableArray<TableKeyDefinition> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
 

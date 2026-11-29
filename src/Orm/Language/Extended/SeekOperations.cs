@@ -38,7 +38,7 @@ internal static partial class SqlSemanticBuilder
     internal static SelectNode Seek(QueryNode node, SeekDirection direction, ImmutableArray<SqlNode> keys,
         ImmutableArray<SqlTypeDescriptor> types)
     {
-        var select = node is SetNode set ? WrapSet(set) : (SelectNode)node;
+        var select = node is SetNode set ? WrapSet(set) : QueryOperations.RequireSelect(node, "Seek");
         if (select.OrderBy.IsEmpty || keys.Length != select.OrderBy.Length || types.Length != keys.Length)
             throw new KordaOrmException("KORM-QUERY-002", "Seek", "Seek needs one value for every ORDER BY key.");
         for (int i = 0; i < keys.Length; i++)
@@ -52,15 +52,13 @@ internal static partial class SqlSemanticBuilder
         return select with { Seek = new(select.OrderBy, direction, keys, false) };
     }
 
-    private static SelectNode WrapSet(SetNode set)
+    internal static SelectNode WrapSet(SetNode set)
     {
-        QueryNode left = set.Left;
-        while (left is SetNode nested) left = nested.Left;
-        var outputs = ((SelectNode)left).Projection;
+        var outputs = QueryOutputs(set.Left);
         var alias = "__korda_set";
         var names = set.Ctes.Select(cte => cte.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         while (names.Contains(alias)) alias += "_";
-        var source = new DerivedTableNode(set with { Ctes = [], OrderBy = [], Offset = null, Limit = null }, RelationId.Allocate(), alias);
+        var source = new DerivedTableNode(set with { Ctes = [], OrderBy = [], Offset = null, Limit = null, LimitPercent = false, LimitWithTies = false }, RelationId.Allocate(), alias);
         var fields = outputs.Select(p => p with
         {
             Expression = Column(source.Relation, new SqlName([p.Alias]), p.Type, EffectiveConversion(p.Expression))
@@ -73,6 +71,6 @@ internal static partial class SqlSemanticBuilder
             return key with { Expression = fields[match].Expression };
         }).ToImmutableArray();
         return Select(fields, source, [], null, [], null, [], null, order, set.Limit, set.Offset,
-            new(SelectDistinctKind.All, []), set.Ctes, null);
+            new(SelectDistinctKind.All, []), set.Ctes, null) with { LimitPercent = set.LimitPercent, LimitWithTies = set.LimitWithTies };
     }
 }

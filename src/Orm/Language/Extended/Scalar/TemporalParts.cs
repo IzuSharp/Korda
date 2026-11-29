@@ -49,6 +49,34 @@ public enum SqlDatePart
 
 internal static class TemporalParts
 {
+    internal static Field<TResult> Extract<TValue, TResult>(FunctionId operation, Field<TValue> value, SqlDatePart part, SqlType<TResult> result)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(result);
+        var node = SqlSemanticBuilder.TemporalExtract(operation, value.Node, value.TypeDescriptor, part, result.Descriptor);
+        return new(result, node, value.Captured);
+    }
+
+    internal static Field<DateTime> Clock(FunctionId operation, int precision)
+    {
+        if (precision is < 0 or > 6) throw Diagnostics.Range("KORM-QUERY-002", nameof(precision), "Expected fractional precision zero through six.");
+        return Clock(operation, ExpressionOperand.Capture(precision, SqlTypes.Int32));
+    }
+
+    internal static Field<DateTime> Clock(FunctionId operation, Field<int> precision)
+    {
+        ArgumentNullException.ThrowIfNull(precision);
+        var node = SqlSemanticBuilder.TemporalClock(operation, precision.Node, precision.TypeDescriptor);
+        var result = node.ResultType == SqlTypes.Timestamp.Descriptor ? SqlTypes.Timestamp : SqlTypes.Define(node.ResultType, SqlTypes.Timestamp);
+        return new(result, node, precision.Captured);
+    }
+
+    internal static Field<T> Identity<T>(FunctionId operation, Field<T> value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return ScalarFunctions.Create(operation, value.Type, value);
+    }
+
     internal static Field<T> Truncate<T>(Field<T> value, SqlDatePart part)
     {
         ArgumentNullException.ThrowIfNull(value);
@@ -57,7 +85,7 @@ internal static class TemporalParts
     }
 
     internal static Field<TResult> Shift<TDate, TNumber, TResult>(FunctionId operation, Field<TDate> value, Field<TNumber> amount,
-        SqlDatePart part, SqlType<TResult> result)
+        SqlDatePart? part, SqlType<TResult> result)
     {
         ArgumentNullException.ThrowIfNull(value);
         ArgumentNullException.ThrowIfNull(amount);
@@ -101,6 +129,61 @@ internal static partial class SqlSemanticBuilder
 {
     internal static T UnaryPlus<T>(T value) where T : class => value ?? throw new ArgumentNullException(nameof(value));
 
+    internal static FunctionNode TemporalExtract(FunctionId operation, SqlNode value, SqlTypeDescriptor type, SqlDatePart part, SqlTypeDescriptor result)
+    {
+        bool nullable = type.Nullability == SqlNullability.Nullable;
+        var expected = type.Id.Value switch
+        {
+            "date" => ScalarType.Date, "time" => ScalarType.Time, "timestamp" => ScalarType.Timestamp,
+            "timestamptz" => ScalarType.TimestampTz, "timetz" => ScalarType.OffsetTime,
+            _ => throw new KordaOrmException("KORM-QUERY-002", "Extract", "Expected a portable temporal SQL identity.")
+        };
+        var operand = ScalarFunctions.Descriptor(expected, nullable);
+        bool calendar = type.Id.Value is "date" or "timestamp" or "timestamptz";
+        bool clock = type.Id.Value is not "date";
+        bool permitted = part switch
+        {
+            SqlDatePart.Year or SqlDatePart.Month or SqlDatePart.Day or SqlDatePart.Quarter or SqlDatePart.Week or
+            SqlDatePart.DayOfWeek or SqlDatePart.IsoDayOfWeek or SqlDatePart.DayOfYear or SqlDatePart.Century or
+            SqlDatePart.Decade or SqlDatePart.Millennium => calendar,
+            SqlDatePart.Hour or SqlDatePart.Minute or SqlDatePart.Second or SqlDatePart.Millisecond or
+            SqlDatePart.Microsecond or SqlDatePart.Nanosecond => clock,
+            SqlDatePart.Epoch => type.Id.Value is not "timetz",
+            SqlDatePart.Timezone or SqlDatePart.TimezoneHour or SqlDatePart.TimezoneMinute => type.Id.Value is "timestamptz" or "timetz",
+            _ => false
+        };
+        if (!permitted || type.ClrIdentity != operand.ClrIdentity || type.Nullability != operand.Nullability ||
+            type.Facets.Domain is not null || type.Facets.ElementType is not null)
+            throw new KordaOrmException("KORM-QUERY-002", "Extract", "The temporal descriptor cannot supply this date part.");
+        bool optionalResult = result.Nullability == SqlNullability.Nullable;
+        var numeric = result.Id.Value switch
+        {
+            "int16" => optionalResult ? SqlTypes.NullableInt16.Descriptor : SqlTypes.Int16.Descriptor,
+            "int32" => optionalResult ? SqlTypes.NullableInt32.Descriptor : SqlTypes.Int32.Descriptor,
+            "int64" => optionalResult ? SqlTypes.NullableInt64.Descriptor : SqlTypes.Int64.Descriptor,
+            "uint64" => optionalResult ? SqlTypes.NullableUInt64.Descriptor : SqlTypes.UInt64.Descriptor,
+            "float32" => optionalResult ? SqlTypes.NullableFloat32.Descriptor : SqlTypes.Float32.Descriptor,
+            "float64" => optionalResult ? SqlTypes.NullableFloat64.Descriptor : SqlTypes.Float64.Descriptor,
+            "decimal" => optionalResult ? SqlTypes.NullableDecimal.Descriptor : SqlTypes.Decimal.Descriptor,
+            _ => throw new KordaOrmException("KORM-QUERY-002", "Extract", "Expected a closed numeric SQL result.")
+        };
+        if (operation is not (FunctionId.Extract or FunctionId.ExtractLarge) || operation == FunctionId.ExtractLarge && result.Id.Value != "int64" ||
+            nullable && !optionalResult || numeric.ClrIdentity != result.ClrIdentity || numeric.Nullability != result.Nullability ||
+            result.Facets.Domain is not null || result.Facets.ElementType is not null)
+            throw new KordaOrmException("KORM-QUERY-002", "Extract", "Invalid extraction result descriptor.");
+        return Function(operation, [value, TemporalParts.StructuralUnit(part)], result, null, false);
+    }
+
+    internal static FunctionNode TemporalClock(FunctionId operation, SqlNode precision, SqlTypeDescriptor type)
+    {
+        if (operation is not (FunctionId.CurrentTimestamp or FunctionId.CurrentLocalDateTime or FunctionId.Now) || type != SqlTypes.Int32.Descriptor)
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalClock", "Expected a server clock and a required Int32 precision.");
+        long p = precision is LiteralNode { Value: TypedLiteral.IntegerValue number } ? number.Value : 6;
+        if (p is < 0 or > 6) throw Diagnostics.Range("KORM-QUERY-002", nameof(precision), "Expected fractional precision zero through six.");
+        var result = SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: (int)p) };
+        return Function(operation, [precision], result, null, false);
+    }
+
     internal static FunctionNode TemporalDuration(FunctionId operation, SqlNode first, SqlTypeDescriptor firstType,
         SqlNode second, SqlTypeDescriptor secondType)
     {
@@ -135,9 +218,9 @@ internal static partial class SqlSemanticBuilder
     }
 
     internal static FunctionNode TemporalShift(FunctionId operation, SqlNode value, SqlTypeDescriptor type,
-        SqlNode amount, SqlTypeDescriptor amountType, SqlDatePart part, SqlTypeDescriptor result)
+        SqlNode amount, SqlTypeDescriptor amountType, SqlDatePart? part, SqlTypeDescriptor result)
     {
-        if (!TemporalParts.IsShift(operation) || !TemporalParts.Truncatable(part))
+        if (!TemporalParts.IsShift(operation) || part.HasValue && !TemporalParts.Truncatable(part.Value))
             throw new KordaOrmException("KORM-QUERY-002", "TemporalShift", "Unsupported temporal shift operation or structural unit.");
         bool date = operation is FunctionId.DateAdd or FunctionId.DateSub or FunctionId.LocalDateAdd or FunctionId.LocalDateSub;
         var family = date ? ScalarType.Date : ScalarType.Timestamp;
@@ -147,7 +230,7 @@ internal static partial class SqlSemanticBuilder
             amountType != ScalarFunctions.Descriptor(ScalarType.Int32, amountType.Nullability == SqlNullability.Nullable) ||
             result != ScalarFunctions.Descriptor(family, true))
             throw new KordaOrmException("KORM-QUERY-002", "TemporalShift", "Invalid SQL operand or result descriptor.");
-        return Function(operation, [value, amount, TemporalParts.StructuralUnit(part)], result, null, false);
+        return Function(operation, part is { } unit ? [value, amount, TemporalParts.StructuralUnit(unit)] : [value, amount], result, null, false);
     }
 
     internal static FunctionNode TemporalTrunc(SqlNode value, SqlTypeDescriptor type, SqlDatePart part)

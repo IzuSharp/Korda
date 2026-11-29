@@ -12,8 +12,9 @@ public abstract class Cte
 public sealed class Cte<T> : Cte
 {
     internal Projection<T> Projection { get; }
-    internal Cte(CteDefinitionNode node, Projection<T> projection, ParameterValues captured) : base(node, captured) =>
-        Projection = projection;
+    internal Projection<T> BodyProjection { get; }
+    internal Cte(CteDefinitionNode node, Projection<T> projection, ParameterValues captured, Projection<T>? bodyProjection = null)
+        : base(node, captured) => (Projection, BodyProjection) = (projection, bodyProjection ?? projection);
 }
 
 /// <summary>A named reference to a common table expression in the enclosing query.</summary>
@@ -106,7 +107,9 @@ public sealed class WindowSpec
 {
     internal WindowNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal WindowSpec(WindowNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal NamedWindow? DeclaredParent { get; }
+    internal WindowSpec(WindowNode node, ParameterValues captured, NamedWindow? parent = null) =>
+        (Node, Captured, DeclaredParent) = (node, captured, parent);
 }
 
 /// <summary>A query-local name and its window definition.</summary>
@@ -114,7 +117,9 @@ public sealed class NamedWindow
 {
     internal NamedWindowNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal NamedWindow(NamedWindowNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal WindowSpec Specification { get; }
+    internal NamedWindow(NamedWindowNode node, ParameterValues captured, WindowSpec? specification = null) =>
+        (Node, Captured, Specification) = (node, captured, specification ?? new WindowSpec(node.Definition, captured));
 }
 
 /// <summary>One inclusive boundary of a SQL window frame.</summary>

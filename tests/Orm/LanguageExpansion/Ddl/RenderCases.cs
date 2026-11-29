@@ -6,6 +6,69 @@ using Korda.Orm;
 internal static class RenderCases
 {
     private static SqlName N(string x) => new([x]);
+    private static void DeclaredQueryCases()
+    {
+        var pg = new Writer(DatabaseFamily.PostgreSql).Profile;
+        var mysql = new Writer(DatabaseFamily.MySql).Profile;
+        var outer = Table.Define(N("source"));
+        var witness = Sql.Value(19L).As("n");
+        var shape = Sql.Project<long>(witness);
+        var value = Sql.Value(7L);
+        var query = Sql.ResultQuery(pg, "SELECT {0} AS n UNION ALL SELECT {0} AS n", shape, SqlTemplatePart.From(value));
+        QueryValidator.Validate(query.Node);
+        if (query.Node is not SqlFragmentQueryNode raw || !ReferenceEquals(raw.Shape, shape.Shape) ||
+            query.Projection.Fields[0] is not Field<long> { Node: ColumnNode { Name.Segments: ["n"] } } rebound ||
+            !ReferenceEquals(rebound.Captured, ParameterValues.Empty) || !ReferenceEquals(query.Captured, value.Captured) ||
+            ReferenceEquals(witness, rebound) || SqlSemanticBuilder.QueryOutputs(raw)[0].Alias != "n")
+            throw new InvalidOperationException("Declared result metadata or captures changed.");
+        var writer = new Writer(DatabaseFamily.PostgreSql, true);
+        SqlFragmentWriter.WriteQuery(raw, writer);
+        if (writer.Sql != "SELECT $1 AS n UNION ALL SELECT $2 AS n" ||
+            writer.Occurrences.Count != 2 || writer.Occurrences.Any(slot => slot != ((ParameterNode)value.Node).Slot))
+            throw new InvalidOperationException("Declared query lost lexical parameter order or visited a projection witness.");
+        var foreign = outer.Column("n", SqlTypes.Int64);
+        QueryValidator.Validate(Sql.Fragment(pg, "WITH a AS (SELECT 'INTO;' AS s) SELECT 7 AS n /* INTO */")
+            .AsQuery(Sql.Project<long>(foreign)).Node);
+        QueryValidator.Validate(Sql.Fragment(pg, "WITH a AS (SELECT 7 AS n) SELECT n FROM a FOR UPDATE").AsQuery(shape).Node);
+        var reference = Sql.Fragment(pg, "SELECT {0} AS n", SqlTemplatePart.From(foreign)).AsQuery(shape);
+        RejectQuery(() => QueryValidator.Validate(reference.Node), "KORM-SCOPE-001");
+        RejectQuery(() => Sql.Fragment(pg, "UPDATE a SET n = 7").AsQuery(shape), "KORM-QUERY-002");
+        foreach (var sql in new[] { "WITH a AS (DELETE FROM t RETURNING n) SELECT n FROM a",
+            "WITH a AS (SELECT 1) SELECT * INTO destination FROM a", "SELECT 1; SELECT 2", "SELECT 1 INTO OUTFILE 'a'" })
+            RejectQuery(() => Sql.CreateView("v").As(pg, sql, shape), "KORM-QUERY-002");
+        RejectQuery(() => Sql.CreateView("v").As(mysql, "SELECT 1 /*! INTO @n */", shape), "KORM-QUERY-002");
+        RejectQuery(() => Sql.CreateView("v").As(mysql, "SELECT 1 /*M! INTO @n */", shape), "KORM-QUERY-002");
+        RejectQuery(() => Sql.Fragment(pg, "SELECT 'unterminated").AsQuery(shape), "KORM-MODEL-001");
+        RejectQuery(() => SqlFragmentWriter.WriteQuery(raw, new Writer(DatabaseFamily.Sqlite)), "KORM-DIALECT-001");
+        var wrong = Sql.CreateView("v").As(Sql.Fragment(mysql, "SELECT 7 AS n"), shape).ToCommand();
+        var w = new Writer(DatabaseFamily.PostgreSql);
+        RejectQuery(() => DdlStatementRenderer.TryWrite(wrong.Node, w), "KORM-DIALECT-001");
+        if (w.Sql.Length != 0) throw new InvalidOperationException("A mismatched view wrote a SQL prefix.");
+        Reject(DatabaseFamily.PostgreSql, Sql.CreateView("v").As(query).ToCommand().Node);
+        var derived = query.AsTable("q");
+        QueryValidator.Validate(Sql.Select(derived.Column("n", SqlTypes.Int64)).From(derived).Node);
+    }
+
+    private static void RejectQuery(Action action, string code)
+    {
+        try { action(); }
+        catch (KordaOrmException e) when (e.Code == code) { return; }
+        throw new InvalidOperationException("Expected " + code);
+    }
+
+    private static SqlNode RoutineComment()
+    {
+        RoutineParameterMetadata[] args = [
+            new(N("x"), SqlTypes.Int64.Descriptor, RoutineParameterMode.Input, false, false),
+            new(N("label"), SqlTypes.Text.Descriptor, RoutineParameterMode.Output, false, false)
+        ];
+        var comment = Sql.CommentOnFunction(N("ddl_routine")).Parameters(args).Is("ordered roles").ToCommand();
+        if (comment.Node.Actions is not [CommentOn { RoutineParameters:
+            [{ Mode: DdlParameterMode.Input }, { Mode: DdlParameterMode.Output, Name.Segments: ["label"] }] }])
+            throw new InvalidOperationException("Routine parameter declaration lost.");
+        return comment.Node;
+    }
+
     private static SqlNode[] DomainCommands()
     {
         var value = Sql.Value(SqlTypes.Int64);
@@ -21,6 +84,52 @@ internal static class RenderCases
 
     internal static void Run()
     {
+        var original = Sql.Grant(SqlPrivilege.Select).On(N("t")).ToPublic();
+        var changedGrant = original.WithTo(Sql.Role(N("reader"))).WithGrantOption(true).WithPrivileges([SqlPrivilege.Update, SqlPrivilege.Select]);
+        if (!changedGrant.GetToPublic() || changedGrant.GetTo()?.Name.Segments[0] != "reader" || original.GetTo() is not null ||
+            !changedGrant.GetWithGrantOption() || !changedGrant.GetPrivileges().SequenceEqual([SqlPrivilege.Update, SqlPrivilege.Select]))
+            throw new InvalidOperationException("Independent privilege operands were lost.");
+        Expect(DatabaseFamily.PostgreSql, changedGrant.ToCommand().Node, "GRANT UPDATE, SELECT ON TABLE \"t\" TO \"reader\" WITH GRANT OPTION");
+        Expect(DatabaseFamily.PostgreSql, changedGrant.WithTo(null).WithGrantOption(false).ToCommand().Node,
+            "GRANT UPDATE, SELECT ON TABLE \"t\" TO PUBLIC");
+        RejectQuery(() => changedGrant.WithOn(null).ToCommand(), "KORM-QUERY-002");
+        RejectQuery(() => original.WithPrivileges([SqlPrivilege.Select, SqlPrivilege.Select]), "KORM-QUERY-002");
+        var revoke = Sql.Revoke(SqlPrivilege.Update).On(N("t")).FromPublic().WithGrantOptionFor(true);
+        if (!revoke.GetFromPublic() || !revoke.GetGrantOptionFor() || revoke.GetOn()!.Segments[0] != "t")
+            throw new InvalidOperationException("Revocation QOM model failed.");
+        var schema = Sql.AlterSchemaIfExists("a").RenameTo(N("b"));
+        var copy = schema.WithSchema(new(["catalog", "c"])).WithRenameTo(N("d")).WithIfExists(false);
+        if (!schema.GetIfExists() || schema.GetRenameTo()?.Segments[0] != "b" || copy.GetIfExists()
+            || copy.GetSchema().Segments[0] != "catalog" || copy.Node.Actions is not [RenameObject { OldName.Segments: ["catalog","c"] }])
+            throw new InvalidOperationException("Schema replacement changed the source or left a stale target.");
+        Expect(DatabaseFamily.PostgreSql, copy.ToCommand().Node, "ALTER SCHEMA \"catalog\".\"c\" RENAME TO \"d\"");
+        RejectQuery(() => copy.WithRenameTo(null).ToCommand(), "KORM-QUERY-002");
+        var dropping = Sql.DropSchemaIfExists("a").Restrict();
+        var cascade = dropping.WithCascade(SqlDependencyMode.Cascade);
+        if (cascade.GetCascade() != SqlDependencyMode.Cascade || dropping.GetCascade() != SqlDependencyMode.Restrict ||
+            cascade.WithCascade(SqlDependencyMode.Default).GetCascade() != SqlDependencyMode.Default)
+            throw new InvalidOperationException("Dependency mode replacement failed.");
+        var createDb = Sql.CreateDatabase("db");
+        if (createDb.WithDatabase(N("other")).WithIfNotExists(true).GetDatabase().Segments[0] != "other" ||
+            createDb.GetIfNotExists()) throw new InvalidOperationException("Database identity or conditional flag mutated.");
+        var setting = Sql.Set(N("original"), Sql.Value(3L));
+        var replacement = Sql.Value(7L);
+        var changed = setting.WithName(N("new")).WithValue(replacement).WithLocal(true);
+        if (setting.GetName().Segments[0] != "original" || setting.GetLocal() || changed.GetName().Segments[0] != "new" ||
+            !changed.GetLocal() || !ReferenceEquals(changed.Captured, replacement.Captured) ||
+            changed.GetValue().AsField(SqlTypes.Int64).Node != replacement.Node)
+            throw new InvalidOperationException("A control model changed its source or retained a replaced parameter.");
+        var unbound = changed.WithValue(new Param<long>("p", SqlTypes.Int64));
+        if (!ReferenceEquals(unbound.Captured, ParameterValues.Empty) || unbound.GetValue().Type != SqlTypes.Int64.Descriptor)
+            throw new InvalidOperationException("A declared slot inherited the prior value.");
+        var rollback = Sql.Rollback().WithToSavepoint(N("old"));
+        if (rollback.GetToSavepoint()?.Segments[0] != "old" || rollback.WithToSavepoint(null).GetToSavepoint() is not null)
+            throw new InvalidOperationException("Optional rollback target lost.");
+        if (Sql.SetCatalog("a").WithCatalog(N("b")).GetCatalog().Segments[0] != "b" ||
+            Sql.SetSchema("s").WithSchema(N("z")).GetSchema().Segments[0] != "z")
+            throw new InvalidOperationException("Wrong setting target.");
+        RejectQuery(() => Sql.Commit().WithName(N("x")), "KORM-QUERY-002");
+        DeclaredQueryCases();
         StatementCases.Run(new Writer(DatabaseFamily.PostgreSql).Profile, new Writer(DatabaseFamily.MySql).Profile);
         var table = Table.Define(N("Book"));
         var id = table.Column("Id", SqlTypes.Int64);
@@ -44,6 +153,12 @@ internal static class RenderCases
         }
         const DatabaseFamily pg = DatabaseFamily.PostgreSql;
         const DatabaseFamily lite = DatabaseFamily.Sqlite;
+        var profile = new Writer(pg).Profile;
+        var partial = Sql.CreateIndex("partial_ix").On(table, id);
+        var predicate = partial.Where(profile, "{0} = {0}", SqlTemplatePart.From(Sql.Literal(1L))).ToCommand().Node;
+        Expect(pg, predicate, "CREATE INDEX \"partial_ix\" ON \"Book\" (\"Id\" ASC) WHERE (1 = 1)");
+        Reject(pg, partial.Where(profile, "{0} > 0", SqlTemplatePart.From(Sql.Value(3L))).ToCommand().Node);
+        Expect(pg, RoutineComment(), "COMMENT ON FUNCTION \"ddl_routine\"(IN BIGINT, OUT TEXT) IS 'ordered roles'");
         var domains = DomainCommands();
         Expect(pg, domains[0], "CREATE DOMAIN \"ddl_amount\" AS BIGINT CONSTRAINT \"positive\" CHECK ((VALUE) > 0 AND (VALUE) > 0)");
         Expect(pg, domains[1], "ALTER DOMAIN \"ddl_amount\" ADD CONSTRAINT \"small\" CHECK ((VALUE) < 9)");
@@ -87,6 +202,7 @@ internal static class RenderCases
     internal static void WriteDatabaseFixtures(string directory)
     {
         Directory.CreateDirectory(directory);
+        WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
         var name = N("ddl_book");
         var table = Table.Define(name);
@@ -96,14 +212,29 @@ internal static class RenderCases
         var index = Sql.CreateIndex("ddl_price_ix").On(table, table.Column("price", SqlTypes.NullableInt64)).ToCommand();
         foreach (var family in Enum.GetValues<DatabaseFamily>())
         {
+            if (family is DatabaseFamily.PostgreSql or DatabaseFamily.MariaDb)
+            {
+                var sequence = Sql.Sequence(N("ddl_seq"), SqlTypes.Int16);
+                WriteOperations(directory, family + ".sequence.sql",
+                    [Sql.CreateSequence(sequence).StartWith(3).IncrementBy(Sql.Literal((short)2)).ToCommand().Node,
+                     Sql.AlterSequence(sequence).RestartWith(Sql.Literal((short)9)).ToCommand().Node], family);
+            }
+            var projection = Sql.Project<long>(Sql.Value(19L).As("n"));
+            var declaredView = Sql.CreateView("ddl_raw_view").As(new Writer(family).Profile,
+                "SELECT {0} AS n UNION ALL SELECT {0} AS n", projection, SqlTemplatePart.From(Sql.Literal(7L))).ToCommand();
+            WriteOperations(directory, family + ".raw-view.sql",
+                [declaredView.Node, Sql.DropView("ddl_raw_view").ToCommand().Node], family);
             var dropIndex = Sql.DropIndex("ddl_price_ix");
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) dropIndex = dropIndex.On(name);
             SqlNode[] operations = [create.Node, view.Node, index.Node, Sql.DropView("ddl_view").ToCommand().Node,
                 dropIndex.ToCommand().Node, Sql.DropTable(name).ToCommand().Node];
+            if (family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite)
+                operations[2] = Sql.CreateIndex("ddl_price_ix").On(table, table.Column("price", SqlTypes.NullableInt64))
+                    .Where(new Writer(family).Profile, "{0} = {0}", SqlTemplatePart.From(Sql.Literal(1L))).ToCommand().Node;
             WriteOperations(directory, family + ".sql", operations, family);
             WriteOperations(directory, family + ".tx.sql",
-                [Sql.StartTransaction().Node, Sql.Savepoint("ddl_sp").Node, Sql.Rollback().ToSavepoint("ddl_sp").Node,
-                 Sql.ReleaseSavepoint("ddl_sp").Node, Sql.Commit().Node, Sql.Rollback().Node], family);
+                [Sql.StartTransaction().Node, Sql.Savepoint("initial").WithName(N("ddl_sp")).Node, Sql.Rollback().WithToSavepoint(N("ddl_sp")).Node,
+                 Sql.ReleaseSavepoint("initial").WithName(N("ddl_sp")).Node, Sql.Commit().Node, Sql.Rollback().Node], family);
         }
     }
 
@@ -134,9 +265,10 @@ internal static class RenderCases
         throw new InvalidOperationException("Unsupported grammar reached the writer.");
     }
 
-    private sealed class Writer(DatabaseFamily family) : ISqlWriter
+    private sealed class Writer(DatabaseFamily family, bool allowParameters = false) : ISqlWriter
     {
         private readonly StringBuilder sql = new();
+        internal List<SlotId> Occurrences { get; } = [];
         public string Sql => sql.ToString();
         public SqlProfile Profile { get; } = new(family, family switch
         {
@@ -159,6 +291,9 @@ internal static class RenderCases
             {
                 case SelectNode { From: null, Projection: [{ Expression: LiteralNode literal }] }:
                     Write("SELECT "); Visit(literal, 0); break;
+                case SqlFragmentQueryNode query: SqlFragmentWriter.WriteQuery(query, this); break;
+                case ParameterNode parameter:
+                    Write(NextParameter(parameter.Slot, -1, parameter.Type, ParameterValueConstraint.None)); break;
                 case SqlFragmentNode fragment: SqlFragmentWriter.Write(fragment, this); break;
                 case CompareNode { Comparison: ComparisonKind.Gt or ComparisonKind.Lt } c:
                     Visit(c.Left, 0); Write(c.Comparison == ComparisonKind.Gt ? " > " : " < "); Visit(c.Right, 0); break;
@@ -170,7 +305,11 @@ internal static class RenderCases
             }
         }
         public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
-        public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
-            throw new InvalidOperationException("Unexpected DDL parameter.");
+        public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        {
+            if (!allowParameters) throw new InvalidOperationException("Unexpected DDL parameter.");
+            Occurrences.Add(slot);
+            return "$" + Occurrences.Count.ToString(CultureInfo.InvariantCulture);
+        }
     }
 }

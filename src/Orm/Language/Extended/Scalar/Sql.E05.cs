@@ -583,8 +583,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Date operation.</summary>
     public static Field<DateOnly> Date(Field<DateOnly> value) =>
-        ScalarFunctions.Create(FunctionId.Date, SqlTypes.Date,
-            value);
+        TemporalParts.Identity(FunctionId.Date, value);
 
     /// <summary>Constructs the SQL Date operation for nullable operands.</summary>
     public static Field<DateOnly?> DateNullable(DateOnly? value) =>
@@ -593,8 +592,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Date operation for nullable operands.</summary>
     public static Field<DateOnly?> DateNullable(Field<DateOnly?> value) =>
-        ScalarFunctions.Create(FunctionId.Date, SqlTypes.NullableDate,
-            value);
+        TemporalParts.Identity(FunctionId.Date, value);
 
     /// <summary>Constructs the SQL LocalDate operation.</summary>
     public static Field<DateOnly> LocalDate(DateOnly value) =>
@@ -603,8 +601,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL LocalDate operation.</summary>
     public static Field<DateOnly> LocalDate(Field<DateOnly> value) =>
-        ScalarFunctions.Create(FunctionId.LocalDate, SqlTypes.Date,
-            value);
+        TemporalParts.Identity(FunctionId.LocalDate, value);
 
     /// <summary>Constructs the SQL LocalDate operation for nullable operands.</summary>
     public static Field<DateOnly?> LocalDateNullable(DateOnly? value) =>
@@ -613,8 +610,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL LocalDate operation for nullable operands.</summary>
     public static Field<DateOnly?> LocalDateNullable(Field<DateOnly?> value) =>
-        ScalarFunctions.Create(FunctionId.LocalDate, SqlTypes.NullableDate,
-            value);
+        TemporalParts.Identity(FunctionId.LocalDate, value);
 
     /// <summary>Constructs the SQL Time operation.</summary>
     public static Field<TimeOnly> Time(TimeOnly value) =>
@@ -623,8 +619,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Time operation.</summary>
     public static Field<TimeOnly> Time(Field<TimeOnly> value) =>
-        ScalarFunctions.Create(FunctionId.Time, SqlTypes.Time,
-            value);
+        TemporalParts.Identity(FunctionId.Time, value);
 
     /// <summary>Constructs the SQL Time operation for nullable operands.</summary>
     public static Field<TimeOnly?> TimeNullable(TimeOnly? value) =>
@@ -633,8 +628,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Time operation for nullable operands.</summary>
     public static Field<TimeOnly?> TimeNullable(Field<TimeOnly?> value) =>
-        ScalarFunctions.Create(FunctionId.Time, SqlTypes.NullableTime,
-            value);
+        TemporalParts.Identity(FunctionId.Time, value);
 
     /// <summary>Constructs the SQL LocalTime operation.</summary>
     public static Field<TimeOnly> LocalTime(TimeOnly value) =>
@@ -643,8 +637,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL LocalTime operation.</summary>
     public static Field<TimeOnly> LocalTime(Field<TimeOnly> value) =>
-        ScalarFunctions.Create(FunctionId.LocalTime, SqlTypes.Time,
-            value);
+        TemporalParts.Identity(FunctionId.LocalTime, value);
 
     /// <summary>Constructs the SQL LocalTime operation for nullable operands.</summary>
     public static Field<TimeOnly?> LocalTimeNullable(TimeOnly? value) =>
@@ -653,8 +646,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL LocalTime operation for nullable operands.</summary>
     public static Field<TimeOnly?> LocalTimeNullable(Field<TimeOnly?> value) =>
-        ScalarFunctions.Create(FunctionId.LocalTime, SqlTypes.NullableTime,
-            value);
+        TemporalParts.Identity(FunctionId.LocalTime, value);
 
     /// <summary>Constructs the SQL Timestamp operation.</summary>
     public static Field<DateTime> Timestamp(DateTime value) =>
@@ -663,8 +655,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Timestamp operation.</summary>
     public static Field<DateTime> Timestamp(Field<DateTime> value) =>
-        ScalarFunctions.Create(FunctionId.Timestamp, SqlTypes.Timestamp,
-            value);
+        TemporalParts.Identity(FunctionId.Timestamp, value);
 
     /// <summary>Constructs the SQL Timestamp operation for nullable operands.</summary>
     public static Field<DateTime?> TimestampNullable(DateTime? value) =>
@@ -673,8 +664,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Timestamp operation for nullable operands.</summary>
     public static Field<DateTime?> TimestampNullable(Field<DateTime?> value) =>
-        ScalarFunctions.Create(FunctionId.Timestamp, SqlTypes.NullableTimestamp,
-            value);
+        TemporalParts.Identity(FunctionId.Timestamp, value);
 
     /// <summary>Constructs the SQL LocalDateTime operation.</summary>
     public static Field<DateTime> LocalDateTime(DateTime value) =>
@@ -683,8 +673,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL LocalDateTime operation.</summary>
     public static Field<DateTime> LocalDateTime(Field<DateTime> value) =>
-        ScalarFunctions.Create(FunctionId.LocalDateTime, SqlTypes.Timestamp,
-            value);
+        TemporalParts.Identity(FunctionId.LocalDateTime, value);
 
     /// <summary>Constructs the SQL LocalDateTime operation for nullable operands.</summary>
     public static Field<DateTime?> LocalDateTimeNullable(DateTime? value) =>
@@ -693,8 +682,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL LocalDateTime operation for nullable operands.</summary>
     public static Field<DateTime?> LocalDateTimeNullable(Field<DateTime?> value) =>
-        ScalarFunctions.Create(FunctionId.LocalDateTime, SqlTypes.NullableTimestamp,
-            value);
+        TemporalParts.Identity(FunctionId.LocalDateTime, value);
 
     /// <summary>Constructs the SQL Instant operation.</summary>
     public static Field<DateTimeOffset> Instant(DateTimeOffset value) =>
@@ -703,8 +691,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Instant operation.</summary>
     public static Field<DateTimeOffset> Instant(Field<DateTimeOffset> value) =>
-        ScalarFunctions.Create(FunctionId.Instant, SqlTypes.TimestampTz,
-            value);
+        TemporalParts.Identity(FunctionId.Instant, value);
 
     /// <summary>Constructs the SQL Instant operation for nullable operands.</summary>
     public static Field<DateTimeOffset?> InstantNullable(DateTimeOffset? value) =>
@@ -713,8 +700,7 @@ public static partial class Sql
 
     /// <summary>Constructs the SQL Instant operation for nullable operands.</summary>
     public static Field<DateTimeOffset?> InstantNullable(Field<DateTimeOffset?> value) =>
-        ScalarFunctions.Create(FunctionId.Instant, SqlTypes.NullableTimestampTz,
-            value);
+        TemporalParts.Identity(FunctionId.Instant, value);
 
     /// <summary>Returns the database's transaction-stable wall time and UTC offset.</summary>
     public static Field<SqlOffsetTime> CurrentOffsetTime() =>
@@ -1132,42 +1118,42 @@ public static partial class Sql
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a structural calendar unit.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(DateTime value, int amount, SqlDatePart part) =>
@@ -1212,42 +1198,42 @@ public static partial class Sql
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a structural calendar unit.</summary>
     public static Field<DateTime?> LocalDateTimeSub(DateTime value, int amount, SqlDatePart part) =>
@@ -1292,42 +1278,42 @@ public static partial class Sql
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a structural calendar unit.</summary>
     public static Field<DateTime?> TimestampAdd(DateTime value, int amount, SqlDatePart part) =>
@@ -1372,42 +1358,42 @@ public static partial class Sql
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a structural calendar unit.</summary>
     public static Field<DateTime?> TimestampSub(DateTime value, int amount, SqlDatePart part) =>
@@ -1576,6 +1562,440 @@ public static partial class Sql
     /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
     public static Field<int?> TimestampDiffNullable(SqlDatePart part, Field<DateTime?> start, Field<DateTime?> end) =>
         TemporalParts.Difference(FunctionId.TimestampDiff, start, end, part, SqlTypes.NullableInt32);
+    /// <summary>Constructs the SQL Epoch operation.</summary>
+    public static Field<int> Epoch(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.Epoch, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL Epoch operation.</summary>
+    public static Field<int> Epoch(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Epoch, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Epoch operation for nullable operands.</summary>
+    public static Field<int?> EpochNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Epoch, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL Epoch operation for nullable operands.</summary>
+    public static Field<int?> EpochNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Epoch, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Microsecond operation.</summary>
+    public static Field<int> Microsecond(TimeOnly value) =>
+        ScalarFunctions.Create(FunctionId.Microsecond, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Time));
+
+    /// <summary>Constructs the SQL Microsecond operation.</summary>
+    public static Field<int> Microsecond(Field<TimeOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Microsecond, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Microsecond operation for nullable operands.</summary>
+    public static Field<int?> MicrosecondNullable(TimeOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Microsecond, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTime));
+
+    /// <summary>Constructs the SQL Microsecond operation for nullable operands.</summary>
+    public static Field<int?> MicrosecondNullable(Field<TimeOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Microsecond, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Millisecond operation.</summary>
+    public static Field<int> Millisecond(TimeOnly value) =>
+        ScalarFunctions.Create(FunctionId.Millisecond, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Time));
+
+    /// <summary>Constructs the SQL Millisecond operation.</summary>
+    public static Field<int> Millisecond(Field<TimeOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Millisecond, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Millisecond operation for nullable operands.</summary>
+    public static Field<int?> MillisecondNullable(TimeOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Millisecond, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTime));
+
+    /// <summary>Constructs the SQL Millisecond operation for nullable operands.</summary>
+    public static Field<int?> MillisecondNullable(Field<TimeOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Millisecond, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Timezone operation.</summary>
+    public static Field<int> Timezone(SqlOffsetTime value) =>
+        ScalarFunctions.Create(FunctionId.Timezone, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.OffsetTime));
+
+    /// <summary>Constructs the SQL Timezone operation.</summary>
+    public static Field<int> Timezone(Field<SqlOffsetTime> value) =>
+        ScalarFunctions.Create(FunctionId.Timezone, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Timezone operation for nullable operands.</summary>
+    public static Field<int?> TimezoneNullable(SqlOffsetTime? value) =>
+        ScalarFunctions.Create(FunctionId.Timezone, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime));
+
+    /// <summary>Constructs the SQL Timezone operation for nullable operands.</summary>
+    public static Field<int?> TimezoneNullable(Field<SqlOffsetTime?> value) =>
+        ScalarFunctions.Create(FunctionId.Timezone, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL TimezoneHour operation.</summary>
+    public static Field<int> TimezoneHour(SqlOffsetTime value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneHour, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.OffsetTime));
+
+    /// <summary>Constructs the SQL TimezoneHour operation.</summary>
+    public static Field<int> TimezoneHour(Field<SqlOffsetTime> value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneHour, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL TimezoneHour operation for nullable operands.</summary>
+    public static Field<int?> TimezoneHourNullable(SqlOffsetTime? value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneHour, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime));
+
+    /// <summary>Constructs the SQL TimezoneHour operation for nullable operands.</summary>
+    public static Field<int?> TimezoneHourNullable(Field<SqlOffsetTime?> value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneHour, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL TimezoneMinute operation.</summary>
+    public static Field<int> TimezoneMinute(SqlOffsetTime value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneMinute, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.OffsetTime));
+
+    /// <summary>Constructs the SQL TimezoneMinute operation.</summary>
+    public static Field<int> TimezoneMinute(Field<SqlOffsetTime> value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneMinute, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL TimezoneMinute operation for nullable operands.</summary>
+    public static Field<int?> TimezoneMinuteNullable(SqlOffsetTime? value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneMinute, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime));
+
+    /// <summary>Constructs the SQL TimezoneMinute operation for nullable operands.</summary>
+    public static Field<int?> TimezoneMinuteNullable(Field<SqlOffsetTime?> value) =>
+        ScalarFunctions.Create(FunctionId.TimezoneMinute, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL OffsetDateTime operation.</summary>
+    public static Field<DateTimeOffset> OffsetDateTime(DateTimeOffset value) =>
+        ScalarFunctions.Create(FunctionId.OffsetDateTime, SqlTypes.TimestampTz,
+            ExpressionOperand.Capture(value, SqlTypes.TimestampTz));
+
+    /// <summary>Constructs the SQL OffsetDateTime operation.</summary>
+    public static Field<DateTimeOffset> OffsetDateTime(Field<DateTimeOffset> value) =>
+        TemporalParts.Identity(FunctionId.OffsetDateTime, value);
+
+    /// <summary>Constructs the SQL OffsetDateTime operation for nullable operands.</summary>
+    public static Field<DateTimeOffset?> OffsetDateTimeNullable(DateTimeOffset? value) =>
+        ScalarFunctions.Create(FunctionId.OffsetDateTime, SqlTypes.NullableTimestampTz,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz));
+
+    /// <summary>Constructs the SQL OffsetDateTime operation for nullable operands.</summary>
+    public static Field<DateTimeOffset?> OffsetDateTimeNullable(Field<DateTimeOffset?> value) =>
+        TemporalParts.Identity(FunctionId.OffsetDateTime, value);
+
+    /// <summary>Constructs the SQL CurrentOffsetDateTime operation.</summary>
+    public static Field<DateTimeOffset> CurrentOffsetDateTime() =>
+        ScalarFunctions.Create(FunctionId.CurrentOffsetDateTime, SqlTypes.TimestampTz);
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateOnly value.</summary>
+    public static Field<DateOnly?> Date(string? value) =>
+        DateNullable(TemporalText.Date(value));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateOnly value.</summary>
+    public static Field<DateOnly?> LocalDate(string? value) =>
+        LocalDateNullable(TemporalText.Date(value));
+
+    /// <summary>Converts invariant temporal text into a captured nullable TimeOnly value.</summary>
+    public static Field<TimeOnly?> Time(string? value) =>
+        TimeNullable(TemporalText.Time(value, legacy: true));
+
+    /// <summary>Converts invariant temporal text into a captured nullable TimeOnly value.</summary>
+    public static Field<TimeOnly?> LocalTime(string? value) =>
+        LocalTimeNullable(TemporalText.Time(value, legacy: false));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTime value.</summary>
+    public static Field<DateTime?> Timestamp(string? value) =>
+        TimestampNullable(TemporalText.Timestamp(value, legacy: true));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTime value.</summary>
+    public static Field<DateTime?> LocalDateTime(string? value) =>
+        LocalDateTimeNullable(TemporalText.Timestamp(value, legacy: false));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTimeOffset value.</summary>
+    public static Field<DateTimeOffset?> Instant(string? value) =>
+        InstantNullable(TemporalText.Zoned(value, instant: true));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTimeOffset value.</summary>
+    public static Field<DateTimeOffset?> OffsetDateTime(string? value) =>
+        OffsetDateTimeNullable(TemporalText.Zoned(value, instant: false));
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentLocalDateTime(int precision) =>
+        TemporalParts.Clock(FunctionId.CurrentLocalDateTime, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentLocalDateTime(Field<int> precision) =>
+        TemporalParts.Clock(FunctionId.CurrentLocalDateTime, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentTimestamp(int precision) =>
+        TemporalParts.Clock(FunctionId.CurrentTimestamp, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentTimestamp(Field<int> precision) =>
+        TemporalParts.Clock(FunctionId.CurrentTimestamp, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> Now(Field<int> precision) =>
+        TemporalParts.Clock(FunctionId.Now, precision);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(DateOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Date), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(DateOnly value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Date), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<DateOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<DateOnly> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(DateOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableDate), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(DateOnly? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableDate), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<DateOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<DateOnly?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(TimeOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Time), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(TimeOnly value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Time), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<TimeOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<TimeOnly> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(TimeOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTime), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(TimeOnly? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTime), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<TimeOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<TimeOnly?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(DateTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Timestamp), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(DateTime value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Timestamp), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<DateTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<DateTime> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(DateTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(DateTime? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<DateTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<DateTime?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(DateTimeOffset value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.TimestampTz), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(DateTimeOffset value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.TimestampTz), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<DateTimeOffset> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<DateTimeOffset> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(DateTimeOffset? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(DateTimeOffset? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<DateTimeOffset?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<DateTimeOffset?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(SqlOffsetTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.OffsetTime), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(SqlOffsetTime value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.OffsetTime), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<SqlOffsetTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<SqlOffsetTime> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(SqlOffsetTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(SqlOffsetTime? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<SqlOffsetTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<SqlOffsetTime?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(DateOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.Date), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<DateOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(DateOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableDate), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<DateOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(TimeOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.Time), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<TimeOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(TimeOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableTime), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<TimeOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(DateTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.Timestamp), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<DateTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(DateTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<DateTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(DateTimeOffset value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.TimestampTz), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<DateTimeOffset> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(DateTimeOffset? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<DateTimeOffset?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(SqlOffsetTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.OffsetTime), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<SqlOffsetTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(SqlOffsetTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<SqlOffsetTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
     /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
     public static Field<TimeSpan> TimestampDiff(DateTime first, DateTime second) =>
         TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);

@@ -12,9 +12,11 @@ public static partial class Sql
     }
 
     /// <summary>Refers to the domain VALUE using the standard SQL type of the CLR carrier.</summary>
-    public static Field<T> Value<T>() => BuiltInDomainTypes.Types.TryGetValue(typeof(T), out var type)
-        ? Value((SqlType<T>)type)
-        : throw Diagnostics.Argument("KORM-TYPE-001", nameof(T), "Specify the SQL descriptor for this domain base type.");
+    public static Field<T> Value<T>() => Value(StandardSqlType<T>());
+
+    internal static SqlType<T> StandardSqlType<T>() => BuiltInDomainTypes.Types.TryGetValue(typeof(T), out var type)
+        ? (SqlType<T>)type
+        : throw Diagnostics.Argument("KORM-TYPE-001", nameof(T), "Specify the SQL descriptor for this CLR carrier.");
 
     /// <summary>Alters an existing domain whose base type is declared by the caller.</summary>
     public static DdlBuilder<D.Alter, D.Domain> AlterDomain<T>(SqlName name, SqlType<T> baseType) =>

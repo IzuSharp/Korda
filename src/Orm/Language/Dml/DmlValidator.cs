@@ -20,7 +20,7 @@ internal static partial class DmlValidator
         return columns;
     }
 
-    private static void CheckColumns(TableNode target, IEnumerable<ColumnNode> columns, string operation)
+    internal static void CheckColumns(TableNode target, IEnumerable<ColumnNode> columns, string operation)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var column in columns)
@@ -88,6 +88,7 @@ internal static partial class DmlValidator
         UpdateNode update => update.Ctes,
         DeleteNode delete => delete.Ctes,
         MergeNode merge => merge.Ctes,
+        KeyedMergeNode keyed => keyed.Ctes,
         _ => throw Invalid("With", "Expected an INSERT, UPDATE or DELETE.")
     };
 
@@ -106,7 +107,7 @@ internal static partial class DmlValidator
         if (node is KeyedMergeNode keyed)
         {
             bool validated = false;
-            ValidateKeyedMerge(keyed, ref validated);
+            ValidateKeyedMerge(keyed, visibleCtes, path, ref validated);
             if (!validated) throw Invalid("KeyedMerge", "The keyed MERGE validator is unavailable.");
             return;
         }
@@ -151,7 +152,7 @@ internal static partial class DmlValidator
         }
     }
 
-    static partial void ValidateKeyedMerge(KeyedMergeNode node, ref bool validated);
+    static partial void ValidateKeyedMerge(KeyedMergeNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated);
     static partial void ValidateMerge(MergeNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated);
 
     private static ImmutableHashSet<RelationId> SourceScope(TableNode target, ImmutableArray<SqlNode> sources,
@@ -239,12 +240,12 @@ internal static partial class QueryExpressions
         else if (node is MergeNode merge)
             MergeChildren(merge, ref children);
         else if (node is KeyedMergeNode keyed)
-            children = keyed.Source switch
+            children = keyed.Ctes.Cast<SqlNode>().Concat(keyed.Source switch
             {
                 ValuesSource { Rows: [var row] } => row,
                 QuerySource query => [query.Query],
                 _ => throw DmlValidator.Invalid("KeyedMerge", "Invalid keyed source.")
-            };
+            });
     }
 
     static partial void MergeChildren(MergeNode node, ref IEnumerable<SqlNode>? children);

@@ -109,10 +109,12 @@ internal class ExpansionTree
     internal SqlNode Children(SqlNode node) => node switch
     {
         QualifiedAsteriskNode or NoConditionNode or DomainValueNode => node,
+        DataChangeDeltaNode n => RewriteDelta(n),
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
         CollatedNode n => RewriteCollated(n),
         SqlFragmentTableNode n => RewriteFragmentTable(n),
+        SqlFragmentQueryNode n => RewriteFragmentQuery(n),
         SqlFragmentNode n => RewriteFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
         AliasNode n => RewriteAliasNode(n),
@@ -190,6 +192,12 @@ internal class ExpansionTree
         _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
     };
 
+    private DataChangeDeltaNode RewriteDelta(DataChangeDeltaNode node)
+    {
+        var changed = (DmlNode)Visit(node.Mutation);
+        return ReferenceEquals(changed, node.Mutation) ? node : node with { Mutation = changed };
+    }
+
     private CollatedNode RewriteCollated(CollatedNode node)
     {
         var value = Visit(node.Value);
@@ -200,6 +208,12 @@ internal class ExpansionTree
     {
         var value = Visit(node.Value);
         return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
+
+    private SqlFragmentQueryNode RewriteFragmentQuery(SqlFragmentQueryNode node)
+    {
+        var fragment = (SqlFragmentNode)Visit(node.Fragment);
+        return ReferenceEquals(fragment, node.Fragment) ? node : node with { Fragment = fragment };
     }
 
     private SqlFragmentTableNode RewriteFragmentTable(SqlFragmentTableNode node)
@@ -737,15 +751,16 @@ internal class ExpansionTree
 
     private KeyedMergeNode RewriteKeyedMergeNode(KeyedMergeNode n)
     {
+        var definitions = Map(n.Ctes, cte => (CteDefinitionNode)Visit(cte));
         var newTarget = (TableNode)Visit(n.Target);
         var newColumns = Map(n.Columns, item => (ColumnNode)Visit(item));
         var newKeys = Map(n.Keys, item => (ColumnNode)Visit(item));
         var newSource = Rewrite(n.Source);
-        if (ReferenceEquals(newTarget, n.Target) &&
+        if (definitions == n.Ctes && ReferenceEquals(newTarget, n.Target) &&
             newColumns == n.Columns &&
             newKeys == n.Keys &&
             ReferenceEquals(newSource, n.Source)) return n;
-        return n with { Target = newTarget, Columns = newColumns, Keys = newKeys, Source = newSource };
+        return n with { Ctes = definitions, Target = newTarget, Columns = newColumns, Keys = newKeys, Source = newSource };
     }
 
     private LikeNode RewriteLikeNode(LikeNode n)
