@@ -10,39 +10,9 @@ static class LoweringTests
     private static readonly Field<int> Price = Book.Column("Price", SqlTypes.Int32);
     private static readonly Table AuthorTable = Table.Define(new SqlName(["Author"]));
     private static readonly Field<int> AuthorId = AuthorTable.Column("Id", SqlTypes.Int32);
-    private static readonly SqlProfile Sqlite = Profile(DatabaseFamily.Sqlite);
-    private static readonly SqlProfile Pg = Profile(DatabaseFamily.PostgreSql);
-    private static readonly SqlProfile Maria = Profile(DatabaseFamily.MariaDb);
-
-    private static SqlProfile Profile(DatabaseFamily family)
-    {
-        var settings = new Dictionary<string, string> { ["rules_version"] = "0.3.0", ["max_parameters"] = "65535" };
-        if (family == DatabaseFamily.PostgreSql) settings["standard_conforming_strings"] = "on";
-        if (family == DatabaseFamily.Sqlite)
-        {
-            settings["max_parameters"] = "32766";
-            settings["json"] = "required";
-            settings["returning"] = "required";
-            settings["double_quoted_string_literals"] = "disallowed";
-        }
-        if (family == DatabaseFamily.MariaDb)
-        {
-            settings["command_transport"] = "mysqlconnector.text";
-            settings["character_set_connection"] = "utf8mb4";
-            settings["time_zone"] = "+00:00";
-            settings["lower_case_table_names"] = "0";
-            foreach (var name in new[] {"NO_BACKSLASH_ESCAPES", "ONLY_FULL_GROUP_BY", "STRICT_TRANS_TABLES"}) settings[name] = "on";
-            foreach (var name in new[] {"HIGH_NOT_PRECEDENCE", "EMPTY_STRING_IS_NULL", "SIMULTANEOUS_ASSIGNMENT", "ORACLE"}) settings[name] = "off";
-        }
-        var (min,max) = family switch
-        {
-            DatabaseFamily.Sqlite => (new Version(3,45), new Version(4,0)),
-            DatabaseFamily.MariaDb => (new Version(11,8), new Version(11,9)),
-            _ => (new Version(18,0), new Version(19,0))
-        };
-        return new(family, min, max, family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named,
-            settings.ToImmutableDictionary());
-    }
+    private static readonly SqlProfile Sqlite = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite);
+    private static readonly SqlProfile Pg = ExpansionFixtureProfiles.For(DatabaseFamily.PostgreSql);
+    private static readonly SqlProfile Maria = ExpansionFixtureProfiles.For(DatabaseFamily.MariaDb);
 
     static void Main()
     {

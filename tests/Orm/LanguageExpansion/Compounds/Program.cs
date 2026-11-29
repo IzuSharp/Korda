@@ -150,13 +150,15 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
     private readonly StringBuilder buffer = new();
     private readonly Dictionary<CteId, string> ctes = [];
     internal List<SlotId> Slots { get; } = [];
-    public SqlProfile Profile { get; } = new(family,
-        family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.Sqlite => new(3, 45), DatabaseFamily.MySql => new(8, 4), _ => new(11, 8) },
-        family switch { DatabaseFamily.PostgreSql => new(19, 0), DatabaseFamily.Sqlite => new(4, 0), DatabaseFamily.MySql => new(8, 5), _ => new(11, 9) },
-        family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+    public SqlProfile Profile { get; } = ExpansionFixtureProfiles.For(family);
     public void Write(string sql) => buffer.Append(sql);
     public void Visit(SqlNode node, int precedence)
     {
+        if (node is QueryNode { SelectOption: not null } or SelectNode { Hint: not null, Ctes.IsEmpty: true })
+        {
+            if (!ExpansionSqlWriter.TryWrite(node, this, precedence, ExpansionCatalog.Describe(Profile))) throw new InvalidOperationException("Missing SELECT modifier support.");
+            return;
+        }
         switch (node)
         {
             case SetNode set:

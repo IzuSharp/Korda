@@ -25621,16 +25621,45 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "select.hint",
+      "AvailabilityId": "select.hint",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.fixed-text-profile",
+        "select.fixed-text-role",
+        "select.fixed-text-through-derived"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "select.into",
       "AvailabilityId": "select.into",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "select.projection-shape",
         "select.clause-scope",
         "select.captures"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "select.into-create-table-as",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.not-null-test",
+      "AvailabilityId": "multi-column",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "select.scalar-cardinality",
+        "select.projection-shape"
+      ],
+      "LoweringRuleId": "select.count-qualifying-null-rows",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25640,9 +25669,8 @@
       "AvailabilityId": "select.not-null-test",
       "State": "Native",
       "ValidatorIds": [
-        "select.projection-shape",
-        "select.clause-scope",
-        "select.captures"
+        "select.scalar-cardinality",
+        "select.projection-shape"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -25652,12 +25680,25 @@
     },
     {
       "OperationId": "select.null-test",
+      "AvailabilityId": "multi-column",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "select.scalar-cardinality",
+        "select.projection-shape"
+      ],
+      "LoweringRuleId": "select.count-qualifying-null-rows",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.null-test",
       "AvailabilityId": "select.null-test",
       "State": "Native",
       "ValidatorIds": [
-        "select.projection-shape",
-        "select.clause-scope",
-        "select.captures"
+        "select.scalar-cardinality",
+        "select.projection-shape"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -25673,6 +25714,21 @@
         "select.projection-shape",
         "select.clause-scope",
         "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.option",
+      "AvailabilityId": "select.option",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.fixed-text-profile",
+        "select.fixed-text-role",
+        "select.fixed-text-through-derived"
       ],
       "LoweringRuleId": null,
       "Phase": "None",

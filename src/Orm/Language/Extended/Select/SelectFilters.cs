@@ -38,7 +38,8 @@ public static partial class SelectFilters
     {
         var select = QueryOperations.RequireSelect(query.Node, clause.ToString());
         var updated = SqlSemanticBuilder.WithSelectFilter(select, clause, predicate?.Node);
-        var captured = predicate is null ? query.Captured : ParameterValues.MergeCaptured(query.Captured, predicate.Captured);
+        var retained = query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(SqlSemanticBuilder.WithSelectFilter(select, clause, null)));
+        var captured = ParameterValues.MergeCaptured(retained, predicate?.Captured ?? ParameterValues.Empty);
         return new(query.Projection, updated, captured.SelectCaptured(QueryExpressions.CapturedSlots(updated)));
     }
 

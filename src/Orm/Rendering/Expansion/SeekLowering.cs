@@ -22,6 +22,7 @@ internal static class SeekLowering
             var where = Predicate(select.OrderBy, seek.Keys);
             return select with { Seek = null, Where = select.Where is null ? where : new JunctionNode(BooleanKind.And, select.Where, where) };
         }
+        SelectModifierWriter.RequireMovable(select, profile);
         if (select.LockClause is not null) throw ExpansionSelect.Unsupported(profile, "seek.lock-through-derived");
         var names = new ExpansionNames(select);
         var relation = RelationId.Allocate();
