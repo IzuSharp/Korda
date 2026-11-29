@@ -7363,6 +7363,1586 @@
       ]
     },
     {
+      "OperationId": "temporal.extract",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "structuralDatePart"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Portable date, local time, local timestamp, UTC instant or offset time; validate the unit and the declared closed numeric result descriptor.",
+      "NullRule": "Nullable inputs require a nullable result carrier.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalExtract",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "temporal.extract",
+      "ValidatorIds": [
+        "extract.input-unit",
+        "extract.numeric-result",
+        "extract.profile"
+      ],
+      "ValuePolicy": "Freeze a raw operand before construction, preserve field captures, and encode the structural selector and requested result descriptor.",
+      "Upstream": "org.jooq.impl.DSL.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-TEMPORAL-EXTRACT"
+      ]
+    },
+    {
+      "OperationId": "temporal.extractLarge",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "structuralDatePart"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Portable date, local time, local timestamp, UTC instant or offset time; validate the unit and the declared closed numeric result descriptor.",
+      "NullRule": "Nullable inputs require a nullable result carrier.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalExtract",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "temporal.extractLarge",
+      "ValidatorIds": [
+        "extract.input-unit",
+        "extract.numeric-result",
+        "extract.profile"
+      ],
+      "ValuePolicy": "Freeze a raw operand before construction, preserve field captures, and encode the structural selector and requested result descriptor.",
+      "Upstream": "org.jooq.impl.DSL.extractLarge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-TEMPORAL-EXTRACT"
+      ]
+    },
+    {
       "OperationId": "temporal.localDateAdd",
       "FamilyId": "E05",
       "NodeKind": "Function",
@@ -10535,8 +12115,239 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<Integer> extract(DatePart datePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13314,8 +15125,193 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> extract(java.util.Date value, DatePart datePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13323,8 +15319,239 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> extract(Field<?> field, DatePart datePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13332,8 +15559,309 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> extract(Field<?> field, DatePart datePart, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13341,8 +15869,249 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> extract(java.util.Date value, DatePart datePart, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13350,8 +16119,309 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> extract(Temporal value, DatePart datePart, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13359,8 +16429,239 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> extract(Temporal value, DatePart datePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extract",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Extract",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13368,8 +16669,193 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Long> extractLarge(java.util.Date value, DatePart datePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extractLarge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13377,8 +16863,239 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Long> extractLarge(Temporal value, DatePart datePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extractLarge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -13386,8 +17103,239 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Long> extractLarge(Field<?> field, DatePart datePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.extractLarge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ExtractLargeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "Params": false,
+              "Optional": false,
+              "RefKind": "none"
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

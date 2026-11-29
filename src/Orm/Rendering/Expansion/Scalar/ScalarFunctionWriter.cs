@@ -8,6 +8,11 @@ internal static class ScalarFunctionWriter
     // A missing grammar within an owned operation fails closed before visiting any operand.
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (node.Function is FunctionId.Extract or FunctionId.ExtractLarge)
+        {
+            TemporalExtractWriter.Write(node, writer);
+            return true;
+        }
         if (TemporalPartWriter.TryWrite(node, writer)) return true;
         if (ScalarFunctions.Signature(node.Function) is not { } spec) return false;
         var args = node.Arguments;

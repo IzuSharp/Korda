@@ -95,9 +95,10 @@ internal static class TemporalText
         {
             var fraction = seconds.AsSpan(point + 1);
             if (fraction.IsEmpty || !legacy && fraction.Length > 9) return null;
+            foreach (char digit in fraction)
+                if (!char.IsAsciiDigit(digit)) return null;
             for (int i = 0; i < fraction.Length; i++)
             {
-                if (!char.IsAsciiDigit(fraction[i])) return null;
                 if (legacy) continue; // java.sql.Time's text conversion discards fractional seconds.
                 if (i < 6) micros = micros * 10 + fraction[i] - '0';
                 else if (fraction[i] != '0') throw Diagnostics.Facet();

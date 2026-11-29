@@ -1756,6 +1756,246 @@ public static partial class Sql
     public static Field<DateTime> Now(Field<int> precision) =>
         TemporalParts.Clock(FunctionId.Now, precision);
 
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(DateOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Date), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(DateOnly value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Date), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<DateOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<DateOnly> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(DateOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableDate), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(DateOnly? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableDate), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<DateOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<DateOnly?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(TimeOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Time), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(TimeOnly value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Time), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<TimeOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<TimeOnly> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(TimeOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTime), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(TimeOnly? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTime), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<TimeOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<TimeOnly?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(DateTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Timestamp), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(DateTime value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.Timestamp), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<DateTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<DateTime> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(DateTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(DateTime? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<DateTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<DateTime?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(DateTimeOffset value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.TimestampTz), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(DateTimeOffset value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.TimestampTz), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<DateTimeOffset> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<DateTimeOffset> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(DateTimeOffset? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(DateTimeOffset? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<DateTimeOffset?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<DateTimeOffset?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(SqlOffsetTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.OffsetTime), part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(SqlOffsetTime value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.OffsetTime), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int> Extract(this Field<SqlOffsetTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.Int32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> Extract<TResult>(this Field<SqlOffsetTime> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(SqlOffsetTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime), part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(SqlOffsetTime? value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime), part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<int?> ExtractNullable(this Field<SqlOffsetTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, SqlTypes.NullableInt32);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<TResult> ExtractNullable<TResult>(this Field<SqlOffsetTime?> value, SqlDatePart part, SqlType<TResult> resultType) =>
+        TemporalParts.Extract(FunctionId.Extract, value, part, resultType);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(DateOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.Date), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<DateOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(DateOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableDate), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<DateOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(TimeOnly value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.Time), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<TimeOnly> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(TimeOnly? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableTime), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<TimeOnly?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(DateTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.Timestamp), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<DateTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(DateTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<DateTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(DateTimeOffset value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.TimestampTz), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<DateTimeOffset> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(DateTimeOffset? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<DateTimeOffset?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(SqlOffsetTime value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.OffsetTime), part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long> ExtractLarge(this Field<SqlOffsetTime> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.Int64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(SqlOffsetTime? value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime), part, SqlTypes.NullableInt64);
+
+    /// <summary>Extracts a structural date or clock component as the specified SQL numeric result.</summary>
+    public static Field<long?> ExtractLargeNullable(this Field<SqlOffsetTime?> value, SqlDatePart part) =>
+        TemporalParts.Extract(FunctionId.ExtractLarge, value, part, SqlTypes.NullableInt64);
+
     /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
     public static Field<TimeSpan> TimestampDiff(DateTime first, DateTime second) =>
         TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);

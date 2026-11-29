@@ -80,6 +80,11 @@ internal static partial class Program
             Add("trunc-timestamp-second", Sql.Trunc(timestamp, SqlDatePart.Second), "2024-02-29 23:59:59");
             Add("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Minute), null);
             var fractional = new TimeOnly(1, 2, 3).Add(TimeSpan.FromTicks(4_567_890));
+            Add("extract-calendar-quarter", Sql.Extract(origin, SqlDatePart.Quarter), "1");
+            Add("extract-iso-week", Sql.ExtractLarge(new DateOnly(2019, 12, 30), SqlDatePart.Week), "1");
+            Add("extract-fraction", Sql.Extract(fractional, SqlDatePart.Microsecond, SqlTypes.Int64), family == DatabaseFamily.PostgreSql ? "3456789" : "456789");
+            Add("extract-optional", Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Year, SqlTypes.NullableInt32), null);
+            Add("extract-float", Sql.Extract(origin, SqlDatePart.Day, SqlTypes.Float64), "28");
             Add("microsecond", Sql.Microsecond(fractional), family == DatabaseFamily.PostgreSql ? "3456789" : "456789");
             Add("text-date", Sql.Date("2024-2-29"), "2024-02-29");
             Add("text-clock", Sql.LocalTime("23:59:59.123456000"), "23:59:59.123456");
@@ -119,6 +124,9 @@ internal static partial class Program
                 Add("offset-date-time-utc", Sql.OffsetDateTime(DateTimeOffset.UnixEpoch), "1970-01-01 00:00:00+00");
                 Add("current-offset-date-time-utc", Sql.CurrentOffsetDateTime(), "true");
                 var offsetClock = new SqlOffsetTime(123_456_000, -3_723);
+                var fixedPoint = SqlTypes.Define(SqlTypes.Decimal.Descriptor with { Facets = new(Precision: 12, Scale: 6) }, SqlTypes.Decimal);
+                Add("extract-numeric-seconds", Sql.Extract(fractional, SqlDatePart.Second, fixedPoint), "3.456789");
+                Add("extract-timezone", Sql.Extract(offsetClock, SqlDatePart.Timezone), "-3723");
                 Add("timezone", Sql.Timezone(offsetClock), "-3723");
                 Add("timezone-hour", Sql.TimezoneHour(offsetClock), "-1");
                 Add("timezone-minute", Sql.TimezoneMinute(offsetClock), "-2");
@@ -129,6 +137,7 @@ internal static partial class Program
             }
             else
             {
+                Add("extract-small-overflow", Sql.Extract(fractional, SqlDatePart.Microsecond, SqlTypes.Int16), "error-21000");
                 byte[] message = [0, 255];
                 byte[] key = [1, 2, 3];
                 Add("vendor-aes", Sql.VendorAesEncrypt(message, key), "7ecd59cddc9526916c61d0ff8455cf68");
