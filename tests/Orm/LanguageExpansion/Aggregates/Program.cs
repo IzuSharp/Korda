@@ -80,6 +80,7 @@ File.WriteAllLines(output + ".pg", [
     pgFragments.Render(Sql.Median(price).Node), pgFragments.Render(Sql.ArrayAgg(title).OrderBy(title.Asc()).Node),
     pgFragments.Render(lag.Node), pgFragments.Render(Sql.Mode(price).Node)
 ]);
+ProfileCases.Write(output);
 Console.WriteLine("Aggregate shapes, profile guards and window checks passed.");
 
 static void Check(bool condition, string message)
@@ -118,6 +119,8 @@ internal sealed class LeafWriter(DatabaseFamily family) : ISqlWriter
             case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); return;
             case CompareNode { Comparison: ComparisonKind.Ge } ge: Visit(ge.Left, 0); Write(" >= "); Visit(ge.Right, 0); return;
             case CaseNode { Branches: [var branch], Else: null }: Write("CASE WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); Write(" END"); return;
+            case WindowNode { Order.IsEmpty: true, Partition.IsEmpty: true, Frame: null }: return;
+            case OverNode over: Visit(over.Function, 0); AggregateSqlWriter.Over(over.WindowName, over.InlineWindow, this); return;
             case WindowNode { Order: [var sort] }: Write("ORDER BY "); Visit(sort.Expression, 0); Write(" ASC"); return;
             default: throw new Exception($"Unexpected fixture leaf: {node.Kind}");
         }

@@ -104,7 +104,11 @@ internal static partial class SqlSemanticBuilder
     {
         if (operation is not (AggregateId.Count or AggregateId.CountDistinct or AggregateId.Sum or
             AggregateId.SumDistinct or AggregateId.Avg or AggregateId.AvgDistinct or AggregateId.Min or
-            AggregateId.MinDistinct or AggregateId.Max or AggregateId.MaxDistinct))
+            AggregateId.MinDistinct or AggregateId.Max or AggregateId.MaxDistinct or AggregateId.AnyValue or
+            AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct or AggregateId.BoolAnd or
+            AggregateId.BoolOr or AggregateId.Every or AggregateId.VarPop or AggregateId.VarSamp or
+            AggregateId.StddevPop or AggregateId.StddevSamp or AggregateId.BitAndAgg or AggregateId.BitOrAgg or
+            AggregateId.BitXorAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitXNorAgg))
             throw new KordaOrmException("KORM-DIALECT-001", "aggregate.filter.case",
                 "This aggregate requires an operation-specific FILTER lowering.") { Profile = profile };
     }
