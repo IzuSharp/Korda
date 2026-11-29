@@ -519,7 +519,6 @@ internal sealed partial class DdlStatementRenderer
             }
             if (a is ChangeTableComment comment)
             {
-                Need(d.Existence == DdlExistence.Default, "alter.view-comment.conditional");
                 Comment(d, new CommentOn(d.Object == DdlObject.View ? DdlTargetKind.View : DdlTargetKind.MaterializedView,
                     [], true, comment.Comment));
                 return;
@@ -528,7 +527,8 @@ internal sealed partial class DdlStatementRenderer
             {
                 Need(d.Object == DdlObject.View && (d.Existence == DdlExistence.Default || family == DatabaseFamily.MariaDb),
                     "rename.view.mysql");
-                Text("RENAME TABLE "); Existence(d.Existence); Name(d.Name!); Words(" TO ", viewRename.NewName); return;
+                Text("RENAME TABLE "); Existence(d.Existence); Name(d.Name!);
+                Words(" TO ", new SqlName([viewRename.NewName.Segments[^1]])); return;
             }
         }
         if (d.Object == DdlObject.Index && a is AlterIndexOn { NewName: { } destination } renameIndex)
@@ -631,7 +631,13 @@ internal sealed partial class DdlStatementRenderer
             case RenameEnumExpression e: Text("RENAME VALUE "); StructuralLabel(e.OldLabel); Text(" TO "); StructuralLabel(e.NewLabel); break;
             case ChangeNamespace n: Words("SET SCHEMA ", n.NewNamespace); break;
             case RestartSequence s:
-                Text("RESTART"); if (s.WithValue is not null) { Text(" WITH "); Child(s.WithValue); } break;
+                Text("RESTART");
+                if (s.WithValue is not null)
+                {
+                    Need(s.WithValue is LiteralNode { Value: TypedLiteral.IntegerValue }, "sequence.literal-option");
+                    Text(" WITH "); Child(s.WithValue);
+                }
+                break;
             case ChangeTableComment c when Mysql && kind == DdlObject.Table && c.Comment is not null:
                 Text("COMMENT "); Literal(c.Comment); break;
             default: Missing("alter.typed-action"); break;
@@ -648,6 +654,7 @@ internal sealed partial class DdlStatementRenderer
             return;
         }
         Need(Pg, "comment.on");
+        if (c.Target == DdlTargetKind.Constraint) Missing("comment.constraint-owner");
         string target = c.Target switch
         {
             DdlTargetKind.MaterializedView => "MATERIALIZED VIEW", DdlTargetKind.Table => "TABLE", DdlTargetKind.View => "VIEW",

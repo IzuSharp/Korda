@@ -777,6 +777,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
         }
       ],
       "Fixtures": [
@@ -3226,6 +3256,84 @@
       ],
       "Fixtures": [
         "D04-INDEX-MODEL"
+      ]
+    },
+    {
+      "OperationId": "public.d04.index.key",
+      "FamilyId": "D04",
+      "NodeKind": "SqlIndexKey",
+      "OrderedChildRoles": [
+        "field",
+        "sort",
+        "name"
+      ],
+      "BuilderTransition": "Capture a specified key name, typed expression or sort including its ordering.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Capture a specified key name, typed expression or sort including its ordering.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.SqlIndexKey.From",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d04.index.key",
+      "ValidatorIds": [
+        "ddl.d04.shape",
+        "ddl.d04.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlIndexKey",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlIndexKey"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlIndexKey",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "sort",
+              "Type": "Korda.Orm.SortField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlIndexKey"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlIndexKey",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlIndexKey"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
       ]
     }
   ],

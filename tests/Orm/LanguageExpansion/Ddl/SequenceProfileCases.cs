@@ -22,6 +22,7 @@ internal static partial class RenderCases
                 WriteOperations(directory, family + ".options.sql", commands, family);
                 var bound = Sql.CreateSequence("s").StartWith(new Param<long>("n", SqlTypes.Int64)).ToCommand();
                 Reject(family, bound.Node);
+                Reject(family, Sql.AlterSequence("s").RestartWith(new Param<long>("n", SqlTypes.Int64)).ToCommand().Node);
             }
             else foreach (var n in commands) Reject(family, n);
         }

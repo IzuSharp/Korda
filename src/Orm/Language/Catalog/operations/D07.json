@@ -12062,6 +12062,171 @@
       "Fixtures": [
         "D07-CONSTRAINT-MODEL"
       ]
+    },
+    {
+      "OperationId": "public.d07.constraint.deferrable",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "constraint",
+        "initiallyDeferred"
+      ],
+      "BuilderTransition": "Preserve deferred constraint declaration and timing for the target SQL kind.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Preserve deferred constraint declaration and timing for the target SQL kind.",
+      "ResultShapeRule": "A completed nonquery statement or component of its typed definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Deferrable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "public.d07.constraint.deferrable",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Deferrable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "initiallyDeferred",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-SQL"
+      ]
+    },
+    {
+      "OperationId": "public.d07.constraint.name",
+      "FamilyId": "D07",
+      "NodeKind": "DdlConstraint",
+      "OrderedChildRoles": [
+        "name",
+        "constraint"
+      ],
+      "BuilderTransition": "Name an existing check, key or foreign key declaration.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Name an existing check, key or foreign key declaration.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.Sql.Constraint",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d07.constraint.name",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Constraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "public.d07.key.column",
+      "FamilyId": "D07",
+      "NodeKind": "SqlKeyColumn",
+      "OrderedChildRoles": [
+        "field",
+        "name"
+      ],
+      "BuilderTransition": "Capture an identifier or declared field for immutable key metadata.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Capture an identifier or declared field for immutable key metadata.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.SqlKeyColumn.From",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d07.key.column",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlKeyColumn",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyColumn"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlKeyColumn",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyColumn"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
     }
   ],
   "Signatures": [

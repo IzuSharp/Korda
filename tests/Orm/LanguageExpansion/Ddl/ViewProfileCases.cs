@@ -10,7 +10,7 @@ internal static partial class RenderCases
         var ifNew = Sql.CreateViewIfNotExists("ddl_profile_v", N("n")).As(two).ToCommand().Node;
         var replace = Sql.CreateOrReplaceView("ddl_profile_v", N("n")).As(two).ToCommand().Node;
         var asTwo = Sql.AlterView("ddl_profile_v").WithFields([new SqlViewField(N("n"))]).WithAs(two).ToCommand().Node;
-        var renameIf = Sql.AlterViewIfExists("ddl_profile_v").RenameTo(N("ddl_profile_renamed")).ToCommand().Node;
+        var renameIf = Sql.AlterViewIfExists("ddl_profile_v").RenameTo(new SqlName(["ignored_destination", "ddl_profile_renamed"])).ToCommand().Node;
         var drop = Sql.DropViewIfExists("ddl_profile_v").ToCommand().Node;
         var materialized = Sql.CreateMaterializedViewIfNotExists("ddl_profile_m", N("n")).As(one).ToCommand().Node;
         var renameM = Sql.AlterMaterializedViewIfExists("ddl_profile_m").RenameTo(N("ddl_profile_mv")).ToCommand().Node;

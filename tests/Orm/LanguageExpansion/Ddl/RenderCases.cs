@@ -518,6 +518,7 @@ internal static partial class RenderCases
         WriteSequenceProfileFixtures(directory);
         WriteViewProfileFixtures(directory);
         WriteConstraintProfileFixtures(directory);
+        WritePublicProfileFixtures(directory);
         WriteOperations(directory, "PostgreSql.domain-type-model.sql", DomainTypeModel(), DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
@@ -600,7 +601,7 @@ internal static partial class RenderCases
         throw new InvalidOperationException("Unsupported grammar reached the writer.");
     }
 
-    private sealed class Writer(DatabaseFamily family, bool allowParameters = false, SqlProfile? active = null) : ISqlWriter, IStaticSqlBuffer
+    private sealed class Writer(DatabaseFamily family, bool allowParameters = false, SqlProfile? active = null, bool dollarLiteral = false) : ISqlWriter, IStaticSqlBuffer
     {
         private readonly StringBuilder sql = new();
         internal List<SlotId> Occurrences { get; } = [];
@@ -616,7 +617,7 @@ internal static partial class RenderCases
         }, family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
         public string RenderWithoutParameters(SqlNode node)
         {
-            var isolated = new Writer(Profile.Family, false, Profile);
+            var isolated = new Writer(Profile.Family, false, Profile, dollarLiteral);
             isolated.Visit(node, 0);
             return isolated.Sql;
         }
@@ -644,6 +645,8 @@ internal static partial class RenderCases
                 case JunctionNode { Operation: BooleanKind.And } j:
                     Visit(j.Left, 0); Write(" AND "); Visit(j.Right, 0); break;
                 case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
+                case LiteralNode { Value: TypedLiteral.TextValue s } when dollarLiteral && !s.Value.Contains("$$", StringComparison.Ordinal):
+                    Write("$$" + s.Value + "$$"); break;
                 case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''", StringComparison.Ordinal) + "'"); break;
                 default: throw new InvalidOperationException("Unexpected dialect operand " + node.Kind);
             }
