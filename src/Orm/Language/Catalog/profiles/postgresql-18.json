@@ -36046,7 +36046,7 @@
     {
       "OperationId": "public.d08.comment.constraint",
       "AvailabilityId": "public.d08.comment.constraint",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d08.shape",
         "ddl.d08.scope"

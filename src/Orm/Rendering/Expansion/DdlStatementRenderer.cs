@@ -738,7 +738,7 @@ internal sealed partial class DdlStatementRenderer
             return;
         }
         Need(Pg, "comment.on");
-        if (c.Target == DdlTargetKind.Constraint) Missing("comment.constraint-owner");
+        Need(c.Target != DdlTargetKind.Constraint, "comment.constraint-owner");
         string target = c.Target switch
         {
             DdlTargetKind.MaterializedView => "MATERIALIZED VIEW", DdlTargetKind.Table => "TABLE", DdlTargetKind.View => "VIEW",

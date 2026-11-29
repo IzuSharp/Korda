@@ -71,7 +71,7 @@
     },
     {
       "Path": "operations/D08.json",
-      "Sha256": "00ac8634bfe7296a16f07588d7d1e8d0e07cfb87dc5299498a7ba11ea45aa7a4"
+      "Sha256": "7dc669c82fe194c82f6556b35e313e4a1d3db2a2f383bcb46b0ff4d17058fb66"
     },
     {
       "Path": "operations/D09.json",
@@ -267,7 +267,7 @@
     },
     {
       "Path": "profiles/postgresql-18.json",
-      "Sha256": "79b5327cbf88d2a26db37d4a47735fee74d445320a249ff3328601faa2351188"
+      "Sha256": "c38c1303c6821d08eda5551542e686218c14afb563e18b0969e1cd19e7443a99"
     },
     {
       "Path": "profiles/sqlite-3.45.json",

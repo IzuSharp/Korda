@@ -27,7 +27,7 @@ internal static partial class RenderCases
             {
                 var writer = new Writer(family);
                 try { DdlStatementRenderer.TryWrite(constraint, writer); }
-                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Profile == writer.Profile &&
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Profile == writer.Profile &&
                     e.Operation == "comment.constraint-owner" && writer.Sql == "")
                 {
                     WriteOperations(directory, family + ".public.sql", [owner.Node, owned.Node, data.Node, noData.Node, .. comments], family);

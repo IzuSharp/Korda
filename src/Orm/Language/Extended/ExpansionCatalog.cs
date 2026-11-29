@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "2faab99defa1debc0948dd17bf79a03a2dcfc2ed1a0c4f73b8fb99307328ff48";
+    internal const string Hash = "62f0ff885905db59b481fbedcc0e3d8aff1d9cd2d9a2525ff270008d5eb48db7";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5257,7 +5257,7 @@ internal static class ExpansionCatalog
             ["ddl.d08.shape", "ddl.d08.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("public.d08.comment-column.get-name", "public.d08.comment-column.get-name", SqlCapabilityState.Native,
             ["ddl.d08.shape", "ddl.d08.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("public.d08.comment.constraint", "public.d08.comment.constraint", SqlCapabilityState.Unimplemented,
+        new("public.d08.comment.constraint", "public.d08.comment.constraint", SqlCapabilityState.Unsupported,
             ["ddl.d08.shape", "ddl.d08.scope"], null, ExpansionPhase.None, "comment.constraint-owner", [], CommandTransportRequirement.Any),
         new("public.d08.comment.database", "public.d08.comment.database", SqlCapabilityState.Native,
             ["ddl.d08.shape", "ddl.d08.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),

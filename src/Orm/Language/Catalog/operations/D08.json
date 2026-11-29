@@ -1563,7 +1563,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-PUBLIC-SQL"
+        "DDL-PUBLIC-SQL",
+        "ddl_public_profiles.py#verify_public_adapters"
       ]
     },
     {
