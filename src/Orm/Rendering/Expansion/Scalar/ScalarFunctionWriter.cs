@@ -8,6 +8,7 @@ internal static class ScalarFunctionWriter
     // A missing grammar within an owned operation fails closed before visiting any operand.
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (TemporalPartWriter.TryWrite(node, writer)) return true;
         if (ScalarFunctions.Signature(node.Function) is not { } spec) return false;
         var args = node.Arguments;
         var family = writer.Profile.Family;
@@ -56,9 +57,9 @@ internal static class ScalarFunctionWriter
                 if (!writer.Profile.Settings.TryGetValue("block_encryption_mode", out var mode) || mode != "aes-128-ecb")
                     throw Unimplemented();
                 Call(node.Function == FunctionId.VendorAesEncrypt ? "AES_ENCRYPT" : "AES_DECRYPT"); break;
-            case FunctionId.VendorCompress when mysql: Call("COMPRESS"); break;
-            case FunctionId.VendorUncompress when mysql: Call("UNCOMPRESS"); break;
-            case FunctionId.VendorUncompressedLength when mysql: Call("UNCOMPRESSED_LENGTH"); break;
+            case FunctionId.VendorCompress or FunctionId.VendorUncompress or FunctionId.VendorUncompressedLength when mysql:
+                if (!writer.Profile.Settings.TryGetValue("have_compress", out var compression) || compression != "YES") throw Unimplemented();
+                Call(node.Function switch { FunctionId.VendorCompress => "COMPRESS", FunctionId.VendorUncompress => "UNCOMPRESS", _ => "UNCOMPRESSED_LENGTH" }); break;
             case FunctionId.VendorDesDecrypt or FunctionId.VendorDesEncrypt when family == DatabaseFamily.MariaDb:
                 Call(node.Function == FunctionId.VendorDesDecrypt ? "DES_DECRYPT" : "DES_ENCRYPT"); break;
             case FunctionId.VendorDecode or FunctionId.VendorEncode when family == DatabaseFamily.MariaDb:

@@ -60,6 +60,16 @@ def postgres(psql, sql_directory):
         raise AssertionError(f"reordered keyed SELECT: {rows}")
     run(setup + "INSERT INTO incoming VALUES (11,22); DO $test$ BEGIN " + query +
         "; RAISE EXCEPTION 'expected SQLSTATE 21000'; EXCEPTION WHEN cardinality_violation THEN NULL; END; $test$;")
+    run(setup + """DO $test$ BEGIN
+        EXECUTE 'WITH RECURSIVE d AS (SELECT 1 AS id) MERGE INTO books t USING d ON t.id=d.id WHEN NOT MATCHED THEN INSERT(id) VALUES (d.id)';
+        RAISE EXCEPTION 'expected PostgreSQL recursive MERGE rejection';
+        EXCEPTION WHEN SQLSTATE '42601' THEN NULL; END; $test$;""")
+    for name, expected in (("keyed-cte-values", ["11|99", "12|20"]),
+                           ("keyed-cte-query", ["11|15", "12|20", "13|5"])):
+        sql = (sql_directory / (name + ".sql")).read_text()
+        actual = run(setup + sql + "; SELECT id,price FROM books ORDER BY id;")
+        if actual != expected:
+            raise AssertionError((name, actual, expected))
     print("PostgreSQL 18 verified final rows, returned images, delete-before-update, keyed arbitration, triggers and SQLSTATE 21000.")
 
 
@@ -74,6 +84,7 @@ def degree_cases(path):
         cases.extend([f"verify(row.ThenInsert({columns}).Values({fields}), {degree}, false);",
                       f"verify(row.ThenInsert({columns}).Values({values}), {degree}, true);",
                       f"verify(row.Command.WhenNotMatchedThenInsert({columns}).Values({fields}), {degree}, false);",
+                      f"keyed(Sql.WithRecursive(Sql.Cte(\"source\", Sql.Select(Sql.Literal(1)))).MergeInto(Books, {columns}).Key(targets[0]).Values({values}), {degree});",
                       f"keyed(Sql.MergeInto(Books, {columns}).Key(targets[0]).Values({values}), {degree});",
                       f"keyed(Sql.MergeInto(Books).Columns({columns}).Key(targets[0]).Values({sql_values}), {degree});"])
         if degree > 1:

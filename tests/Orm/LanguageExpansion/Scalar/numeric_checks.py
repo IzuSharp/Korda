@@ -39,3 +39,24 @@ def consumer(root):
         _, result, _ = operand(m["ReturnType"])
         lines.append(f'        CheckNumeric({expr}, ArithmeticKind.{name}, "{shape}", SqlTypes.{result}, ref total);')
     return [*lines, "    }"]
+
+
+def temporal_consumer(root):
+    operations = json.loads((root / "src/Orm/Language/Catalog/operations/E01.json").read_text())["Operations"]
+    methods = next(o["CSharpMethods"] for o in operations if o["OperationId"] == "temporal.trunc")
+    lines = ["    private static void VerifyTemporalBindings(ref int total)", "    {",
+             "        var original = Sql.Literal(7, SqlTypes.Int32);",
+             '        Check(ReferenceEquals(original, Sql.UnaryPlus(original)), "Unary plus retains the original field.");', "        total++;"]
+    for method in methods:
+        t = method["Parameters"][0]["Type"]
+        field, nullable, date = t.startswith("Korda.Orm.Field"), "Nullable" in t, "DateOnly" in t
+        clr = ("DateOnly" if date else "DateTime") + ("?" if nullable else "")
+        descriptor = ("Nullable" if nullable else "") + ("Date" if date else "Timestamp")
+        value = "new DateOnly(2024, 2, 29)" if date else "new DateTime(2024, 2, 29, 12, 34, 56)"
+        arg = f"({clr})({value})"
+        if field:
+            arg = f"Sql.Literal({arg}, SqlTypes.{descriptor})"
+        call = f"Sql.{method['MethodName']}({arg}, SqlDatePart.Month)"
+        roles = "FF" if field else "VF"
+        lines.append(f'        CheckBinding({call}, FunctionId.Trunc, "{roles}", SqlTypes.{descriptor}, ref total);')
+    return [*lines, "    }"]

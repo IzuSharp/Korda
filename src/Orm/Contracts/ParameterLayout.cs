@@ -92,6 +92,19 @@ public sealed class RenderedTemplate<TRow>
     }
 }
 
+/// <summary>Session preflight required by a typed SQL statement.</summary>
+public enum StatementSessionRequirement : byte
+{
+    /// <summary>The ordinary nonquery admission rules apply.</summary>
+    None = 0,
+    /// <summary>The session must borrow an active caller transaction.</summary>
+    CallerTransaction = 1,
+    /// <summary>The session must borrow an active caller transaction with native savepoint support.</summary>
+    CallerSavepoints = 2,
+    /// <summary>The operation belongs to the driver or requires unverified session effects.</summary>
+    DriverOnly = 3
+}
+
 /// <summary>A reusable nonquery template carrying SQL and structural metadata only.</summary>
 public sealed class RenderedMutationTemplate
 {
@@ -107,12 +120,22 @@ public sealed class RenderedMutationTemplate
     /// <inheritdoc cref="RenderedTemplate{TRow}.ListParameters"/>
     public ImmutableArray<ListParameterShape> ListParameters => layout.ListParameters;
 
+    /// <summary>Gets the execution admission requirement of a typed statement.</summary>
+    public StatementSessionRequirement SessionRequirement { get; }
+
     internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile, ImmutableArray<ParameterOccurrence> parameters)
         : this(id, sql, profile, parameters, []) { }
 
     internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters)
+        : this(id, sql, profile, parameters, listParameters, StatementSessionRequirement.None) { }
+
+    internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        StatementSessionRequirement sessionRequirement)
     {
+        if (!Enum.IsDefined(sessionRequirement)) throw Diagnostics.Conflict();
+        SessionRequirement = sessionRequirement;
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
         ArgumentNullException.ThrowIfNull(profile);
         layout = new TemplateLayout(parameters, listParameters, profile);

@@ -3,13 +3,49 @@
   "FamilyId": "R03",
   "Operations": [
     {
+      "OperationId": "r03.block.statements",
+      "FamilyId": "R03",
+      "NodeKind": "StatementBlock",
+      "OrderedChildRoles": [
+        "ordered statements"
+      ],
+      "BuilderTransition": "Block -> Collections.Immutable.ImmutableArray`1<SqlStatement>",
+      "TypeRule": "Only completed nonquery statements and nested static blocks are admitted.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Only completed nonquery statements and nested static blocks are admitted.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.SqlBlock.get_Statements",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r03.block.statements",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.Block",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlBlock",
+          "MethodName": "get_Statements",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlStatement>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-12"
+      ]
+    },
+    {
       "OperationId": "r03.entry.begin",
       "FamilyId": "R03",
       "NodeKind": "StatementBlock",
       "OrderedChildRoles": [
         "ordered statements"
       ],
-      "BuilderTransition": "entry -> SqlStatement",
+      "BuilderTransition": "entry -> SqlBlock",
       "TypeRule": "Only completed nonquery statements and nested static blocks are admitted.",
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
@@ -39,7 +75,7 @@
               "Optional": false
             }
           ],
-          "ReturnType": "Korda.Orm.SqlStatement"
+          "ReturnType": "Korda.Orm.SqlBlock"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -55,7 +91,7 @@
               "Optional": false
             }
           ],
-          "ReturnType": "Korda.Orm.SqlStatement"
+          "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
       "Fixtures": [
@@ -69,8 +105,17 @@
       "DeclaringType": "org.jooq.Block",
       "File": "jOOQ/src/main/java/org/jooq/Block.java",
       "Signature": "UnmodifiableList<? extends Statement> $statements()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r03.block.statements",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlBlock",
+          "MethodName": "get_Statements",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlStatement>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -94,7 +139,7 @@
               "Optional": false
             }
           ],
-          "ReturnType": "Korda.Orm.SqlStatement"
+          "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
       "Disposition": "required-planned"
@@ -120,7 +165,7 @@
               "Optional": false
             }
           ],
-          "ReturnType": "Korda.Orm.SqlStatement"
+          "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
       "Disposition": "required-planned"
@@ -146,7 +191,7 @@
               "Optional": false
             }
           ],
-          "ReturnType": "Korda.Orm.SqlStatement"
+          "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
       "Disposition": "required-planned"
@@ -172,7 +217,7 @@
               "Optional": false
             }
           ],
-          "ReturnType": "Korda.Orm.SqlStatement"
+          "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
       "Disposition": "required-planned"
@@ -396,12 +441,33 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.Block",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Block.java",
+      "Symbol": "org.jooq.Block",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "RowCountQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.NullStatement",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NullStatement",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Statement"
+      ]
     },
     {
       "Id": "renderer.BlockImpl",

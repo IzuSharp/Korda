@@ -3739,16 +3739,709 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$cache.03332f201deef4e54cb2582f",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $cache(Field<T> cache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$cache.4f36c7364daee6d02b09cbb4",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $cache()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$cycle.479c1a0fd73895bc16cb5a9d",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $cycle(CycleOption cycle)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$cycle.eaa51ea43561d1e72425e179",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CycleOption $cycle()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$ifExists.d229c0376365e1e2a5f5a1df",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$ifExists.e4afbc7236df1c202bf67d51",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $ifExists(boolean ifExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$incrementBy.b4cc66f275aca7b4fdc65858",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $incrementBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$incrementBy.dc79f6ed047910b38bd55ffa",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $incrementBy(Field<T> incrementBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$maxvalue.126198bd649a84a97100ffb3",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $maxvalue(Field<T> maxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$maxvalue.1f12ba90146d0a6e6fc14111",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $maxvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$minvalue.49712c3ad058eddbf13a1ad0",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $minvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$minvalue.4ced69386539f641635921cd",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $minvalue(Field<T> minvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$noCache.5ea83bbbe3605fbea2177beb",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $noCache()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$noCache.952625b02617f55cf3fb8d2f",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $noCache(boolean noCache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$noMaxvalue.4d6e839bc015bef0f707a361",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $noMaxvalue(boolean noMaxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$noMaxvalue.9d0dbbd541a90f1658441ff8",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $noMaxvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$noMinvalue.21a5d412d02ccc688b4eb6b7",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $noMinvalue(boolean noMinvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$noMinvalue.39aaf4847141b20b3cffb6a9",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $noMinvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$renameTo.0a31647954590ebf87a52749",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sequence<?> $renameTo()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$renameTo.3509958e88b1456c90e862f1",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $renameTo(Sequence<?> renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$restart.4e4ca952107c79714e91a289",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $restart()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$restart.a10c60a30e2cc84c1408288f",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $restart(boolean restart)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$restartWith.c81ea651988e7fdac63a6321",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $restartWith(Field<T> restartWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$restartWith.dd41755c01aa370421af0f68",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $restartWith()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$sequence.6ca808e143c61e81a99b61f3",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $sequence(Sequence<T> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$sequence.bae98e04e0332fca55410f94",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sequence<T> $sequence()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$startWith.a0205b243be0102e83796387",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterSequence<T> $startWith(Field<T> startWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterSequence.$startWith.e5909633b3167918d1d73a39",
+      "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $startWith()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$cache.4f36c7364daee6d02b09cbb4",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $cache()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$cache.6153476055190a99f8b869d2",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $cache(Field<T> cache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$cycle.209ce996a145b1b57c07d744",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $cycle(CycleOption cycle)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$cycle.eaa51ea43561d1e72425e179",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CycleOption $cycle()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$dataType.897b54c644bd12fad2559ff3",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DataType<T> $dataType()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$dataType.dcad854aaf98cce9e89dc2ce",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $dataType(DataType<T> dataType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$ifNotExists.0d811d7826fb092efafd45db",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $ifNotExists(boolean ifNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$ifNotExists.73517753fbd382607aaf5955",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$incrementBy.b4cc66f275aca7b4fdc65858",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $incrementBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$incrementBy.fae161d0a57f9e933750c696",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $incrementBy(Field<T> incrementBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$maxvalue.1f12ba90146d0a6e6fc14111",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $maxvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$maxvalue.d8700de8d0358b6314889037",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $maxvalue(Field<T> maxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$minvalue.49712c3ad058eddbf13a1ad0",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $minvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$minvalue.69c2030196193ce0e5b2e621",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $minvalue(Field<T> minvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$noCache.20735521095ad888dcab5d1e",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $noCache(boolean noCache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$noCache.5ea83bbbe3605fbea2177beb",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $noCache()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$noMaxvalue.682011ce577cc7209c59b376",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $noMaxvalue(boolean noMaxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$noMaxvalue.9d0dbbd541a90f1658441ff8",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $noMaxvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$noMinvalue.39aaf4847141b20b3cffb6a9",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $noMinvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$noMinvalue.71b8b543e27a7313f358716d",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $noMinvalue(boolean noMinvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$sequence.44f98ff2031f6b6d29415593",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $sequence(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$sequence.6e6862e2047f7efbd3995640",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sequence<?> $sequence()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$startWith.e5909633b3167918d1d73a39",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $startWith()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateSequence.$startWith.e9c43af61c95979274523a8b",
+      "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateSequence<T> $startWith(Field<T> startWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropSequence.$ifExists.29c6606f4d0b243b75eedf7f",
+      "DeclaringType": "org.jooq.impl.QOM.DropSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropSequence $ifExists(boolean ifExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropSequence.$ifExists.d229c0376365e1e2a5f5a1df",
+      "DeclaringType": "org.jooq.impl.QOM.DropSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropSequence.$sequence.6e6862e2047f7efbd3995640",
+      "DeclaringType": "org.jooq.impl.QOM.DropSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sequence<?> $sequence()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropSequence.$sequence.7887100106854d3be7e3d982",
+      "DeclaringType": "org.jooq.impl.QOM.DropSequence",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropSequence $sequence(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.AlterSequenceFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFinalStep.java",
+      "Symbol": "org.jooq.AlterSequenceFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterSequenceFlagsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Symbol": "org.jooq.AlterSequenceFlagsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "AlterSequenceFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterSequenceStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceStep.java",
+      "Symbol": "org.jooq.AlterSequenceStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "AlterSequenceFlagsStep<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateSequenceAsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceAsStep.java",
+      "Symbol": "org.jooq.CreateSequenceAsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "CreateSequenceFlagsStep<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateSequenceFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFinalStep.java",
+      "Symbol": "org.jooq.CreateSequenceFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateSequenceFlagsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Symbol": "org.jooq.CreateSequenceFlagsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "CreateSequenceFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropSequenceFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropSequenceFinalStep.java",
+      "Symbol": "org.jooq.DropSequenceFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.AlterSequence",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.AlterSequence",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.CreateSequence",
@@ -3756,7 +4449,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CreateSequence",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.DropSequence",
@@ -3764,7 +4463,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DropSequence",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "renderer.AlterSequenceImpl",

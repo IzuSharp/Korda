@@ -53,6 +53,7 @@ File.WriteAllText(Path.Combine(output, "udt-sequence.sql"), "CREATE TEMP TABLE \
     "CREATE TEMP SEQUENCE \"Book' sequence\" START 11; SELECT " + pgWriter.Render(label.Node) + "; SELECT " +
     pgWriter.Render(sequence.NextVal().Node) + "; SELECT " + pgWriter.Render(sequence.CurrVal().Node) + "; SELECT " +
     pgWriter.Render(sequence.NextVal().Node) + ";");
+CollectionCases.Run(output);
 Console.WriteLine("Native document table shapes, scoped column access and unsupported paths passed.");
 
 static void Check(bool value, string role) { if (!value) throw new Exception(role); }
@@ -64,7 +65,7 @@ static void Reject(string code, Action check)
     throw new Exception("Expected " + code);
 }
 
-internal sealed class Leaf(DatabaseFamily family) : ISqlWriter
+internal sealed partial class Leaf(DatabaseFamily family) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
     public SqlProfile Profile { get; } = new(family, new(1,0), new(2,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
@@ -77,6 +78,7 @@ internal sealed class Leaf(DatabaseFamily family) : ISqlWriter
     }
     public void Visit(SqlNode node, int precedence)
     {
+        if (TryCollectionNode(node)) return;
         switch (node)
         {
             case LiteralNode { Value: TypedLiteral.IntegerValue n }: Write(n.Value.ToString(CultureInfo.InvariantCulture)); break;

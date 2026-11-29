@@ -116,6 +116,7 @@ internal sealed record MergeNode(ImmutableArray<CteDefinitionNode> Ctes, TableNo
 internal sealed record KeyedMergeNode(TableNode Target, ImmutableArray<ColumnNode> Columns,
     ImmutableArray<ColumnNode> Keys, InsertSource Source) : DmlNode(NodeKind.KeyedMerge)
 {
+    public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = [];
     public ImmutableArray<ColumnNode> Columns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Columns);
     public ImmutableArray<ColumnNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
     public InsertSource Source { get; init => field = CheckSource(value); } = CheckSource(Source);

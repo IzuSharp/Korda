@@ -4,10 +4,11 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 import numeric_checks
+import vendor_checks
 
 
 def doc_type(metadata):
-    return re.sub(r"`\d+<", "{", metadata).replace(">", "}")
+    return re.sub(r"`\d+<", "{", metadata).replace(">", "}").replace("!!", "``")
 
 
 def verify(root, xml):
@@ -16,7 +17,7 @@ def verify(root, xml):
     source_methods = set()
     for family in ("E01", "E02", "E03", "E04", "E05", "E06"):
         source = (library / "Extended/Scalar" / f"Sql.{family}.cs").read_text()
-        source_methods.update(re.findall(r"public static Field<[^>]+> (\w+)\(", source))
+        source_methods.update(re.findall(r"public static Field<[^>]+> (\w+)(?:<[^>]+>)?\(", source))
         catalogue = json.loads((library / "Catalog/operations" / f"{family}.json").read_text())
         if family == "E04":
             for row in catalogue["Signatures"]:
@@ -26,13 +27,14 @@ def verify(root, xml):
                 if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
                     raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
-            if operation["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.ScalarFunction":
+            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "UnaryPlus"):
                 continue
             for method in operation["CSharpMethods"]:
                 if method["Assembly"] != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
                     raise ValueError("Incorrect scalar declaring assembly")
                 args = ",".join(doc_type(p["Type"]) for p in method["Parameters"])
-                name = f"M:{method['DeclaringType']}.{method['MethodName']}" + (f"({args})" if args else "")
+                generics = f"``{method['GenericArity']}" if method["GenericArity"] else ""
+                name = f"M:{method['DeclaringType']}.{method['MethodName']}{generics}" + (f"({args})" if args else "")
                 if name in expected:
                     raise ValueError(f"Duplicate scalar method binding: {name}")
                 expected[name] = operation["OperationId"]
@@ -139,7 +141,9 @@ def generate_consumer(root, target):
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
     source.extend(numeric_checks.consumer(root))
+    source.extend(numeric_checks.temporal_consumer(root))
+    source.extend(vendor_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["        VerifyNumericBindings(ref total);", "    }", "}"]
+    source += ["        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

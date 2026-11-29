@@ -42,6 +42,8 @@ def main():
             "digits": "0000000043", "digits-null": None, "digits-min": "2147483648", "length-alias": 3,
             "trim-chars": "inner", "ltrim-chars": "inner..", "rtrim-chars": "..inner",
             "format-date-text": "2000-02-29",
+            "trunc-leap-month": "2000-02-01", "trunc-timestamp-year": "2000-01-01 00:00:00",
+            "trunc-timestamp-second": "2000-02-29 23:59:59", "trunc-timestamp-null": None,
             "typed-date": "2021-01-03", "typed-local-date": "2000-02-29", "typed-time": "23:59:59.999999",
             "typed-local-time": "23:59:59.999999", "typed-timestamp": "2000-02-29 23:59:59.999999",
             "typed-local-timestamp": "2000-02-29 23:59:59.999999",

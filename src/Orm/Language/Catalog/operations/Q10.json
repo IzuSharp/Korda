@@ -798,6 +798,93 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.SelectForUpdateOfStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateOfStep.java",
+      "Symbol": "org.jooq.SelectForUpdateOfStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForUpdateWaitStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectForUpdateStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
+      "Symbol": "org.jooq.SelectForUpdateStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectForUpdateWaitStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateWaitStep.java",
+      "Symbol": "org.jooq.SelectForUpdateWaitStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectForStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "renderer.ForLock",
       "Kind": "renderer-candidate",
       "File": "jOOQ/src/main/java/org/jooq/impl/ForLock.java",

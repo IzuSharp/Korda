@@ -1858,6 +1858,316 @@
       "OperationId": "document.xml-serialize-document",
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsDocument.$field.00b1692b86f6267449a324ab",
+      "DeclaringType": "org.jooq.impl.QOM.IsDocument",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "IsDocument $field(Field<?> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsDocument.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.IsDocument",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsNotDocument.$field.660c763039da874b728da976",
+      "DeclaringType": "org.jooq.impl.QOM.IsNotDocument",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "IsNotDocument $field(Field<?> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsNotDocument.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.IsNotDocument",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLAgg.$field.55f85fe963449e68614ae76a",
+      "DeclaringType": "org.jooq.impl.QOM.XMLAgg",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLAgg $field(Field<XML> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLAgg.$field.5bc8ddd51061e458365c021c",
+      "DeclaringType": "org.jooq.impl.QOM.XMLAgg",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<XML> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLComment.$comment.41e97b93fd0284e0e22a8b87",
+      "DeclaringType": "org.jooq.impl.QOM.XMLComment",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLComment $comment(Field<String> newComment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLComment.$comment.7981755075d63f1e07c8af14",
+      "DeclaringType": "org.jooq.impl.QOM.XMLComment",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $comment()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLElement.$attributes.fa9f7c99adb408162c56274c",
+      "DeclaringType": "org.jooq.impl.QOM.XMLElement",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLAttributes $attributes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLElement.$content.78bd268471abe5ba95991b35",
+      "DeclaringType": "org.jooq.impl.QOM.XMLElement",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $content()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLElement.$elementName.2712db2500c2c33b51a5d0fe",
+      "DeclaringType": "org.jooq.impl.QOM.XMLElement",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $elementName()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLExists.$passing.e619bb5d4ab79ae810b2c0b5",
+      "DeclaringType": "org.jooq.impl.QOM.XMLExists",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<XML> $passing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLExists.$passingMechanism.d34ede5b8b102a14567bf9ab",
+      "DeclaringType": "org.jooq.impl.QOM.XMLExists",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLPassingMechanism $passingMechanism()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLExists.$xpath.fff0c8c1b87f630b3dad1d68",
+      "DeclaringType": "org.jooq.impl.QOM.XMLExists",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $xpath()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLForest.$fields.5a5fd935a651b491a6066902",
+      "DeclaringType": "org.jooq.impl.QOM.XMLForest",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLForest $fields(QOM.UnmodifiableList<? extends Field<?>> newFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLForest.$fields.eb4c1ee791fff8e26d82468e",
+      "DeclaringType": "org.jooq.impl.QOM.XMLForest",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "QOM.UnmodifiableList<? extends Field<?>> $fields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLParse.$content.128f2d84870b059e079d6501",
+      "DeclaringType": "org.jooq.impl.QOM.XMLParse",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $content()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLParse.$documentOrContent.d688bac4e85b4557421172a9",
+      "DeclaringType": "org.jooq.impl.QOM.XMLParse",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DocumentOrContent $documentOrContent()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLPi.$content.15090956a4f5e11cd51bbd54",
+      "DeclaringType": "org.jooq.impl.QOM.XMLPi",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLPi $content(Field<?> newContent)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLPi.$content.5f95910d8358dc38410e0113",
+      "DeclaringType": "org.jooq.impl.QOM.XMLPi",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $content()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLPi.$target.3e1f5c134ca995bb3e0ecfe2",
+      "DeclaringType": "org.jooq.impl.QOM.XMLPi",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLPi $target(Name newTarget)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLPi.$target.63391d5d2f73fd52a474c59a",
+      "DeclaringType": "org.jooq.impl.QOM.XMLPi",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $target()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLQuery.$passing.e619bb5d4ab79ae810b2c0b5",
+      "DeclaringType": "org.jooq.impl.QOM.XMLQuery",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<XML> $passing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLQuery.$passingMechanism.d34ede5b8b102a14567bf9ab",
+      "DeclaringType": "org.jooq.impl.QOM.XMLQuery",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLPassingMechanism $passingMechanism()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLQuery.$xpath.fff0c8c1b87f630b3dad1d68",
+      "DeclaringType": "org.jooq.impl.QOM.XMLQuery",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $xpath()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLSerialize.$content.1b183c3b9a3b0e8d3c06379b",
+      "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Boolean $content()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLSerialize.$content.d4d4eb51817aa46cc454ca70",
+      "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLSerialize<T> $content(Boolean newContent)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLSerialize.$type.23506b3e6baa2cb166e5a18d",
+      "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLSerialize<T> $type(DataType<T> newType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLSerialize.$type.968092c0a9ec2d4b7dcc7ee1",
+      "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DataType<T> $type()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLSerialize.$value.800f9a4b028b03b5daedddd5",
+      "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<XML> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.XMLSerialize.$value.d1b2a0d3882af8945597b741",
+      "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "XMLSerialize<T> $value(Field<XML> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -1870,12 +2180,114 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.XML",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XML.java",
+      "Symbol": "org.jooq.XML",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "N04"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Data"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.XMLAggOrderByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLAggOrderByStep.java",
+      "Symbol": "org.jooq.XMLAggOrderByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E00",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "Q07",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "AggregateFilterStep<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.XMLAttributes",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLAttributes.java",
+      "Symbol": "org.jooq.XMLAttributes",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.XMLExistsPassingStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLExistsPassingStep.java",
+      "Symbol": "org.jooq.XMLExistsPassingStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.XMLQueryPassingStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLQueryPassingStep.java",
+      "Symbol": "org.jooq.XMLQueryPassingStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.IsDocument",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.IsDocument",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<?>, IsDocument>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.IsNotDocument",
@@ -1883,7 +2295,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.IsNotDocument",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<?>, IsNotDocument>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.XMLAgg",
@@ -1891,7 +2309,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLAgg",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "OrderedAggregateFunction<XML, XMLAgg>",
+        "UOperator1<Field<XML>, XMLAgg>"
+      ]
     },
     {
       "Id": "qom.XMLComment",
@@ -1899,7 +2322,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLComment",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<Field<String>, XMLComment>",
+        "org.jooq.Field<XML>"
+      ]
     },
     {
       "Id": "qom.XMLConcat",
@@ -1907,7 +2335,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLConcat",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<QOM.UnmodifiableList<? extends Field<?>>, XMLConcat>",
+        "org.jooq.Field<XML>"
+      ]
     },
     {
       "Id": "qom.XMLElement",
@@ -1915,7 +2348,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLElement",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Field<XML>"
+      ]
     },
     {
       "Id": "qom.XMLExists",
@@ -1923,7 +2360,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLExists",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition"
+      ]
     },
     {
       "Id": "qom.XMLForest",
@@ -1931,7 +2372,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLForest",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<QOM.UnmodifiableList<? extends Field<?>>, XMLForest>",
+        "org.jooq.Field<XML>"
+      ]
     },
     {
       "Id": "qom.XMLParse",
@@ -1939,7 +2385,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLParse",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Field<XML>"
+      ]
     },
     {
       "Id": "qom.XMLPi",
@@ -1947,7 +2397,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLPi",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator2<Name, Field<?>, XMLPi>",
+        "org.jooq.Field<XML>"
+      ]
     },
     {
       "Id": "qom.XMLQuery",
@@ -1955,7 +2410,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLQuery",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Field<XML>"
+      ]
     },
     {
       "Id": "qom.XMLSerialize",
@@ -1963,7 +2422,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.XMLSerialize",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UOperator3<Boolean, Field<XML>, DataType<T>, XMLSerialize<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "renderer.IsDocument",

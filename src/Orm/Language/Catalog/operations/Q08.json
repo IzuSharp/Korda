@@ -1016,5 +1016,34 @@
       "Disposition": "required-planned"
     }
   ],
-  "SourceEntries": []
+  "SourceEntries": [
+    {
+      "Id": "public-type.SelectUnionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Symbol": "org.jooq.SelectUnionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectCorrelatedSubqueryStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    }
+  ]
 }

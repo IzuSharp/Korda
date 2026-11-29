@@ -1,6 +1,8 @@
 """Execute the Native AOT nested language fixtures and optional prepared database CLIs."""
 
+import json
 import os
+import sqlite3
 from pathlib import Path
 import platform
 import shlex
@@ -8,6 +10,33 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+
+
+TABLES = """CREATE TEMPORARY TABLE authors(id integer); CREATE TEMPORARY TABLE books(id integer,author_id integer,seq integer);
+INSERT INTO authors VALUES(1),(2),(3); INSERT INTO books VALUES(11,1,1),(12,1,2),(11,1,3),(20,2,4);"""
+
+
+def check_collections(run, directory, family):
+    setup = ("USE mysql; " if family in {"MySql", "MariaDb"} else "") + TABLES
+    queries = (directory / ("collection-" + family + ".sql")).read_text()
+    rows = run(setup + queries)
+    parents = [(int(key),json.loads(cells)) for key,cells in (row.split("\t",1) for row in rows[:3])]
+    assert parents == [(1, [[11],[11],[12]]), (2, [[20]]), (3, [])], (family, parents)
+    assert list(map(json.loads,rows[3:])) == [[[20],[11]], [], [[9],[9]]], (family, rows[3:])
+    if family in {"PostgreSql", "Sqlite"}:
+        data = run(setup + (directory / ("distinct-" + family + ".sql")).read_text())[0]
+        assert sorted(json.loads(data)) == [[11],[12],[20]]
+    if family == "MariaDb":
+        assert json.loads(run(setup + (directory / "budget.sql").read_text())[0]) == {"$korda_error":"nested-budget"}
+
+
+def run_sqlite(script):
+    with sqlite3.connect(":memory:") as db:
+        results = []
+        for statement in script.split(";"):
+            if statement.strip():
+                results.extend("\t".join(map(str, row)) for row in db.execute(statement))
+        return results
 
 
 def main():
@@ -18,6 +47,7 @@ def main():
         subprocess.run(["dotnet", "publish", HERE / "Nested.csproj", "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
+        check_collections(run_sqlite, sql, "Sqlite")
         profiles = (("PostgreSql", "KORDA_NESTED_POSTGRES_CLIENT", ["-X", "-qAt", "-F", "\t", "-v", "ON_ERROR_STOP=1"], "SHOW server_version;", "18."),
                     ("MySql", "KORDA_NESTED_MYSQL_CLIENT", ["--batch", "--raw", "--skip-column-names"], "SELECT VERSION();", "8.4."),
                     ("MariaDb", "KORDA_NESTED_MARIADB_CLIENT", ["--batch", "--raw", "--skip-column-names"], "SELECT VERSION();", "11.8."))
@@ -28,6 +58,7 @@ def main():
             def run(query):
                 return subprocess.run(command, text=True, check=True, input=query, stdout=subprocess.PIPE).stdout.splitlines()
             assert run(ver)[0].startswith(prefix)
+            check_collections(run, sql, family)
             actual = run((sql / (family + ".sql")).read_text())
             assert actual == ["1\t1", "2\t2", "-1\t3"], actual
             if family == "PostgreSql":
