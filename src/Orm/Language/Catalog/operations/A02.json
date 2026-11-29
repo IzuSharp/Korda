@@ -2545,7 +2545,8 @@
       "Signature": "Param<T> $inline(boolean inline)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "unsupported-mode",
+      "DispositionReason": "a02.parameter-render-mode: At jOOQ 3c58109, Val.$inline copies the existing value, type and name and changes its render flag. Korda fixed-shape runtime and compiler modes keep every frozen value in its declared slot on all four profiles."
     },
     {
       "Id": "org.jooq.Param.$value.3bfccfa9ad50aa8edb0d1d40",
@@ -2554,7 +2555,8 @@
       "Signature": "T $value()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language",
+      "DispositionReason": "At jOOQ 3c58109, AbstractParam returns its private Java value to the caller. This host inspection constructs no SQL expression. ORM-TYPES requires private frozen cells and exposes only a typed opaque replay token."
     },
     {
       "Id": "org.jooq.Param.$value.ba105beacad2babeb9cccbc4",
@@ -2722,7 +2724,8 @@
       "Signature": "T getValue()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language",
+      "DispositionReason": "At jOOQ 3c58109, AbstractParam returns its private Java value to the caller. This host inspection constructs no SQL expression. ORM-TYPES requires private frozen cells and exposes only a typed opaque replay token."
     },
     {
       "Id": "org.jooq.Param.isInline.6197d44ef6a5cbcde0e7e022",
@@ -2797,7 +2800,8 @@
       "Signature": "void setInline(boolean inline)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "unsupported-mode",
+      "DispositionReason": "a02.parameter-render-mode: At jOOQ 3c58109, AbstractParamX.setInline mutates the existing render flag. A Korda frozen parameter retains its logical slot and immutable render policy on all four profiles."
     },
     {
       "Id": "org.jooq.Param.setValue.b8492debd00c2f8cfc02d994",
@@ -4725,7 +4729,8 @@
       "Signature": "Condition inlined(Condition condition)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "unsupported-mode",
+      "DispositionReason": "a02.subtree-render-mode: At jOOQ 3c58109, DSL.inlined wraps the condition and visits it with INLINED, changing SQL text for existing binds anywhere in the subtree. All four Korda runtime and strict compiler modes preserve fixed shape and frozen bindings."
     },
     {
       "Id": "org.jooq.impl.DSL.inlined.3d8819c244c52d4b74a123d9",
@@ -4734,7 +4739,8 @@
       "Signature": "QueryPart inlined(QueryPart part)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "unsupported-mode",
+      "DispositionReason": "a02.subtree-render-mode: At jOOQ 3c58109, DSL.inlined wraps the query part and visits it with INLINED, changing SQL text for existing binds anywhere in the subtree. All four Korda runtime and strict compiler modes preserve fixed shape and frozen bindings."
     },
     {
       "Id": "org.jooq.impl.DSL.inlined.6613ac30ffefea25c990824a",
@@ -4743,7 +4749,8 @@
       "Signature": "<T> Field<T> inlined(Field<T> field)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "unsupported-mode",
+      "DispositionReason": "a02.subtree-render-mode: At jOOQ 3c58109, DSL.inlined wraps the typed field and visits it with INLINED, changing SQL text for existing binds anywhere in the subtree. All four Korda runtime and strict compiler modes preserve fixed shape and frozen bindings."
     },
     {
       "Id": "org.jooq.impl.DSL.one.c63ecf5a4fa10a611b3d58d4",

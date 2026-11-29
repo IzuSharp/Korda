@@ -7,6 +7,9 @@ import json
 from pathlib import Path
 
 
+from parameter_modes import verify_mode_boundaries
+
+
 ROOT = Path(__file__).resolve().parents[3] / "src" / "Orm" / "Language" / "Catalog"
 PIN = "3c58109e7ab69772de75e640852935ee7e284177"
 FAMILIES = sorted(f"{prefix}{i:02}" for prefix, start, end in (
@@ -128,6 +131,8 @@ def verify(root=ROOT):
             methods = {public_method_key(m): m for m in operation["CSharpMethods"]}
             require(len(methods) == len(operation["CSharpMethods"]), f"Duplicate C# method identity on {op}")
             operation_methods[op] = methods
+        if path.stem == "A02":
+            verify_mode_boundaries(data["Signatures"])
         ordered_ids(data["Signatures"], "Id")
         for row in data["Signatures"]:
             reason = ["DispositionReason"] if "DispositionReason" in row else []
@@ -141,7 +146,8 @@ def verify(root=ROOT):
             require(identity.startswith(owner + ".") and identity.endswith("." + digest), f"Signature identity mismatch {identity}")
             file_owner = "org.jooq.impl.QOM" if owner.startswith("org.jooq.impl.QOM.") else owner
             require(row["File"] == "jOOQ/src/main/java/" + file_owner.replace(".", "/") + ".java", f"Wrong declaring file {identity}")
-            require(identity not in signatures and row["Disposition"] in DISPOSITIONS, f"Invalid signature row {identity}")
+            require(identity not in signatures and (row["Disposition"] in DISPOSITIONS or
+                    path.stem == "A02" and row["Disposition"] == "unsupported-mode"), f"Invalid signature row {identity}")
             if row["OperationId"] is not None or row["CSharpMethods"]:
                 source_bindings.append((identity, row["OperationId"], row["CSharpMethods"]))
             if row["Disposition"] in {"accepted", "alias"}:
