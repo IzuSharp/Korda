@@ -113,8 +113,23 @@ def verify_mysql(client, family, version, directory):
                    "(SELECT 'k1', REPEAT('a',4000) UNION ALL SELECT 'k2', REPEAT('b',4000)) " +
                    (directory / "mariadb-safe-json.sql").read_text())
         assert [json.loads(x) for x in safe.split("\t")] == [
-            {"k1": "a"*4000, "k2": "b"*4000}, {"k1": [1, None], "k2": [1, None]},
             ["a"*4000], [], [None], []]
+        table = ("SET SESSION group_concat_max_len=4; WITH v(k,x) AS " +
+                 "(SELECT 'k1', REPEAT('a',4000) UNION ALL SELECT 'k2',REPEAT('b',4000))")
+        direct = json.loads(run(table + " SELECT JSON_OBJECTAGG(k,x) FROM v;"))
+        assert direct == {"k1":"a"*4000, "k2":"b"*4000}
+        for placement in ["SELECT LENGTH(j),JSON_VALID(j) FROM d",
+                          "SELECT LENGTH(nested),JSON_VALID(nested) FROM (SELECT DISTINCT j AS nested FROM d) AS projected",
+                          "SELECT LENGTH(z),JSON_VALID(z) FROM (SELECT JSON_OBJECTAGG('sub',JSON_EXTRACT(j,'$')) AS z FROM d) AS outer_rows"]:
+            broken = run(table + ", d AS (SELECT JSON_OBJECTAGG(k,x) AS j FROM v) " + placement + ";")
+            assert broken == "4\t0", (placement, broken)
+        dup = run("SET SESSION group_concat_max_len=1024; " +
+                  "WITH v(k,x) AS (SELECT 'k', 'first' UNION ALL SELECT NULL, 'skip' UNION ALL SELECT 'k', 'second' UNION ALL SELECT 'n', NULL) " +
+                  "SELECT JSON_OBJECTAGG(k,x), JSON_VALUE(JSON_OBJECTAGG(k,x),'$.k') FROM v;").split("\t")
+        assert json.loads(dup[0], object_pairs_hook=list) == [("k","first"),("k","second"),("n",None)] and dup[1] == "first", dup
+        distinct = run("WITH v(x) AS (SELECT _utf8mb4'A' COLLATE utf8mb4_general_ci UNION ALL SELECT _utf8mb4'a') " +
+                       "SELECT COUNT(DISTINCT x),COUNT(DISTINCT BINARY(x)),JSON_ARRAYAGG(DISTINCT x ORDER BY x) FROM v;")
+        assert distinct == '1\t2\t["A"]', distinct
         raw = ("WITH inputs(x) AS (SELECT REPEAT('a',18) UNION ALL SELECT REPEAT('b',18)) " +
                "SELECT JSON_ARRAYAGG(x), SUM(OCTET_LENGTH(JSON_ARRAY(x))-2)+COUNT(*)-1 FROM inputs;")
         for limit, final_size in [(32, 9), (40, 17), (41, 18)]:

@@ -87,12 +87,12 @@ internal static class DocumentProfileCases
                 var table = Table.Define(Sql.Name("matrix_text"));
                 var key = table.Column("k", SqlTypes.Text);
                 var value = table.Column("v", SqlTypes.Text);
+                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonObjectAgg(key, value).Node));
                 var query = Sql.Select(value.As("v")).From(table).OrderBy(key.Asc()).LimitLiteral(1);
                 File.WriteAllText(Path.Combine(directory, "mariadb-safe-json.sql"), "SELECT " +
-                    string.Join(", ", new SqlNode[] { Sql.JsonObjectAgg(key, value).Node, Sql.JsonObjectAgg(key, Sql.JsonArray(one, nil)).Node,
-                        Sql.JsonArray(query).Node, Sql.JsonArray(query.LimitLiteral(0)).Node,
+                    string.Join(", ", new SqlNode[] { Sql.JsonArray(query).Node, Sql.JsonArray(query.LimitLiteral(0)).Node,
                         Sql.JsonArray(Sql.Select(nil)).NullOnNull().Node, Sql.JsonArray(Sql.Select(nil)).AbsentOnNull().Node }
-                        .Select(w.Render)) + " FROM matrix_text;");
+                        .Select(w.Render)) + ";");
             }
             else File.WriteAllText(Path.Combine(directory, label + "-aggregate-profiles.sql"),
                 "SELECT " + string.Join(", ", aggregate.Select(w.Render)) + " FROM matrix_rows;");

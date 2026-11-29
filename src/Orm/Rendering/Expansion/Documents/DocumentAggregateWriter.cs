@@ -13,9 +13,8 @@ internal static class DocumentAggregateWriter
         if (!xml && !obj && node.Operation is not (AggregateId.JsonArrayAgg or AggregateId.JsonbArrayAgg))
             throw Unsupported("document.aggregate.operation");
         if (!pg && (xml || binary)) throw Unsupported("document.aggregate.type");
-        bool maria = writer.Profile.Family == DatabaseFamily.MariaDb;
-        if (maria && !obj)
-            throw Unsupported("document.aggregate.group-concat-limit");
+        if (writer.Profile.Family == DatabaseFamily.MariaDb)
+            throw Unsupported(obj ? "document.aggregate.object-result-width" : "document.aggregate.group-concat-limit");
         if (!pg && !sqlite && (node.Filter is not null || node.Distinct || !node.WithinGroup.IsEmpty))
             throw Unsupported("document.aggregate.order-filter-distinct");
         if (obj && (node.Distinct || !node.WithinGroup.IsEmpty)) throw Unsupported("document.object-aggregate.order-distinct");
@@ -42,9 +41,9 @@ internal static class DocumentAggregateWriter
             if (i > 0) writer.Write(standard && obj ? " VALUE " : ", ");
             var value = node.Arguments[i];
             bool json = SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value is "json" or "pg.jsonb";
-            if (!pg && json) writer.Write(sqlite ? "json(" : maria ? "JSON_EXTRACT(" : "CAST(");
+            if (!pg && json) writer.Write(sqlite ? "json(" : "CAST(");
             writer.Visit(value, 0);
-            if (!pg && json) writer.Write(sqlite ? ")" : maria ? ", '$')" : " AS JSON)");
+            if (!pg && json) writer.Write(sqlite ? ")" : " AS JSON)");
         }
         for (int i = 0; i < node.WithinGroup.Length; i++)
         {
