@@ -13519,6 +13519,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "join.full",
+      "AvailabilityId": "nonempty-partition",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "join.partitioned-outer",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "join.index-hint",
       "AvailabilityId": "default",
       "State": "Native",
@@ -13589,6 +13603,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "join.left",
+      "AvailabilityId": "nonempty-partition",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "join.partitioned-outer",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "join.membership",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -13618,14 +13646,14 @@
     {
       "OperationId": "join.model-hint",
       "AvailabilityId": "requested-algorithm",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "join.requested-algorithm",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -13646,14 +13674,14 @@
     {
       "OperationId": "join.model-partition",
       "AvailabilityId": "nonempty-render",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "join.partitioned-outer",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -13934,6 +13962,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "join.right",
+      "AvailabilityId": "nonempty-partition",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "join.partitioned-outer",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

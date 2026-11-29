@@ -260,6 +260,14 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     Emit("key-path", byPath.Node);
     Emit("key-fields", byKeyFields.Node);
     Emit("model-using", Sql.Select(x).From(changed.WithUsing([Sql.JoinColumns(x,y)])).Node);
+    var unhinted = a.Join(b).On(x.Eq(y));
+    var hinted = unhinted.WithHint(JoinHint.Hash);
+    var restored = hinted.WithHint(null);
+    if (hinted.GetHint() != JoinHint.Hash || unhinted.GetHint() is not null || restored.GetHint() is not null ||
+        partitioned.GetPartitionBy2() is not [var stored] || !ReferenceEquals(stored.AsField(SqlTypes.Int32).Node, y.Node))
+        throw new InvalidOperationException("A profile changed a structural join role or mutated its original model.");
+    Emit("model-cleared", Sql.Select(x).From(restored).Node);
+    Reject("KORM-DIALECT-001", () => Emit("model-hinted", Sql.Select(x).From(hinted).Node));
     Reject("KORM-DIALECT-001", () => Emit("partition", Sql.Select(x).From(partitioned).Node));
     Reject("KORM-DIALECT-001", () => Emit("algorithm", Sql.Select(x).From(a.Join(b, JoinKind.Inner, JoinHint.Hash).On(x.Eq(y))).Node));
     foreach (var (label, table) in indexVariants)

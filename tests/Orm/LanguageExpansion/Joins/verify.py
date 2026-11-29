@@ -17,6 +17,7 @@ needed(skill) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) """
 expected = {
     "late-physical-alias": ["1", "2"], "group-local-where": ["1|NULL"], "open-group-filter": ["1|NULL"],
     "group-where-null-extension": ["1|1|NULL", "2|NULL|NULL"], "group-where-alias": ["1|NULL"],
+    "model-cleared": ["1", "2"],
     "optional-complete": ["1", "1", "2", "2"], "typed-exists": ["2"], "typed-not-exists": ["1"],
     "named-semi": ["1", "2"], "fragment-anti": ["1"],
     "path-omitted-join": ["1", "2"], "path-omitted-group": ["2"], "path-omitted-empty": ["9"],
