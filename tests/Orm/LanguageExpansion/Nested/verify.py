@@ -9,6 +9,8 @@ import shlex
 import subprocess
 import tempfile
 
+from reference_servers import check_references
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -56,6 +58,7 @@ def main():
         sqlite_version = sqlite3.sqlite_version
         assert sqlite3.sqlite_version_info >= (3,45,0), "Collection aggregate sorting requires the SQLite 3.45 profile."
         check_collections(run_sqlite, sql, "Sqlite")
+        check_references(run_sqlite, sql, "Sqlite")
         print(f"SQLite {sqlite_version} verified correlated, recursive and optional rows, ordering, bags and row predicates.")
         profiles = (("PostgreSql", "KORDA_NESTED_POSTGRES_CLIENT", ["-X", "-qAt", "-F", "\t", "-v", "ON_ERROR_STOP=1"], "SHOW server_version;", "18."),
                     ("MySql", "KORDA_NESTED_MYSQL_CLIENT", ["--batch", "--raw", "--skip-column-names"], "SELECT VERSION();", "8.4."),
@@ -69,6 +72,7 @@ def main():
             version = run(ver)[0]
             assert version.startswith(prefix), version
             check_collections(run, sql, family)
+            check_references(run, sql, family)
             actual = run((sql / (family + ".sql")).read_text())
             assert actual == ["1\t1", "2\t2", "-1\t3"], actual
             if family == "PostgreSql":
