@@ -7,7 +7,11 @@ public abstract class TableLike
 {
     /// <summary>The identity used to bind or resolve this handle independently of its name.</summary>
     public RelationId Id { get; internal init; }
-    internal TableLike() { }
+    internal SqlNode Node { get; }
+    internal ParameterValues Captured { get; }
+
+    internal TableLike(RelationId id, SqlNode node, ParameterValues captured) =>
+        (Id, Node, Captured) = (id, node, captured);
 }
 
 /// <summary>An ordered column key asserted by schema metadata or a caller.</summary>
@@ -30,19 +34,20 @@ public sealed record TableKeyDefinition(ImmutableArray<string> Columns,
 /// <summary>A physical table declaration and its immutable key metadata.</summary>
 public sealed class Table : TableLike
 {
-    internal TableNode Node { get; }
-    internal ParameterValues Captured => ParameterValues.Empty;
+    internal new TableNode Node => (TableNode)base.Node;
 
     internal Table(RelationId id, SqlName name, string? alias, ImmutableArray<TableKeyDefinition> keys)
+        : this(CreateNode(id, name, alias, keys)) { }
+
+    private static TableNode CreateNode(RelationId id, SqlName name, string? alias, ImmutableArray<TableKeyDefinition> keys)
     {
         ArgumentNullException.ThrowIfNull(name);
         if (keys.IsDefault || keys.Any(key => key is null) || keys.Count(key => key.IsPrimary) > 1)
             throw Diagnostics.Argument("KORM-TYPE-001", nameof(keys), "A table may have only one primary key.");
-        Id = id;
-        Node = new(id, name, alias is null ? null : SqlName.Segment(alias), keys);
+        return new(id, name, alias is null ? null : SqlName.Segment(alias), keys);
     }
 
-    private Table(TableNode node) => (Id, Node) = (node.Relation, node);
+    private Table(TableNode node) : base(node.Relation, node, ParameterValues.Empty) { }
 
     /// <summary>Declares a table without querying the database.</summary>
     public static Table Define(SqlName name) => Define(name, []);
