@@ -34,6 +34,9 @@ public sealed record TableKeyDefinition(ImmutableArray<string> Columns,
 /// <summary>A physical table declaration and its immutable key metadata.</summary>
 public sealed class Table : TableLike
 {
+    /// <summary>The optional comment supplied in the physical table declaration.</summary>
+    public string? Comment => Node.DeclaredComment;
+
     internal new TableNode Node => (TableNode)base.Node;
 
     internal Table(RelationId id, SqlName name, string? alias, ImmutableArray<TableKeyDefinition> keys)

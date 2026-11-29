@@ -26,6 +26,21 @@ if (sample.WithTable(other).Id != other.Id || sample.GetTable() != original) thr
 QueryValidator.Validate(Sql.Select(id).From(sample).Node);
 Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(id).From(sample.WithTable(other)).Node));
 Reject("KORM-TYPE-003", () => original.TableSample(Sql.Literal("bad")));
+var dummy = Sql.Dual();
+if (dummy.Shape.Columns is not [{ Alias: "DUMMY" }] || dummy.Node.Query is not SelectNode { From: null, Projection: [{ Expression: LiteralNode { Value: TypedLiteral.TextValue { Value: "X" } } }] })
+    throw new Exception("DUAL must contain exactly one text field and one row.");
+var no = Sql.NoTable();
+var baseQuery = Sql.Select(id).From(original);
+var ignored = baseQuery.LeftJoin(no).On(id.Eq(Sql.Value(72, SqlTypes.Int32)));
+if (ignored.Node is not SelectNode { Joins.Length: 0 } || ignored.Captured != ParameterValues.Empty ||
+    Sql.Select(Sql.Literal(1)).From(no).Node is not SelectNode { From: null } ||
+    Sql.Select(id).From(no).Join(original, Sql.True()).Node is not SelectNode { From: TableNode, Joins.Length: 0 } ||
+    Sql.Select(id).From(no.CrossJoin(original)).Node is not SelectNode { From: TableNode, Joins.Length: 0 } ||
+    baseQuery.AddFrom(no).Node is not SelectNode { From: TableNode, Joins.Length: 0 })
+    throw new Exception("Absent table must disappear, as must any unreachable JOIN captures.");
+QueryValidator.Validate(ignored.Node);
+var comment = Sql.NamedTable(Sql.Name("commented"), "source metadata").As("c").Comment;
+if (comment != "source metadata") throw new Exception("Table comment must survive aliasing.");
 var shortSeries = Sql.GenerateSeries(Sql.Literal(1), Sql.Literal(1));
 var longSeries = Sql.GenerateSeries(Sql.Literal(4), Sql.Literal(6), Sql.Literal(1));
 var zipped = Sql.RowsFrom(shortSeries, longSeries).As("z", "a", "b").WithOrdinality("n");

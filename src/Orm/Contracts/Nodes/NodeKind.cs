@@ -11,5 +11,5 @@ internal enum NodeKind
     RelationDecoration, ReturningProjection, RowCompare, RowIn, RowNullTest, RowValue, SQLLambda,
     ScalarSubquery, Seek, Select, SequenceValue, Set, SqlVariable, StatementSequence, Table, TableFunction,
     Truth, UdtConstructor, UdtMember, Update, Window, WindowCall, XmlConstruction, XmlTable,
-    ControlStatement, StatementBlock, KeyedMerge, Default, TryCast, SqlFragment, QualifiedAsterisk, NoCondition, SqlFragmentTable, Collated, DomainValue, DataChangeDelta, SqlFragmentQuery, SqlPartList, SqlFragmentCommand, SqlFragmentStorage, SelectNullTest
+    ControlStatement, StatementBlock, KeyedMerge, Default, TryCast, SqlFragment, QualifiedAsterisk, NoCondition, SqlFragmentTable, Collated, DomainValue, DataChangeDelta, SqlFragmentQuery, SqlPartList, SqlFragmentCommand, SqlFragmentStorage, SelectNullTest, NoTable = 210
 }

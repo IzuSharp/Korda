@@ -12,9 +12,14 @@ internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlN
 }
 internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal);
 internal sealed record AliasNode(SqlNode Expression, string Alias) : SqlNode(NodeKind.Alias);
+internal sealed record NoTableNode() : SqlNode(NodeKind.NoTable)
+{
+    internal static readonly NoTableNode Value = new();
+}
 internal sealed record TableNode(RelationId Relation, SqlName Name, string? Alias,
     ImmutableArray<TableKeyDefinition> Keys) : SqlNode(NodeKind.Table)
 {
+    internal string? DeclaredComment { get; init; }
     internal ImmutableArray<ColumnNode> DeclaredColumns { get; init => field = Frozen.Copy(value); } = [];
     internal RelationId? DeclarationRelation { get; init; }
     internal ImmutableArray<TableIndexHint> IndexHints { get; init => field = Frozen.Copy(value); } = [];

@@ -169,6 +169,7 @@ internal class ExpansionTree
         PredicateNode n => RewritePredicateNode(n),
         QuantifiedComparisonNode n => RewriteQuantifiedComparisonNode(n),
         RangeContainsNode n => RewriteRangeContainsNode(n),
+        NoTableNode n => n,
         RelationDecorationNode n => RewriteRelationDecorationNode(n),
         ReturningProjectionNode n => RewriteReturningProjectionNode(n),
         RowCompareNode n => RewriteRowCompareNode(n),

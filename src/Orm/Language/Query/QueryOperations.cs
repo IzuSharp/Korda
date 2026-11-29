@@ -5,8 +5,17 @@ namespace Korda.Orm;
 /// <summary>Builds immutable SELECT clauses while preserving the result type.</summary>
 public static partial class QueryOperations
 {
-    internal static Query<T> Replace<T>(Query<T> query, QueryNode node, ParameterValues? captures = null) =>
-        new(query.Projection, node, captures is null ? query.Captured : ParameterValues.MergeCaptured(query.Captured, captures));
+    internal static Query<T> Replace<T>(Query<T> query, QueryNode node, ParameterValues? captures = null)
+    {
+        var values = captures is null ? query.Captured : ParameterValues.MergeCaptured(query.Captured, captures);
+        if (node is SelectNode select)
+        {
+            var normalized = SqlSemanticBuilder.OmitAbsentSources(select);
+            if (!ReferenceEquals(select, normalized))
+                return new(query.Projection, normalized, values.SelectCaptured(QueryExpressions.CapturedSlots(normalized)));
+        }
+        return new(query.Projection, node, values);
+    }
 
     internal static SelectNode RequireSelect(QueryNode node, string operation) => node as SelectNode
         ?? throw new KordaOrmException("KORM-QUERY-001", operation, "This clause requires a SELECT; apply it to an outer query.");

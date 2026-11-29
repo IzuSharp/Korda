@@ -104,15 +104,21 @@ public static class SelectRelations
     {
         ArgumentNullException.ThrowIfNull(tables);
         var select = QueryOperations.RequireSelect(query.Node, "From");
-        var updated = append ? select : select with { From = null, Joins = [] };
+        var updated = append ? select : select with { From = null, Joins = [], OmittedFrom = false };
         var captured = query.Captured;
         foreach (var table in tables)
         {
             ArgumentNullException.ThrowIfNull(table);
-            updated = updated.From is null ? updated with { From = table.Node }
+            if (table.Node is NoTableNode)
+            {
+                if (updated.From is null) updated = updated with { OmittedFrom = true };
+                continue;
+            }
+            updated = updated.From is null ? updated with { From = table.Node, OmittedFrom = false }
                 : SqlSemanticBuilder.AppendJoin(updated, table.Node, JoinKind.Cross, null);
             captured = ParameterValues.MergeCaptured(captured, table.Captured);
         }
+        updated = SqlSemanticBuilder.OmitAbsentSources(updated);
         return new(query.Projection, updated, captured.SelectCaptured(QueryExpressions.CapturedSlots(updated)));
     }
 }

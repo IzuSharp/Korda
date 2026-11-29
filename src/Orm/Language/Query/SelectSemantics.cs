@@ -7,7 +7,7 @@ namespace Korda.Orm;
 internal static partial class SqlSemanticBuilder
 {
     internal static SelectNode From(QueryNode query, SqlNode relation) =>
-        QueryOperations.RequireSelect(query, "From") with { From = relation };
+        QueryOperations.RequireSelect(query, "From") with { From = relation, OmittedFrom = false };
     internal static SelectNode Where(QueryNode query, SqlNode condition) =>
         QueryOperations.RequireSelect(query, "Where") with { Where = condition is NoConditionNode ? null : condition };
     internal static SelectNode GroupBy(QueryNode query, ImmutableArray<SqlNode> fields) =>

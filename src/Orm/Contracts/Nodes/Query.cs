@@ -85,6 +85,7 @@ internal sealed record SelectNode(
     internal bool LimitPercent { get; init; }
     internal bool LimitWithTies { get; init; }
     internal SeekNode? Seek { get; init; }
+    internal bool OmittedFrom { get; init; }
     internal bool GroupByDistinct { get; init; }
 
     /// <summary>The fields and shape produced by this operation.</summary>
