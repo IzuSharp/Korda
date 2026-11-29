@@ -48,7 +48,7 @@ public static partial class ExtendedRowOperations
         if (values.Length != types.Length) throw new KordaOrmException("KORM-QUERY-002", "Row", "Both SQL rows must have the same degree.");
         var fields = new IField[types.Length];
         for (int i = 0; i < fields.Length; i++)
-            fields[i] = MergeInputRows.CaptureValue(types[i], values[i]);
+            fields[i] = DeclaredFieldInputs.Capture(types[i], values[i]);
         return Sql.Row(fields);
     }
 
@@ -58,18 +58,10 @@ public static partial class ExtendedRowOperations
         for (int i = 0; i < left.Degree; i++)
             if (row.Shape.Columns[i].Type != left.Types[i] || row.Shape.Columns[i].ConversionId != left.Node.ConversionIds[i])
                 throw SqlSemanticBuilder.TypeMismatch("Row.Record");
-        return BindVariable(left, row.Cells.Select(CellValue).ToArray());
+        var columns = Fields(left);
+        var values = new IField[columns.Length];
+        for (int i = 0; i < columns.Length; i++)
+            values[i] = DeclaredFieldInputs.Capture(columns[i], row, i);
+        return Sql.Row(values);
     }
-
-    private static object? CellValue(DynamicCell c) => c switch
-    {
-        DynamicCell<bool> v => v.Value, DynamicCell<bool?> v => v.Value, DynamicCell<short> v => v.Value, DynamicCell<short?> v => v.Value,
-        DynamicCell<int> v => v.Value, DynamicCell<int?> v => v.Value, DynamicCell<long> v => v.Value, DynamicCell<long?> v => v.Value,
-        DynamicCell<ulong> v => v.Value, DynamicCell<ulong?> v => v.Value, DynamicCell<float> v => v.Value, DynamicCell<float?> v => v.Value,
-        DynamicCell<double> v => v.Value, DynamicCell<double?> v => v.Value, DynamicCell<decimal> v => v.Value, DynamicCell<decimal?> v => v.Value,
-        DynamicCell<string> v => v.Value, DynamicCell<byte[]> v => v.Value, DynamicCell<Guid> v => v.Value, DynamicCell<Guid?> v => v.Value,
-        DynamicCell<DateOnly> v => v.Value, DynamicCell<DateOnly?> v => v.Value, DynamicCell<TimeOnly> v => v.Value, DynamicCell<TimeOnly?> v => v.Value,
-        DynamicCell<DateTime> v => v.Value, DynamicCell<DateTime?> v => v.Value, DynamicCell<DateTimeOffset> v => v.Value, DynamicCell<DateTimeOffset?> v => v.Value,
-        _ => throw SqlSemanticBuilder.UnsupportedType("Row.Record")
-    };
 }

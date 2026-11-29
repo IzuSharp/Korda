@@ -155,6 +155,12 @@ public static partial class ExtendedRowOperations
             RowExpression<T1> left, Row<T1> value) =>
         Sql.Row(ExpressionOperand.Capture(value.Value1, ((Field<T1>)left.Fields[0]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1>>
+        Record<T1>(
+            this RowExpression<T1> left, Row<T1> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, TResult>(
         this RowExpression<T1> left, SqlRowMapping<Row<T1>, TResult> mapping) =>
@@ -165,6 +171,12 @@ public static partial class ExtendedRowOperations
         Field1<T1>(
             this RowExpression<T1> left) =>
         (Field<T1>)left.Fields[0];
+
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1>(
+            this SqlRowRecord<RowExpression<T1>> record) =>
+        record.FieldsRow.Field1();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -575,6 +587,12 @@ public static partial class ExtendedRowOperations
         Sql.Row(ExpressionOperand.Capture(value.Value1, ((Field<T1>)left.Fields[0]).Type),
             ExpressionOperand.Capture(value.Value2, ((Field<T2>)left.Fields[1]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2>>
+        Record<T1, T2>(
+            this RowExpression<T1, T2> left, Row<T1, T2> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, TResult>(
         this RowExpression<T1, T2> left, SqlRowMapping<Row<T1, T2>, TResult> mapping) =>
@@ -586,11 +604,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2>(
+            this SqlRowRecord<RowExpression<T1, T2>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2>(
             this RowExpression<T1, T2> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2>(
+            this SqlRowRecord<RowExpression<T1, T2>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -1014,6 +1044,12 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value2, ((Field<T2>)left.Fields[1]).Type),
             ExpressionOperand.Capture(value.Value3, ((Field<T3>)left.Fields[2]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3>>
+        Record<T1, T2, T3>(
+            this RowExpression<T1, T2, T3> left, Row<T1, T2, T3> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, TResult>(
         this RowExpression<T1, T2, T3> left, SqlRowMapping<Row<T1, T2, T3>, TResult> mapping) =>
@@ -1025,17 +1061,35 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3>(
+            this SqlRowRecord<RowExpression<T1, T2, T3>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3>(
             this RowExpression<T1, T2, T3> left) =>
         (Field<T2>)left.Fields[1];
 
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3>(
+            this SqlRowRecord<RowExpression<T1, T2, T3>> record) =>
+        record.FieldsRow.Field2();
+
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
         Field3<T1, T2, T3>(
             this RowExpression<T1, T2, T3> left) =>
         (Field<T3>)left.Fields[2];
+
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3>(
+            this SqlRowRecord<RowExpression<T1, T2, T3>> record) =>
+        record.FieldsRow.Field3();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -1448,6 +1502,12 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value3, ((Field<T3>)left.Fields[2]).Type),
             ExpressionOperand.Capture(value.Value4, ((Field<T4>)left.Fields[3]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4>>
+        Record<T1, T2, T3, T4>(
+            this RowExpression<T1, T2, T3, T4> left, Row<T1, T2, T3, T4> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, TResult>(
         this RowExpression<T1, T2, T3, T4> left, SqlRowMapping<Row<T1, T2, T3, T4>, TResult> mapping) =>
@@ -1459,11 +1519,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4>(
             this RowExpression<T1, T2, T3, T4> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -1471,11 +1543,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4>(
             this RowExpression<T1, T2, T3, T4> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -1892,6 +1976,12 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value4, ((Field<T4>)left.Fields[3]).Type),
             ExpressionOperand.Capture(value.Value5, ((Field<T5>)left.Fields[4]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5>>
+        Record<T1, T2, T3, T4, T5>(
+            this RowExpression<T1, T2, T3, T4, T5> left, Row<T1, T2, T3, T4, T5> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, TResult>(
         this RowExpression<T1, T2, T3, T4, T5> left, SqlRowMapping<Row<T1, T2, T3, T4, T5>, TResult> mapping) =>
@@ -1903,11 +1993,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5>(
             this RowExpression<T1, T2, T3, T4, T5> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -1915,17 +2017,35 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5>(
             this RowExpression<T1, T2, T3, T4, T5> left) =>
         (Field<T4>)left.Fields[3];
 
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5>> record) =>
+        record.FieldsRow.Field4();
+
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
         Field5<T1, T2, T3, T4, T5>(
             this RowExpression<T1, T2, T3, T4, T5> left) =>
         (Field<T5>)left.Fields[4];
+
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5>> record) =>
+        record.FieldsRow.Field5();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -2356,6 +2476,12 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value5, ((Field<T5>)left.Fields[4]).Type),
             ExpressionOperand.Capture(value.Value6, ((Field<T6>)left.Fields[5]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6>>
+        Record<T1, T2, T3, T4, T5, T6>(
+            this RowExpression<T1, T2, T3, T4, T5, T6> left, Row<T1, T2, T3, T4, T5, T6> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6>, TResult> mapping) =>
@@ -2367,11 +2493,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6>(
             this RowExpression<T1, T2, T3, T4, T5, T6> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -2379,11 +2517,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6>(
             this RowExpression<T1, T2, T3, T4, T5, T6> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -2391,11 +2541,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6>(
             this RowExpression<T1, T2, T3, T4, T5, T6> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -2834,6 +2996,12 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value6, ((Field<T6>)left.Fields[5]).Type),
             ExpressionOperand.Capture(value.Value7, ((Field<T7>)left.Fields[6]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>>
+        Record<T1, T2, T3, T4, T5, T6, T7>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7> left, Row<T1, T2, T3, T4, T5, T6, T7> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7>, TResult> mapping) =>
@@ -2845,11 +3013,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -2857,11 +3037,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -2869,17 +3061,35 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7> left) =>
         (Field<T6>)left.Fields[5];
 
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>> record) =>
+        record.FieldsRow.Field6();
+
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
         Field7<T1, T2, T3, T4, T5, T6, T7>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7> left) =>
         (Field<T7>)left.Fields[6];
+
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7>> record) =>
+        record.FieldsRow.Field7();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -3322,6 +3532,12 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value7, ((Field<T7>)left.Fields[6]).Type),
             ExpressionOperand.Capture(value.Value8, ((Field<T8>)left.Fields[7]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left, Row<T1, T2, T3, T4, T5, T6, T7, T8> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8>, TResult> mapping) =>
@@ -3333,11 +3549,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -3345,11 +3573,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -3357,11 +3597,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -3369,11 +3621,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -3832,6 +4096,12 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value8, ((Field<T8>)left.Fields[7]).Type),
             ExpressionOperand.Capture(value.Value9, ((Field<T9>)left.Fields[8]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left, Row<T1, T2, T3, T4, T5, T6, T7, T8, T9> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9>, TResult> mapping) =>
@@ -3843,11 +4113,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -3855,11 +4137,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -3867,11 +4161,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -3879,17 +4185,35 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T8>)left.Fields[7];
 
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field8();
+
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
         Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left) =>
         (Field<T9>)left.Fields[8];
+
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> record) =>
+        record.FieldsRow.Field9();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -4367,6 +4691,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value9, ((Field<T9>)left.Fields[8]).Type),
             ExpressionOperand.Capture(value.Value10, ((Field<T10>)left.Fields[9]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left, Row<T1, T2, T3, T4, T5, T6, T7, T8, T9,
+            T10> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>, TResult> mapping) =>
@@ -4378,11 +4709,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -4390,11 +4733,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -4402,11 +4757,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -4414,11 +4781,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -4426,11 +4805,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -4916,6 +5307,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value10, ((Field<T10>)left.Fields[9]).Type),
             ExpressionOperand.Capture(value.Value11, ((Field<T11>)left.Fields[10]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left, Row<T1, T2, T3, T4, T5, T6, T7, T8,
+            T9, T10, T11> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>, TResult> mapping) =>
@@ -4927,11 +5325,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -4939,11 +5349,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -4951,11 +5373,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -4963,11 +5397,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -4975,17 +5421,35 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T10>)left.Fields[9];
 
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field10();
+
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
         Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left) =>
         (Field<T11>)left.Fields[10];
+
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> record) =>
+        record.FieldsRow.Field11();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -5484,6 +5948,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value11, ((Field<T11>)left.Fields[10]).Type),
             ExpressionOperand.Capture(value.Value12, ((Field<T12>)left.Fields[11]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left, Row<T1, T2, T3, T4, T5, T6, T7,
+            T8, T9, T10, T11, T12> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>, TResult> mapping) =>
@@ -5495,11 +5966,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -5507,11 +5990,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -5519,11 +6014,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -5531,11 +6038,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -5543,11 +6062,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -5555,11 +6086,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -6059,6 +6602,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value12, ((Field<T12>)left.Fields[11]).Type),
             ExpressionOperand.Capture(value.Value13, ((Field<T13>)left.Fields[12]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left, Row<T1, T2, T3, T4, T5, T6,
+            T7, T8, T9, T10, T11, T12, T13> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>, TResult> mapping) =>
@@ -6070,11 +6620,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -6082,11 +6644,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -6094,11 +6668,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -6106,11 +6692,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -6118,11 +6716,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -6130,17 +6740,35 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T12>)left.Fields[11];
 
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field12();
+
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
         Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left) =>
         (Field<T13>)left.Fields[12];
+
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> record) =>
+        record.FieldsRow.Field13();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -6641,6 +7269,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value13, ((Field<T13>)left.Fields[12]).Type),
             ExpressionOperand.Capture(value.Value14, ((Field<T14>)left.Fields[13]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left, Row<T1, T2, T3, T4,
+            T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>, TResult> mapping) =>
@@ -6652,11 +7287,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -6664,11 +7311,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -6676,11 +7335,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -6688,11 +7359,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -6700,11 +7383,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -6712,11 +7407,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -6724,11 +7431,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -7236,6 +7955,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value14, ((Field<T14>)left.Fields[13]).Type),
             ExpressionOperand.Capture(value.Value15, ((Field<T15>)left.Fields[14]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left, Row<T1, T2, T3,
+            T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>, TResult> mapping) =>
@@ -7247,11 +7973,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -7259,11 +7997,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -7271,11 +8021,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -7283,11 +8045,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -7295,11 +8069,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -7307,11 +8093,23 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -7319,17 +8117,35 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T14>)left.Fields[13];
 
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field14();
+
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
         Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left) =>
         (Field<T15>)left.Fields[14];
+
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> record) =>
+        record.FieldsRow.Field15();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -7840,6 +8656,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value15, ((Field<T15>)left.Fields[14]).Type),
             ExpressionOperand.Capture(value.Value16, ((Field<T16>)left.Fields[15]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left, Row<T1, T2,
+            T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>, TResult> mapping) =>
@@ -7851,11 +8674,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -7863,11 +8700,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -7875,11 +8726,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -7887,11 +8752,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -7899,11 +8778,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -7911,11 +8804,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -7923,11 +8830,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
@@ -7935,11 +8856,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T15>)left.Fields[14];
 
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field15();
+
     /// <summary>Returns the original typed field at position 16.</summary>
     public static Field<T16>
         Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left) =>
         (Field<T16>)left.Fields[15];
+
+    /// <summary>Returns the declared record field at position 16.</summary>
+    public static Field<T16>
+        Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>>
+            record) =>
+        record.FieldsRow.Field16();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -8478,6 +9413,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value16, ((Field<T16>)left.Fields[15]).Type),
             ExpressionOperand.Capture(value.Value17, ((Field<T17>)left.Fields[16]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left, Row<T1,
+            T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>, TResult> mapping) =>
@@ -8489,11 +9431,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -8501,11 +9457,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -8513,11 +9483,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -8525,11 +9509,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -8537,11 +9535,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -8549,11 +9561,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -8561,11 +9587,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
@@ -8573,17 +9613,38 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T15>)left.Fields[14];
 
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field15();
+
     /// <summary>Returns the original typed field at position 16.</summary>
     public static Field<T16>
         Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T16>)left.Fields[15];
 
+    /// <summary>Returns the declared record field at position 16.</summary>
+    public static Field<T16>
+        Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field16();
+
     /// <summary>Returns the original typed field at position 17.</summary>
     public static Field<T17>
         Field17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left) =>
         (Field<T17>)left.Fields[16];
+
+    /// <summary>Returns the declared record field at position 17.</summary>
+    public static Field<T17>
+        Field17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>>
+            record) =>
+        record.FieldsRow.Field17();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -9124,6 +10185,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value17, ((Field<T17>)left.Fields[16]).Type),
             ExpressionOperand.Capture(value.Value18, ((Field<T18>)left.Fields[17]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left,
+            Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>, TResult> mapping) =>
@@ -9135,11 +10203,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -9147,11 +10229,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -9159,11 +10255,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -9171,11 +10281,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -9183,11 +10307,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -9195,11 +10333,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -9207,11 +10359,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
@@ -9219,11 +10385,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T15>)left.Fields[14];
 
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field15();
+
     /// <summary>Returns the original typed field at position 16.</summary>
     public static Field<T16>
         Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T16>)left.Fields[15];
+
+    /// <summary>Returns the declared record field at position 16.</summary>
+    public static Field<T16>
+        Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field16();
 
     /// <summary>Returns the original typed field at position 17.</summary>
     public static Field<T17>
@@ -9231,11 +10411,25 @@ public static partial class ExtendedRowOperations
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T17>)left.Fields[16];
 
+    /// <summary>Returns the declared record field at position 17.</summary>
+    public static Field<T17>
+        Field17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field17();
+
     /// <summary>Returns the original typed field at position 18.</summary>
     public static Field<T18>
         Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left) =>
         (Field<T18>)left.Fields[17];
+
+    /// <summary>Returns the declared record field at position 18.</summary>
+    public static Field<T18>
+        Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18>> record) =>
+        record.FieldsRow.Field18();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -9779,6 +10973,13 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value18, ((Field<T18>)left.Fields[17]).Type),
             ExpressionOperand.Capture(value.Value19, ((Field<T19>)left.Fields[18]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
+            left, Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>, TResult> mapping) =>
@@ -9791,12 +10992,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -9805,12 +11020,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -9819,12 +11048,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -9833,12 +11076,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -9847,12 +11104,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -9861,12 +11132,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -9875,12 +11160,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
@@ -9889,12 +11188,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T15>)left.Fields[14];
 
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field15();
+
     /// <summary>Returns the original typed field at position 16.</summary>
     public static Field<T16>
         Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T16>)left.Fields[15];
+
+    /// <summary>Returns the declared record field at position 16.</summary>
+    public static Field<T16>
+        Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field16();
 
     /// <summary>Returns the original typed field at position 17.</summary>
     public static Field<T17>
@@ -9903,6 +11216,13 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T17>)left.Fields[16];
 
+    /// <summary>Returns the declared record field at position 17.</summary>
+    public static Field<T17>
+        Field17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field17();
+
     /// <summary>Returns the original typed field at position 18.</summary>
     public static Field<T18>
         Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
@@ -9910,12 +11230,26 @@ public static partial class ExtendedRowOperations
             left) =>
         (Field<T18>)left.Fields[17];
 
+    /// <summary>Returns the declared record field at position 18.</summary>
+    public static Field<T18>
+        Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field18();
+
     /// <summary>Returns the original typed field at position 19.</summary>
     public static Field<T19>
         Field19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
             left) =>
         (Field<T19>)left.Fields[18];
+
+    /// <summary>Returns the declared record field at position 19.</summary>
+    public static Field<T19>
+        Field19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19>> record) =>
+        record.FieldsRow.Field19();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -10476,6 +11810,14 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value19, ((Field<T19>)left.Fields[18]).Type),
             ExpressionOperand.Capture(value.Value20, ((Field<T20>)left.Fields[19]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+            T20> left, Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>
+            values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>, TResult> mapping) =>
@@ -10488,12 +11830,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -10502,12 +11858,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -10516,12 +11886,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -10530,12 +11914,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -10544,12 +11942,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -10558,12 +11970,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -10572,12 +11998,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
@@ -10586,12 +12026,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T15>)left.Fields[14];
 
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field15();
+
     /// <summary>Returns the original typed field at position 16.</summary>
     public static Field<T16>
         Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T16>)left.Fields[15];
+
+    /// <summary>Returns the declared record field at position 16.</summary>
+    public static Field<T16>
+        Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field16();
 
     /// <summary>Returns the original typed field at position 17.</summary>
     public static Field<T17>
@@ -10600,12 +12054,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T17>)left.Fields[16];
 
+    /// <summary>Returns the declared record field at position 17.</summary>
+    public static Field<T17>
+        Field17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field17();
+
     /// <summary>Returns the original typed field at position 18.</summary>
     public static Field<T18>
         Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T18>)left.Fields[17];
+
+    /// <summary>Returns the declared record field at position 18.</summary>
+    public static Field<T18>
+        Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field18();
 
     /// <summary>Returns the original typed field at position 19.</summary>
     public static Field<T19>
@@ -10614,12 +12082,26 @@ public static partial class ExtendedRowOperations
             T20> left) =>
         (Field<T19>)left.Fields[18];
 
+    /// <summary>Returns the declared record field at position 19.</summary>
+    public static Field<T19>
+        Field19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field19();
+
     /// <summary>Returns the original typed field at position 20.</summary>
     public static Field<T20>
         Field20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20> left) =>
         (Field<T20>)left.Fields[19];
+
+    /// <summary>Returns the declared record field at position 20.</summary>
+    public static Field<T20>
+        Field20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20>> record) =>
+        record.FieldsRow.Field20();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -11197,6 +12679,14 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value20, ((Field<T20>)left.Fields[19]).Type),
             ExpressionOperand.Capture(value.Value21, ((Field<T21>)left.Fields[20]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+            T20, T21> left, Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+            T20, T21> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>, TResult> mapping) =>
@@ -11209,12 +12699,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -11223,12 +12727,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -11237,12 +12755,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -11251,12 +12783,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -11265,12 +12811,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -11279,12 +12839,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -11293,12 +12867,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
@@ -11307,12 +12895,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T15>)left.Fields[14];
 
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field15();
+
     /// <summary>Returns the original typed field at position 16.</summary>
     public static Field<T16>
         Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T16>)left.Fields[15];
+
+    /// <summary>Returns the declared record field at position 16.</summary>
+    public static Field<T16>
+        Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field16();
 
     /// <summary>Returns the original typed field at position 17.</summary>
     public static Field<T17>
@@ -11321,12 +12923,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T17>)left.Fields[16];
 
+    /// <summary>Returns the declared record field at position 17.</summary>
+    public static Field<T17>
+        Field17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field17();
+
     /// <summary>Returns the original typed field at position 18.</summary>
     public static Field<T18>
         Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T18>)left.Fields[17];
+
+    /// <summary>Returns the declared record field at position 18.</summary>
+    public static Field<T18>
+        Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field18();
 
     /// <summary>Returns the original typed field at position 19.</summary>
     public static Field<T19>
@@ -11335,6 +12951,13 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T19>)left.Fields[18];
 
+    /// <summary>Returns the declared record field at position 19.</summary>
+    public static Field<T19>
+        Field19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field19();
+
     /// <summary>Returns the original typed field at position 20.</summary>
     public static Field<T20>
         Field20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
@@ -11342,12 +12965,26 @@ public static partial class ExtendedRowOperations
             T20, T21> left) =>
         (Field<T20>)left.Fields[19];
 
+    /// <summary>Returns the declared record field at position 20.</summary>
+    public static Field<T20>
+        Field20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field20();
+
     /// <summary>Returns the original typed field at position 21.</summary>
     public static Field<T21>
         Field21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21> left) =>
         (Field<T21>)left.Fields[20];
+
+    /// <summary>Returns the declared record field at position 21.</summary>
+    public static Field<T21>
+        Field21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21>> record) =>
+        record.FieldsRow.Field21();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -11942,6 +13579,14 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value21, ((Field<T21>)left.Fields[20]).Type),
             ExpressionOperand.Capture(value.Value22, ((Field<T22>)left.Fields[21]).Type));
 
+    /// <summary>Creates a record with separately retained schema and captured values.</summary>
+    public static SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>>
+        Record<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+            T20, T21, T22> left, Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19, T20, T21, T22> values) =>
+        new(left, BoundRow(left, values));
+
     /// <summary>Uses a statically declared constructor mapping for this row.</summary>
     public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, TResult>(
         this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>, TResult> mapping) =>
@@ -11954,12 +13599,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T1>)left.Fields[0];
 
+    /// <summary>Returns the declared record field at position 1.</summary>
+    public static Field<T1>
+        Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field1();
+
     /// <summary>Returns the original typed field at position 2.</summary>
     public static Field<T2>
         Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T2>)left.Fields[1];
+
+    /// <summary>Returns the declared record field at position 2.</summary>
+    public static Field<T2>
+        Field2<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field2();
 
     /// <summary>Returns the original typed field at position 3.</summary>
     public static Field<T3>
@@ -11968,12 +13627,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T3>)left.Fields[2];
 
+    /// <summary>Returns the declared record field at position 3.</summary>
+    public static Field<T3>
+        Field3<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field3();
+
     /// <summary>Returns the original typed field at position 4.</summary>
     public static Field<T4>
         Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T4>)left.Fields[3];
+
+    /// <summary>Returns the declared record field at position 4.</summary>
+    public static Field<T4>
+        Field4<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field4();
 
     /// <summary>Returns the original typed field at position 5.</summary>
     public static Field<T5>
@@ -11982,12 +13655,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T5>)left.Fields[4];
 
+    /// <summary>Returns the declared record field at position 5.</summary>
+    public static Field<T5>
+        Field5<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field5();
+
     /// <summary>Returns the original typed field at position 6.</summary>
     public static Field<T6>
         Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T6>)left.Fields[5];
+
+    /// <summary>Returns the declared record field at position 6.</summary>
+    public static Field<T6>
+        Field6<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field6();
 
     /// <summary>Returns the original typed field at position 7.</summary>
     public static Field<T7>
@@ -11996,12 +13683,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T7>)left.Fields[6];
 
+    /// <summary>Returns the declared record field at position 7.</summary>
+    public static Field<T7>
+        Field7<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field7();
+
     /// <summary>Returns the original typed field at position 8.</summary>
     public static Field<T8>
         Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T8>)left.Fields[7];
+
+    /// <summary>Returns the declared record field at position 8.</summary>
+    public static Field<T8>
+        Field8<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field8();
 
     /// <summary>Returns the original typed field at position 9.</summary>
     public static Field<T9>
@@ -12010,12 +13711,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T9>)left.Fields[8];
 
+    /// <summary>Returns the declared record field at position 9.</summary>
+    public static Field<T9>
+        Field9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field9();
+
     /// <summary>Returns the original typed field at position 10.</summary>
     public static Field<T10>
         Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T10>)left.Fields[9];
+
+    /// <summary>Returns the declared record field at position 10.</summary>
+    public static Field<T10>
+        Field10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field10();
 
     /// <summary>Returns the original typed field at position 11.</summary>
     public static Field<T11>
@@ -12024,12 +13739,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T11>)left.Fields[10];
 
+    /// <summary>Returns the declared record field at position 11.</summary>
+    public static Field<T11>
+        Field11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field11();
+
     /// <summary>Returns the original typed field at position 12.</summary>
     public static Field<T12>
         Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T12>)left.Fields[11];
+
+    /// <summary>Returns the declared record field at position 12.</summary>
+    public static Field<T12>
+        Field12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field12();
 
     /// <summary>Returns the original typed field at position 13.</summary>
     public static Field<T13>
@@ -12038,12 +13767,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T13>)left.Fields[12];
 
+    /// <summary>Returns the declared record field at position 13.</summary>
+    public static Field<T13>
+        Field13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field13();
+
     /// <summary>Returns the original typed field at position 14.</summary>
     public static Field<T14>
         Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T14>)left.Fields[13];
+
+    /// <summary>Returns the declared record field at position 14.</summary>
+    public static Field<T14>
+        Field14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field14();
 
     /// <summary>Returns the original typed field at position 15.</summary>
     public static Field<T15>
@@ -12052,12 +13795,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T15>)left.Fields[14];
 
+    /// <summary>Returns the declared record field at position 15.</summary>
+    public static Field<T15>
+        Field15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field15();
+
     /// <summary>Returns the original typed field at position 16.</summary>
     public static Field<T16>
         Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T16>)left.Fields[15];
+
+    /// <summary>Returns the declared record field at position 16.</summary>
+    public static Field<T16>
+        Field16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field16();
 
     /// <summary>Returns the original typed field at position 17.</summary>
     public static Field<T17>
@@ -12066,12 +13823,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T17>)left.Fields[16];
 
+    /// <summary>Returns the declared record field at position 17.</summary>
+    public static Field<T17>
+        Field17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field17();
+
     /// <summary>Returns the original typed field at position 18.</summary>
     public static Field<T18>
         Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T18>)left.Fields[17];
+
+    /// <summary>Returns the declared record field at position 18.</summary>
+    public static Field<T18>
+        Field18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field18();
 
     /// <summary>Returns the original typed field at position 19.</summary>
     public static Field<T19>
@@ -12080,12 +13851,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T19>)left.Fields[18];
 
+    /// <summary>Returns the declared record field at position 19.</summary>
+    public static Field<T19>
+        Field19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field19();
+
     /// <summary>Returns the original typed field at position 20.</summary>
     public static Field<T20>
         Field20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T20>)left.Fields[19];
+
+    /// <summary>Returns the declared record field at position 20.</summary>
+    public static Field<T20>
+        Field20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field20();
 
     /// <summary>Returns the original typed field at position 21.</summary>
     public static Field<T21>
@@ -12094,12 +13879,26 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left) =>
         (Field<T21>)left.Fields[20];
 
+    /// <summary>Returns the declared record field at position 21.</summary>
+    public static Field<T21>
+        Field21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field21();
+
     /// <summary>Returns the original typed field at position 22.</summary>
     public static Field<T22>
         Field22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
             this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
             T20, T21, T22> left) =>
         (Field<T22>)left.Fields[21];
+
+    /// <summary>Returns the declared record field at position 22.</summary>
+    public static Field<T22>
+        Field22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+            this SqlRowRecord<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17,
+            T18, T19, T20, T21, T22>> record) =>
+        record.FieldsRow.Field22();
 
     /// <summary>Returns the immutable field list in SQL order.</summary>
     public static ImmutableArray<IField>
@@ -13014,6 +14813,355 @@ public static partial class ExtendedRowOperations
     public static Condition NotIn(
         this RowExpressionN left, IEnumerable<DynamicRecord> rows) =>
         left.NotIn(rows.Select(r => BindVariable(left, r)).ToArray());
+}
+
+public static partial class SqlRows
+{
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1>[] ToRowArray<TItem, T1>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1) =>
+        source.Select(item => Sql.Row(get1(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1>> ToRowList<TItem, T1>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1) =>
+        source.Select(item => Sql.Row(get1(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2>[] ToRowArray<TItem, T1, T2>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2) =>
+        source.Select(item => Sql.Row(get1(item), get2(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2>> ToRowList<TItem, T1, T2>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2) =>
+        source.Select(item => Sql.Row(get1(item), get2(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3>[] ToRowArray<TItem, T1, T2, T3>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>> get3) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3>> ToRowList<TItem, T1, T2, T3>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>> get3) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4>[] ToRowArray<TItem, T1, T2, T3, T4>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4>> ToRowList<TItem, T1, T2, T3, T4>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5>[] ToRowArray<TItem, T1, T2, T3, T4, T5>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5>> ToRowList<TItem, T1, T2, T3, T4, T5>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6>> ToRowList<TItem, T1, T2, T3, T4, T5, T6>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19, Func<TItem, Field<T20>> get20) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item), get20(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19, Func<TItem, Field<T20>> get20) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item), get20(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19, Func<TItem, Field<T20>> get20, Func<TItem,
+        Field<T21>> get21) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item), get20(item), get21(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19, Func<TItem, Field<T20>> get20, Func<TItem,
+        Field<T21>> get21) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item), get20(item), get21(item))).ToImmutableArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>[] ToRowArray<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19, Func<TItem, Field<T20>> get20, Func<TItem,
+        Field<T21>> get21, Func<TItem, Field<T22>> get22) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item), get20(item), get21(item), get22(item))).ToArray();
+
+    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>
+    public static ImmutableArray<RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>> ToRowList<TItem, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
+        IEnumerable<TItem> source, Func<TItem, Field<T1>> get1, Func<TItem, Field<T2>> get2, Func<TItem, Field<T3>>
+        get3, Func<TItem, Field<T4>> get4, Func<TItem, Field<T5>> get5, Func<TItem, Field<T6>> get6, Func<TItem,
+        Field<T7>> get7, Func<TItem, Field<T8>> get8, Func<TItem, Field<T9>> get9, Func<TItem, Field<T10>> get10,
+        Func<TItem, Field<T11>> get11, Func<TItem, Field<T12>> get12, Func<TItem, Field<T13>> get13, Func<TItem,
+        Field<T14>> get14, Func<TItem, Field<T15>> get15, Func<TItem, Field<T16>> get16, Func<TItem, Field<T17>> get17,
+        Func<TItem, Field<T18>> get18, Func<TItem, Field<T19>> get19, Func<TItem, Field<T20>> get20, Func<TItem,
+        Field<T21>> get21, Func<TItem, Field<T22>> get22) =>
+        source.Select(item => Sql.Row(get1(item), get2(item), get3(item), get4(item), get5(item), get6(item), get7(item), get8(item), get9(item), get10(item), get11(item), get12(item), get13(item), get14(item), get15(item), get16(item), get17(item), get18(item), get19(item), get20(item), get21(item), get22(item))).ToImmutableArray();
 }
 
 internal static class RowValueType<T>

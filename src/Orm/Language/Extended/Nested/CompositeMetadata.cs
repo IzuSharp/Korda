@@ -9,6 +9,8 @@ public abstract class SqlCompositeDeclaration
     public SqlName Name { get; }
     /// <summary>The closed carrier and SQL identity.</summary>
     public SqlTypeDescriptor Descriptor { get; }
+    /// <summary>The package of the declaration. PostgreSQL composite types are schema-qualified and have no package.</summary>
+    public SqlName? Package => null;
     /// <summary>Whether the named composite can occur in SQL expressions.</summary>
     public bool IsSqlUsable => true;
     /// <summary>Whether the declaration came from synthetic schema metadata.</summary>

@@ -17,12 +17,18 @@ public sealed class SqlTableRow<T>
         row = Sql.Row(fields.Fields);
     }
 
+    /// <summary>Binds one result row using the ordinal SQL descriptors of this table declaration.</summary>
+    public SqlTableRecord<T> Record(DynamicRecord values) => new(table, row.Record(values));
+
     /// <summary>Compares table columns positionally under SQL NULL semantics.</summary>
     public Condition Eq(SqlTableRow<T> other) => row.Eq(other.row);
     /// <summary>Tests table inequality under SQL NULL semantics.</summary>
     public Condition Ne(SqlTableRow<T> other) => row.Ne(other.row);
     /// <summary>Builds the complete query over this table declaration.</summary>
     public Query<T> Query() => Sql.Select(fields).From(table);
+    /// <summary>Uses the table projection as a nested row field while retaining the originating relation.</summary>
+    public SqlNestedTableField<T> AsField(string? mappingId = null, NestedBudget? budget = null) =>
+        new(table, Sql.RowAsField(fields, mappingId, budget));
     /// <summary>Collects all rows of this table projection as a typed bag.</summary>
     public Field<ImmutableArray<T>> AsMultiset() => Sql.Multiset(Query());
     /// <summary>Assigns a name to the table bag.</summary>

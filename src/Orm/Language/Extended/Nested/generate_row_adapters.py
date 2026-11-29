@@ -14,7 +14,7 @@ def line(items, indent):
 
 
 def main():
-    factory, methods = [], []
+    factory, methods, collectors = [], [], []
     for degree in range(1, 23):
         ix = range(1, degree+1)
         types = ", ".join(f"T{i}" for i in ix)
@@ -32,6 +32,13 @@ def main():
             target.append("        "+body+";")
             target.append("")
 
+        selectors = [f"Func<TItem, Field<T{i}>> get{i}" for i in ix]
+        calls = ", ".join(f"get{i}(item)" for i in ix)
+        for operation, result, finish in (("ToRowArray",expr+"[]","ToArray"),("ToRowList",f"ImmutableArray<{expr}>","ToImmutableArray")):
+            collectors.extend(["    /// <summary>Evaluates the declared field selectors once per input in column order.</summary>",
+                        f"    public static {result} {operation}<TItem, {types}>(",
+                        line(["IEnumerable<TItem> source",*selectors],"        ")+") =>",
+                        f"        source.Select(item => Sql.Row({calls})).{finish}();",""])
         def ext(name, result, parms, body, doc):
             emit(name, result, [f"this {expr} left", *parms], body, doc)
 
@@ -39,12 +46,14 @@ def main():
              "Captures a row using the declared built-in type of each CLR component.",factory)
         emit("BoundRow",expr,[f"{expr} left",f"{row} value"],
              "Sql.Row("+",\n            ".join(f"ExpressionOperand.Capture(value.Value{i}, ((Field<T{i}>)left.Fields[{i-1}]).Type)" for i in ix)+")","",public=False)
+        ext("Record",f"SqlRowRecord<{expr}>",[f"{row} values"],"new(left, BoundRow(left, values))","Creates a record with separately retained schema and captured values.")
         methods.extend(["    /// <summary>Uses a statically declared constructor mapping for this row.</summary>",
                         f"    public static Field<TResult> Mapping<{types}, TResult>(",
                         f"        this {expr} left, SqlRowMapping<{row}, TResult> mapping) =>",
                         "        mapping.Apply(left.Fields);",""])
         for i in ix:
             ext(f"Field{i}",f"Field<T{i}>",[],f"(Field<T{i}>)left.Fields[{i-1}]",f"Returns the original typed field at position {i}.")
+            emit(f"Field{i}",f"Field<T{i}>",[f"this SqlRowRecord<{expr}> record"],f"record.FieldsRow.Field{i}()",f"Returns the declared record field at position {i}.")
         ext("Fields","ImmutableArray<IField>",[],"left.Fields","Returns the immutable field list in SQL order.")
         ext("Size","int",[],"left.Fields.Length","Returns the fixed number of row components.")
         q = "Query<"+row+">"
@@ -128,7 +137,7 @@ def main():
     }
 }
 """
-    result=header+"public static partial class Sql\n{\n"+"\n".join(factory)+"}\n\npublic static partial class ExtendedRowOperations\n{\n"+"\n".join(methods)+"}\n\n"+helper
+    result=header+"public static partial class Sql\n{\n"+"\n".join(factory)+"}\n\npublic static partial class ExtendedRowOperations\n{\n"+"\n".join(methods)+"}\n\npublic static partial class SqlRows\n{\n"+"\n".join(collectors)+"}\n\n"+helper
     (HERE/"RowAdapters.g.cs").write_text(result)
 
 

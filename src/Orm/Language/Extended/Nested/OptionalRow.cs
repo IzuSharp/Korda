@@ -8,7 +8,7 @@ internal static partial class SqlSemanticBuilder
     internal static Field<TOptional> OptionalRow<T,TOptional>(Projection<T> projection, SqlType<TOptional> resultType,
         Table? nullableRelation, IField? key, string mappingId, NestedBudget? budget = null)
     {
-        if (resultType.Descriptor.Id.Value != "nested.optional" || resultType.Descriptor.Nullability != SqlNullability.NonNull)
+        if (resultType.Descriptor.Nullability != SqlNullability.NonNull)
             throw TypeMismatch("Nested.Optional.Result");
         var items = QueryProjection.Items(projection);
         var shape = CollectionShape(projection, mappingId, budget);

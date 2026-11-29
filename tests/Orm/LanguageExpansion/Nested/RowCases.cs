@@ -8,6 +8,13 @@ internal static class RowCases
         var b = Sql.Literal<int?>(2, SqlTypes.NullableInt32);
         var missing = Sql.Literal<int?>(null, SqlTypes.NullableInt32);
         var left = Sql.Row(a, missing);
+        var recordFields = left.Record(new Row<int?,int?>(8,null));
+        if (recordFields.Field1() != a || recordFields.ValuesRow.Node.Items[0] is not ParameterNode ||
+            recordFields.FieldsRow != left) throw new Exception("Declared record fields and captured values are distinct");
+        var calls = new List<int>();
+        var records = SqlRows.ToRowList(new[]{1,2}, v=>{calls.Add(10*v+1);return a;}, v=>{calls.Add(10*v+2);return b;});
+        if (records.Length!=2 || records[0].Field1()!=a || !calls.SequenceEqual([11,12,21,22]))
+            throw new Exception("Collector evaluation order");
         var mapped = left.Mapping(new SqlRowMapping<Row<int?,int?>,string>("fixture.constructor"));
         if (mapped.Node is not NestedRowNode { Shape: {MappingId:"fixture.constructor", JsonMembers.Length:2} })
             throw new Exception("Generated mapping identity and typed cell order");
@@ -26,6 +33,30 @@ internal static class RowCases
         if (tabA.Eq(tabB).Node is not RowCompareNode || tabA.Ne(tabB).Node is not RowCompareNode ||
             tabA.AsMultiset("bag").Node is not AliasNode { Expression: NestedMultisetNode }) throw new Exception("Declared table rows");
         Reject("KORM-SCOPE-001", () => Sql.TableRow(table,Sql.Project<int>(other.Column("a",SqlTypes.Int32))));
+        var tableField = tabA.AsField("fixture.table");
+        if (tableField.Table != table || tableField.Field.GetRow().Types.Length != 1) throw new Exception("Table-as-field origin");
+        var captured1 = Sql.Value(41); var captured2 = Sql.Value(99);
+        var greater = Sql.Row(captured1,captured2).Gt(Sql.Row(Sql.Literal(4),Sql.Literal(4)));
+        var original = (RowCompareNode)greater.Node;
+        var inverse = (RowCompareNode)greater.Converse().Node;
+        if (inverse.Comparison != ComparisonKind.Lt || inverse.Left != original.Right || inverse.Right != original.Left)
+            throw new Exception("Row converse");
+        var item = Sql.Row(captured1,captured2).IsNotNull().GetNullTestRow().Field(0, SqlTypes.Int32);
+        var sibling = (ParameterNode)captured2.Node;
+        Reject("KORM-BIND-001", () => item.Captured.Accept(new(sibling.Slot,-1,0,"sibling",sibling.Type),new ReadCell()));
+        var bagSource = Sql.Select(captured1,captured2);
+        var model = Sql.Multiset(bagSource).GetMultisetSource();
+        if (!ReferenceEquals(model.AsQuery(bagSource.Projection).Node,bagSource.Node) || model.Fields.Types.Length != 2 ||
+            Sql.MultisetAgg(captured1,captured2).GetRow().Field(1,SqlTypes.Int32).Node != captured2.Node)
+            throw new Exception("Original row and multiset query operands");
+        Reject("KORM-QUERY-002", () => model.AsQuery(Sql.Select(captured2,captured1).Projection));
+        var kt = Table.Define(Sql.Name("with_key"),[new(["b","a"],true,true,false)]);
+        var ka = kt.Column("a",SqlTypes.Int32); var kb=kt.Column("b",SqlTypes.Int32);
+        var kq = Sql.SelectDynamic(ka,kb);
+        var kr = Sql.TableRow(kt,kq.Projection).Record(new(kq.Projection.Shape,[DynamicCells.Create(SqlTypes.Int32,1),DynamicCells.Create(SqlTypes.Int32,2)]));
+        var ks = kr.Key();
+        if (kr.Table != kt || !ks.FieldsRow.Fields().SequenceEqual([kb,ka]) ||
+            ks.ValuesRow.Node.Items is not [ParameterNode,ParameterNode]) throw new Exception("Qualified typed key order");
         var snapshots = 0;
         var declared = SqlTypes.Define<byte[]>(SqlTypes.Binary.Descriptor, original => { snapshots++; return (byte[])original.Clone(); });
         var blob = table.Column("blob", declared);

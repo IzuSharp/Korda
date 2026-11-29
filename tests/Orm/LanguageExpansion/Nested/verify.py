@@ -52,8 +52,11 @@ def main():
         out, sql = Path(tmp) / "publish", Path(tmp) / "sql"
         subprocess.run(["dotnet", "publish", HERE / "Nested.csproj", "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-o", out], check=True)
-        subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
+        subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql, HERE / "decfloat-vectors.tsv"], check=True)
+        sqlite_version = sqlite3.sqlite_version
+        assert sqlite3.sqlite_version_info >= (3,45,0), "Collection aggregate sorting requires the SQLite 3.45 profile."
         check_collections(run_sqlite, sql, "Sqlite")
+        print(f"SQLite {sqlite_version} verified correlated, recursive and optional rows, ordering, bags and row predicates.")
         profiles = (("PostgreSql", "KORDA_NESTED_POSTGRES_CLIENT", ["-X", "-qAt", "-F", "\t", "-v", "ON_ERROR_STOP=1"], "SHOW server_version;", "18."),
                     ("MySql", "KORDA_NESTED_MYSQL_CLIENT", ["--batch", "--raw", "--skip-column-names"], "SELECT VERSION();", "8.4."),
                     ("MariaDb", "KORDA_NESTED_MARIADB_CLIENT", ["--batch", "--raw", "--skip-column-names"], "SELECT VERSION();", "11.8."))
@@ -63,7 +66,8 @@ def main():
             command = shlex.split(os.environ[var]) + flags
             def run(query):
                 return subprocess.run(command, text=True, check=True, input=query, stdout=subprocess.PIPE).stdout.splitlines()
-            assert run(ver)[0].startswith(prefix)
+            version = run(ver)[0]
+            assert version.startswith(prefix), version
             check_collections(run, sql, family)
             actual = run((sql / (family + ".sql")).read_text())
             assert actual == ["1\t1", "2\t2", "-1\t3"], actual
@@ -74,7 +78,7 @@ def main():
                 assert run((sql / "udt-sequence.sql").read_text()) == ["kept", "11", "11", "12", "13", "14"]
             if family == "MariaDb":
                 assert run((sql / "maria-sequence.sql").read_text()) == ["NULL","11","11","12"]
-            print(f"{family} {prefix} verified document table values, ordinality and missing-path defaults.")
+            print(f"{family} {version} verified correlated collections, row predicates, optional presence and document-table values.")
 
 
 if __name__ == "__main__":
