@@ -33,6 +33,15 @@ internal static class ExpansionSqlWriter
             case SetNode { ViewAccess: ViewAccess.ReadOnly } view:
                 writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
                 return true;
+            case CastNode { ValuesIntegralType: true } cell:
+                if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+                {
+                    writer.Write("CAST(");
+                    writer.Visit(cell.Value, 0);
+                    writer.Write(cell.ResultType.Id.Value.StartsWith("uint", StringComparison.Ordinal) ? " AS UNSIGNED)" : " AS SIGNED)");
+                }
+                else writer.Visit(cell.Value, parentPrecedence);
+                return true;
             case PhysicalLocatorNode locator:
                 PhysicalLocatorWriter.Write(locator, writer, capabilities);
                 return true;

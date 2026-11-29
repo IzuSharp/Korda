@@ -32,9 +32,9 @@ internal static class TableFunctionWriter
             node.Columns.Length != (node.WithOrdinality ? 2 : 1) ||
             node.OrdinalityColumn != (node.WithOrdinality ? node.Columns[^1].Alias : null))
             throw new KordaOrmException("KORM-QUERY-002", "TableFunction", "The builtin arguments and columns disagree.");
-        if (writer.Profile.Family == DatabaseFamily.Sqlite && node.Operation == TableFunctionKind.GenerateSeries)
+        if (writer.Profile.Family != DatabaseFamily.PostgreSql && node.Operation == TableFunctionKind.GenerateSeries)
         {
-            SqliteTableFunctionWriter.Series(node, writer);
+            RecursiveSeriesWriter.Write(node, writer);
             return true;
         }
         if (writer.Profile.Family != DatabaseFamily.PostgreSql)

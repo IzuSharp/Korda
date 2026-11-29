@@ -115,7 +115,7 @@ public static partial class Sql
             var row = rows[i].Node.RequireDegree(first.Types.Length);
             if (!row.Types.SequenceEqual(first.Types) || !row.ConversionIds.SequenceEqual(first.ConversionIds))
                 throw new KordaOrmException("KORM-QUERY-002", "Values", "All tuples must match each declared SQL type and conversion.");
-            queries[i] = SqlSemanticBuilder.SelectProjection([.. columns.Select((c, j) => new ProjectionItem(row.Items[j], c.Alias, c.Type))]);
+            queries[i] = SqlSemanticBuilder.SelectProjection([.. columns.Select((c, j) => new ProjectionItem(ValuesCell(row.Items[j], c), c.Alias, c.Type))]);
             captures = ParameterValues.MergeCaptured(captures, rows[i].Captured);
         }
 
@@ -126,4 +126,14 @@ public static partial class Sql
                     SqlSemanticBuilder.Set(SetOperationKind.UnionAll, queries[i], queries[i + 1], [], null, null, []);
         return new(SqlSemanticBuilder.DerivedTable(queries[0], RelationId.Allocate(), "v"), shape, captures);
     }
+    private static SqlNode ValuesCell(SqlNode expression, ResultColumn column)
+    {
+        // A prepared NULL can determine the first UNION operand's field metadata.
+        // MariaDB otherwise pads later integer results with binary zero bytes.
+        if (expression is ParameterNode or LiteralNode { Value: TypedLiteral.NullValue } &&
+            column.Type.Id.Value is "int8" or "int16" or "int32" or "int64" or "uint8" or "uint16" or "uint32" or "uint64")
+            return new CastNode(expression, column.Type, column.ConversionId) { ValuesIntegralType = true };
+        return expression;
+    }
+
 }

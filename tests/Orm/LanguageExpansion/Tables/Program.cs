@@ -113,6 +113,19 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
         w.Visit(node, 0);
         File.WriteAllText(Path.Combine(args[0], file), w.ToString());
     }
+    var recursive = Sql.GenerateSeries(2, 9, 3).As("g", "x").WithOrdinality("n");
+    var recursionSql = new Writer(profile);
+    recursionSql.Visit(recursive.Node, 0);
+    if (recursionSql.Occurrences.Count != 3 || recursionSql.Slots.Distinct().Count() != 3)
+        throw new Exception("Each bound of a stepped series is evaluated and emitted exactly once.");
+    File.WriteAllText(Path.Combine(args[0], "series-" + profile.Family + ".sql"), recursionSql.ToString());
+    var values = Sql.Values(Sql.Row(Sql.Value(7, SqlTypes.Int32), Sql.Value((int?)null, SqlTypes.NullableInt32)),
+                            Sql.Row(Sql.Value(7, SqlTypes.Int32), Sql.Value((int?)null, SqlTypes.NullableInt32)),
+                            Sql.Row(Sql.Value(4, SqlTypes.Int32), Sql.Value((int?)5, SqlTypes.NullableInt32)));
+    var valuesSql = new Writer(profile); valuesSql.Visit(values.Node, 0);
+    if (valuesSql.Occurrences.Count != 6 || values.Shape.Columns[1].Type != SqlTypes.NullableInt32.Descriptor)
+        throw new Exception("VALUES must preserve row order, repeated rows and nullable column descriptors.");
+    File.WriteAllText(Path.Combine(args[0], "values-" + profile.Family + ".sql"), valuesSql.ToString());
     if (profile.Family == DatabaseFamily.Sqlite)
     {
         Save("rowid-qualified.sql", qualified.Node);
@@ -198,7 +211,7 @@ sealed class Writer(SqlProfile profile, DialectCapabilitySet? capabilities = nul
     {
         Occurrences.Add(new(slot, index, Slots.Count, "p" + Slots.Count, type) { Constraint = constraint });
         Slots.Add(slot);
-        return "$" + Slots.Count.ToString(CultureInfo.InvariantCulture);
+        return profile.Family == DatabaseFamily.PostgreSql ? "$" + Slots.Count.ToString(CultureInfo.InvariantCulture) : "?";
     }
     public void Visit(SqlNode node, int precedence)
     {
@@ -211,8 +224,14 @@ sealed class Writer(SqlProfile profile, DialectCapabilitySet? capabilities = nul
             case ColumnNode c: Write(Quote(new(["s", c.Name.Segments[^1]]))); break;
             case AliasNode a: Visit(a.Expression, 0); break;
             case SelectNode select:
-                Write("SELECT "); Visit(select.Projection[0].Expression, 0);
-                Write(" AS " + Quote(new([select.Projection[0].Alias]))); break;
+                Write("SELECT ");
+                for (int i = 0; i < select.Projection.Length; i++)
+                {
+                    if (i > 0) Write(", ");
+                    Visit(select.Projection[i].Expression, 0);
+                    Write(" AS " + Quote(new([select.Projection[i].Alias])));
+                }
+                break;
             case DerivedTableNode derived: Write("("); Visit(derived.Query, 0); Write(") AS " + Quote(new([derived.Alias]))); break;
             case TableNode t: Write(Quote(t.Name)); if (t.Alias is { } alias) Write(" AS " + Quote(new([alias]))); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;

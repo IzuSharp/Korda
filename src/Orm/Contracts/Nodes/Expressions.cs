@@ -116,7 +116,10 @@ internal sealed record FunctionNode(FunctionId Function, ImmutableArray<SqlNode>
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
 }
 internal sealed record CastNode(SqlNode Value, SqlTypeDescriptor ResultType,
-    string? ConversionId) : SqlNode(NodeKind.Cast);
+    string? ConversionId) : SqlNode(NodeKind.Cast)
+{
+    internal bool ValuesIntegralType { get; init; }
+}
 internal sealed record NullabilityNode(SqlNode Value, SqlTypeDescriptor ResultType,
     string? ConversionId) : SqlNode(NodeKind.Nullability);
 internal sealed record CaseBranchNode(SqlNode Test, SqlNode Result);

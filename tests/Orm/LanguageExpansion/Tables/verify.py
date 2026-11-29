@@ -80,3 +80,53 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
         physical = subprocess.run(json.loads(client), input=query, check=True, capture_output=True, text=True).stdout.splitlines()
         assert physical == ["tid|000000000001|4294967295|t","t","t"], physical
         print("PostgreSQL verified physical ctid bytes, outer-join NULL, widened OID and explicit catalog column.")
+    # Reuse the same SQL with different frozen values, including non-divisible endpoints.
+    samples = [((1, 6, 2), [(1,1),(3,2),(5,3)]), ((5, -2, -3), [(5,1),(2,2),(-1,3)]),
+               ((7, 1, 2), []), ((1, 7, -2), []), ((0, 0, -2147483648), [(0,1)]),
+               ((2147483647, 2147483647, 1), [(2147483647,1)]),
+               ((2147483647, -2147483648, -2147483648), [(2147483647,1),(-1,2)])]
+    values_data = (7, None, 7, None, 4, 5)
+    def statements(family):
+        series = (out / ("series-" + family + ".sql")).read_text()
+        values = (out / ("values-" + family + ".sql")).read_text()
+        return f"SELECT x,n FROM {series} ORDER BY n", f"SELECT c1, c2 FROM {values} ORDER BY c1"
+    with sqlite3.connect(":memory:") as db:
+        series, values = statements("Sqlite")
+        for params, rows in samples:
+            assert db.execute(series, params).fetchall() == rows, params
+        try:
+            db.execute(series, (1, 3, 0)).fetchall()
+        except sqlite3.OperationalError as e:
+            assert "overflow" in str(e), e
+        else:
+            raise AssertionError("A zero step was accepted.")
+        assert db.execute(values, values_data).fetchall() == [(4,5),(7,None),(7,None)]
+    for family, var in [("PostgreSql","POSTGRESQL"),("MySql","MYSQL"),("MariaDb","MARIADB")]:
+        command = os.getenv("KORDA_COMPOUND_" + var)
+        if not command:
+            continue
+        cmd = json.loads(command)
+        series, values = statements(family)
+        postgres = family == "PostgreSql"
+        def prepared(sql, arguments, extra=""):
+            items = ",".join("NULL" if v is None else str(v) for v in arguments)
+            if postgres:
+                return "PREPARE q(" + ",".join(["integer"] * len(arguments)) + ") AS " + sql + "; EXECUTE q(" + items + ");"
+            variables = ["@v" + str(i) for i in range(len(arguments))]
+            bindings = ",".join(k+"="+v for k,v in zip(variables,items.split(",")))
+            escaped = sql.replace("'", "''")
+            return ("SET SESSION sql_mode=CONCAT_WS(',',@@sql_mode,'ANSI_QUOTES'); " + extra +
+                    f"PREPARE q FROM '{escaped}'; SET {bindings}; EXECUTE q USING " + ",".join(variables) + ";")
+        for params, rows in samples:
+            p = subprocess.run(cmd,input=prepared(series,params),text=True,capture_output=True,check=True)
+            actual = [tuple(map(int,r.replace("\t","|").split("|"))) for r in p.stdout.splitlines()]
+            assert actual == rows,(family,params,actual,rows)
+        p = subprocess.run(cmd,input=prepared(series,(1,3,0)),text=True,capture_output=True)
+        assert p.returncode and ("step size cannot equal zero" in p.stderr if postgres else "1242" in p.stderr), (family,p.stderr)
+        if not postgres:
+            limit = "cte_max_recursion_depth" if family == "MySql" else "max_recursive_iterations"
+            p = subprocess.run(cmd,input=prepared(series,(1,3,1),f"SET SESSION {limit}=1; "),text=True,capture_output=True)
+            assert p.returncode and "1242" in p.stderr and not p.stdout.strip(),(family,p.stdout,p.stderr)
+        p = subprocess.run(cmd,input=prepared(values,values_data),text=True,capture_output=True,check=True)
+        assert [r.replace("\t","|").replace("NULL","") for r in p.stdout.splitlines()] == ["4|5","7|","7|"], (family,p.stdout)
+        print(f"{family} checked ordered signed series, negative/zero/endpoint cases and duplicate nullable VALUES.")
