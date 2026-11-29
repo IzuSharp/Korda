@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 
 if (args.Length != 1) throw new ArgumentException("Expected an output JSON path.");
+ClrMetadataCases.Verify(IsClrMetadata);
 var names = new[] { "Korda.Orm.Contracts", "Korda.Orm.Types", "Korda.Orm.Language", "Korda.Orm.Rendering" };
 var assemblies = names.Select(name => Assembly.Load(new AssemblyName(name))).ToArray();
 var methods = new List<object>();
@@ -65,10 +66,13 @@ static bool IsClrMetadata(MethodInfo method, Type owner)
     // A normal CLR equality/hash/formatting member cannot create a SQL expression.
     if (method.GetBaseDefinition().DeclaringType == typeof(object) &&
         method.Name is nameof(object.Equals) or nameof(object.GetHashCode) or nameof(object.ToString)) return true;
-    bool valueEquality = owner.GetInterfaces().Any(i => i.IsGenericType &&
+    if (owner.IsInterface || method.ReturnType != typeof(bool) || method.IsGenericMethod ||
+        method.Name is not (nameof(object.Equals) or "op_Equality" or "op_Inequality")) return false;
+    var contract = owner.GetInterfaces().FirstOrDefault(i => i.IsGenericType &&
         i.GetGenericTypeDefinition() == typeof(IEquatable<>) && i.GenericTypeArguments[0] == owner);
-    if (valueEquality && method.ReturnType == typeof(bool) &&
-        method.Name is nameof(object.Equals) or "op_Equality" or "op_Inequality") return true;
-
-    return false;
+    if (contract is null) return false;
+    if (method.Name == nameof(object.Equals))
+        return !method.IsStatic && owner.GetInterfaceMap(contract).TargetMethods.Contains(method);
+    return method.IsSpecialName && method.IsStatic &&
+        method.GetParameters() is [var left, var right] && left.ParameterType == owner && right.ParameterType == owner;
 }
