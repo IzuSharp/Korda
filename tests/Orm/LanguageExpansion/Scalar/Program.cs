@@ -11,6 +11,16 @@ internal static partial class Program
     public static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        if (args is ["--server", var profile, var outputPath])
+        {
+            var family = profile switch
+            {
+                "postgres" => DatabaseFamily.PostgreSql, "mysql" => DatabaseFamily.MySql,
+                "mariadb" => DatabaseFamily.MariaDb, _ => throw new ArgumentException("Unknown scalar server.")
+            };
+            WriteServerCases(outputPath, family);
+            return;
+        }
         Expect("KORM-BIND-005", () => Sql.OffsetDateTime(DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(1))));
         Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetDateTime(), DatabaseFamily.PostgreSql));
         Expect("KORM-BIND-005", () => Sql.LocalTime("12:00:00.000000001"));

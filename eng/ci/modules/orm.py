@@ -2,6 +2,7 @@
 
 from runner import Command
 from modules.orm_language import COMMANDS as LANGUAGE_CHECKS
+from modules.orm_language_servers import SERVER_SUITES
 
 
 HOST = ("dotnet",)
@@ -60,6 +61,10 @@ def recipes():
 
     for suite, (entry, *args) in LANGUAGE_CHECKS.items():
         add("language." + suite, HOST if suite == "api" else NATIVE, py("LanguageExpansion/" + entry, *args))
+    for suite, family in SERVER_SUITES.items():
+        component = suite.partition(".")[0]
+        add("language." + suite, FAMILIES[family][2],
+            py("LanguageExpansion/server_fixture.py", "--suite", component, "--family", family))
     add("precompile.coverage", HOST, py("Precompile/Coverage/verify.py"))
     add("schema.offline", HOST, shell("SchemaTool/check.sh", "--offline"))
     add("batch.contracts.native", NATIVE, py("Batch/check.py", "--mode", "native"))
