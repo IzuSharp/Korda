@@ -11,6 +11,9 @@ internal static class ExpansionSqlWriter
             case ReturningProjectionNode { Image: not null } returning:
                 DataChangeDeltaLowering.WriteProjection(returning, writer);
                 return true;
+            case NestedOptionalRowNode optional:
+                OptionalRowWriter.Write(optional, writer);
+                return true;
             case NestedMultisetNode nested:
                 MultisetQueryWriter.Write(nested, writer);
                 return true;

@@ -117,6 +117,17 @@ internal static class Program
         var plain = Sql.Column(N("value"), SqlTypes.Text);
         Check(Sql.CreateType("t").As(plain).ToCommand().Node.Actions is [DefineComposite { Attributes.Length: 1 }], "Composite attribute");
         Reject(() => Sql.CreateType("t").As(plain, plain).ToCommand());
+        var smallSequence = Sql.Sequence(N("s"), SqlTypes.Int16);
+        var declared = Sql.CreateSequence(smallSequence).StartWith(3).IncrementBy(Sql.Literal((short)2)).ToCommand();
+        Check(declared.Node.Actions is [DefineSequence { Type: null, Start.Value: LiteralNode { Type.Id.Value: "int16" },
+            Increment.Value: LiteralNode { Type.Id.Value: "int16" } }], "Sequence input type is independent of emitted AS.");
+        var retyped = Sql.CreateSequenceIfNotExists(smallSequence).As<int>().StartWith(4).ToCommand();
+        Check(retyped.Node.Actions is [DefineSequence { Type.Id.Value: "int32", Start.Value: LiteralNode { Type.Id.Value: "int16" } }],
+            "Explicit AS does not change the target's numeric conversion.");
+        Reject(() => Sql.CreateSequence(smallSequence).StartWith(32768));
+        Reject(() => Sql.AlterSequence(smallSequence).RestartWith(Sql.Literal(3L)));
+        Check(Sql.AlterSequenceIfExists(smallSequence).MinValue(new Param<short>("minimum", SqlTypes.Int16)).ToCommand().Node.Actions is
+            [DefineSequence { Min.Value: ParameterNode }], "Declared ALTER sequence option preserves its slot type.");
         var sequence = Sql.CreateSequence("s").As(SqlTypes.Int64).StartWith(5).IncrementBy(1).NoMaxValue().NoCycle().ToCommand();
         Check(sequence.Node.Actions is [DefineSequence { Start.Choice: DdlSequenceChoice.Explicit, Max.Choice: DdlSequenceChoice.None, Cycle: false }], "Sequence option tags");
         Reject(() => Sql.CreateSequence("s").IncrementBy(0).ToCommand());

@@ -43,7 +43,7 @@ def sqlite_cases(statements, controls):
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements, controls, domain_statements, routine_comment):
+def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -88,6 +88,13 @@ def server_cases(family, client, statements, controls, domain_statements, routin
                       "BEGIN PERFORM n::ddl_amount; RAISE EXCEPTION 'domain accepted %', n; "
                       "EXCEPTION WHEN check_violation THEN NULL; END; END LOOP; END $$;", "ROLLBACK;"]
             assert execute("\n".join(checks)) == ["5|t"]
+        if sequence_statements:
+            create, restart = sequence_statements
+            next_value = "SELECT nextval('ddl_seq');" if postgres else "SELECT NEXT VALUE FOR ddl_seq;"
+            sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value]
+            if postgres:
+                sql.append("ROLLBACK;")
+            assert execute("\n".join(sql)) == ["3", "5", "9"]
         tx = [stmt + ";" for stmt in transaction_sequence(controls)]
         if not postgres:
             tx.insert(0, prefix)
@@ -126,7 +133,9 @@ def main():
                 server_cases(family, client, (directory / (family + ".sql")).read_text().splitlines(),
                              (directory / (family + ".tx.sql")).read_text().splitlines(),
                              (directory / "PostgreSql.domain.sql").read_text().splitlines() if family == "PostgreSql" else [],
-                             (directory / "PostgreSql.routine.sql").read_text().strip() if family == "PostgreSql" else "")
+                             (directory / "PostgreSql.routine.sql").read_text().strip() if family == "PostgreSql" else "",
+                             (directory / (family + ".sequence.sql")).read_text().splitlines()
+                             if family in {"PostgreSql", "MariaDb"} else [])
 
 
 if __name__ == "__main__":

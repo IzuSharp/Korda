@@ -306,6 +306,16 @@ public sealed class RowExpressionN : IFieldOrRow, IRowPayload
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
 
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpressionN(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) : this(node, captured)
+    {
+        Fields = Frozen.Copy(fields);
+        if (Fields.Length != Degree || Fields.Where((f,i) => f is not IFieldPayload p ||
+                f.TypeDescriptor != node.Types[i] || p.Node != node.Items[i]).Any())
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(fields), "Row handles must match each ordered SQL component.");
+    }
+
     internal RowExpressionN(RowValueNode node, ParameterValues captured) =>
         (Node, Captured) = (node.RequireDegree(), captured);
 }

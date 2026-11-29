@@ -20,6 +20,13 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => Sql.CurrentTimestamp(7));
         Expect("KORM-QUERY-002", () => Sql.Now(Sql.Literal(-1, SqlTypes.Int32)));
         Check(Sql.CurrentLocalDateTime(Sql.Literal(2, SqlTypes.Int32)).TypeDescriptor.Facets.Precision == 2, "Structural clock precision");
+        var extractDate = Sql.Literal(new DateOnly(2024, 2, 29), SqlTypes.Date);
+        Check(extractDate.Extract(SqlDatePart.Day).Node is FunctionNode { Function: FunctionId.Extract }, "Receiver extract");
+        Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Hour));
+        Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Day, SqlTypes.Text));
+        Expect("KORM-QUERY-002", () => Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Day, SqlTypes.Int32));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new TimeOnly(1, 0), SqlDatePart.Nanosecond), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new DateOnly(2024, 1, 1), SqlDatePart.Year, SqlTypes.Decimal), DatabaseFamily.Sqlite));
         VerifyOffsetTimes();
         VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
@@ -112,6 +119,12 @@ internal static partial class Program
         Sqlite("century-boundary", Sql.Century(leapDay));
         Sqlite("millennium-boundary", Sql.Millennium(leapDay));
         Sqlite("decade", Sql.Decade(sunday));
+        Sqlite("extract-date-year", Sql.Extract(leapDay, SqlDatePart.Year));
+        Sqlite("extract-time-second", Sql.Extract(endOfDay, SqlDatePart.Second));
+        Sqlite("extract-leap-doy", Sql.ExtractLarge(leapDay, SqlDatePart.DayOfYear));
+        Sqlite("extract-iso-sunday", Sql.Extract(sunday, SqlDatePart.IsoDayOfWeek, SqlTypes.Float64));
+        Sqlite("extract-big-epoch", Sql.ExtractLarge(new DateOnly(2100, 1, 1), SqlDatePart.Epoch));
+        Sqlite("extract-null", Sql.ExtractNullable((DateTime?)null, SqlDatePart.Minute, SqlTypes.NullableInt16));
         Sqlite("epoch32-negative", Sql.Epoch(new DateOnly(1969, 12, 31)));
         Sqlite("epoch32-null", Sql.EpochNullable((DateOnly?)null));
         Sqlite("epoch32-overflow", Sql.Epoch(new DateOnly(2100, 1, 1)));

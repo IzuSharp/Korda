@@ -33,8 +33,11 @@ public sealed class PostgresTypeDeclaration<T>
     /// <summary>The schema-declared codec required when binding or reading this carrier.</summary>
     public string CodecId { get; }
 
-    internal PostgresTypeDeclaration(PostgresTypeFamily family, SqlName name, SqlType<T> type, string codecId) =>
-        (Family, Name, Type, CodecId) = (family, name, type, codecId);
+    /// <summary>The closed subtype required by this range, including CLR identity and facets.</summary>
+    public SqlTypeDescriptor? RangeElement { get; }
+
+    internal PostgresTypeDeclaration(PostgresTypeFamily family, SqlName name, SqlType<T> type, string codecId, SqlTypeDescriptor? element = null) =>
+        (Family, Name, Type, CodecId, RangeElement) = (family, name, type, codecId, element);
 
     /// <summary>Captures the value as a typed SQL parameter using the declaration's own snapshot policy.</summary>
     public Field<T> Value(T value) => ExpressionOperand.Capture(value, Type);
@@ -63,15 +66,31 @@ public static partial class Sql
         if (family == PostgresTypeFamily.Range && facets?.ElementType is null)
             throw new KordaOrmException("KORM-TYPE-001", "PostgresType", "A range declaration requires its SQL subtype.");
         var type = SqlTypes.Define<T>(new(SqlSemanticBuilder.QualifiedTypeId(prefix, name), typeof(T), nullability, facets ?? new()), snapshot);
-        return new(family, name, type, codecId);
+        SqlTypeDescriptor? element = family != PostgresTypeFamily.Range ? null : facets!.ElementType!.Value.Value switch
+        {
+            "int32" => SqlTypes.Int32.Descriptor, "int64" => SqlTypes.Int64.Descriptor, "decimal" => SqlTypes.Decimal.Descriptor,
+            "date" => SqlTypes.Date.Descriptor, "timestamp" => SqlTypes.Timestamp.Descriptor, "timestamptz" => SqlTypes.TimestampTz.Descriptor,
+            _ => throw new KordaOrmException("KORM-TYPE-001", "PostgresType", "A custom range subtype needs an explicit closed descriptor.")
+        };
+        return new(family, name, type, codecId, element);
+    }
+
+    /// <summary>Declares a range over an explicit closed SQL subtype, including custom domains and facets.</summary>
+    public static PostgresTypeDeclaration<TRange> PostgresRange<TRange,TElement>(SqlName name, SqlType<TElement> element,
+        string codecId, Func<TRange,TRange> snapshot, SqlNullability nullability = SqlNullability.NonNull)
+    {
+        if (string.IsNullOrWhiteSpace(codecId)) throw new KordaOrmException("KORM-TYPE-001", "PostgresRange", "A closed range codec identity is required.");
+        var descriptor = new SqlTypeDescriptor(SqlSemanticBuilder.QualifiedTypeId("pg.range", name), typeof(TRange), nullability, new(ElementType: element.Descriptor.Id));
+        return new(PostgresTypeFamily.Range, name, SqlTypes.Define(descriptor, snapshot), codecId, element.Descriptor);
     }
 
     /// <summary>Tests membership in a typed PostgreSQL range without decoding or converting the range to text.</summary>
     public static Condition RangeContains<TRange,TElement>(PostgresTypeDeclaration<TRange> declaration, Field<TRange> range, Field<TElement> value)
     {
         if (declaration.Family != PostgresTypeFamily.Range || declaration.Type.Descriptor != range.TypeDescriptor ||
-            range.TypeDescriptor.Facets.ElementType != value.TypeDescriptor.Id)
+            declaration.RangeElement is null)
             throw SqlSemanticBuilder.TypeMismatch("RangeContains");
+        SqlSemanticBuilder.RequireMatch(declaration.RangeElement, value.TypeDescriptor, "RangeContains.Element", allowNullablePair: true);
         return new(new RangeContainsNode(range.Node, value.Node), ParameterValues.MergeCaptured(range.Captured, value.Captured));
     }
 }
