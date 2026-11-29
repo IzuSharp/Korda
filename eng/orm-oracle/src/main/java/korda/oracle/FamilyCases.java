@@ -239,6 +239,12 @@ final class FamilyCases extends FirstCases {
                         .as("JsonNull"),
                     jsonbGetAttribute(inline((org.jooq.JSONB) null, JSONB), k).isNull().as("SqlNull"));
             }
+            case "merge-cardinality" -> {
+                var target = table(name("merge_target")).as("b");
+                var source = values(row(inline(11), inline(15)), row(inline(11), inline(30))).as("s", "id", "price");
+                yield db.mergeInto(target).using(source).on(col("b", "id", INTEGER).eq(col("s", "id", INTEGER)))
+                    .whenMatchedThenUpdate().set(col("b", "price", INTEGER), col("s", "price", INTEGER));
+            }
             case "merge-unsupported" -> query("m04");
             case "jsontable-unsupported" -> query("n02");
             case "xmltable-unsupported" -> query("n03");
