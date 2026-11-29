@@ -1,6 +1,7 @@
 """Check SQL results and profile diagnostics emitted by the aggregate Native AOT fixture."""
 
 import argparse
+from ordered_group_cases import verify as verify_ordered_groups
 from math import isclose
 from pathlib import Path
 import sqlite3
@@ -24,13 +25,7 @@ def expected_guard(family, operation):
         return None
     if name in {"countDistinct.asterisk", "countLargeDistinct.asterisk"}:
         return "aggregate.qualified-asterisk"
-    if family != "Sqlite" and name in {"minBy", "maxBy"}:
-        return "arg-by-ordered-array"
-    if family != "Sqlite" and name in {"mode", "mode.builder", "withinGroupOrderBy.deferred", "percentileCont", "percentileDisc",
-                "approxPercentileCont", "approxPercentileDisc"}:
-        return "ordered-set"
-    if name in {"arrayAgg", "arrayAggDistinct"} or (family != "Sqlite" and name in {
-            "median"}):
+    if name in {"arrayAgg", "arrayAggDistinct"}:
         return "aggregate.grammar"
     if family == "Sqlite":
         if name in {"stddevPopOver.alias", "stddevSampOver.alias", "varPopOver.alias", "varSampOver.alias", "proof.regr-window"}:
@@ -115,3 +110,6 @@ if __name__ == "__main__":
                               ("MySql", args.mysql_container), ("MariaDb", args.mariadb_container)):
         if family == "Sqlite" or container:
             check(family, Path(f"{args.fragments}.{family}.tsv"), container)
+
+        if container and family in {"MySql", "MariaDb"}:
+            verify_ordered_groups(args.fragments, family, container)

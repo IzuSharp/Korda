@@ -69,7 +69,22 @@
     {
       "OperationId": "aggregate.approxPercentileCont",
       "AvailabilityId": "aggregate.approxPercentileCont",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
@@ -77,14 +92,74 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont.direct-argument",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.direct-argument",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.approxPercentileDisc",
       "AvailabilityId": "aggregate.approxPercentileDisc",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
@@ -92,7 +167,52 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc.direct-argument",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.direct-argument",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -331,6 +451,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.corr",
+      "AvailabilityId": "aggregate.corr.unmaterialized-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.unmaterialized-input",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -584,6 +718,20 @@
     },
     {
       "OperationId": "aggregate.covarPop",
+      "AvailabilityId": "aggregate.covarPop.unmaterialized-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.covarPop",
       "AvailabilityId": "aggregate.covarPop.wide-or-inexact-coordinate",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -621,6 +769,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.covarSamp",
+      "AvailabilityId": "aggregate.covarSamp.unmaterialized-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.unmaterialized-input",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -823,14 +985,56 @@
     {
       "OperationId": "aggregate.maxBy",
       "AvailabilityId": "aggregate.maxBy",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.maxBy",
+      "AvailabilityId": "aggregate.maxBy.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.maxBy",
+      "AvailabilityId": "aggregate.maxBy.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.maxBy",
+      "AvailabilityId": "aggregate.maxBy.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -865,14 +1069,56 @@
     {
       "OperationId": "aggregate.median",
       "AvailabilityId": "aggregate.median",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.median",
+      "AvailabilityId": "aggregate.median.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.median",
+      "AvailabilityId": "aggregate.median.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.median",
+      "AvailabilityId": "aggregate.median.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -893,14 +1139,56 @@
     {
       "OperationId": "aggregate.minBy",
       "AvailabilityId": "aggregate.minBy",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.minBy",
+      "AvailabilityId": "aggregate.minBy.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.minBy",
+      "AvailabilityId": "aggregate.minBy.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.minBy",
+      "AvailabilityId": "aggregate.minBy.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -935,28 +1223,140 @@
     {
       "OperationId": "aggregate.mode",
       "AvailabilityId": "aggregate.mode",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode",
+      "AvailabilityId": "aggregate.mode.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode",
+      "AvailabilityId": "aggregate.mode.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode",
+      "AvailabilityId": "aggregate.mode.mode-order-degree",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.multiple-mode-keys",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode",
+      "AvailabilityId": "aggregate.mode.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.mode.builder",
       "AvailabilityId": "aggregate.mode.builder",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode.builder",
+      "AvailabilityId": "aggregate.mode.builder.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode.builder",
+      "AvailabilityId": "aggregate.mode.builder.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode.builder",
+      "AvailabilityId": "aggregate.mode.builder.mode-order-degree",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.multiple-mode-keys",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.mode.builder",
+      "AvailabilityId": "aggregate.mode.builder.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1018,7 +1418,22 @@
     {
       "OperationId": "aggregate.percentileCont",
       "AvailabilityId": "aggregate.percentileCont",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileCont",
+      "AvailabilityId": "aggregate.percentileCont.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
@@ -1026,14 +1441,74 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileCont",
+      "AvailabilityId": "aggregate.percentileCont.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileCont",
+      "AvailabilityId": "aggregate.percentileCont.direct-argument",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.direct-argument",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileCont",
+      "AvailabilityId": "aggregate.percentileCont.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.percentileDisc",
       "AvailabilityId": "aggregate.percentileDisc",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": "aggregate.mysql.ordered-json-table",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc.coordinate-scope",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
@@ -1041,7 +1516,52 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ordered-set.cell-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc.coordinate-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.lossless-integer-cell",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc.direct-argument",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.direct-argument",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "ordered-set.window-frame",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1278,6 +1798,20 @@
     },
     {
       "OperationId": "aggregate.regrIntercept",
+      "AvailabilityId": "aggregate.regrIntercept.unmaterialized-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrIntercept",
       "AvailabilityId": "aggregate.regrIntercept.wide-or-inexact-coordinate",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -1315,6 +1849,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrR2",
+      "AvailabilityId": "aggregate.regrR2.unmaterialized-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.unmaterialized-input",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1376,6 +1924,20 @@
     },
     {
       "OperationId": "aggregate.regrSXY",
+      "AvailabilityId": "aggregate.regrSXY.unmaterialized-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrSXY",
       "AvailabilityId": "aggregate.regrSXY.wide-or-inexact-coordinate",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -1427,6 +1989,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrSlope",
+      "AvailabilityId": "aggregate.regrSlope.unmaterialized-input",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.unmaterialized-input",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

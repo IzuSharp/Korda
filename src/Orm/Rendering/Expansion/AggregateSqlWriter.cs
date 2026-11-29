@@ -24,6 +24,8 @@ internal static class AggregateSqlWriter
         }
         if (node is OverNode { Function: AggregateCallNode aggregate } windowed)
         {
+            if (MySqlOrderedAggregateWriter.Matches(aggregate.Operation, writer.Profile))
+                throw Unsupported(aggregate.Operation,writer,"ordered-set.window-frame");
             var lowered = AggregateFilterLowering.LowerFilter(aggregate, writer.Profile);
             if (SqlSemanticBuilder.Hypothetical(lowered.Operation))
                 throw Unsupported(lowered.Operation, writer, "rank.window-ordered-set");
@@ -58,6 +60,7 @@ internal static class AggregateSqlWriter
         var profile = w.Profile.Family;
         if (node.Arguments is [QualifiedAsteriskNode] && profile != DatabaseFamily.PostgreSql)
             throw Unsupported(node.Operation, w, "aggregate.qualified-asterisk");
+        if (MySqlOrderedAggregateWriter.TryWrite(node,w)) return;
         node = AggregateFilterLowering.LowerFilter(node, w.Profile);
         if (RegressionSqlWriter.TryWrite(node, w) || BitAggregateSqlWriter.TryWrite(node, w) ||
             SqliteStatisticsWriter.TryWrite(node, w) || HypotheticalRankWriter.TryWrite(node, w) ||

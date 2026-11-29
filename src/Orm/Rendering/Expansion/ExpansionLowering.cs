@@ -8,7 +8,7 @@ internal static class ExpansionLowering
     internal static SqlNode BeforeDialect(SqlNode root, SqlProfile profile, DialectCapabilitySet capabilities)
     {
         Validate(profile, capabilities);
-        MariaJsonAggregateWriter.ValidateScopes(root, profile);
+        StoredAggregateInputs.Validate(root, profile);
         var withChanges = DataChangeDeltaLowering.Apply(root, profile);
         var paged = new SeekPass(profile, capabilities).Visit(withChanges);
         var selected = new Before(profile, capabilities, paged).Visit(paged);

@@ -5,53 +5,11 @@ namespace Korda.Orm;
 // serialization and the effective row set with the actual aggregate.
 internal static class MariaJsonAggregateWriter
 {
-    internal static void ValidateScopes(SqlNode root, SqlProfile profile)
-    {
-        if (profile.Family != DatabaseFamily.MariaDb) return;
-        var seen = new HashSet<SqlNode>(ReferenceEqualityComparer.Instance);
-        var stored = new HashSet<RelationId>();
-        var ctes = new Dictionary<CteId, QueryNode>();
-        var references = new List<CteReferenceNode>();
-        var aggregates = new List<AggregateCallNode>();
-        Inspect(root);
-        foreach (var reference in references)
-            if (ctes.TryGetValue(reference.Cte, out var body) && Materialized(body)) stored.Add(reference.Relation);
-        foreach (var aggregate in aggregates)
-            foreach (var argument in aggregate.Arguments.Concat(aggregate.WithinGroup
-                .Where(sort => sort.Nulls != NullOrder.Unspecified).Select(sort => sort.Expression)))
-                CheckColumns(argument);
-
-        void Inspect(SqlNode node)
-        {
-            if (!seen.Add(node)) return;
-            switch (node)
-            {
-                case TableNode table: stored.Add(table.Relation); break;
-                case DerivedTableNode derived when Materialized(derived.Query): stored.Add(derived.Relation); break;
-                case CteDefinitionNode { Body: QueryNode body } definition: ctes[definition.Id] = body; break;
-                case CteReferenceNode reference: references.Add(reference); break;
-                case AggregateCallNode aggregate when Document(aggregate): aggregates.Add(aggregate); break;
-                case OverNode over when Document(over.Function):
-                case WindowCallNode window when Document(window.Function):
-                    throw Unsupported(profile, "window");
-            }
-            foreach (var child in QueryExpressions.Children(node)) Inspect(child);
-        }
-
-        void CheckColumns(SqlNode node)
-        {
-            if (node is ColumnNode column && !stored.Contains(column.Relation))
-                throw Unsupported(profile, "unmaterialized-input");
-            foreach (var child in QueryExpressions.Children(node)) CheckColumns(child);
-        }
-    }
-
-    private static bool Document(SqlNode node) =>
-        node is AggregateCallNode { Operation: AggregateId.JsonArrayAgg or AggregateId.JsonObjectAgg };
+    internal static void ValidateScopes(SqlNode root, SqlProfile profile) => StoredAggregateInputs.Validate(root, profile);
 
     // MariaDB excludes these derived relations from derived_merge. A simple SELECT
     // or its CTE reference can inline volatile projections at each use of the column.
-    private static bool Materialized(QueryNode query) => query is SetNode ||
+    internal static bool Materialized(QueryNode query) => query is SetNode ||
         query is SelectNode select && (select.Limit is not null || !select.GroupBy.IsEmpty ||
             select.Distinct.Kind != SelectDistinctKind.All || select.Projection.Any(p => QueryExpressions.ContainsAggregate(p.Expression)));
 

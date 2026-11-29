@@ -151,7 +151,6 @@ internal static class ProfileCases
             Emit("proof.rank-empty", Sql.Rank(two).WithinGroupOrderBy(id.Asc()).FilterWhere(Sql.False()), "1", false);
             Emit("proof.percent-empty", Sql.PercentRank(two).WithinGroupOrderBy(id.Asc()).FilterWhere(Sql.False()), "0", false);
             Emit("proof.cume-empty", Sql.CumeDist(two).WithinGroupOrderBy(id.Asc()).FilterWhere(Sql.False()), "1", false);
-            if (family is DatabaseFamily.Sqlite or DatabaseFamily.PostgreSql)
             {
                 var quarter = Sql.Literal(0.25m, SqlTypes.Decimal);
                 Emit("proof.percentile-asc", Sql.PercentileCont(quarter).WithinGroupOrderBy(b.Asc()), "-0.5", false);

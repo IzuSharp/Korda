@@ -91,6 +91,7 @@ File.WriteAllLines(output + ".pg", [
 ]);
 ProfileCases.Write(output);
 ProductCases.Write(output);
+OrderedGroupCases.Write(output);
 Console.WriteLine("Aggregate shapes, profile guards and window checks passed.");
 
 static void Check(bool condition, string message)
@@ -106,7 +107,7 @@ static void Expect(string code, Action op)
 
 // The product emitter handles every aggregate and window. The outer fixture owns only
 // its known column, literal, comparison and window-order leaves.
-internal sealed partial class LeafWriter(DatabaseFamily family) : ISqlWriter
+internal sealed partial class LeafWriter(DatabaseFamily family, bool allowBindings = false) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
     public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered,
@@ -115,7 +116,7 @@ internal sealed partial class LeafWriter(DatabaseFamily family) : ISqlWriter
     public void Write(string text) => sql.Append(text);
     public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
     public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
-        throw new Exception("A literal-only test unexpectedly emitted a bind.");
+        allowBindings ? "?" : throw new Exception("A literal-only test unexpectedly emitted a bind.");
     public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
     public void Visit(SqlNode node, int parentPrecedence)
     {
@@ -123,6 +124,7 @@ internal sealed partial class LeafWriter(DatabaseFamily family) : ISqlWriter
         if (AggregateSqlWriter.TryWrite(node, this)) return;
         switch (node)
         {
+            case ParameterNode p: Write(NextParameter(p.Slot,-1,p.Type,ParameterValueConstraint.None)); return;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); return;
             case ColumnNode c: Write(Quote(c.Name)); return;
             case LiteralNode { Value: TypedLiteral.IntegerValue n }: Write(n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)); return;
