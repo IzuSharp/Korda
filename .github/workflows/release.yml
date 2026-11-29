@@ -68,6 +68,9 @@ jobs:
             git fetch --no-tags origin "$latest"
           fi
           python3 eng/ci/registry.py --publish-current "$MODULE" "$latest" artifacts/plan.json
+      - name: Verify published owned dependencies before login
+        if: steps.current.outputs.publish == 'true'
+        run: python3 eng/ci/publication.py "$CANDIDATE" "$MODULE"
       - id: login
         if: steps.current.outputs.publish == 'true'
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
@@ -94,7 +97,11 @@ jobs:
           work = candidate / "registry-readback"
           work.mkdir()
           policy = compat.read_json("tests/Verification.Compatibility/signature-policy.json")
-          pending = list(compat.read_json(candidate / "release.json")["packages"])
+          upload_names = {Path(line).name for line in Path("artifacts/packages.txt").read_text().splitlines()}
+          pending = [item for item in compat.read_json(candidate / "release.json")["packages"]
+                     if f"{item['id']}.{item['version']}.nupkg" in upload_names]
+          if len(pending) != len(upload_names) or not pending:
+              raise ValueError("Registry readback targets differ from the verified upload list")
           deadline = time.monotonic() + 30 * 60
           while pending:
               for item in pending.copy():
