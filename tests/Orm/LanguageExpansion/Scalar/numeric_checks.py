@@ -60,3 +60,30 @@ def temporal_consumer(root):
         roles = "FF" if field else "VF"
         lines.append(f'        CheckBinding({call}, FunctionId.Trunc, "{roles}", SqlTypes.{descriptor}, ref total);')
     return [*lines, "    }"]
+
+
+def shift_consumer(root):
+    operations = json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]
+    lines = ["    private static void VerifyShiftBindings(ref int total)", "    {"]
+    for op in operations:
+        if op["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.TemporalShift":
+            continue
+        for m in op["CSharpMethods"]:
+            params = m["Parameters"]
+            date = "System.DateOnly" in params[0]["Type"]
+            name = "Date" if date else "Timestamp"
+            value = "new DateOnly(2024, 2, 29)" if date else "new DateTime(2024, 2, 29, 12, 34, 56)"
+            nullable = m["MethodName"].endswith("Nullable")
+            values = []
+            roles = ""
+            for p, dt, sql, v in zip(params, ("DateOnly" if date else "DateTime", "int"), (name, "Int32"), (value, "2")):
+                arg = f"({dt}{'?' if nullable else ''})({v})"
+                field = p["Type"].startswith("Korda.Orm.Field")
+                values.append(f"Sql.Literal({arg}, SqlTypes.{('Nullable' if nullable else '') + sql})" if field else arg)
+                roles += "F" if field else "V"
+            if len(params) == 3:
+                values.append("SqlDatePart.Month")
+            fn = m["MethodName"].removesuffix("Nullable")
+            call = f"Sql.{m['MethodName']}(" + ", ".join(values) + ")"
+            lines.append(f'        CheckBinding({call}, FunctionId.{fn}, "{roles}F", SqlTypes.Nullable{name}, ref total);')
+    return [*lines, "    }"]

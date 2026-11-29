@@ -4,12 +4,15 @@ internal static class TemporalPartWriter
 {
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (TemporalParts.IsShift(node.Function) && node.Arguments.Length == 3)
+        {
+            WriteShift(node, writer, RequireUnit(node));
+            return true;
+        }
         if (node.Function != FunctionId.Trunc || node.ResultType.Id.Value is not ("date" or "timestamp")) return false;
-        if (node.Distinct || node.Arguments.Length != 2 || node.Arguments[1] is not LiteralNode
-                { Value: TypedLiteral.IntegerValue unit, Type: var type } || type != SqlTypes.Int32.Descriptor ||
-            unit.Value is < 0 or > 5 || !TemporalParts.Truncatable((SqlDatePart)unit.Value))
-            throw new KordaOrmException("KORM-QUERY-002", "Trunc", "A fixed structural temporal unit is required.");
-        var part = (SqlDatePart)unit.Value;
+        if (node.Arguments.Length != 2)
+            throw new KordaOrmException("KORM-QUERY-002", "Trunc", "A date and structural unit are required.");
+        var part = RequireUnit(node);
         bool date = node.ResultType.Id.Value == "date";
         if (date && part is SqlDatePart.Day or SqlDatePart.Hour or SqlDatePart.Minute or SqlDatePart.Second)
         {
@@ -50,4 +53,60 @@ internal static class TemporalPartWriter
                 throw new KordaOrmException("KORM-DIALECT-001", "Trunc", "No temporal truncation grammar for the selected profile.");
         }
     }
+    private static SqlDatePart RequireUnit(FunctionNode node)
+    {
+        if (node.Distinct || node.Arguments[^1] is not LiteralNode { Value: TypedLiteral.IntegerValue unit, Type: var type } ||
+            type != SqlTypes.Int32.Descriptor || unit.Value is < 0 or > 5 || !TemporalParts.Truncatable((SqlDatePart)unit.Value))
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalUnit", "A structural temporal unit is required.");
+        return (SqlDatePart)unit.Value;
+    }
+
+    private static void WriteShift(FunctionNode node, ISqlWriter writer, SqlDatePart part)
+    {
+        bool add = node.Function is FunctionId.DateAdd or FunctionId.LocalDateAdd or FunctionId.TimestampAdd or FunctionId.LocalDateTimeAdd;
+        bool date = node.ResultType.Id.Value == "date";
+        var unit = part switch
+        {
+            SqlDatePart.Year => "YEAR", SqlDatePart.Month => "MONTH", SqlDatePart.Day => "DAY",
+            SqlDatePart.Hour => "HOUR", SqlDatePart.Minute => "MINUTE", SqlDatePart.Second => "SECOND",
+            _ => throw new InvalidOperationException()
+        };
+        if (writer.Profile.Family == DatabaseFamily.PostgreSql)
+        {
+            writer.Write("CAST(("); writer.Visit(node.Arguments[0], 0); writer.Write(add ? " + " : " - ");
+            writer.Visit(node.Arguments[1], 0); writer.Write(" * INTERVAL '1 " + unit + "')");
+            writer.Write(date ? " AS DATE)" : " AS TIMESTAMP)");
+        }
+        else if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            writer.Write(add ? "CAST(DATE_ADD(" : "CAST(DATE_SUB("); writer.Visit(node.Arguments[0], 0);
+            writer.Write(", INTERVAL "); writer.Visit(node.Arguments[1], 0); writer.Write(" " + unit);
+            writer.Write(date ? ") AS DATE)" : ") AS DATETIME(6))");
+        }
+        else if (writer.Profile.Family == DatabaseFamily.Sqlite)
+        {
+            writer.Write("(WITH sh(v, n) AS MATERIALIZED (SELECT "); writer.Visit(node.Arguments[0], 0);
+            writer.Write(add ? ", " : ", -("); writer.Visit(node.Arguments[1], 0); writer.Write(add ? ")" : "))");
+            if (part is SqlDatePart.Month or SqlDatePart.Year)
+            {
+                writer.Write(", target(v, n, m) AS (SELECT v, n, DATE(SUBSTR(v, 1, 10), 'start of month', ((n");
+                writer.Write(part == SqlDatePart.Year ? " * 12" : "");
+                writer.Write(") || ' months')) FROM sh) SELECT CASE WHEN n IS NOT NULL THEN DATE(m, ((MIN(CAST(SUBSTR(v, 9, 2) AS INTEGER), CASE SUBSTR(m, 6, 2) WHEN '12' THEN 31 ELSE CAST(STRFTIME('%d', DATE(m, '+1 month', '-1 day')) AS INTEGER) END) - 1) || ' days'))");
+                if (!date) writer.Write(" || REPLACE(SUBSTR(v, 11), 'T', ' ')");
+                writer.Write(" END FROM target)");
+            }
+            else if (date || part == SqlDatePart.Day)
+            {
+                writer.Write(" SELECT DATE(SUBSTR(v, 1, 10), n || ' " + unit + "s')");
+                if (!date) writer.Write(" || REPLACE(SUBSTR(v, 11), 'T', ' ')");
+                writer.Write(" FROM sh)");
+            }
+            else
+            {
+                writer.Write(" SELECT DATETIME(SUBSTR(v, 1, 19), n || ' " + unit + "s') || SUBSTR(v, 20) FROM sh)");
+            }
+        }
+        else throw new KordaOrmException("KORM-DIALECT-001", "TemporalShift", "No grammar for the selected profile.");
+    }
+
 }

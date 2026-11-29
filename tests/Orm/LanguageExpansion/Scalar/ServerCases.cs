@@ -57,6 +57,14 @@ internal static partial class Program
             Add("binary-concat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 0, 7 }), "00ff0007");
             Add("trunc-date-month", Sql.Trunc(origin, SqlDatePart.Month), "2024-02-01");
             var timestamp = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+            Add("shift-month-boundary", Sql.DateAdd(new DateOnly(2024, 1, 31), 1, SqlDatePart.Month), "2024-02-29");
+            Add("shift-year-boundary", Sql.LocalDateAdd(new DateOnly(2000, 2, 29), 1, SqlDatePart.Year), "2001-02-28");
+            Add("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month), "2024-02-29");
+            Add("shift-below-midnight", Sql.LocalDateSub(origin, 1, SqlDatePart.Hour), "2024-02-27");
+            Add("shift-ts-second", Sql.TimestampAdd(timestamp, 1, SqlDatePart.Second), "2024-03-01 00:00:00.999999");
+            Add("shift-ts-day", Sql.LocalDateTimeSub(timestamp, 1), "2024-02-28 23:59:59.999999");
+            Add("shift-ts-leap", Sql.TimestampSub(timestamp, 1, SqlDatePart.Year), "2023-02-28 23:59:59.999999");
+            Add("shift-ts-null", Sql.LocalDateTimeAddNullable(timestamp, (int?)null, SqlDatePart.Month), null);
             Add("trunc-timestamp-month", Sql.Trunc(timestamp, SqlDatePart.Month), "2024-02-01 00:00:00");
             Add("trunc-timestamp-second", Sql.Trunc(timestamp, SqlDatePart.Second), "2024-02-29 23:59:59");
             Add("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Minute), null);
