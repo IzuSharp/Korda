@@ -86,6 +86,7 @@ internal sealed class DdlStatementRenderer
     {
         // Durable object definitions cannot contain request parameters in place of stored SQL text.
         static bool HasSlot(SqlNode n) => n is ParameterNode or InNode || QueryExpressions.Children(n).Any(HasSlot);
+        SqlFragmentWriter.ValidateProfiles(node, writer.Profile);
         Need(!HasSlot(node), "ddl.stored-expression.parameter");
         parts.Add((null, node));
     }

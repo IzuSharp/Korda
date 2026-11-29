@@ -38,7 +38,7 @@ internal static partial class SqlSemanticBuilder
     internal static SelectNode Seek(QueryNode node, SeekDirection direction, ImmutableArray<SqlNode> keys,
         ImmutableArray<SqlTypeDescriptor> types)
     {
-        var select = node is SetNode set ? WrapSet(set) : (SelectNode)node;
+        var select = node is SetNode set ? WrapSet(set) : QueryOperations.RequireSelect(node, "Seek");
         if (select.OrderBy.IsEmpty || keys.Length != select.OrderBy.Length || types.Length != keys.Length)
             throw new KordaOrmException("KORM-QUERY-002", "Seek", "Seek needs one value for every ORDER BY key.");
         for (int i = 0; i < keys.Length; i++)
@@ -54,9 +54,7 @@ internal static partial class SqlSemanticBuilder
 
     internal static SelectNode WrapSet(SetNode set)
     {
-        QueryNode left = set.Left;
-        while (left is SetNode nested) left = nested.Left;
-        var outputs = ((SelectNode)left).Projection;
+        var outputs = QueryOutputs(set.Left);
         var alias = "__korda_set";
         var names = set.Ctes.Select(cte => cte.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         while (names.Contains(alias)) alias += "_";

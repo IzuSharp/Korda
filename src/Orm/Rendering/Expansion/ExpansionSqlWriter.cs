@@ -81,6 +81,11 @@ internal static class ExpansionSqlWriter
                 CompositeWriter.Write(sequence, writer);
                 return true;
         }
+        if (node is SqlFragmentQueryNode queryFragment)
+        {
+            SqlFragmentWriter.WriteQuery(queryFragment, writer);
+            return true;
+        }
         if (node is SqlFragmentTableNode tableFragment)
         {
             SqlFragmentWriter.WriteTable(tableFragment, writer);
