@@ -9,6 +9,7 @@ import re
 import subprocess
 import tempfile
 
+import table_profile_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -207,6 +208,7 @@ def main():
                      (directory / "Sqlite.index-model.sql").read_text().splitlines(),
                      (directory / "Sqlite.table-model.sql").read_text().splitlines(),
                      (directory / "Sqlite.view-model.sql").read_text().splitlines())
+        table_profile_checks.verify(directory / "table-capabilities.json")
         for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):

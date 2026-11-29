@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Text;
 using Korda.Orm;
 
-internal static class RenderCases
+internal static partial class RenderCases
 {
     private static SqlName N(string x) => new([x]);
     private static void DeclaredQueryCases()
@@ -370,6 +370,7 @@ internal static class RenderCases
 
     internal static void Run()
     {
+        CheckTableOperands();
         TableOptionDeclarations();
         TableModel();
         SequenceModel();
@@ -513,6 +514,7 @@ internal static class RenderCases
     internal static void WriteDatabaseFixtures(string directory)
     {
         Directory.CreateDirectory(directory);
+        WriteTableCapabilities(directory);
         WriteOperations(directory, "PostgreSql.domain-type-model.sql", DomainTypeModel(), DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
@@ -619,6 +621,8 @@ internal static class RenderCases
         {
             switch (node)
             {
+                case SelectNode { From: TableNode table, Projection: [{ Expression: ColumnNode column }] }:
+                    Write("SELECT "); Write(Quote(column.Name)); Write(" FROM "); Write(Quote(table.Name)); break;
                 case SelectNode { From: null, Projection: [{ Expression: LiteralNode literal }] }:
                     Write("SELECT "); Visit(literal, 0); break;
                 case SqlFragmentQueryNode query: SqlFragmentWriter.WriteQuery(query, this); break;

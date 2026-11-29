@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs;RenderCases.cs;StatementCases.cs" />
+    <Compile Include="TableOperandCases.cs;CapabilityCases.*.cs" />
     <Compile Include="Rejected.cs" Condition="'$(CheckInvalidDdl)' == 'true'" />
     <ProjectReference Include="../../../../src/Orm/Language/Korda.Orm.Language.csproj" />
     <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
