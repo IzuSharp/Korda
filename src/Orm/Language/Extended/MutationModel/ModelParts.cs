@@ -96,12 +96,13 @@ public static partial class MutationModel
         return values;
     }
 
-    private static Table Physical(TableNode n) => new(n.Relation, n.Name, n.Alias, n.Keys);
+    private static Table Physical(TableNode n) => new(n);
     private sealed class Source(RelationId id, SqlNode n, ParameterValues v) : TableLike(id, n, v);
 
     internal static TableLike ModelSource(SqlNode node, ParameterValues captured)
     {
-        if (node is TableNode table) return Physical(table);
+        if (node is TableNode table) return new Table(table);
+        if (node is JoinedRelationNode group) return new JoinedTable(group, Captures(node, captured));
         var id = node switch
         {
             CteReferenceNode n => n.Relation,
