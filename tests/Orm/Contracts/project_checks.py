@@ -111,6 +111,7 @@ def check_projects(projects):
     friends = set(re.findall(r'InternalsVisibleTo\("([^"]+)"\)',
                              (SOURCE / "Contracts/AssemblyInfo.cs").read_text()))
     expected_friends = (PURE - {"Contracts"}) | {"Execution", "Parser", "Compiler", "Contracts.Tests", *DRIVERS}
+    expected_friends.update({"Types.Tests", "Query.Tests", "Expressions.Tests", "Dml.Tests", "Relational.Tests", "LanguageExpansion.Tests"})
     equal("Foundation friends", friends, {"Korda.Orm." + friend for friend in expected_friends})
 
 
