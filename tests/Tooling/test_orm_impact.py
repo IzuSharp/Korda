@@ -343,7 +343,8 @@ class OrmImpactTests(unittest.TestCase):
         path = "src/Orm/Language/Catalog/operations/E01.json"
         plan = self.plan(path, "src/Orm/Language/Extended/Scalar/Sql.E01.cs")
         self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")},
-                         {"orm.language.api", "orm.language.scalar"})
+                         {"orm.language.api", "orm.language.scalar", "orm.language.scalar.postgres",
+                          "orm.language.scalar.mysql", "orm.language.scalar.mariadb"})
         self.assertIn(path, plan["language_action_reasons"]["orm.language.scalar"])
         self.no_legacy(plan)
 
@@ -369,6 +370,19 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual(plan["language_action_reasons"]["orm.language.scalar"], [path])
         self.assertEqual(plan["resources"]["orm.language.scalar"], sorted(NATIVE))
 
+    def test_mysql_json_value_profile_routes_prepared_fixture(self):
+        path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"
+        target = self.repo / path
+        profile = json.loads(target.read_text())
+        row = next(row for row in profile["Entries"] if row["AvailabilityId"] == "mysql.json-value.parameter-path")
+        row["ReasonId"] = "changed-path-reason"
+        target.write_text(json.dumps(profile))
+        plan = self.plan(path)
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")},
+                         {"orm.language.documents", "orm.language.documents.mysql"})
+        self.assertEqual(set(plan["resources"]["orm.language.documents.mysql"]), set(FAMILIES["mysql"][2]))
+        self.assertEqual(plan["language_action_reasons"]["orm.language.documents.mysql"], [path])
+
     def test_expansion_rename_runs_both_fixtures_across_commits(self):
         source = "tests/Orm/LanguageExpansion/Atoms/Program.cs"
         target = "tests/Orm/LanguageExpansion/Rows/RenamedCase.cs"
@@ -388,13 +402,21 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Scalar/ServerCases.cs", user+"Scalar/server_checks.py"],
              {"scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
             ([user+"Documents/Program.cs", user+"Documents/Documents.csproj"],
-             {"documents", "documents.mariadb"}),
+             {"documents", "documents.mariadb", "documents.mysql"}),
             (["src/Orm/Rendering/Expansion/Documents/MariaJsonAggregateWriter.cs"],
              {"documents", "documents.mariadb"}),
             ([user+"Scalar/Program.cs", user+"Scalar/Scalar.Tests.csproj"],
              {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
             ([user+"Scalar/SqliteMathCases.cs"], {"scalar"}),
-            ([user+"server_fixture.py"], {"documents.mariadb", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            ([user+"server_fixture.py"], {"documents.mariadb", "documents.mysql", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            ([user+"Documents/MySqlJsonValueCases.cs", user+"Documents/mysql_json_value.py"], {"documents.mysql"}),
+            ([user+"Scalar/OffsetTimeCases.cs"], {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Scalar/ServerTranslateWriter.cs"], {"scalar", "scalar.mysql", "scalar.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Scalar/TemporalExtractWriter.cs"], {"scalar", "scalar.mysql", "scalar.mariadb", "scalar.postgres"}),
+            (["src/Orm/Rendering/Expansion/Scalar/PortableTextWriter.cs"], {"scalar"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonValueWriter.cs"], {"documents", "documents.mysql"}),
+            (["src/Orm/Rendering/Expansion/Documents/JsonFunctionWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/JsonArrayQueryWriter.cs"], {"documents", "documents.mariadb"}),
         ]:
             with self.subTest(paths=paths):
                 plan = self.plan(*paths)

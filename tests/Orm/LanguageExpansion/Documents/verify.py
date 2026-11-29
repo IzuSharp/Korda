@@ -103,7 +103,9 @@ def verify_mysql(client, family, version, directory):
                               stdout=subprocess.PIPE, input=sql).stdout.rstrip("\n")
 
     if family == "mysql":
-        mysql_json_value.verify(client, directory)
+        # Standalone clients may omit their default schema. The prepared metadata case needs a temporary table.
+        prepared_client = [*client, "--database=mysql"] if run("SELECT DATABASE()") == "NULL" else client
+        mysql_json_value.verify(prepared_client, directory)
     label = "MySql" if family == "mysql" else "MariaDb"
     assert run((directory / (label + "-inspection.sql")).read_text()).split("\t") == ["17", "23", "<r/>", "29"]
     assert run("SELECT VERSION();").startswith(version)

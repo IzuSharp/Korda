@@ -2,30 +2,67 @@
 
 SERVER_SUITES = {
     "documents.mariadb": "mariadb",
+    "documents.mysql": "mysql",
     "scalar.postgres": "postgres",
     "scalar.mysql": "mysql",
     "scalar.mariadb": "mariadb",
 }
 
 _SCALAR = ("scalar.postgres", "scalar.mysql", "scalar.mariadb")
+_DOCUMENTS = ("documents.mysql", "documents.mariadb")
 
 _FIXTURES = {
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
+    "Documents/MySqlJsonValueCases.cs": ("documents.mysql",),
+    "Documents/mysql_json_value.py": ("documents.mysql",),
+    "Scalar/OffsetTimeCases.cs": ("scalar", *_SCALAR),  # TemporalGrammarRules is shared by the server emitters.
     "Scalar/ServerCases.cs": _SCALAR,
     "Scalar/server_checks.py": _SCALAR,
     "Scalar/Program.cs": ("scalar", *_SCALAR),
     "Scalar/Scalar.Tests.csproj": ("scalar", *_SCALAR),
     "Scalar/packages.linux-x64.aot.lock.json": ("scalar", *_SCALAR),
-    "Documents/Program.cs": ("documents", "documents.mariadb"),
-    "Documents/Documents.csproj": ("documents", "documents.mariadb"),
-    "Documents/packages.linux-x64.aot.lock.json": ("documents", "documents.mariadb"),
+    "Documents/Program.cs": ("documents", *_DOCUMENTS),
+    "Documents/Documents.csproj": ("documents", *_DOCUMENTS),
+    "Documents/packages.linux-x64.aot.lock.json": ("documents", *_DOCUMENTS),
     "server_fixture.py": tuple(SERVER_SUITES),
 }
 
 
 def fixture_suites(path):
-    if path == "src/Orm/Rendering/Expansion/Documents/MariaJsonAggregateWriter.cs":
-        return ("documents", "documents.mariadb")
     prefix = "tests/Orm/LanguageExpansion/"
     return _FIXTURES.get(path[len(prefix):], ()) if path.startswith(prefix) else ()
+
+
+# These producers and writers occur in SQL executed by the dedicated fixtures.
+# The regular CPU suite still checks rendering, validation and SQLite cases.
+_RENDER = "src/Orm/Rendering/Expansion/"
+_LANG = "src/Orm/Language/Extended/"
+_SOURCES = {
+    **{_RENDER + "Scalar/" + file: _SCALAR for file in (
+        "ArithmeticScalarWriter.cs", "PortableScalarWriter.cs", "ScalarFunctionWriter.cs",
+        "TemporalExtractWriter.cs", "TemporalPartWriter.cs", "TemporalScalarWriter.cs",
+    )},
+    "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs": ("documents.mysql",),
+    _RENDER + "Scalar/ServerTranslateWriter.cs": ("scalar.mysql", "scalar.mariadb"),
+    **{_LANG + f"Scalar/Sql.E{i:02}.cs": _SCALAR for i in range(1, 7)},
+    **{_LANG + "Scalar/" + file: _SCALAR for file in (
+        "DatePartNames.cs", "ScalarFunctions.cs", "TemporalParts.cs", "TemporalText.cs",
+    )},
+    _LANG + "Scalar/OffsetTimeOperand.cs": ("scalar.postgres",),
+    **{_LANG + "Model/" + file: _SCALAR for file in (
+        "CommutativeOperators.cs", "ScalarOperatorModels.g.cs", "SqlOperatorModel.cs", "SqlOperatorPositions.g.cs",
+    )},
+    _RENDER + "Documents/MariaJsonAggregateWriter.cs": ("documents.mariadb",),
+    _RENDER + "Documents/JsonArrayQueryWriter.cs": ("documents.mariadb",),
+    _RENDER + "Documents/DocumentAggregateWriter.cs": ("documents.mariadb",),
+    _RENDER + "Documents/MySqlJsonValueWriter.cs": ("documents.mysql",),
+    _RENDER + "Documents/JsonFunctionWriter.cs": _DOCUMENTS,
+    _LANG + "Documents/DocumentFunctions.cs": _DOCUMENTS,
+    _LANG + "Documents/Sql.DocumentFunctions.cs": _DOCUMENTS,
+    _LANG + "Documents/Sql.JsonConstructors.cs": ("documents.mariadb",),
+}
+
+
+def source_servers(path):
+    return _SOURCES.get(path, ())

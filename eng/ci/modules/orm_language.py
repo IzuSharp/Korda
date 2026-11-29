@@ -4,7 +4,7 @@ import json
 from pathlib import PurePosixPath
 
 from catalog import git
-from modules.orm_language_servers import SERVER_SUITES, fixture_suites
+from modules.orm_language_servers import SERVER_SUITES, fixture_suites, source_servers
 
 MODULE = "orm-language-expansion-tests"
 TESTS = "tests/Orm/LanguageExpansion/"
@@ -73,26 +73,31 @@ def records(document):
     return {(row["OperationId"], row["AvailabilityId"]): row for row in document["Entries"]}
 
 
-def profile_families(path, entries, old_entries):
+def profile_suites(path, entries, old_entries):
+    mysql = path == CATALOG + "profiles/mysql-8.4.json"
+    shared = set(COMMANDS) | ({"documents.mysql"} if mysql else set())
     if not old_entries or path not in old_entries or path not in entries:
-        return None
+        return shared
     old, new = (blob(tree[path]) for tree in (old_entries, entries))
     if {k: v for k, v in old.items() if k != "Entries"} != {k: v for k, v in new.items() if k != "Entries"}:
-        return None
+        return shared
     left, right = records(old), records(new)
-    changed = {key[0] for key in left.keys() | right.keys() if left.get(key) != right.get(key)}
-    families = set()
+    changed = {key for key in left.keys() | right.keys() if left.get(key) != right.get(key)}
+    suites = set()
+    if mysql and any(availability.startswith("mysql.json-value.") for _, availability in changed):
+        suites.add("documents.mysql")
+    remaining = {operation for operation, _ in changed}
     for tree in (entries, old_entries):
         for family in FAMILIES:
-            if not changed:
-                return families
+            if not remaining:
+                return suites
             entry = tree.get(f"{CATALOG}operations/{family}.json")
             if entry:
-                owned = {op["OperationId"] for op in blob(entry)["Operations"]} & changed
+                owned = {op["OperationId"] for op in blob(entry)["Operations"]} & remaining
                 if owned:
-                    families.add(family)
-                    changed -= owned
-    return None if changed else families
+                    suites.update(FAMILIES[family].split())
+                    remaining -= owned
+    return shared if remaining else suites
 
 
 def family_suites(families):
@@ -120,7 +125,7 @@ def select(paths, entries, old_entries):
         elif path.startswith(CATALOG + "operations/"):
             suites = {"api"} | family_suites({PurePosixPath(path).stem})
         elif path.startswith(CATALOG + "profiles/"):
-            suites = family_suites(profile_families(path, entries, old_entries))
+            suites = profile_suites(path, entries, old_entries)
         elif path == CATALOG + "catalog.json" and old_entries and path in old_entries and path in entries:
             old, new = (blob(tree[path]) for tree in (old_entries, entries))
             # The catalogue-only module always checks every checksum, including an isolated tamper.
@@ -138,6 +143,7 @@ def select(paths, entries, old_entries):
                 suites = set(matches.split())
                 if path.startswith(EXTENDED):
                     suites.add("api")
+        suites.update(source_servers(path))
         for suite in suites:
             reasons.setdefault("orm.language." + suite, []).append(path)
     return reasons

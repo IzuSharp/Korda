@@ -5,6 +5,12 @@ using Korda.Orm;
 using Korda.Orm.Compilation;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+if (args is ["--mysql-json-value", var mysqlDirectory])
+{
+    Directory.CreateDirectory(mysqlDirectory);
+    MySqlJsonValueCases.Run(mysqlDirectory);
+    return;
+}
 if (args is ["--maria-json", var directory])
 {
     Directory.CreateDirectory(directory);

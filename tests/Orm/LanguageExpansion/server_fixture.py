@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
-from Documents import maria_json
+from Documents import maria_json, mysql_json_value
 from Scalar import server_checks
 
 HERE = Path(__file__).resolve().parent
@@ -128,8 +128,8 @@ def main():
     parser.add_argument("--suite", required=True, choices=("documents", "scalar"))
     parser.add_argument("--family", required=True, choices=ENGINE)
     args = parser.parse_args()
-    if args.suite == "documents" and args.family != "mariadb":
-        parser.error("the dedicated document fixture targets MariaDB")
+    if args.suite == "documents" and args.family not in {"mysql", "mariadb"}:
+        parser.error("the dedicated document fixtures target MySQL and MariaDB")
     client, env = connection(args.family)
     project = HERE / ("Documents/Documents.csproj" if args.suite == "documents" else "Scalar/Scalar.Tests.csproj")
     with tempfile.TemporaryDirectory() as temp:
@@ -144,11 +144,17 @@ def main():
             server_checks.verify_engine(cases, ENGINE[args.family], client, env, probe_server_key=True)
         else:
             directory = work / "sql"
-            subprocess.run([binary, "--maria-json", directory], check=True)
+            mysql = args.family == "mysql"
+            subprocess.run([binary, "--mysql-json-value" if mysql else "--maria-json", directory], check=True)
             def run(sql):
                 return subprocess.run([*client, "--batch", "--raw", "--skip-column-names", "--default-character-set=utf8mb4"],
                                       input=sql, text=True, env=env, stdout=subprocess.PIPE, check=True).stdout.rstrip("\n")
             version = run("SELECT VERSION()")
+            if mysql:
+                if not version.startswith("8.4.") or "MariaDB" in version:
+                    raise ValueError(f"Expected MySQL 8.4, found {version}")
+                mysql_json_value.verify(client, directory, env)
+                return
             if not version.startswith("11.8.") or "MariaDB" not in version:
                 raise ValueError(f"Expected MariaDB 11.8, found {version}")
             maria_json.verify(client, run, directory, env)

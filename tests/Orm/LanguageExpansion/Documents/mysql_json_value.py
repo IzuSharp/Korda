@@ -4,7 +4,7 @@ import json
 import subprocess
 
 
-def verify(client, directory):
+def verify(client, directory, env=None):
     cases = [
         ("ordinary", {"n": 19}, "19"),
         ("ordinary", {"n": 9223372036854775807}, "9223372036854775807"),
@@ -28,17 +28,17 @@ def verify(client, directory):
                   "SET @stmt=" + query + ", @doc=" + payload + "; PREPARE j FROM @stmt; "
                   "EXECUTE j USING @doc; DEALLOCATE PREPARE j;")
         result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
-                                text=True, input=script, capture_output=True)
+                                text=True, input=script, capture_output=True, env=env)
         if label.startswith("error-"):
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
     selected = (directory / "mysql-json-value-ordinary.sql").read_text()
     create = "CREATE TEMPORARY TABLE korda_json_value_metadata AS " + selected + " AS extracted"
-    script = ("USE mysql; SET @cmd=CONVERT(0x" + create.encode().hex() +
+    script = ("SET @cmd=CONVERT(0x" + create.encode().hex() +
               " USING utf8mb4), @doc='{}'; PREPARE j FROM @cmd; EXECUTE j USING @doc; "
               "SHOW COLUMNS FROM korda_json_value_metadata;")
     metadata = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], check=True,
-                              text=True, input=script, capture_output=True).stdout.strip().split("\t")
+                              text=True, input=script, capture_output=True, env=env).stdout.strip().split("\t")
     assert metadata[:3] == ["extracted", "bigint", "YES"], metadata
     print(f"MySQL 8.4 returned or rejected {len(cases)} prepared signed JSON_VALUE cases.")
