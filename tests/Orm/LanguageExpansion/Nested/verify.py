@@ -96,6 +96,11 @@ def main():
                 flags = re.findall(r"Type:\s+LONGLONG\b.*?Flags:\s*([^\n]*)", wire, re.S)
                 assert len(flags) == 6 and ["UNSIGNED" in f for f in flags] == [False] * 3 + [True] * 3, flags
                 assert run((sql / "maria-sequence.sql").read_text()) == ["NULL","11","11","12"]
+                assert run((sql / "maria-sequence-rows.sql").read_text()) == ["NULL","11","12","13","13"]
+                assert run((sql / "wide-maria-rows.sql").read_text()) == ["9223372036854775810","9223372036854775811","9223372036854775811"]
+                capped = subprocess.run([*command, "--force"], text=True,
+                                        input=(sql / "maria-sequence-overflow.sql").read_text(), capture_output=True)
+                assert "ERROR 1242 (21000)" in capped.stderr and capped.stdout.strip() == "NULL", (capped.stdout, capped.stderr)
             print(f"{family} {version} verified correlated collections, row predicates, optional presence and document-table values.")
 
 

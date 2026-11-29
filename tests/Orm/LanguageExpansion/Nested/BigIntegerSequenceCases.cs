@@ -41,6 +41,10 @@ internal static class BigIntegerSequenceCases
             "ALTER SEQUENCE wide_seq RESTART WITH 9223372036854775806;\n" + pg.Render(query.Node) + ";");
         var mariaNext = maria.Render(next.Node);
         var mariaPrevious = maria.Render(current.Node);
+        var many = maria.Render(query.Node);
+        File.WriteAllText(Path.Combine(output, "wide-maria-rows.sql"),
+            "USE mysql; CREATE TEMPORARY SEQUENCE wide_seq AS BIGINT UNSIGNED MINVALUE 1 MAXVALUE 18446744073709551614 START WITH 9223372036854775810; " +
+            many + "; SELECT " + mariaPrevious + ";");
         File.WriteAllText(Path.Combine(output, "wide-maria.sql"),
             "USE mysql; CREATE TEMPORARY SEQUENCE wide_seq AS BIGINT MINVALUE -9223372036854775807 START WITH -9007199254740993;\n" +
             $"SELECT {mariaPrevious}; SELECT {mariaNext}; SELECT {mariaPrevious}; DROP TEMPORARY SEQUENCE wide_seq;\n" +

@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "0b0acc3e7a60fa9491ee57c250528120f9160b08ebead0f8e1d341d80b029a50";
+    internal const string Hash = "bd0226ce3e08baadd656c22c18a0c0613e664be9457330e8583892d929ae8cc9";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -20191,10 +20191,10 @@ internal static class ExpansionCatalog
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("sequence.next", "sequence.next.decimal-integer", SqlCapabilityState.Native,
             ["sequence.result.decimal-integer"], null, ExpansionPhase.None, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
-        new("sequence.next-values", "default", SqlCapabilityState.Unimplemented,
-            ["sequence.result"], null, ExpansionPhase.None, "sequence.mariadb-row-source", [], CommandTransportRequirement.Any),
-        new("sequence.next-values", "sequence.next-values.decimal-integer", SqlCapabilityState.Unimplemented,
-            ["sequence.result.decimal-integer"], null, ExpansionPhase.None, "sequence.mariadb-row-source", [], CommandTransportRequirement.Any),
+        new("sequence.next-values", "default", SqlCapabilityState.Emulated,
+            ["sequence.result"], "series.checked-recursion", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("sequence.next-values", "sequence.next-values.decimal-integer", SqlCapabilityState.Emulated,
+            ["sequence.result.decimal-integer"], "series.checked-recursion", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("set.except", "set.except", SqlCapabilityState.Native,
             ["set.shape", "set.profile", "set.output-order"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("set.exceptall", "set.exceptall", SqlCapabilityState.Native,

@@ -34212,27 +34212,29 @@
     {
       "OperationId": "sequence.next-values",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "sequence.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "sequence.mariadb-row-source",
+      "LoweringRuleId": "series.checked-recursion",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "sequence.next-values",
       "AvailabilityId": "sequence.next-values.decimal-integer",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "sequence.result.decimal-integer"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "sequence.mariadb-row-source",
-      "RequiredCodecIds": [],
+      "LoweringRuleId": "series.checked-recursion",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mariadb.decimal-integer.exact.v1"
+      ],
       "Transport": "Any"
     },
     {
