@@ -27,7 +27,10 @@ internal sealed record NamedWindowNode(string Name, WindowNode Definition)
     : SqlNode(NodeKind.NamedWindow);
 internal sealed record OverNode(SqlNode Function, WindowNode? InlineWindow,
     string? WindowName, SqlTypeDescriptor ResultType, string? ConversionId)
-    : SqlNode(NodeKind.Over);
+    : SqlNode(NodeKind.Over)
+{
+    internal NamedWindowNode? DeclaredWindow { get; init; }
+}
 internal sealed record ExistsNode(QueryNode Query) : SqlNode(NodeKind.Exists);
 internal sealed record ScalarSubqueryNode(QueryNode Query,
     SqlTypeDescriptor ResultType, string? ConversionId)

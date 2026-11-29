@@ -119,6 +119,12 @@ public static partial class RelationalOperations
     private static Field<T> ApplyWindow<T>(Field<T> function, WindowNode definition, string? name, ParameterValues captured)
     {
         SqlNode node = SqlSemanticBuilder.ApplyWindow(function.Node, definition, name, function.TypeDescriptor);
+        if (name is not null)
+        {
+            var binding = new NamedWindowNode(name, definition);
+            node = node switch { OverNode over => over with { DeclaredWindow = binding },
+                WindowCallNode call => call with { DeclaredWindow = binding }, _ => node };
+        }
         return new(function.Type, node, ParameterValues.MergeCaptured(function.Captured, captured));
     }
 }
