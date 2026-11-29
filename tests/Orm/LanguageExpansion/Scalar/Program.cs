@@ -31,6 +31,17 @@ internal static partial class Program
         Sqlite("square", Sql.Square(-3.5));
         Sqlite("round", Sql.Round(1.23456, 2));
         Sqlite("upper", Sql.Upper("MiXeD"));
+        var words = new string?[] { null, "a", "", "b", null };
+        var joined = Sql.ConcatWs(":", words);
+        words[1] = "changed";
+        Sqlite("ws-frozen", joined);
+        Sqlite("ws-null-separator", Sql.ConcatWs((string?)null, words));
+        Sqlite("ws-null-values", Sql.ConcatWs(":", new string?[] { null, null }));
+        Sqlite("empty-concat", Sql.Concat());
+        Sqlite("concat-many", Sql.Concat(new string?[] { "a", "😀", "b" }));
+        Sqlite("concat-only-null", Sql.Concat(new string?[] { null }));
+        Sqlite("concat-characters", Sql.Concat(Sql.Upper("a"), "😀".ToCharArray()));
+        Expect("KORM-QUERY-002", () => Sql.ConcatWs(":", Array.Empty<string?>()));
         Sqlite("concat-null", Sql.ConcatNullable("a", (string?)null));
         Sqlite("position-offset", Sql.Position("abcabc", "b", 4));
         Sqlite("position-absent", Sql.Position("abc", "d", 3));

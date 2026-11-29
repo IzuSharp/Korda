@@ -25,6 +25,12 @@ internal static partial class Program
             Add("left-shift", Sql.Shl(1, 31), "-2147483648");
             Add("right-shift", Sql.Shr(-8, 2), "-2");
             Add("substring", Sql.Substring("a😀bc", 2, 2), "😀b");
+            Add("ws-frozen", Sql.ConcatWs(":", new string?[] { null, "x", "", "y" }), "x::y");
+            Add("ws-null-separator", Sql.ConcatWs((string?)null, new string?[] { "a", "b" }), null);
+            Add("ws-null-values", Sql.ConcatWs(":", new string?[] { null, null }), "");
+            Add("empty-concat", Sql.Concat(), null);
+            Add("concat-many", Sql.Concat(new string?[] { "a", "😀", "b" }), "a😀b");
+            Add("concat-characters", Sql.Concat(Sql.Upper("a"), "😀".ToCharArray()), "A😀");
             Add("concat-null", Sql.ConcatNullable("x", (string?)null), null);
             Add("position", Sql.Position("abcabc", "b", 4), "5");
             Add("overlay", Sql.Overlay("abc", "z", 2), "azc");

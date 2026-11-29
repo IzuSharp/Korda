@@ -11,7 +11,7 @@ internal static class ScalarFunctionWriter
         if (ScalarFunctions.Signature(node.Function) is not { } spec) return false;
         var args = node.Arguments;
         var family = writer.Profile.Family;
-        if (args.Length < spec.MinimumArguments || args.Length > spec.Inputs.Length || node.Distinct)
+        if (args.Length < spec.MinimumArguments || !spec.Variadic && args.Length > spec.Inputs.Length || node.Distinct)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "Invalid scalar function argument list.");
         bool postgres = family == DatabaseFamily.PostgreSql;
         bool sqlite = family == DatabaseFamily.Sqlite;
@@ -143,8 +143,29 @@ internal static class ScalarFunctionWriter
             case FunctionId.Lower: Call("LOWER"); break;
             case FunctionId.Upper: Call("UPPER"); break;
             case FunctionId.Md5 when !sqlite: Call("MD5"); break;
+            case FunctionId.ConcatWs when sqlite:
+                // SQLite 3.45's native CONCAT_WS skips empty strings as well as NULL.
+                Sql("(WITH ws_sep(s) AS MATERIALIZED (SELECT "); Arg(0);
+                Sql("), ws_values(i, v) AS MATERIALIZED (VALUES ");
+                for (int i = 1; i < args.Length; i++)
+                {
+                    if (i != 1) Sql(", ");
+                    Sql("("); Sql(i.ToString(System.Globalization.CultureInfo.InvariantCulture)); Sql(", "); Arg(i); Sql(")");
+                }
+                Sql(") SELECT CASE WHEN s IS NULL THEN NULL ELSE COALESCE(GROUP_CONCAT(v, s ORDER BY i), '') END FROM ws_sep CROSS JOIN ws_values)");
+                break;
+            case FunctionId.ConcatWs: Call("CONCAT_WS"); break;
+            case FunctionId.Concat when args.IsEmpty: Sql("NULL"); break;
+            case FunctionId.Concat when args.Length == 1: Arg(0); break;
+            case FunctionId.Concat when mysql: Call("CONCAT"); break;
             case FunctionId.Concat:
-                if (mysql) Call("CONCAT"); else Binary(" || "); break;
+                Sql("(");
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (i != 0) Sql(" || ");
+                    Arg(i);
+                }
+                Sql(")"); break;
             case FunctionId.SplitPart when postgres: Call("SPLIT_PART"); break;
             case FunctionId.SubstringIndex when mysql: Call("SUBSTRING_INDEX"); break;
             case FunctionId.Translate when postgres: Call("TRANSLATE"); break;
