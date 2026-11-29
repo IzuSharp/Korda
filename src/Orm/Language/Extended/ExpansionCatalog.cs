@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "939d6bd15befbb896cd51e51db630b235aef0fce04e18ea9e97ed0dcc040559d";
+    internal const string Hash = "931cdb4bbec8e767e3993b7e0e23de409e687fd228c5e139567ddf5969b6da15";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -7929,11 +7929,11 @@ internal static class ExpansionCatalog
         new("document.aggregate-order", "default", SqlCapabilityState.Native,
             ["document.aggregate-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "sqlite.json-path.single-target.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.default-on-error", "sqlite.json-path.single-target.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.entry-key", "default", SqlCapabilityState.Native,
@@ -7941,11 +7941,11 @@ internal static class ExpansionCatalog
         new("document.entry-value", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "sqlite.json-path.single-target.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.error-on-error", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.error-on-error", "sqlite.json-path.single-target.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.is-document", "default", SqlCapabilityState.Unsupported,
@@ -8049,17 +8049,17 @@ internal static class ExpansionCatalog
         new("document.no-json-entry", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "sqlite.json-path.single-target.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-error", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.null-on-error", "sqlite.json-path.single-target.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.explicit-options", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-path.single-target.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.xml-agg", "default", SqlCapabilityState.Unsupported,
