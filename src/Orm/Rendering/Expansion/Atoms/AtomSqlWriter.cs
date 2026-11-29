@@ -85,7 +85,17 @@ internal static partial class AtomSqlWriter
         bool quantified = p.Quantifier != PatternQuantifier.One;
         if (quantified && (!postgres || p.Escape.HasValue || op is PredicateOperation.Similar or PredicateOperation.NotSimilar))
         {
-            w.Visit(QuantifiedPatterns.Lower(p, w.Profile), 0);
+            if (p.Arguments[1] is QueryNode) w.Visit(QuantifiedPatterns.Lower(p, w.Profile), 0);
+            else if (p.Arguments[1] is FunctionNode { Function: FunctionId.Array } array)
+            {
+                if (array.Arguments is [QueryNode query])
+                    w.Visit(QuantifiedPatterns.Lower(p with { Arguments = [p.Arguments[0], query] }, w.Profile), 0);
+                else
+                    WriteFixedQuantifier(p.Arguments[0], array, p.Quantifier == PatternQuantifier.Any,
+                        element => p with { Arguments = [p.Arguments[0], element], Quantifier = PatternQuantifier.One }, w);
+            }
+            else if (postgres) w.Visit(QuantifiedPatterns.LowerArray(p, w.Profile), 0);
+            else throw Unsupported(w, "comparison.quantified-array.storage");
             return;
         }
 

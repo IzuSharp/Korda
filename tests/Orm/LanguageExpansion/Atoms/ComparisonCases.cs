@@ -89,12 +89,56 @@ internal static class ComparisonCases
             }
             if (family == DatabaseFamily.Sqlite) Reject(() => Render(one.Eq(allRows), ParameterValues.Empty), "KORM-DIALECT-006");
             Reject(() => one.Compare(ComparisonKind.IsDistinctFrom, Sql.Any(allRows)), "KORM-QUERY-002");
+            var text = Sql.Literal("Alpha");
+            var pat = Sql.Literal("Al%");
+            var patSelect = Sql.Select(pat);
+            Emit("grammar-greater", two.CompareWith(SqlComparator.Greater, one), true);
+            Emit("grammar-in", one.CompareWith(SqlComparator.In, allRows), true);
+            Emit("grammar-not-in", two.CompareWith(SqlComparator.NotIn, Sql.Scalar(Sql.Select(Sql.Literal(2)))), false);
+            Emit("grammar-null-distinct", one.CompareWith(SqlComparator.IsDistinctFrom, Sql.Select(none)), true);
+            Emit("grammar-pattern-bind", text.CompareWith(SqlComparator.Like, "Al%"), true);
+            Emit("grammar-not-like", text.CompareWith(SqlComparator.NotLike, pat), false);
+            Emit("grammar-pattern-query", text.CompareWith(SqlComparator.LikeIgnoreCase, patSelect), true);
+            Emit("grammar-not-ilike", text.CompareWith(SqlComparator.NotLikeIgnoreCase, Sql.Literal("a%")), false);
+            Emit("grammar-pattern-any", text.CompareWith(SqlComparator.Like, Sql.Any(patSelect)), true);
+            Emit("grammar-not-like-all", text.CompareWith(SqlComparator.NotLike, Sql.All(patSelect)), false);
+            Emit("grammar-array-ordinary", one.CompareWith(SqlComparator.Equal, Sql.Any(SqlTypes.NullableInt32, one, two)), true);
+            Emit("grammar-array-pattern", text.CompareWith(SqlComparator.Like, Sql.Any(SqlTypes.Text, pat, Sql.Literal("B%"))), true);
+            var similar = text.CompareWith(SqlComparator.SimilarTo, pat);
+            var notSimilar = text.CompareWith(SqlComparator.NotSimilarTo, Sql.All(patSelect));
+            var storedText = text.CompareWith(SqlComparator.SimilarTo, Sql.Any(SqlTypes.Text, "Al%", "B%"));
+            if (family == DatabaseFamily.PostgreSql)
+            {
+                Emit("grammar-similar", similar, true);
+                Emit("grammar-not-similar-all", notSimilar, false);
+                Emit("grammar-similar-array", storedText, true);
+                var arrays = Table.Define(Sql.Name("comparison_arrays"));
+                var strings = Sql.ArrayType(SqlTypes.Text);
+                foreach (var (column, any, all) in new (string, bool?, bool?)[]
+                {
+                    ("missing", null, null), ("empty_values", false, true), ("unknown_element", null, null)
+                })
+                {
+                    var field = arrays.Column(column, strings.Type);
+                    Emit("grammar-stored-similar-any-" + column, text.CompareWith(SqlComparator.SimilarTo, Sql.Any(strings, field)), any, from: arrays);
+                    Emit("grammar-stored-similar-all-" + column, text.CompareWith(SqlComparator.SimilarTo, Sql.All(strings, field)), all, from: arrays);
+                }
+            }
+            else
+            {
+                Reject(() => Render(similar, similar.Captured), "KORM-DIALECT-001");
+                Reject(() => Render(notSimilar, notSimilar.Captured), "KORM-DIALECT-001");
+                Reject(() => Render(storedText, storedText.Captured), "KORM-DIALECT-001");
+            }
+            Reject(() => one.CompareWith(SqlComparator.In, two), "KORM-QUERY-002");
+            Reject(() => one.CompareWith(SqlComparator.Like, two), "KORM-TYPE-004");
+            Reject(() => text.CompareWith(SqlComparator.LikeIgnoreCase, Sql.Any(patSelect)), "KORM-QUERY-002");
             File.WriteAllLines(Path.Combine(directory, "comparison-" + family + ".tsv"), lines);
 
-            void Emit(string name, Condition condition, bool? expected, ParameterValues? bound = null)
+            void Emit(string name, Condition condition, bool? expected, ParameterValues? bound = null, TableLike? from = null)
             {
                 var values = ParameterValues.MergeCaptured(condition.Captured, bound ?? ParameterValues.Empty);
-                var (writer, sql) = Render(condition, values);
+                var (writer, sql) = Render(condition, values, from);
                 values.ValidateBinding([.. writer.Lists.Values], [.. writer.Occurrences]);
                 var cells = new Cells();
                 foreach (var occurrence in writer.Occurrences) values.Accept(occurrence, cells);
@@ -102,9 +146,10 @@ internal static class ComparisonCases
                     string.Join(",", cells.Values), sql));
             }
 
-            (ComparisonWriter, string) Render(Condition condition, ParameterValues values)
+            (ComparisonWriter, string) Render(Condition condition, ParameterValues values, TableLike? from = null)
             {
                 var query = Sql.Select(Sql.Field(condition).As("result"));
+                if (from is not null) query = query.From(from);
                 QueryValidator.Validate(query.Node);
                 var writer = new ComparisonWriter(profile, values.GetRenderShape());
                 var lowered = ExpansionLowering.BeforeDialect(query.Node, profile, writer.Capabilities);
@@ -128,6 +173,9 @@ internal static class ComparisonCases
             Values.Add(value switch
             {
                 null => "NULL", int n => n.ToString(CultureInfo.InvariantCulture),
+                string t => "@" + Convert.ToHexString(Encoding.UTF8.GetBytes(t)),
+                SqlArray<string> a => "#" + string.Join(":", Enumerable.Range(0, a.Count)
+                    .Select(i => a[i] is { } t ? Convert.ToHexString(Encoding.UTF8.GetBytes(t)) : "~")),
                 SqlArray<int?> a => "{" + string.Join(":", Enumerable.Range(0, a.Count).Select(i => a[i]?.ToString(CultureInfo.InvariantCulture) ?? "NULL")) + "}",
                 _ => throw new InvalidOperationException()
             });
@@ -171,6 +219,7 @@ internal sealed class ComparisonWriter(SqlProfile profile, RenderShape shape) : 
             case SelectNode select:
                 if (select.From is TableNode t) aliases[t.Relation] = t.Alias ?? t.Name.Segments[^1];
                 if (select.From is DerivedTableNode d) aliases[d.Relation] = d.Alias;
+                if (select.From is TableFunctionNode f) aliases[f.Relation] = f.Alias;
                 Write("SELECT ");
                 for (int i = 0; i < select.Projection.Length; i++)
                 {
@@ -192,19 +241,15 @@ internal sealed class ComparisonWriter(SqlProfile profile, RenderShape shape) : 
             case TableNode table: Write(Quote(table.Name)); break;
             case ColumnNode column: Write(Quote(new([aliases[column.Relation], column.Name.Segments[^1]]))); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue n }: Write(n.Value.ToString(CultureInfo.InvariantCulture)); break;
+            case LiteralNode { Value: TypedLiteral.TextValue text }: Write("'" + text.Value.Replace("'", "''") + "'"); break;
             case LiteralNode { Value: TypedLiteral.BooleanValue b }: Write(b.Value ? "TRUE" : "FALSE"); break;
+            case LiteralNode { Value: TypedLiteral.NullValue, Type.Id.Value: "int32" }:
+                Write(profile.Family == DatabaseFamily.PostgreSql ? "CAST(NULL AS integer)" : "NULL"); break;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
             case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, p.Constraint)); break;
             case FunctionNode { Function: FunctionId.Count, Arguments.IsEmpty: true }: Write("COUNT(*)"); break;
-            case FunctionNode { Function: FunctionId.Max, Arguments: [var arg] }: Write("MAX("); Visit(arg, 0); Write(")"); break;
-            case FunctionNode { Function: FunctionId.Coalesce, Arguments: [var first, var second] }:
-                Write("COALESCE("); Visit(first, 0); Write(", "); Visit(second, 0); Write(")"); break;
-            case TruthNode truth: Write(truth.Value == true ? "TRUE" : truth.Value == false ? "FALSE" : "NULL"); break;
-            case NotNode not: Write("(NOT "); Visit(not.Expression, 0); Write(")"); break;
-            case JunctionNode j: Write("("); Visit(j.Left, 0); Write(j.Operation == BooleanKind.And ? " AND " : " OR "); Visit(j.Right, 0); Write(")"); break;
-            case CaseNode searched:
-                Write("CASE"); foreach (var branch in searched.Branches) { Write(" WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); }
-                if (searched.Else is not null) { Write(" ELSE "); Visit(searched.Else, 0); } Write(" END"); break;
+            case FunctionNode { Function: FunctionId.Max or FunctionId.Min, Arguments: [var arg] } aggregate:
+                Write(aggregate.Function == FunctionId.Max ? "MAX(" : "MIN("); Visit(arg, 0); Write(")"); break;
             default: throw new InvalidOperationException("Unexpected comparison fixture operand " + node.Kind);
         }
     }

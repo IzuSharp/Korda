@@ -25,7 +25,8 @@ internal static partial class AtomSqlWriter
                     w.Visit(QuantifiedComparisons.Lower(q with { Source = ComparisonSource.Query, Right = query }, w.Profile), 0);
                     return true;
                 }
-                WriteFixedQuantifier(q, array, w);
+                WriteFixedQuantifier(q.Left, array, q.Quantifier == Quantifier.Any,
+                    element => new CompareNode(q.Comparison, q.Left, element), w);
                 return true;
             }
             w.Write("("); w.Visit(q.Left, 0);
@@ -77,12 +78,12 @@ internal static partial class AtomSqlWriter
         }
         return true;
     }
-    private static void WriteFixedQuantifier(QuantifiedComparisonNode node, FunctionNode array, ISqlWriter writer)
+    private static void WriteFixedQuantifier(SqlNode left, FunctionNode array, bool any,
+        Func<SqlNode, SqlNode> compare, ISqlWriter writer)
     {
-        bool any = node.Quantifier == Quantifier.Any;
         if (array.Arguments.Length != 1)
         {
-            SqlSemanticBuilder.RequireDuplicable(node.Left, "comparison.quantified-array.repeat", writer.Profile);
+            SqlSemanticBuilder.RequireDuplicable(left, "comparison.quantified-array.repeat", writer.Profile);
             foreach (var element in array.Arguments)
                 SqlSemanticBuilder.RequireDuplicable(element, "comparison.quantified-array.short-circuit", writer.Profile);
         }
@@ -91,7 +92,7 @@ internal static partial class AtomSqlWriter
         for (int i = 0; i < array.Arguments.Length; ++i)
         {
             if (i != 0) writer.Write(any ? " OR " : " AND ");
-            writer.Visit(new CompareNode(node.Comparison, node.Left, array.Arguments[i]), 0);
+            writer.Visit(compare(array.Arguments[i]), 0);
         }
         writer.Write(")");
     }

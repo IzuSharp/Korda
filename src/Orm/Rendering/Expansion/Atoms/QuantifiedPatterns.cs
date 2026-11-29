@@ -2,6 +2,23 @@ namespace Korda.Orm;
 
 internal static class QuantifiedPatterns
 {
+    internal static SqlNode LowerArray(PredicateNode pattern, SqlProfile profile)
+    {
+        var array = pattern.Arguments[1];
+        SqlSemanticBuilder.RequireDuplicable(array, "pattern.quantified.array-repeat", profile);
+        var names = new ExpansionNames(pattern);
+        var alias = names.Take("__korda_patterns_array");
+        var output = new ResultColumn(0, "unnest", SqlTypes.NullableText.Descriptor);
+        var table = SqlSemanticBuilder.TableFunction(null, TableFunctionKind.Unnest, [array], [output],
+            false, null, false, alias, RelationId.Allocate(), "relation.unnest");
+        var candidate = new ColumnNode(table.Relation, new([output.Alias]), output.Type);
+        var query = ExpansionSelect.From(table, [new(candidate, output.Alias, output.Type)]);
+        var folded = Lower(pattern with { Arguments = [pattern.Arguments[0], query] }, profile);
+        // A NULL array yields UNKNOWN. UNNEST alone would turn it into an empty relation.
+        return new CaseNode(CaseKind.Searched, null, [new(new NullTestNode(array, false), new TruthNode(null))],
+            folded, SqlTypes.NullableBoolean.Descriptor, null);
+    }
+
     internal static ScalarSubqueryNode Lower(PredicateNode pattern, SqlProfile profile)
     {
         var query = (QueryNode)pattern.Arguments[1];

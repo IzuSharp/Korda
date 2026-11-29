@@ -3420,8 +3420,132 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.ignore-case",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.like",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.membership",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.similar",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.compare.quantified",
       "AvailabilityId": "atom.a05.compare.quantified",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.like",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.similar",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context",
+        "pattern.quantified.left-repeat",
+        "quantifier.correlated-derived"
+      ],
+      "LoweringRuleId": "pattern.quantified-three-valued",
+      "Phase": "AfterDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.stored-array",
       "State": "Native",
       "ValidatorIds": [
         "comparison.type-scope"
@@ -3446,6 +3570,61 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.ignore-case",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.like",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.membership",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.similar",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.eq",
       "AvailabilityId": "atom.a05.eq",
       "State": "Native",
@@ -3461,6 +3640,45 @@
     {
       "OperationId": "atom.a05.eq.quantified",
       "AvailabilityId": "atom.a05.eq.quantified",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.eq.quantified",
+      "AvailabilityId": "atom.a05.eq.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.eq.quantified",
+      "AvailabilityId": "atom.a05.eq.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.eq.quantified",
+      "AvailabilityId": "atom.a05.eq.quantified.stored-array",
       "State": "Native",
       "ValidatorIds": [
         "comparison.type-scope"
@@ -3524,6 +3742,45 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.ge.quantified",
+      "AvailabilityId": "atom.a05.ge.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ge.quantified",
+      "AvailabilityId": "atom.a05.ge.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ge.quantified",
+      "AvailabilityId": "atom.a05.ge.quantified.stored-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.ge.subquery",
       "AvailabilityId": "atom.a05.ge.subquery",
       "State": "Native",
@@ -3552,6 +3809,45 @@
     {
       "OperationId": "atom.a05.gt.quantified",
       "AvailabilityId": "atom.a05.gt.quantified",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.gt.quantified",
+      "AvailabilityId": "atom.a05.gt.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.gt.quantified",
+      "AvailabilityId": "atom.a05.gt.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.gt.quantified",
+      "AvailabilityId": "atom.a05.gt.quantified.stored-array",
       "State": "Native",
       "ValidatorIds": [
         "comparison.type-scope"
@@ -3720,6 +4016,45 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.le.quantified",
+      "AvailabilityId": "atom.a05.le.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.le.quantified",
+      "AvailabilityId": "atom.a05.le.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.le.quantified",
+      "AvailabilityId": "atom.a05.le.quantified.stored-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.le.subquery",
       "AvailabilityId": "atom.a05.le.subquery",
       "State": "Native",
@@ -3759,6 +4094,45 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.lt.quantified",
+      "AvailabilityId": "atom.a05.lt.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.lt.quantified",
+      "AvailabilityId": "atom.a05.lt.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.lt.quantified",
+      "AvailabilityId": "atom.a05.lt.quantified.stored-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.lt.subquery",
       "AvailabilityId": "atom.a05.lt.subquery",
       "State": "Native",
@@ -3787,6 +4161,45 @@
     {
       "OperationId": "atom.a05.ne.quantified",
       "AvailabilityId": "atom.a05.ne.quantified",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ne.quantified",
+      "AvailabilityId": "atom.a05.ne.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ne.quantified",
+      "AvailabilityId": "atom.a05.ne.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ne.quantified",
+      "AvailabilityId": "atom.a05.ne.quantified.stored-array",
       "State": "Native",
       "ValidatorIds": [
         "comparison.type-scope"
@@ -4711,6 +5124,45 @@
       ],
       "LoweringRuleId": "clock.now.postgresql",
       "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "comparison.quantified",
+      "AvailabilityId": "comparison.quantified.fixed-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "comparison.quantified",
+      "AvailabilityId": "comparison.quantified.query-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "comparison.quantified",
+      "AvailabilityId": "comparison.quantified.stored-array",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

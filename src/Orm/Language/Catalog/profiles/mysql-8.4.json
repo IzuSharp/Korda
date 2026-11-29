@@ -3445,6 +3445,61 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.ignore-case",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.like",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.membership",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare",
+      "AvailabilityId": "atom.a05.compare.similar",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "pattern.similar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.compare.quantified",
       "AvailabilityId": "atom.a05.compare.quantified",
       "State": "Emulated",
@@ -3459,6 +3514,76 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.like",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context",
+        "pattern.quantified.left-repeat",
+        "quantifier.correlated-derived"
+      ],
+      "LoweringRuleId": "pattern.quantified-three-valued",
+      "Phase": "AfterDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.similar",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "pattern.similar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.quantified",
+      "AvailabilityId": "atom.a05.compare.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.compare.subquery",
       "AvailabilityId": "atom.a05.compare.subquery",
       "State": "Native",
@@ -3468,6 +3593,61 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.ignore-case",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.like",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.membership",
+      "State": "Native",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.compare.subquery",
+      "AvailabilityId": "atom.a05.compare.subquery.similar",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "pattern.similar",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -3495,6 +3675,46 @@
       "LoweringRuleId": "quantifier.indicators",
       "Phase": "BeforeDialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.eq.quantified",
+      "AvailabilityId": "atom.a05.eq.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.eq.quantified",
+      "AvailabilityId": "atom.a05.eq.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.eq.quantified",
+      "AvailabilityId": "atom.a05.eq.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -3552,6 +3772,46 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.ge.quantified",
+      "AvailabilityId": "atom.a05.ge.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ge.quantified",
+      "AvailabilityId": "atom.a05.ge.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ge.quantified",
+      "AvailabilityId": "atom.a05.ge.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.ge.subquery",
       "AvailabilityId": "atom.a05.ge.subquery",
       "State": "Native",
@@ -3588,6 +3848,46 @@
       "LoweringRuleId": "quantifier.indicators",
       "Phase": "BeforeDialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.gt.quantified",
+      "AvailabilityId": "atom.a05.gt.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.gt.quantified",
+      "AvailabilityId": "atom.a05.gt.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.gt.quantified",
+      "AvailabilityId": "atom.a05.gt.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -3750,6 +4050,46 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.le.quantified",
+      "AvailabilityId": "atom.a05.le.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.le.quantified",
+      "AvailabilityId": "atom.a05.le.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.le.quantified",
+      "AvailabilityId": "atom.a05.le.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.le.subquery",
       "AvailabilityId": "atom.a05.le.subquery",
       "State": "Native",
@@ -3790,6 +4130,46 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a05.lt.quantified",
+      "AvailabilityId": "atom.a05.lt.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.lt.quantified",
+      "AvailabilityId": "atom.a05.lt.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.lt.quantified",
+      "AvailabilityId": "atom.a05.lt.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a05.lt.subquery",
       "AvailabilityId": "atom.a05.lt.subquery",
       "State": "Native",
@@ -3826,6 +4206,46 @@
       "LoweringRuleId": "quantifier.indicators",
       "Phase": "BeforeDialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ne.quantified",
+      "AvailabilityId": "atom.a05.ne.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ne.quantified",
+      "AvailabilityId": "atom.a05.ne.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a05.ne.quantified",
+      "AvailabilityId": "atom.a05.ne.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -4749,6 +5169,46 @@
       "LoweringRuleId": "clock.now.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "comparison.quantified",
+      "AvailabilityId": "comparison.quantified.fixed-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.fixed-elements",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "comparison.quantified",
+      "AvailabilityId": "comparison.quantified.query-array",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "comparison.quantified",
+      "AvailabilityId": "comparison.quantified.stored-array",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "comparison.type-scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "array.physical-storage",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
