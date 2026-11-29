@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from impact import plan_tree
+from orm_test_plan import workflow_plan
 from publication import publication_stages
 from catalog import git
 
@@ -72,9 +73,8 @@ def main():
     data = json.dumps(result, sort_keys=True, indent=2)
     output.write_text(data + "\n")
     print(data)
-    workflow_plan = {k: v for k, v in result.items() if k != "reasons"}
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-        print("plan=" + json.dumps(workflow_plan, separators=(",", ":")), file=out)
+        print("plan=" + json.dumps(workflow_plan(result), separators=(",", ":")), file=out)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
         print(
             "Linux checks:",
@@ -99,7 +99,7 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--verify"]:
-        plan = json.loads(os.environ["PLAN"])
+        plan = workflow_plan(json.loads(Path("artifacts/plan.json").read_text()))
         packages = plan["public_checks"] or plan["module_packages"]
         artifacts = set()
         if packages:

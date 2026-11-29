@@ -38,10 +38,11 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Materialize the PR plan
-        env:
-          PLAN: ${{ inputs.plan }}
-        run: mkdir -p artifacts && echo "$PLAN" > artifacts/plan.json
+      - name: Read the execution plan
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: ci-plan
+          path: artifacts
       - name: Read immutable historical database API signatures
         if: contains(fromJSON(inputs.resources), 'design')
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -146,7 +147,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for module in $(jq -r --arg id "$SCOPE" '.compose_from[$id][]' artifacts/plan.json); do
-            gh run download "$GITHUB_RUN_ID" -n "module-$module-$GITHUB_RUN_ID" -D "artifacts/modules/$module"
+            if [[ "$module" == orm-* ]]; then
+              if [[ ! -d artifacts/orm-module-outputs ]]; then
+                gh run download "$GITHUB_RUN_ID" -n "orm-module-outputs" -D artifacts/orm-module-outputs
+              fi
+              mkdir -p artifacts/modules
+              cp -R "artifacts/orm-module-outputs/$module" "artifacts/modules/$module"
+            else
+              gh run download "$GITHUB_RUN_ID" -n "module-$module-$GITHUB_RUN_ID" -D "artifacts/modules/$module"
+            fi
           done
       - name: Provision locked Native AOT packs for offline Oracle verification
         if: inputs.mode == 'module-check' && inputs.scope == 'orm-oracle'
@@ -160,7 +169,11 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 eng/ci/worker.py "$MODE" artifacts/plan.json "$SCOPE"
+          if [[ "$MODE" == run && "$SCOPE" == orm ]]; then
+            python3 tests/Orm/verify.py --plan artifacts/plan.json
+          else
+            python3 eng/ci/worker.py "$MODE" artifacts/plan.json "$SCOPE"
+          fi
           git diff --exit-code
       - name: Retain action logs after a failure
         if: failure()
@@ -181,6 +194,14 @@ jobs:
       - name: Compiler cache statistics
         if: always() && contains(fromJSON(inputs.resources), 'native')
         run: bash eng/ci/sccache.sh stats
+      - name: Pass ORM module outputs to package jobs
+        if: inputs.mode == 'run' && inputs.scope == 'orm' && fromJSON(inputs.plan).orm_outputs
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: orm-module-outputs
+          path: artifacts/orm-module-outputs/
+          if-no-files-found: error
+          overwrite: true
       - name: Pass internal build output to the package job
         if: inputs.mode == 'module-check' && fromJSON(inputs.plan).artifacts[inputs.scope] != ''
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a

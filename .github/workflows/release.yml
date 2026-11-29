@@ -11,9 +11,6 @@ on:
       version:
         required: true
         type: string
-      plan:
-        required: true
-        type: string
 jobs:
   publish:
     if: github.repository == 'IzuSharp/Korda' && github.ref == 'refs/heads/main' && github.event_name == 'push'
@@ -51,12 +48,15 @@ jobs:
         with:
           name: candidate-${{ inputs.module }}
           path: artifacts/publication
+      - name: Read the execution plan
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: ci-plan
+          path: artifacts
       - name: Verify the tested tree, package allowlist and bytes
         env:
           VERSION: ${{ inputs.version }}
-          PLAN: ${{ inputs.plan }}
         run: |
-          echo "$PLAN" > artifacts/plan.json
           python3 eng/ci/validate_public.py "$CANDIDATE" artifacts/plan.json "$VERSION" --module "$MODULE" > artifacts/packages.txt
       - name: Check for superseding package changes
         id: current
