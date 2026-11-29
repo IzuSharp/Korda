@@ -43,6 +43,7 @@ internal static class ExpansionSqlWriter
             MergeRenderer.Write(merge, writer);
             return true;
         }
+        if (node is TableFunctionNode tableFunction) return TableFunctionWriter.TryWrite(tableFunction, writer);
         if (node is NamedFunctionNode named)
         {
             NamedFunctionWriter.Write(named, capabilities, writer);
