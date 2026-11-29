@@ -44,7 +44,7 @@ def main():
 
         expected = (1, 1, 1, 1, None, 1, 1, 1, 1, 7, None, 2, 7, 2, -1, 1, None)
         with sqlite3.connect(":memory:") as db:
-            if db.execute(case_sql("Sqlite")).fetchone() != (20, 42, "A", 42):
+            if db.execute(case_sql("Sqlite")).fetchone() != (20, 42, "A", 42, 1, 0):
                 raise ValueError("Unexpected deferred CASE/collation result on SQLite")
             actual = db.execute(query("Sqlite")).fetchone()
             if actual != expected:
@@ -56,7 +56,7 @@ def main():
             if actual != ["t|t|t|t||t|t|t|1|7||2|7|2|-1|t||||-42|t|t|t"]:
                 raise ValueError(f"Unexpected PostgreSQL result {actual}")
             case_result = server_query(args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-v", "ON_ERROR_STOP=1"], case_sql("PostgreSql"))
-            if case_result != ["20|42|A|42"]:
+            if case_result != ["20|42|A|42|t|f"]:
                 raise ValueError(f"Unexpected deferred CASE/collation result {case_result}")
             stars = ", ".join((out / "stars.sql").read_text().splitlines())
             statement = f"""WITH ids(id) AS (VALUES (1), (2), (3)),
@@ -73,7 +73,7 @@ def main():
             if container:
                 command = [client, "-uroot", "--default-character-set=utf8mb4", "--batch", "--skip-column-names"]
                 case_result = server_query(container, command, case_sql(family))
-                if case_result != ["20\t42\tA\t42"]:
+                if case_result != ["20\t42\tA\t42\t1\t0"]:
                     raise ValueError(f"Unexpected {family} deferred CASE/collation {case_result}")
                 actual = server_query(container, command, query(family))
                 # Native FIELD(NULL, NULL, NULL) returns zero with multiple candidates.

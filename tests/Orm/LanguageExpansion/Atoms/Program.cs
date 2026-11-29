@@ -28,6 +28,10 @@ Check(age.Lt(q).Node is CompareNode { Right: ScalarSubqueryNode sq } && sq.Resul
 string[] names = ["schema", "order"];
 var name = Sql.Name(names); names[1] = "changed";
 Check(name.Segments[1] == "order", "Names snapshot the segment sequence");
+Check(Sql.DefaultValue<int>().Node is DefaultNode && Sql.CastNull<int>().TypeDescriptor == SqlTypes.NullableInt32.Descriptor,
+    "Inferred defaults and cast-NULL keep their distinct SQL nodes");
+Check(Sql.Value<int>(3).Node is ParameterNode && Sql.Literal<int>(3).Node is LiteralNode
+    && Sql.Literal('x').TypeDescriptor == SqlTypes.Text.Descriptor, "Closed typed capture differs from structural inline data");
 var same = Sql.Param("pattern", SqlTypes.Text);
 var repeated = Sql.Value(same);
 Check(repeated.Like(repeated).Node is PredicateNode { Arguments: [ParameterNode a, ParameterNode b] } && a.Slot == b.Slot, "Repeated bind identity");
@@ -84,6 +88,23 @@ Fail("KORM-SCOPE-002", () => cteName.Fields("a", "a"));
 var qualifiedName = Sql.Name("a").Append(Sql.Name("b", "c"));
 Check(qualifiedName.PartsCount() == 3 && qualifiedName.QualifierQualified() && qualifiedName.Qualifier()!.Last() == "b",
     "Identifier qualification remains segment based");
+Check(Sql.Condition(ConditionOperator.Or, Sql.False(), Sql.Unknown()).Node is TruthNode { Value: null },
+    "Structural Boolean connective uses SQL UNKNOWN");
+Check(Sql.Cast<long>(I(2)).TypeDescriptor == SqlTypes.Int64.Descriptor, "Type-directed cast uses closed type metadata");
+Fail("KORM-TYPE-003", () => Sql.Coerce<int>(n));
+Check(S("yes").IsTrue().Node is PredicateNode { Arguments.Length: 17 } && I(5).IsFalse().Node is CompareNode,
+    "String affirmative membership and numeric truth use separate SQL operations");
+var snapshot = cteQuery.Projection;
+Check(snapshot.Field("original", SqlTypes.Int32).Type == SqlTypes.Int32 && snapshot.IndexOf(Sql.Name("caption")) == 1,
+    "Projection aliases resolve to typed fields");
+Check(ProjectionMetadata.Fields(snapshot, 1, 0, 1).Length == 3 && snapshot.FieldStream().Count() == 2 && snapshot.FieldsRow().Node.Items.Length == 2,
+    "Projection metadata preserves order and repeated ordinals");
+Fail("KORM-MAP-002", () => snapshot.Field("missing"));
+Fail("KORM-TYPE-003", () => snapshot.Field("caption", SqlTypes.Int32));
+var precise = SqlTypes.Decimal.Precision(6, 2);
+Check(precise.IsNumeric() && precise.IsDecimal() && precise.Scale() == 2 && precise.Precision() == 6 &&
+    SqlTypes.Decimal.PrecisionDefined() == false && SqlTypes.Text.Length(8).Length() == 8, "Immutable type facets");
+Fail("KORM-TYPE-004", () => SqlTypes.Int32.Length(2));
 SqlNode[] ordinary =
 [
     S("Ada").Like(S("A%")).Node,
@@ -111,7 +132,8 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
     };
     File.WriteAllLines(Path.Combine(directory, family.ToString() + ".case.sql"),
         new[] { w.Render(arms.Else(I(0)).Node), w.Render(mapped.Node), w.Render(S("A").Collate(Sql.Collation(collation)).Node),
-                w.Render(Sql.Decode(n, I(9), (Sql.Literal<int?>(2, SqlTypes.NullableInt32), I(20)), (n, I(42))).Node) });
+                w.Render(Sql.Decode(n, I(9), (Sql.Literal<int?>(2, SqlTypes.NullableInt32), I(20)), (n, I(42))).Node),
+                w.Render(S("ENABLED").IsTrue().Node), w.Render(S("not-a-truth-value").IsFalse().Node) });
     if (family == DatabaseFamily.PostgreSql)
     {
         File.WriteAllLines(Path.Combine(directory, "stars.sql"),
