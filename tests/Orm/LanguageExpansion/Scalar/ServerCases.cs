@@ -1,0 +1,80 @@
+using System.Text.Json;
+
+namespace Korda.Orm.ScalarTests;
+
+internal static partial class Program
+{
+    private static void WriteServerCases(string path)
+    {
+        using var file = File.Create(path);
+        using var json = new Utf8JsonWriter(file);
+        json.WriteStartArray();
+        var origin = new DateOnly(2024, 2, 28);
+        var bytes = new byte[] { 0, 255, 65, 0 };
+        var guid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
+        foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+        {
+            Add("power", Sql.Power(2D, 3D), "8");
+            Add("atan2", Sql.Atan2(0D, 4D), "0");
+            Add("round", Sql.Round(1.125, 2), "1.13");
+            Add("root", Sql.Root(81D, 4D), "3");
+            Add("null-sin", Sql.SinNullable((double?)null), null);
+            Add("bits", Sql.BitAnd(-7, 3), "1");
+            Add("xor", Sql.BitXor(int.MinValue, 3), "-2147483645");
+            Add("bit-count", Sql.BitCount(-1), "32");
+            Add("left-shift", Sql.Shl(1, 31), "-2147483648");
+            Add("right-shift", Sql.Shr(-8, 2), "-2");
+            Add("substring", Sql.Substring("a😀bc", 2, 2), "😀b");
+            Add("concat-null", Sql.ConcatNullable("x", (string?)null), null);
+            Add("position", Sql.Position("abcabc", "b", 4), "5");
+            Add("overlay", Sql.Overlay("abc", "z", 2), "azc");
+            Add("octets", Sql.OctetLength("😀"), "4");
+            Add("binary-length", Sql.BinaryLength(bytes), "4");
+            Add("binary-slice", Sql.BinarySubstring(bytes, 2, 2), "ff41");
+            Add("binary-overlay", Sql.BinaryOverlay(bytes, new byte[] { 95 }, 2, 1), "005f4100");
+            Add("binary-concat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 0, 7 }), "00ff0007");
+            Add("date-add", Sql.DateAdd(origin, 1), "2024-02-29");
+            Add("date-diff", Sql.DateDiff(origin, origin.AddDays(1)), "-1");
+            Add("iso-week", Sql.Week(new DateOnly(2019, 12, 30)), "1");
+            Add("sunday", Sql.DayOfWeek(new DateOnly(2021, 1, 3)), "1");
+            Add("iso-sunday", Sql.IsoDayOfWeek(new DateOnly(2021, 1, 3)), "7");
+            Add("quarter", Sql.Quarter(origin), "1");
+            Add("century", Sql.Century(new DateOnly(2000, 1, 1)), "20");
+            Add("uuid-to-bytes", Sql.UuidToBin(guid), "00112233445566778899aabbccddeeff");
+            if (family != DatabaseFamily.MariaDb)
+                Add("uuid-roundtrip", Sql.BinToUuid(Sql.UuidToBin(guid)), guid.ToString("D"));
+            if (family == DatabaseFamily.PostgreSql)
+            {
+                Add("timetz-midnight", Sql.OffsetTime("00:00Z"), "00:00:00+00");
+                Add("timetz-24", Sql.OffsetTime("24:00Z"), "24:00:00+00");
+                Add("timetz-microsecond", Sql.OffsetTime("01:02:03.000001-00:00:01"), "01:02:03.000001-00:00:01");
+                Add("timetz-offset-boundary", Sql.OffsetTime("12:34:56.123456+15:59:59"), "12:34:56.123456+15:59:59");
+                Add("timetz-null", Sql.OffsetTimeNullable((SqlOffsetTime?)null), null);
+                Add("timetz-clock", Sql.CurrentOffsetTime(), "true");
+                Add("epoch64", Sql.EpochLarge(new DateOnly(2100, 1, 1)), "4102444800");
+                Add("binary-trim", Sql.BinaryTrim(bytes, new byte[] { 0, 255 }), "41");
+                Add("split-part", Sql.SplitPart("a:b:c", ":", 2), "b");
+            }
+            else Add("substring-index", Sql.SubstringIndex("a:b:c", ":", 2), "a:b");
+
+            void Add<T>(string id, Field<T> field, string? expected)
+            {
+                var writer = new Writer(family, numbered: family == DatabaseFamily.PostgreSql, rules: new OffsetTimeGrammarRules());
+                writer.Visit(field.Node, 0);
+                json.WriteStartObject();
+                json.WriteString("engine", family.ToString());
+                json.WriteString("case", id);
+                json.WriteString("sql", writer.Sql);
+                json.WriteString("type", field.TypeDescriptor.Id.Value);
+                json.WriteString("expected", expected);
+                json.WriteStartArray("arguments");
+                var visitor = new Arguments(json);
+                foreach (var occurrence in writer.Parameters)
+                    field.Captured.Accept(occurrence, visitor);
+                json.WriteEndArray();
+                json.WriteEndObject();
+            }
+        }
+        json.WriteEndArray();
+    }
+}
