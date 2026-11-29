@@ -90,7 +90,12 @@ internal static class RowCases
             left.Eq(sql), left.IsDistinctFrom(sql), left.IsNotDistinctFrom(sql),
             left.IsNull(), left.IsNotNull(), left.Lt(Sql.Select(b,missing)), left.Eq(a,b),
             Sql.Row(a,b).In(Sql.Select(a,b)), Sql.Row(a,b).NotIn(Sql.Select(a,b).Where(Sql.False())),
-            Sql.Row(missing,missing).IsNull(), Sql.Row(a,b).IsNotNull()
+            Sql.Row(missing,missing).IsNull(), Sql.Row(a,b).IsNotNull(),
+            Sql.Row(a,b).Between(Sql.Row(a,a), Sql.Row(b,b)),
+            Sql.Row(a,b).BetweenSymmetric(Sql.Row(b,b), Sql.Row(a,a)),
+            Sql.Row(a,b).NotBetween(Sql.Row(a,a), Sql.Row(b,b)),
+            Sql.Row(a,b).Overlaps(Sql.Row(b,b)), Sql.Row(a,a).Overlaps(Sql.Row(b,b)),
+            Sql.Row(a,missing).Overlaps(Sql.Row(a,b))
         };
         foreach (var family in new[] {DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb})
         {

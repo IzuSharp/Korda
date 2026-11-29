@@ -91,6 +91,12 @@ internal sealed partial class Leaf
             case NestedMultisetNode c: MultisetQueryWriter.Write(c, this); return true;
             case AggregateCallNode a: MultisetAggregateWriter.Write(a, this); return true;
             case OverNode o when MultisetQueryWriter.TryWriteWindow(o, this): return true;
+            case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); return true;
+            case PredicateNode predicate when AtomSqlWriter.TryWrite(predicate, this): return true;
+            case BetweenNode range when AtomSqlWriter.TryWrite(range, this): return true;
+            case BetweenNode range:
+                Write("("); Visit(range.Value, 0); Write(range.Negated ? " NOT BETWEEN " : " BETWEEN ");
+                Visit(range.Lower, 0); Write(" AND "); Visit(range.Upper, 0); Write(")"); return true;
             case SelectNode s: WriteQuery(s); return true;
             case TableNode t: Write(Quote(t.Name)); if (t.Alias is not null) Write(" AS " + Quote(new([t.Alias]))); return true;
             case DerivedTableNode d: Write("("); Visit(d.Query, 0); Write(") AS " + Quote(new([d.Alias]))); return true;
