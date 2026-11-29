@@ -6,6 +6,7 @@ from statistics import pvariance, variance
 from math import isclose, sqrt
 import sys
 import subprocess
+from Aggregates import checked_concat, product_cases
 from Aggregates.fixture import fragments
 
 
@@ -61,11 +62,17 @@ def verify_postgres(sql, client, env):
 
 
 def main():
+    arguments = sys.argv[1:]
+    sqlite_only = arguments == ["--sqlite-only"]
     with fragments() as sql:
         verify_window_statistics(Path(str(sql) + ".window-stats"))
         subprocess.run([sys.executable, HERE / "Aggregates" / "profile_cases.py", sql], check=True)
-        from Aggregates.product_cases import verify_family
-        verify_family(str(sql) + ".product", "Sqlite", None, None)
+        product = Path(str(sql) + ".product")
+        if sqlite_only:
+            product_cases.verify_family(product, "Sqlite", None, None)
+        else:
+            product_cases.verify(product)
+            checked_concat.verify(sql)
         total, count, nothing, titles, distinct, lag = sql.read_text().splitlines()
         with sqlite3.connect(":memory:") as db:
             db.execute("CREATE TABLE books(price INTEGER, title TEXT)")
@@ -76,8 +83,8 @@ def main():
             rows = db.execute(f"SELECT price, {lag} FROM books WHERE price IS NOT NULL ORDER BY price").fetchall()
             if rows != [(5, -1), (10, 5), (20, 10)]:
                 raise ValueError(f"Unexpected window results {rows}")
-        if sys.argv[1:]:
-            verify_postgres(sql,sys.argv[1:],None)
+        if arguments and not sqlite_only:
+            verify_postgres(sql, arguments, None)
         print(f"SQLite {sqlite3.sqlite_version} executed emitted FILTER, ordered aggregate and LAG SQL.")
 
 

@@ -356,7 +356,8 @@ class OrmImpactTests(unittest.TestCase):
             ("src/Orm/Rendering/Expansion/RecursiveSeriesWriter.cs", {"tables", "nested", "lowering"}),
             ("src/Orm/Language/Catalog/operations/N01.json", {"api", "nested", "rows", "lowering", "nested.mysql", "nested.mariadb"}),
             ("src/Orm/Language/Catalog/operations/M02.json", {"api", "update", "insert"}),
-            ("src/Orm/Language/Catalog/operations/E07.json", {"api", "aggregates", "atoms", "operands"}),
+            ("src/Orm/Language/Catalog/operations/E07.json", {"api", "aggregates", "atoms", "operands",
+                                                                      "aggregates.postgres", "aggregates.mysql", "aggregates.mariadb"}),
         ]:
             with self.subTest(path=path):
                 plan = self.plan(path)
@@ -374,6 +375,18 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")}, {"orm.language.scalar"})
         self.assertEqual(plan["language_action_reasons"]["orm.language.scalar"], [path])
         self.assertEqual(plan["resources"]["orm.language.scalar"], sorted(NATIVE))
+
+    def test_aggregate_profile_change_starts_only_its_database(self):
+        path = "src/Orm/Language/Catalog/profiles/mariadb-11.8.json"
+        target = self.repo / path
+        profile = json.loads(target.read_text())
+        next(row for row in profile["Entries"] if row["OperationId"] == "aggregate.corr")["ReasonId"] = "fixture"
+        target.write_text(json.dumps(profile))
+        plan = self.plan(path)
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")},
+                         {"orm.language.aggregates", "orm.language.aggregates.mariadb", "orm.language.operands"})
+        self.assertEqual(set(plan["resources"]["orm.language.aggregates.mariadb"]), set(FAMILIES["mariadb"][2]))
+        self.assertEqual(plan["language_action_reasons"]["orm.language.aggregates.mariadb"], [path])
 
     def test_mysql_json_value_profile_routes_prepared_fixture(self):
         path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"

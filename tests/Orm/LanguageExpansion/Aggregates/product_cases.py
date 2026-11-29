@@ -137,7 +137,10 @@ def verify(path):
     verify_family(path, 'Sqlite', None, None)
     for family, name in [('PostgreSql','POSTGRES'),('MySql','MYSQL'),('MariaDb','MARIADB')]:
         if client := os.getenv('KORDA_SCALAR_' + name + '_CLIENT'):
-            verify_family(path, family, shlex.split(client), None)
+            args = shlex.split(client)
+            if family in ('MySql', 'MariaDb'):
+                args += ['mysql']
+            verify_family(path, family, args, None)
 
 
 if __name__=='__main__': verify(sys.argv[1])

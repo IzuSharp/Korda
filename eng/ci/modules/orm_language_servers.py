@@ -71,6 +71,7 @@ _SOURCES = {
     **{_RENDER + file: ("aggregates.mariadb",) for file in ("MariaProductFrames.cs", "MariaProductWriter.cs")},
     **{_LANG + file: AGGREGATE_SERVERS for file in (
         "AggregateModifierOperations.cs", "Sql.Aggregates.cs", "OrderedMode.cs", "WindowValueOperations.cs",
+        "WindowedAggregateOperations.cs", "WindowFrames.cs", "CollectionAggregates.cs",
     )},
     **{_RENDER + "Scalar/" + file: _SCALAR for file in (
         "ArithmeticScalarWriter.cs", "PortableScalarWriter.cs", "ScalarFunctionWriter.cs",
@@ -83,6 +84,8 @@ _SOURCES = {
     _RENDER + "ExpansionLowering.cs": NESTED_SERVERS,
     _LANG + "Nested/MultisetOperations.cs": NESTED_SERVERS,
     _LANG + "Nested/MultisetDegrees.cs": NESTED_SERVERS,
+    "src/Orm/Language/Relational/Windows.cs": AGGREGATE_SERVERS,
+    "src/Orm/Language/Relational/WindowResolver.cs": AGGREGATE_SERVERS,
     _RENDER + "Scalar/ServerTranslateWriter.cs": ("scalar.mysql", "scalar.mariadb"),
     **{_LANG + f"Scalar/Sql.E{i:02}.cs": _SCALAR for i in range(1, 7)},
     **{_LANG + "Scalar/" + file: _SCALAR for file in (

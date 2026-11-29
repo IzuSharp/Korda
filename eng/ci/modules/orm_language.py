@@ -14,7 +14,7 @@ RENDER = "src/Orm/Rendering/Expansion/"
 COMMANDS = {
     "rows": ("verify_rows.py",), "atoms": ("verify_atoms.py",), "ddl": ("verify_ddl.py",),
     "merge": ("verify_merge.py",), "update": ("verify_update_rows.py",), "scalar": ("Scalar/verify.py",),
-    "aggregates": ("verify_aggregates.py",), "grouping": ("verify_grouping.py",),
+    "aggregates": ("verify_aggregates.py", "--sqlite-only"), "grouping": ("verify_grouping.py",),
     "documents": ("Documents/verify.py",), "templates": ("Templates/verify.py",), "nested": ("Nested/verify.py",),
     "compounds": ("Compounds/verify.py",), "insert": ("Insert/verify.py",), "returning": ("verify_returning.py",),
     "fetch": ("Fetch/verify.py",), "joins": ("Joins/verify.py",), "tables": ("Tables/verify.py",),
