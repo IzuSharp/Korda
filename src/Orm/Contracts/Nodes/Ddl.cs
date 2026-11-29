@@ -151,9 +151,11 @@ internal sealed record TruncateTables(ImmutableArray<SqlName> Tables, DdlIdentit
 }
 internal enum DdlParameterMode { Input, Output, InputOutput }
 internal sealed record DdlRoutineParameter(SqlName? Name, SqlTypeDescriptor Type, DdlParameterMode Mode, bool IsDefaulted, bool IsUnnamed);
+internal sealed record DdlCommentTargets(DdlTargetKind? ObjectType, TableNode? Table, SqlName? Column, ColumnNode? Field, SqlName? Function, SqlName? Procedure);
 internal sealed record CommentOn(DdlTargetKind Target, ImmutableArray<SqlTypeDescriptor> ParameterTypes,
     bool HasValue, string? Comment) : DdlAction
 {
+    internal DdlCommentTargets? ModelTargets { get; init; }
     public bool ParametersSpecified { get; init; }
     internal ImmutableArray<DdlRoutineParameter> RoutineParameters { get; init => field = Frozen.Copy(value); } = [];
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);

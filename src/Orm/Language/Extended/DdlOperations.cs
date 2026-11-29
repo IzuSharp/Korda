@@ -48,7 +48,13 @@ public static partial class DdlOperations
         ArgumentNullException.ThrowIfNull(name);
         if (parameters.Any(p => p is null)) throw Invalid("A routine identity requires its declared parameter types.");
         return Initial<D.Comment, D.CommentTarget>(DdlVerb.Comment, DdlObject.CommentTarget, name, DdlExistence.Default,
-            [new CommentOn(kind, parameters, false, null) { ParametersSpecified = !parameters.IsEmpty }]);
+            [new CommentOn(kind, parameters, false, null)
+            {
+                ParametersSpecified = !parameters.IsEmpty,
+                ModelTargets = new(kind, kind is DdlTargetKind.Table or DdlTargetKind.View or DdlTargetKind.MaterializedView ? Table.Define(name).Node : null,
+                    kind == DdlTargetKind.Column ? name : null, null, kind == DdlTargetKind.Function ? name : null,
+                    kind == DdlTargetKind.Procedure ? name : null)
+            }]);
     }
 
     internal static DdlBuilder<V, D.PrivilegeTarget> PrivilegeTarget<V>(DdlVerb verb, SqlPrivilege[] privileges, bool option)

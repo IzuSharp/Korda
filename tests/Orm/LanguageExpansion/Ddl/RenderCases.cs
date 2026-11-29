@@ -62,7 +62,26 @@ internal static class RenderCases
             new(N("x"), SqlTypes.Int64.Descriptor, RoutineParameterMode.Input, false, false),
             new(N("label"), SqlTypes.Text.Descriptor, RoutineParameterMode.Output, false, false)
         ];
-        var comment = Sql.CommentOnFunction(N("ddl_routine")).Parameters(args).Is("ordered roles").ToCommand();
+        var table = Table.Define(new(["a", "source"]), [new(["id"], true, true)]);
+        table = table.WithColumns(table.Column("id", SqlTypes.Int64)).WithFinalRowImage(true, false);
+        var other = Table.Define(new(["b", "source"]));
+        var field = other.Column("id", SqlTypes.Int64, "qualified.role");
+        var original = Sql.CommentOnTable(table).WithComment(Sql.Comment(""));
+        var mixed = original.WithFunction(N("ddl_routine")).WithProcedure(N("proc")).WithField(field)
+            .WithObjectType(SqlCommentObjectType.Function).WithParameters(args);
+        if (!ReferenceEquals(mixed.GetTable()?.Node, table.Node) || mixed.GetFunction()?.Segments[0] != "ddl_routine" ||
+            mixed.GetProcedure()?.Segments[0] != "proc" || mixed.GetField()?.Field?.ConversionId != "qualified.role" ||
+            mixed.GetField()?.Name.Segments is not ["b", "source", "id"] || original.GetComment()?.Text != "" ||
+            original.GetField() is not null || mixed.GetParameters().Length != 2 || !mixed.WithIsView(true).GetIsView() ||
+            mixed.WithIsView(false).GetObjectType() is not null || !mixed.WithIsMaterializedView(true).GetIsMaterializedView() ||
+            mixed.WithIsMaterializedView(false).GetObjectType() != SqlCommentObjectType.Table)
+            throw new InvalidOperationException("Independent comment operands or metadata changed.");
+        const DatabaseFamily pg = DatabaseFamily.PostgreSql;
+        Expect(pg, mixed.ToCommand().Node, "COMMENT ON TABLE \"a\".\"source\" IS ''");
+        Expect(pg, mixed.WithTable(null).WithComment(null).ToCommand().Node, "COMMENT ON COLUMN \"b\".\"source\".\"id\" IS NULL");
+        RejectQuery(() => mixed.WithField(other.As("alt").Column("id", SqlTypes.Int64)), "KORM-SCOPE-001");
+        RejectQuery(() => original.WithTable(null).ToCommand(), "KORM-QUERY-002");
+        var comment = mixed.WithTable(null).WithField(null).WithComment(Sql.Comment("ordered roles")).ToCommand();
         if (comment.Node.Actions is not [CommentOn { RoutineParameters:
             [{ Mode: DdlParameterMode.Input }, { Mode: DdlParameterMode.Output, Name.Segments: ["label"] }] }])
             throw new InvalidOperationException("Routine parameter declaration lost.");
