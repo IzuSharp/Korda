@@ -116,6 +116,9 @@ internal class ExpansionTree
         SqlFragmentTableNode n => RewriteFragmentTable(n),
         SqlFragmentQueryNode n => RewriteFragmentQuery(n),
         SqlFragmentNode n => RewriteFragment(n),
+        SqlPartListNode n => RewriteParts(n),
+        SqlFragmentCommandNode n => RewriteCommandFragment(n),
+        SqlFragmentStorageNode n => RewriteStorageFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
         AliasNode n => RewriteAliasNode(n),
         ArithmeticNode n => RewriteArithmeticNode(n),
@@ -134,11 +137,13 @@ internal class ExpansionTree
         DerivedTableNode n => RewriteDerivedTableNode(n),
         ExcludedNode n => n,
         ExistsNode n => RewriteExistsNode(n),
+        SelectNullTestNode n => RewriteSelectNullTest(n),
         FunctionNode n => RewriteFunctionNode(n),
         GroupingNode n => RewriteGroupingNode(n),
         InNode n => RewriteInNode(n),
         InSubqueryNode n => RewriteInSubqueryNode(n),
         InsertNode n => RewriteInsertNode(n),
+        JoinedRelationNode n => RewriteJoinedRelation(n),
         JoinNode n => RewriteJoinNode(n),
         JsonConstructionNode n => RewriteJsonConstructionNode(n),
         JsonExistsNode n => RewriteJsonExistsNode(n),
@@ -220,6 +225,24 @@ internal class ExpansionTree
     {
         var fragment = (SqlFragmentNode)Visit(node.Fragment);
         return ReferenceEquals(fragment, node.Fragment) ? node : node with { Fragment = fragment };
+    }
+
+    private SqlFragmentCommandNode RewriteCommandFragment(SqlFragmentCommandNode node)
+    {
+        var fragment = (SqlFragmentNode)Visit(node.Fragment);
+        return ReferenceEquals(fragment,node.Fragment) ? node : node with { Fragment = fragment };
+    }
+
+    private SqlFragmentStorageNode RewriteStorageFragment(SqlFragmentStorageNode node)
+    {
+        var fragment = (SqlFragmentNode)Visit(node.Fragment);
+        return ReferenceEquals(fragment,node.Fragment) ? node : node with { Fragment = fragment };
+    }
+
+    private SqlPartListNode RewriteParts(SqlPartListNode node)
+    {
+        var items = Map(node.Parts, item => Visit(item));
+        return items == node.Parts ? node : node with { Parts = items };
     }
 
     private SqlFragmentNode RewriteFragment(SqlFragmentNode node)
@@ -532,9 +555,10 @@ internal class ExpansionTree
     {
         var newElements = Map(n.Elements, item => Rewrite(item));
         var newAs = Optional(n.As);
-        if (newElements == n.Elements &&
+        var storage = (SqlFragmentStorageNode?)Optional(n.Storage);
+        if (newElements == n.Elements && ReferenceEquals(storage,n.Storage) &&
             ReferenceEquals(newAs, n.As)) return n;
-        return n with { Elements = newElements, As = newAs };
+        return n with { Elements = newElements, As = newAs, Storage = storage };
     }
 
     private DefineView RewriteDefineView(DefineView n)
@@ -609,6 +633,12 @@ internal class ExpansionTree
         return n with { OnEmpty = newOnEmpty, OnError = newOnError };
     }
 
+    private SelectNullTestNode RewriteSelectNullTest(SelectNullTestNode test)
+    {
+        var query = (QueryNode)Visit(test.Query);
+        return ReferenceEquals(query, test.Query) ? test : test with { Query = query };
+    }
+
     private ExistsNode RewriteExistsNode(ExistsNode n)
     {
         var newQuery = (QueryNode)Visit(n.Query);
@@ -681,15 +711,25 @@ internal class ExpansionTree
         return n with { Predicate = newPredicate, Using = newUsing, Keys = newKeys };
     }
 
+    private JoinedRelationNode RewriteJoinedRelation(JoinedRelationNode node)
+    {
+        var left = Visit(node.Left);
+        var join = (JoinNode)Visit(node.Join);
+        return ReferenceEquals(left, node.Left) && ReferenceEquals(join, node.Join)
+            ? node : node with { Left = left, Join = join };
+    }
+
     private JoinNode RewriteJoinNode(JoinNode n)
     {
         var newRight = Visit(n.Right);
         var newOn = Optional(n.On);
         var newConstraint = n.Constraint is null ? null : Rewrite(n.Constraint);
-        if (ReferenceEquals(newRight, n.Right) &&
-            ReferenceEquals(newOn, n.On) &&
-            ReferenceEquals(newConstraint, n.Constraint)) return n;
-        return n with { Right = newRight, On = newOn, Constraint = newConstraint };
+        var leftPartition = Map(n.LeftPartition, Visit);
+        var rightPartition = Map(n.RightPartition, Visit);
+        if (ReferenceEquals(newRight, n.Right) && ReferenceEquals(newOn, n.On) &&
+            ReferenceEquals(newConstraint, n.Constraint) && leftPartition == n.LeftPartition && rightPartition == n.RightPartition) return n;
+        return n with { Right = newRight, On = newOn, Constraint = newConstraint,
+            LeftPartition = leftPartition, RightPartition = rightPartition };
     }
 
     private JsonConstructionNode RewriteJsonConstructionNode(JsonConstructionNode n)

@@ -58,7 +58,7 @@ public sealed class Table : TableLike
     public Table As(string alias)
     {
         var relation = RelationId.Allocate();
-        return new(Node with { Relation = relation, Alias = SqlName.Segment(alias),
+        return new(Node with { DeclarationRelation = Node.DeclarationRelation ?? Node.Relation, Relation = relation, Alias = SqlName.Segment(alias),
             DeclaredColumns = [.. Node.DeclaredColumns.Select(column => column with { Relation = relation })] });
     }
 

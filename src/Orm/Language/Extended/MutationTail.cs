@@ -72,7 +72,7 @@ internal static class MutationTail
     }
 
     internal static bool ReorderNulls(SortNode sort) =>
-        sort.Direction == SortDirection.Ascending && sort.Nulls == NullOrder.Last ||
+        sort.Direction != SortDirection.Descending && sort.Nulls == NullOrder.Last ||
         sort.Direction == SortDirection.Descending && sort.Nulls == NullOrder.First;
 
     private static KordaOrmException Unsupported(SqlProfile profile, string feature, string message) =>

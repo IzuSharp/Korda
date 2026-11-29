@@ -270,6 +270,308 @@
       "Fixtures": [
         "LANGX-13"
       ]
+    },
+    {
+      "OperationId": "query.lock-configuration",
+      "FamilyId": "Q10",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "lock-strength",
+        "local-relations",
+        "wait",
+        "seconds"
+      ],
+      "BuilderTransition": "Replace lock targets, preserve existing strength/wait or disable full lock",
+      "TypeRule": "Acquire the requested local physical relation lock using the specified strength and wait policy.",
+      "NullRule": "Acquire the requested local physical relation lock using the specified strength and wait policy.",
+      "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
+      "ScopeRule": "Preserve lexical relation identity and declared projection aliases.",
+      "ResultShapeRule": "Acquire the requested local physical relation lock using the specified strength and wait policy.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.Targets",
+      "Renderer": "Korda.Orm.ExpansionSqlWriter.WriteLock",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical"
+      ],
+      "ValuePolicy": "Preserve empty input, fixed SQL shape and original parameter occurrences; request values remain on their captured sidecar.",
+      "Upstream": "org.jooq.impl.ForLock",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForShare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForNoKeyUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForKeyShare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LOCK-REPLACE",
+        "LOCK-DISABLE"
+      ]
+    },
+    {
+      "OperationId": "view.check-option",
+      "FamilyId": "Q10",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "view-body",
+        "access-policy"
+      ],
+      "BuilderTransition": "Korda.Orm.ExtendedRelationalOperations.WithCheckOption",
+      "TypeRule": "Keep the original result type, order and duplicates.",
+      "NullRule": "A check option enforces the underlying SQL predicate, including UNKNOWN. A read-only view retains NULL rows.",
+      "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
+      "ScopeRule": "Check option requires an ordinary view. Read-only views reject writes using profile-specific grammar.",
+      "ResultShapeRule": "Keep the original projection unchanged.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.Access",
+      "Renderer": "Korda.Orm.ViewQueryWriter.Body",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "ValuePolicy": "The selected access mode is structural and belongs to the defining query.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.setWithCheckOption/setWithReadOnly; PostgreSQL18 automatic view updatability; MySQL/MariaDB TEMPTABLE algorithm; SQLite view grammar.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithCheckOption",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "VIEW-READONLY",
+        "VIEW-CHECK-OPTION",
+        "VIEW-DISTINCT"
+      ]
+    },
+    {
+      "OperationId": "view.read-only",
+      "FamilyId": "Q10",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "view-body",
+        "access-policy"
+      ],
+      "BuilderTransition": "Korda.Orm.ExtendedRelationalOperations.WithReadOnly",
+      "TypeRule": "Keep the original result type, order and duplicates.",
+      "NullRule": "A check option enforces the underlying SQL predicate, including UNKNOWN. A read-only view retains NULL rows.",
+      "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
+      "ScopeRule": "Check option requires an ordinary view. Read-only views reject writes using profile-specific grammar.",
+      "ResultShapeRule": "Keep the original projection unchanged.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.Access",
+      "Renderer": "Korda.Orm.ViewQueryWriter.Body",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "ValuePolicy": "The selected access mode is structural and belongs to the defining query.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.setWithCheckOption/setWithReadOnly; PostgreSQL18 automatic view updatability; MySQL/MariaDB TEMPTABLE algorithm; SQLite view grammar.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithReadOnly",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "VIEW-READONLY",
+        "VIEW-CHECK-OPTION",
+        "VIEW-DISTINCT"
+      ]
     }
   ],
   "Signatures": [
@@ -278,8 +580,32 @@
       "DeclaringType": "org.jooq.SelectForUpdateOfStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateOfStep.java",
       "Signature": "SelectForUpdateWaitStep<R> of(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -287,8 +613,32 @@
       "DeclaringType": "org.jooq.SelectForUpdateOfStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateOfStep.java",
       "Signature": "SelectForUpdateWaitStep<R> of(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -296,8 +646,32 @@
       "DeclaringType": "org.jooq.SelectForUpdateOfStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateOfStep.java",
       "Signature": "SelectForUpdateWaitStep<R> of(Table<?>... tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -437,8 +811,25 @@
       "DeclaringType": "org.jooq.SelectForUpdateStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
       "Signature": "SelectFinalStep<R> withCheckOption()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "view.check-option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithCheckOption",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -446,8 +837,25 @@
       "DeclaringType": "org.jooq.SelectForUpdateStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
       "Signature": "SelectFinalStep<R> withReadOnly()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "view.read-only",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "WithReadOnly",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -540,8 +948,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForKeyShare(boolean forKeyShare)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForKeyShare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -575,8 +1007,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForLockModeOf(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -584,8 +1040,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForLockModeOf(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -593,8 +1073,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForLockModeOf(Table<?>... tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -661,8 +1165,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForNoKeyUpdate(boolean forNoKeyUpdate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForNoKeyUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -670,8 +1198,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForShare(boolean forShare)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForShare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -679,8 +1231,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForUpdate(boolean forUpdate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForUpdate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -714,8 +1290,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForUpdateOf(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -723,8 +1323,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForUpdateOf(Table<?>... tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableLike[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -732,8 +1356,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setForUpdateOf(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.lock-configuration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Of",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

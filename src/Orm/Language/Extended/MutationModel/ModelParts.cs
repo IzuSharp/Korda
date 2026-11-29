@@ -50,6 +50,7 @@ public sealed class MutationSort
     /// <summary>Wraps a declared sort term.</summary>
     public static MutationSort From(SortField key)
     {
+        if (key.Omit) throw DmlValidator.Invalid("MutationSort", "An absent order expression has no structural operand.");
         var f = MutationField.From(key.Field);
         var (nodes, _) = QueryOperations.OrderTerms([key]);
         return new(nodes[0], f.Captured);
@@ -87,15 +88,7 @@ public sealed class MutationAssignment
 /// <summary>Reads and replaces immutable components of typed mutation statements.</summary>
 public static partial class MutationModel
 {
-    internal static ParameterValues Captures(SqlNode node, ParameterValues values) => values.SelectCaptured(Slots(node));
-
-    private static IEnumerable<SlotId> Slots(SqlNode node)
-    {
-        if (node is ParameterNode p) yield return p.Slot;
-        if (node is InNode list) yield return list.ListSlot;
-        foreach (var child in QueryExpressions.Children(node))
-            foreach (var slot in Slots(child)) yield return slot;
-    }
+    internal static ParameterValues Captures(SqlNode node, ParameterValues values) => values.SelectCaptured(QueryExpressions.CapturedSlots(node));
 
     internal static ParameterValues ReplaceInputs(SqlNode retained, ParameterValues previous, IEnumerable<ParameterValues> added)
     {
@@ -104,13 +97,13 @@ public static partial class MutationModel
         return values;
     }
 
-    private static Table Physical(TableNode n) => new(n.Relation, n.Name, n.Alias, n.Keys);
+    private static Table Physical(TableNode n) => new(n);
     private sealed class Source(RelationId id, SqlNode n, ParameterValues v) : TableLike(id, n, v);
-    private sealed class Definition(CteDefinitionNode n, ParameterValues v) : Cte(n, v);
 
     internal static TableLike ModelSource(SqlNode node, ParameterValues captured)
     {
-        if (node is TableNode table) return Physical(table);
+        if (node is TableNode table) return new Table(table);
+        if (node is JoinedRelationNode group) return new JoinedTable(group, Captures(node, captured));
         var id = node switch
         {
             CteReferenceNode n => n.Relation,
@@ -126,15 +119,8 @@ public static partial class MutationModel
     }
 
     /// <summary>Gets the WITH prefix and the values owned by its declarations, or null for a statement without WITH.</summary>
-    public static WithClause? GetWith(this Mutation command)
-    {
-        var nodes = DmlValidator.Ctes(command.Node);
-        if (nodes.IsEmpty) return null;
-        var handles = nodes.Select(n => (Cte)new Definition(n, Captures(n, command.Captured))).ToImmutableArray();
-        var values = ParameterValues.Empty;
-        foreach (var cte in handles) values = ParameterValues.MergeCaptured(values, cte.Captured);
-        return new WithClause(nodes[0].ExplicitRecursiveKeyword, handles, nodes, values);
-    }
+    public static WithClause? GetWith(this Mutation command) =>
+        WithClause.FromDefinitions(DmlValidator.Ctes(command.Node), command.Captured);
 
     private static Condition? Predicate(SqlNode? n, ParameterValues v) => n is null ? null : new(n, Captures(n, v));
     private static DmlNode WithoutReturning(DmlNode node) => node switch

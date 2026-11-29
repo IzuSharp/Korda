@@ -40,11 +40,8 @@ public static partial class ExtendedRelationalOperations
 
     private static ScalarSubqueryNode ScalarOperand<T>(Query<T> query)
     {
-        ArgumentNullException.ThrowIfNull(query);
-        var shape = query.Projection.Shape;
-        SqlSemanticBuilder.RequireFlat(shape, 1);
-        if (query.Projection.Fields is not [Field<T>]) throw SqlSemanticBuilder.TypeMismatch("Compare.Subquery.Carrier");
-        var column = shape.Columns[0];
+        ScalarDeclaration(query);
+        var column = query.Projection.Shape.Columns[0];
         return SqlSemanticBuilder.ScalarSubquery(query.Node, FieldOperations.NullableSubqueryType<T>(column.Type), column.ConversionId);
     }
 }

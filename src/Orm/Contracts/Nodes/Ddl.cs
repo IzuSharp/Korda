@@ -82,6 +82,7 @@ internal sealed record AlterTableActions(ImmutableArray<DdlAction> Actions) : Dd
 internal sealed record DefineTable(ImmutableArray<TableElement> Elements, QueryNode? As,
     DdlDataMode Data, DdlCommitMode OnCommit, string? Comment, DdlTableScope Scope) : DdlAction
 {
+    public SqlFragmentStorageNode? Storage { get; init; }
     public ResultShape? SourceShape { get; init; }
     public ImmutableArray<TableElement> Elements { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Elements);
 }

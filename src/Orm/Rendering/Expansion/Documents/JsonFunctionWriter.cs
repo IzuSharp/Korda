@@ -29,7 +29,9 @@ internal static class JsonFunctionWriter
             node.OnError.Policy != DocumentOnOutcome.Default || node.Returning is not null;
         if (op is FunctionId.JsonArray or FunctionId.JsonbArray or FunctionId.JsonObject or FunctionId.JsonbObject)
         {
-            WriteConstructor();
+            if (op is FunctionId.JsonArray or FunctionId.JsonbArray && node.Arguments is [QueryNode query])
+                JsonArrayQueryWriter.Write(node, query, writer);
+            else WriteConstructor();
             return;
         }
         if (options && (!pg || op is not (FunctionId.JsonValue or FunctionId.JsonbValue or FunctionId.JsonQuery or FunctionId.JsonbQuery)))

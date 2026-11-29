@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 import numeric_checks
 import vendor_checks
+import qom_checks
 
 
 def doc_type(metadata):
@@ -39,6 +40,19 @@ def verify(root, xml):
                     raise ValueError(f"Duplicate scalar method binding: {name}")
                 expected[name] = operation["OperationId"]
     members = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")}
+    model_members = set()
+    for i in range(1, 7):
+        doc = json.loads((library / "Catalog/operations" / f"E0{i}.json").read_text())
+        for operation in doc["Operations"]:
+            if not operation["OperationId"].startswith("model.scalar."):
+                continue
+            for m in operation["CSharpMethods"]:
+                args = ",".join(doc_type(p["Type"]) for p in m["Parameters"])
+                arity = f"``{m['GenericArity']}" if m["GenericArity"] else ""
+                model_members.add(f"M:{m['DeclaringType']}.{m['MethodName']}{arity}({args})")
+    actual_models = {name for name in members if name.startswith(("M:Korda.Orm.ScalarModelOperations.", "M:Korda.Orm.DatePartNames."))}
+    if model_members != actual_models or len(model_members) != 293:
+        raise ValueError(f"Scalar model metadata mismatch: {model_members ^ actual_models}")
     numeric = [m for o in json.loads((library / "Catalog/operations/E01.json").read_text())["Operations"]
                if o["SemanticConstructor"] == "Korda.Orm.SqlSemanticBuilder.PromotedArithmetic" for m in o["CSharpMethods"]]
     numeric_ids = {f"M:{m['DeclaringType']}.{m['MethodName']}(" +
@@ -179,11 +193,12 @@ def generate_consumer(root, target):
             roles = "".join("F" if x[2] else "V" for x in args)
             source.append(f'        CheckBinding({call}, FunctionId.{name.removesuffix("Nullable")}, "{roles}", SqlTypes.{result}, ref total);')
     source += ["    }"]
+    source.extend(qom_checks.consumer(root))
     source.extend(numeric_checks.consumer(root))
     source.extend(numeric_checks.temporal_consumer(root))
     source.extend(numeric_checks.shift_consumer(root))
     source.extend(vendor_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["        VerifyExtractBindings(ref total);", "        VerifyClockBindings(ref total);", "        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
+    source += ["        VerifyExtractBindings(ref total);", "        VerifyScalarModels(ref total);", "        VerifyClockBindings(ref total);", "        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

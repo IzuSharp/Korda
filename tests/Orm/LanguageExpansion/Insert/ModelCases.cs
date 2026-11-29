@@ -32,6 +32,11 @@ internal static partial class Program
         Fail("KORM-BIND-001", () => options.AsInsert().Captured.GetCaptured(Slot(second)));
         Check(options.WithDefaultValues(false).AsInsert().Captured.GetCaptured(Slot(first)).Value == 3);
         var query = Sql.Select(replacement, second);
+        var declared = Sql.ResultQuery(new Leaf(DatabaseFamily.Sqlite).Profile, "SELECT {0} AS id, {1} AS sku",
+            Sql.Project<Korda.Orm.Row<long,long>>(Id,Sku), SqlTemplatePart.From(replacement),SqlTemplatePart.From(second));
+        var external = command.WithSelect(MutationSelect.From(declared)).GetSelect()!;
+        Check(external.Aliases.SequenceEqual(["id","sku"]) && external.Fields.All(f => f.Type == SqlTypes.Int64.Descriptor));
+        Check(external.Captured.GetCaptured(Slot(replacement)).Value == 9);
         var selected = command.WithSelect(MutationSelect.From(query));
         Check(selected.GetSelect()!.Fields.Length == 2);
         Fail("KORM-BIND-001", () => selected.Captured.GetCaptured(Slot(first)));

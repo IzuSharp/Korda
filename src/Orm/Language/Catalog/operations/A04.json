@@ -1374,6 +1374,1097 @@
       "Fixtures": [
         "ATOM-A04"
       ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.addconditions",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "left",
+        "op",
+        "added"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.AddConditions",
+      "Renderer": "Korda.Orm.ConditionOperations.AddConditions",
+      "AvailabilityId": "model.a04.conditionoperations.addconditions",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.ConditionProvider.addConditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.and.template",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "left",
+        "right"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.And",
+      "Renderer": "Korda.Orm.ConditionOperations.And",
+      "AvailabilityId": "model.a04.conditionoperations.and.template",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Condition.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.and.text",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "left",
+        "profile",
+        "sql",
+        "children"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.And",
+      "Renderer": "Korda.Orm.ConditionOperations.And",
+      "AvailabilityId": "model.a04.conditionoperations.and.text",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Condition.and",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.getbooleanfield",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.GetBooleanField",
+      "Renderer": "Korda.Orm.ConditionOperations.GetBooleanField",
+      "AvailabilityId": "model.a04.conditionoperations.getbooleanfield",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.FieldCondition.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetBooleanField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.getcondition",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.GetCondition",
+      "Renderer": "Korda.Orm.ConditionOperations.GetCondition",
+      "AvailabilityId": "model.a04.conditionoperations.getcondition",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.ConditionAsField.$condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.getnotcondition",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.GetNotCondition",
+      "Renderer": "Korda.Orm.ConditionOperations.GetNotCondition",
+      "AvailabilityId": "model.a04.conditionoperations.getnotcondition",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Not.$condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetNotCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.getnotfield",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.GetNotField",
+      "Renderer": "Korda.Orm.ConditionOperations.GetNotField",
+      "AvailabilityId": "model.a04.conditionoperations.getnotfield",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.NotField.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetNotField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.or.template",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "left",
+        "right"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.Or",
+      "Renderer": "Korda.Orm.ConditionOperations.Or",
+      "AvailabilityId": "model.a04.conditionoperations.or.template",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Condition.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.or.text",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "left",
+        "profile",
+        "sql",
+        "children"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.Or",
+      "Renderer": "Korda.Orm.ConditionOperations.Or",
+      "AvailabilityId": "model.a04.conditionoperations.or.text",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Condition.or",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.withbooleanfield",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition",
+        "replacement"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.WithBooleanField",
+      "Renderer": "Korda.Orm.ConditionOperations.WithBooleanField",
+      "AvailabilityId": "model.a04.conditionoperations.withbooleanfield",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.FieldCondition.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithBooleanField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithBooleanField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.withcondition",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "field",
+        "replacement"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.WithCondition",
+      "Renderer": "Korda.Orm.ConditionOperations.WithCondition",
+      "AvailabilityId": "model.a04.conditionoperations.withcondition",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.ConditionAsField.$condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.withnotcondition",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition",
+        "replacement"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.WithNotCondition",
+      "Renderer": "Korda.Orm.ConditionOperations.WithNotCondition",
+      "AvailabilityId": "model.a04.conditionoperations.withnotcondition",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Not.$condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithNotCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.withnotfield",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition",
+        "replacement"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.WithNotField",
+      "Renderer": "Korda.Orm.ConditionOperations.WithNotField",
+      "AvailabilityId": "model.a04.conditionoperations.withnotfield",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.NotField.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithNotField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithNotField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.xor.template",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "left",
+        "right"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.Xor",
+      "Renderer": "Korda.Orm.ConditionOperations.Xor",
+      "AvailabilityId": "model.a04.conditionoperations.xor.template",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Condition.xor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Xor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.conditionoperations.xor.text",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "left",
+        "profile",
+        "sql",
+        "children"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ConditionOperations.Xor",
+      "Renderer": "Korda.Orm.ConditionOperations.Xor",
+      "AvailabilityId": "model.a04.conditionoperations.xor.text",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Condition.xor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Xor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.operatormetadata.identity.connective",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "op"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.Identity",
+      "Renderer": "Korda.Orm.OperatorMetadata.Identity",
+      "AvailabilityId": "model.a04.operatormetadata.identity.connective",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Operator.identity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "Identity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.operatormetadata.tokeyword.connective",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "op"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.ToKeyword",
+      "Renderer": "Korda.Orm.OperatorMetadata.ToKeyword",
+      "AvailabilityId": "model.a04.operatormetadata.tokeyword.connective",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Operator.toKeyword",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.operatormetadata.tosql.connective",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "op"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.ToSql",
+      "Renderer": "Korda.Orm.OperatorMetadata.ToSql",
+      "AvailabilityId": "model.a04.operatormetadata.tosql.connective",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Operator.toSQL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToSql",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a04.sql.condition",
+      "FamilyId": "A04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "record",
+        "fields"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "NullRule": "Retain the original Boolean operand and truth policy. Freeze typed template children and ignore NULL materialized record cells.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.Sql.Condition",
+      "Renderer": "Korda.Orm.Sql.Condition",
+      "AvailabilityId": "model.a04.sql.condition",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.DSL.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
     }
   ],
   "Signatures": [
@@ -1382,8 +2473,32 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition and(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.and.template",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1447,8 +2562,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition and(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.and.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1489,8 +2642,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition and(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.and.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1498,8 +2689,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition and(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.and.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1688,8 +2917,32 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition or(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.or.template",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1697,8 +2950,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition or(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.or.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1706,8 +2997,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition or(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.or.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1715,8 +3044,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition or(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.or.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Or",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1968,8 +3335,32 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition xor(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.xor.template",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Xor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1977,8 +3368,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition xor(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.xor.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Xor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2075,8 +3504,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition xor(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.xor.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Xor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2084,8 +3551,46 @@
       "DeclaringType": "org.jooq.Condition",
       "File": "jOOQ/src/main/java/org/jooq/Condition.java",
       "Signature": "Condition xor(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.xor.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "Xor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2248,8 +3753,39 @@
       "DeclaringType": "org.jooq.ConditionProvider",
       "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
       "Signature": "void addConditions(Operator operator, Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.addconditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
@@ -2258,8 +3794,32 @@
       "DeclaringType": "org.jooq.ConditionProvider",
       "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
       "Signature": "void addConditions(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.addconditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
@@ -2268,8 +3828,32 @@
       "DeclaringType": "org.jooq.ConditionProvider",
       "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
       "Signature": "void addConditions(Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.addconditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
@@ -2278,8 +3862,32 @@
       "DeclaringType": "org.jooq.ConditionProvider",
       "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
       "Signature": "void addConditions(Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.addconditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
@@ -2288,8 +3896,39 @@
       "DeclaringType": "org.jooq.ConditionProvider",
       "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
       "Signature": "void addConditions(Operator operator, Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.addconditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
@@ -2298,8 +3937,39 @@
       "DeclaringType": "org.jooq.ConditionProvider",
       "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
       "Signature": "void addConditions(Operator operator, Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.addconditions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "AddConditions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "added",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
@@ -2360,8 +4030,25 @@
       "DeclaringType": "org.jooq.Operator",
       "File": "jOOQ/src/main/java/org/jooq/Operator.java",
       "Signature": "Condition identity()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.operatormetadata.identity.connective",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "Identity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "SQL boolean operator token and identity element."
     },
@@ -2370,8 +4057,25 @@
       "DeclaringType": "org.jooq.Operator",
       "File": "jOOQ/src/main/java/org/jooq/Operator.java",
       "Signature": "Keyword toKeyword()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.operatormetadata.tokeyword.connective",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "SQL boolean operator token and identity element."
     },
@@ -2380,8 +4084,25 @@
       "DeclaringType": "org.jooq.Operator",
       "File": "jOOQ/src/main/java/org/jooq/Operator.java",
       "Signature": "String toSQL()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.operatormetadata.tosql.connective",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToSql",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "op",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "SQL boolean operator token and identity element."
     },
@@ -2534,8 +4255,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Record record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.sql.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2987,8 +4732,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ConditionAsField",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ConditionAsField $condition(Condition newCondition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.withcondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -2997,8 +4766,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ConditionAsField",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $condition()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.getcondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3007,8 +4793,55 @@
       "DeclaringType": "org.jooq.impl.QOM.FieldCondition",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "FieldCondition $field(Field<Boolean> newField)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.withbooleanfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithBooleanField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithBooleanField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3017,8 +4850,25 @@
       "DeclaringType": "org.jooq.impl.QOM.FieldCondition",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<Boolean> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.getbooleanfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetBooleanField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3027,8 +4877,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Not",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Not $condition(Condition newCondition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.withnotcondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithNotCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3037,8 +4911,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Not",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $condition()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.getnotcondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetNotCondition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3047,8 +4938,55 @@
       "DeclaringType": "org.jooq.impl.QOM.NotField",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "NotField $field(Field<Boolean> newField)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.withnotfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithNotField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "WithNotField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3057,8 +4995,25 @@
       "DeclaringType": "org.jooq.impl.QOM.NotField",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<Boolean> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a04.conditionoperations.getnotfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ConditionOperations",
+          "MethodName": "GetNotField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

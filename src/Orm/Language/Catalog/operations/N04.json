@@ -125,6 +125,22 @@
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Arguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlComposite`1",
           "MethodName": "Construct",
           "GenericArity": 0,
@@ -315,8 +331,24 @@
         "nested.closed-declaration"
       ],
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
-      "Upstream": "org.jooq.UDTField.getUDT",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Descriptor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Package",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlCompositePath",
@@ -364,6 +396,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
         }
       ],
       "Fixtures": [
@@ -415,6 +455,43 @@
             }
           ],
           "ReturnType": "System.Nullable`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "row.record-key",
+      "FamilyId": "N04",
+      "NodeKind": "RowValue",
+      "OrderedChildRoles": [
+        "schema",
+        "key-columns",
+        "captured-values"
+      ],
+      "BuilderTransition": "SqlTableRecord.Key",
+      "TypeRule": "Select primary key fields and current values in declared key order.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Select primary key fields and current values in declared key order.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRecord.Key",
+      "Renderer": "Korda.Orm.RowPredicatesWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.UpdatableRecord.key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>"
         }
       ],
       "Fixtures": [
@@ -628,6 +705,274 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py"
       ]
+    },
+    {
+      "OperationId": "value.decfloat",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlDecfloat.ValueOf",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlDecfloat.ValueOf",
+      "Renderer": "Korda.Orm.SqlData.Data",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "value.closed-carrier"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Decfloat.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "DoubleValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Double"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "FloatValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Single"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "IntValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "LongValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int64"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNaN",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNegativeInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsPositiveInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "value.geography",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlGeography.ValueOf",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlGeography.ValueOf",
+      "Renderer": "Korda.Orm.SqlData.Data",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "value.closed-carrier"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Geography.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "value.geometry",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlGeometry.ValueOf",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlGeometry.ValueOf",
+      "Renderer": "Korda.Orm.SqlData.Data",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "value.closed-carrier"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Geometry.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "value.serialized-data",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlData",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlData",
+      "Renderer": "Korda.Orm.SqlData.Data",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "value.closed-carrier"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Data.data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
     }
   ],
   "Signatures": [
@@ -636,8 +981,17 @@
       "DeclaringType": "org.jooq.Data",
       "File": "jOOQ/src/main/java/org/jooq/Data.java",
       "Signature": "String data()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Source value-carrier data accessor."
     },
@@ -646,8 +1000,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "String data()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -656,8 +1019,25 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "Decfloat decfloat(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -666,8 +1046,25 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "Decfloat decfloatOrNull(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -676,8 +1073,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "double doubleValue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "DoubleValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Double"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -686,8 +1092,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "float floatValue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "FloatValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Single"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -696,8 +1111,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "int intValue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "IntValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -706,8 +1130,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "boolean isNaN()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNaN",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -716,8 +1149,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "boolean isNegativeInfinity()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNegativeInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -726,8 +1168,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "boolean isPositiveInfinity()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsPositiveInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -736,8 +1187,17 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "long longValue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "LongValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int64"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -746,8 +1206,25 @@
       "DeclaringType": "org.jooq.Decfloat",
       "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
       "Signature": "Decfloat valueOf(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Decimal floating-point SQL type representation and conversion."
     },
@@ -756,8 +1233,17 @@
       "DeclaringType": "org.jooq.Geography",
       "File": "jOOQ/src/main/java/org/jooq/Geography.java",
       "Signature": "String data()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
     },
@@ -766,8 +1252,25 @@
       "DeclaringType": "org.jooq.Geography",
       "File": "jOOQ/src/main/java/org/jooq/Geography.java",
       "Signature": "Geography geography(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
     },
@@ -776,8 +1279,25 @@
       "DeclaringType": "org.jooq.Geography",
       "File": "jOOQ/src/main/java/org/jooq/Geography.java",
       "Signature": "Geography geographyOrNull(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
     },
@@ -786,8 +1306,25 @@
       "DeclaringType": "org.jooq.Geography",
       "File": "jOOQ/src/main/java/org/jooq/Geography.java",
       "Signature": "Geography valueOf(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
     },
@@ -796,8 +1333,17 @@
       "DeclaringType": "org.jooq.Geometry",
       "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
       "Signature": "String data()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
     },
@@ -806,8 +1352,25 @@
       "DeclaringType": "org.jooq.Geometry",
       "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
       "Signature": "Geometry geometry(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
     },
@@ -816,8 +1379,25 @@
       "DeclaringType": "org.jooq.Geometry",
       "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
       "Signature": "Geometry geometryOrNull(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
     },
@@ -826,8 +1406,25 @@
       "DeclaringType": "org.jooq.Geometry",
       "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
       "Signature": "Geometry valueOf(String data)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "value.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
     },
@@ -836,8 +1433,17 @@
       "DeclaringType": "org.jooq.QualifiedRecord",
       "File": "jOOQ/src/main/java/org/jooq/QualifiedRecord.java",
       "Signature": "RecordQualifier<R> getQualifier()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "composite.path",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
@@ -846,8 +1452,17 @@
       "DeclaringType": "org.jooq.RecordQualifier",
       "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
       "Signature": "DataType<R> getDataType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "composite.path",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Descriptor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
@@ -856,8 +1471,17 @@
       "DeclaringType": "org.jooq.RecordQualifier",
       "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
       "Signature": "Package getPackage()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "composite.path",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Package",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
@@ -1036,8 +1660,17 @@
       "DeclaringType": "org.jooq.TableRecord",
       "File": "jOOQ/src/main/java/org/jooq/TableRecord.java",
       "Signature": "Table<R> getTable()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "composite.path",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
@@ -1309,8 +1942,17 @@
       "DeclaringType": "org.jooq.UDTRecord",
       "File": "jOOQ/src/main/java/org/jooq/UDTRecord.java",
       "Signature": "UDT<R> getUDT()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "composite.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared UDT type identity."
     },
@@ -1319,8 +1961,17 @@
       "DeclaringType": "org.jooq.UpdatableRecord",
       "File": "jOOQ/src/main/java/org/jooq/UpdatableRecord.java",
       "Signature": "Record key()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "row.record-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
@@ -1329,8 +1980,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "composite.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Arguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1339,8 +1999,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UDT<R> $udt()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "composite.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },

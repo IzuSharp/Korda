@@ -116,10 +116,193 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
         "SCALAR-CARDINALITY"
+      ]
+    },
+    {
+      "OperationId": "subquery.membership",
+      "FamilyId": "Q04",
+      "NodeKind": "Compare",
+      "OrderedChildRoles": [
+        "single-value-query",
+        "candidate-query-or-records"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.InSubquery / ExtendedRelationalOperations.RecordMembership",
+      "TypeRule": "Each scalar operand has degree one, an empty result is NULL, compared SQL types and conversion identifiers must agree.",
+      "NullRule": "Require exactly one scalar member; empty results become typed NULL and SQLite additionally requires proof of at most one output row.",
+      "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
+      "ScopeRule": "Outer references must resolve in the containing query. Window definitions are lexical to the owning SELECT.",
+      "ResultShapeRule": "Require exactly one scalar member; empty results become typed NULL and SQLite additionally requires proof of at most one output row.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.InSubquery",
+      "Renderer": "Korda.Orm.SubqueryWriter.Membership",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "ValuePolicy": "SQL identifiers and option keywords are structural. Scalar bind occurrences use the active writer.",
+      "Upstream": "org.jooq.impl.SelectImpl.in/notIn: degree-one subquery and checked Record cells.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotIn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.DynamicRecord[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotIn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.DynamicRecord[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Q04-RECORD-CELL",
+        "Q04-MEMBERSHIP",
+        "Q04-EMPTY-LIST"
       ]
     },
     {
@@ -207,7 +390,8 @@
       "Signature": "Condition between(R minValue, R maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.3eb67fb1b7609c6e5598c3d3",
@@ -216,7 +400,8 @@
       "Signature": "BetweenAndStep<R> between(R minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cd7276d99e81eea0f2f1ecf7",
@@ -225,7 +410,8 @@
       "Signature": "BetweenAndStep<R> between(Select<? extends R> minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cec1f297988523d960846a29",
@@ -234,7 +420,8 @@
       "Signature": "Condition between(Select<? extends R> minValue, Select<? extends R> maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.53b879fa4ea02f12dc2eb6b4",
@@ -243,7 +430,8 @@
       "Signature": "Condition betweenSymmetric(Select<? extends R> minValue, Select<? extends R> maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.b052f483ef73f7e051c03955",
@@ -252,7 +440,8 @@
       "Signature": "Condition betweenSymmetric(R minValue, R maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.c349225737096961f8f95123",
@@ -261,7 +450,8 @@
       "Signature": "BetweenAndStepR<R> betweenSymmetric(R minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.cb6da065c66e5adb9bdea5cb",
@@ -270,7 +460,8 @@
       "Signature": "BetweenAndStepR<R> betweenSymmetric(Select<? extends R> minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.5147ae4a9058d5876622c15d",
@@ -317,8 +508,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition compare(Comparator comparator, R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -446,8 +698,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition eq(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -495,8 +808,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition equal(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -584,8 +958,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition ge(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -673,8 +1108,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition greaterOrEqual(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -802,8 +1298,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition greaterThan(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -811,8 +1368,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition gt(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -900,8 +1518,32 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition in(R... records)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.DynamicRecord[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -909,8 +1551,32 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition in(Select<? extends R> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -951,7 +1617,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.6df7f2197848375e8b5f785e",
@@ -960,7 +1627,8 @@
       "Signature": "Condition isDistinctFrom(R record)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.fe07a853edbdaaea828fc59e",
@@ -969,7 +1637,8 @@
       "Signature": "Condition isDistinctFrom(QuantifiedSelect<? extends R> select)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.58db3930124c0ace10dcc914",
@@ -1009,7 +1678,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.c7ca6ba80e816c2f0953af89",
@@ -1018,7 +1688,8 @@
       "Signature": "Condition isNotDistinctFrom(QuantifiedSelect<? extends R> select)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.f0e1f598547a6c035be0bb96",
@@ -1027,7 +1698,8 @@
       "Signature": "Condition isNotDistinctFrom(R record)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.5293f3d069f9aae0f154003a",
@@ -1074,8 +1746,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition le(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1163,8 +1896,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition lessOrEqual(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1212,8 +2006,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition lessThan(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1381,8 +2236,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition lt(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1430,8 +2346,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition ne(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1481,7 +2458,8 @@
       "Signature": "Condition notBetween(R minValue, R maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.5c8debd77100bc1fbef42b53",
@@ -1490,7 +2468,8 @@
       "Signature": "Condition notBetween(Select<? extends R> minValue, Select<? extends R> maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.d38a5b697b1e80458ef0cf7e",
@@ -1499,7 +2478,8 @@
       "Signature": "BetweenAndStepR<R> notBetween(Select<? extends R> minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.ef86adce026c2dbe1039bcb9",
@@ -1508,7 +2488,8 @@
       "Signature": "BetweenAndStepR<R> notBetween(R minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.2aeddb5bb4bd760adf8e6a24",
@@ -1517,7 +2498,8 @@
       "Signature": "BetweenAndStepR<R> notBetweenSymmetric(Select<? extends R> minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.73d8f3886dfa52ebbff16879",
@@ -1526,7 +2508,8 @@
       "Signature": "BetweenAndStepR<R> notBetweenSymmetric(R minValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.7423c2ae5bc4d0d6240ab033",
@@ -1535,7 +2518,8 @@
       "Signature": "Condition notBetweenSymmetric(R minValue, R maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.b20dc3cf2fa3c41c034e942d",
@@ -1544,7 +2528,8 @@
       "Signature": "Condition notBetweenSymmetric(Select<? extends R> minValue, Select<? extends R> maxValue)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.09a8c3eb545b466dd2de2605",
@@ -1591,8 +2576,69 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notEqual(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1640,8 +2686,32 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notIn(Select<? extends R> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotIn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1649,8 +2719,32 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notIn(R... records)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotIn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.DynamicRecord[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

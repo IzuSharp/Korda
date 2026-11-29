@@ -127,7 +127,11 @@ internal static class ExpansionLowering
         protected override SqlNode RewriteNode(SqlNode node)
         {
             var current = Children(node);
-            if (current is SelectNode select && select.Joins.Any(j => j.JoinKind is JoinKind.LeftSemi or JoinKind.LeftAnti)
+            if (current is DmlNode mutation && GroupedMembership.Contains(mutation) &&
+                Emulated(capabilities, "join.membership", "default", "join.correlated-exists", ExpansionPhase.BeforeDialect))
+                return GroupedMembership.Prepare(mutation, profile);
+            if (current is SelectNode select && (GroupedMembership.Contains(select.From) ||
+                    select.Joins.Any(j => GroupedMembership.IsMembership(j) || GroupedMembership.Contains(j.Right)))
                 && Emulated(capabilities, "join.membership", "default", "join.correlated-exists", ExpansionPhase.BeforeDialect))
                 return MembershipJoins.Lower(select, profile);
             return current;

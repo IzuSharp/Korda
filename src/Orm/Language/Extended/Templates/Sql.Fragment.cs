@@ -3,18 +3,20 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 /// <summary>A typed child expression of a declared SQL fragment.</summary>
-public sealed class SqlTemplatePart
+public sealed partial class SqlTemplatePart
 {
     internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }
 
-    private SqlTemplatePart(SqlNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal IField? Scalar { get; }
+    private SqlTemplatePart(SqlNode node, ParameterValues captured, IField? scalar = null) =>
+        (Node, Captured, Scalar) = (node, captured, scalar);
 
     /// <summary>Uses a field expression and its frozen parameter values as a template child.</summary>
     public static SqlTemplatePart From(IField field)
     {
         var payload = QueryProjection.Payload(field);
-        return new(payload.Node, payload.Captured);
+        return new(payload.Node, payload.Captured, field);
     }
 
     /// <summary>Uses a three-valued predicate as a template child.</summary>
@@ -30,7 +32,9 @@ public sealed partial class SqlFragment
 {
     private readonly SqlFragmentNode node;
     private readonly ParameterValues captured;
-    internal SqlFragment(SqlFragmentNode node, ParameterValues captured) => (this.node, this.captured) = (node, captured);
+    private readonly IField? scalarWitness;
+    internal SqlFragment(SqlFragmentNode node, ParameterValues captured, IField? scalarWitness = null) =>
+        (this.node, this.captured, this.scalarWitness) = (node, captured, scalarWitness);
 
     /// <summary>Declares the scalar result type, SQL facets and nullability.</summary>
     public Field<T> AsField<T>(SqlType<T> type)
@@ -75,7 +79,9 @@ public static partial class Sql
             nodes.Add(part.Node);
             captures = ParameterValues.MergeCaptured(captures, part.Captured);
         }
-        return new(SqlSemanticBuilder.Fragment(profile, text, nodes.MoveToImmutable(), requireQuery), captures);
+        var fragment = SqlSemanticBuilder.Fragment(profile, text, nodes.MoveToImmutable(), requireQuery);
+        var scalar = fragment.Slots is [int child] && fragment.TextSegments.All(string.IsNullOrWhiteSpace) ? children[child].Scalar : null;
+        return new(fragment, captures, scalar);
     }
 }
 

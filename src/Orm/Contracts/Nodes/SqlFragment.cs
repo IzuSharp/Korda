@@ -8,6 +8,10 @@ internal sealed record SqlFragmentNode(SqlProfile Profile, ImmutableArray<string
     ImmutableArray<int> Slots, ImmutableArray<SqlNode> Children, SqlTypeDescriptor? ResultType)
     : SqlNode(NodeKind.SqlFragment)
 {
+    internal DeclaredDmlKind? CommandKind { get; init; }
+    internal bool HasOuterWhere { get; init; }
+    internal bool EndsWithLineComment { get; init; }
+    internal string? ConversionId { get; init; }
     internal bool HasResultQueryRole { get; init; }
     public ImmutableArray<string> TextSegments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(TextSegments);
     public ImmutableArray<int> Slots { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Slots);
@@ -19,3 +23,15 @@ internal sealed record SqlFragmentTableNode(SqlFragmentNode Fragment, RelationId
 
 internal sealed record SqlFragmentQueryNode(SqlFragmentNode Fragment, RelationId OutputRelation, ResultShape Shape)
     : QueryNode(NodeKind.SqlFragmentQuery);
+
+
+internal sealed record SqlPartListNode(ImmutableArray<SqlNode> Parts) : SqlNode(NodeKind.SqlPartList)
+{
+    public ImmutableArray<SqlNode> Parts { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Parts);
+}
+
+
+internal enum DeclaredDmlKind { Insert, Update, Delete }
+internal sealed record SqlFragmentCommandNode(SqlFragmentNode Fragment, DeclaredDmlKind Command, bool AllowAllRows)
+    : SqlNode(NodeKind.SqlFragmentCommand);
+internal sealed record SqlFragmentStorageNode(SqlFragmentNode Fragment) : SqlNode(NodeKind.SqlFragmentStorage);

@@ -30,6 +30,9 @@ public sealed class SqlComposite<T> : SqlCompositeDeclaration
     internal SqlComposite(SqlName name, SqlType<T> type, ImmutableArray<UdtMemberDescriptor> members, bool synthetic)
         : base(name, type.Descriptor, synthetic) => (Type, this.members) = (type, members);
 
+    /// <summary>Inspects the immutable constructor arguments, declaring type and validated SQL expression.</summary>
+    public SqlCompositeConstructor<T> Constructor(params IField[] arguments) => new(this, arguments);
+
     /// <summary>Constructs one SQL composite value in its declaration order.</summary>
     public Field<T> Construct(params IField[] values)
     {

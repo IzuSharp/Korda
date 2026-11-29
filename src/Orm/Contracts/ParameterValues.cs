@@ -153,7 +153,8 @@ public sealed class ParameterValues
         foreach (var slot in slots)
             if (indices.TryGetValue(slot, out int index) && !result.indices.ContainsKey(slot))
                 result = result.Store(cells[index]);
-        return result;
+        // Preserve the frozen container when pruning leaves its exact ordered cells intact.
+        return result.cells.AsSpan().SequenceEqual(cells.AsSpan()) ? this : result;
     }
 
     // Frozen replay paths reuse tokens directly. They never call a user copy policy.

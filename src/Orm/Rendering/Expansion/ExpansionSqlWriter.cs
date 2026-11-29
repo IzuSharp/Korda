@@ -8,6 +8,17 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case QueryNode { SelectOption: not null } query:
+                SelectModifierWriter.WriteOption(query, writer, parentPrecedence);
+                return true;
+            case SelectNode { ViewAccess: ViewAccess.CheckOption }:
+                throw ExpansionSelect.Unsupported(writer.Profile, "view.check-option-context");
+            case SelectNode { ViewAccess: ViewAccess.ReadOnly } view:
+                writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
+                return true;
+            case SetNode { ViewAccess: ViewAccess.ReadOnly } view:
+                writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
+                return true;
             case ParameterNode { Constraint: not ParameterValueConstraint.None } parameter:
                 writer.Write(writer.NextParameter(parameter.Slot, -1, parameter.Type, parameter.Constraint));
                 return true;
@@ -35,6 +46,9 @@ internal static class ExpansionSqlWriter
             case ArithmeticNode arithmetic:
                 ArithmeticScalarWriter.Write(arithmetic, writer);
                 return true;
+            case InSubqueryNode membership:
+                SubqueryWriter.Membership(membership, writer);
+                return true;
             case ScalarSubqueryNode scalar:
                 SubqueryWriter.Scalar(scalar, writer);
                 return true;
@@ -47,6 +61,12 @@ internal static class ExpansionSqlWriter
             case SelectNode { Ctes.IsEmpty: false } select:
                 CteClauseWriter.WriteSelect(select, writer, parentPrecedence);
                 return true;
+            case SelectNullTestNode test:
+                SelectNullTestWriter.Write(test, writer);
+                return true;
+            case SelectNode { Hint: not null } hinted:
+                SelectModifierWriter.WriteHintedBlock(hinted, writer);
+                return true;
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
                 return true;
@@ -58,6 +78,12 @@ internal static class ExpansionSqlWriter
                 return true;
             case UpdateNode or DeleteNode:
                 MutationStatementRenderer.Write((DmlNode)node, writer);
+                return true;
+            case TableNode { IndexHints.IsEmpty: false } hinted:
+                TableIndexWriter.Write(hinted, writer);
+                return true;
+            case JoinedRelationNode group:
+                JoinClauseWriter.WriteGroup(group, writer);
                 return true;
             case JsonTableNode jsonTable:
                 DocumentTableWriter.Write(jsonTable, writer);
@@ -86,6 +112,21 @@ internal static class ExpansionSqlWriter
         if (node is SqlFragmentTableNode tableFragment)
         {
             SqlFragmentWriter.WriteTable(tableFragment, writer);
+            return true;
+        }
+        if (node is SqlFragmentCommandNode command)
+        {
+            SqlFragmentWriter.WriteComplete(command.Fragment, writer);
+            return true;
+        }
+        if (node is SqlFragmentStorageNode storage)
+        {
+            SqlFragmentWriter.WriteComplete(storage.Fragment, writer);
+            return true;
+        }
+        if (node is SqlPartListNode parts)
+        {
+            SqlFragmentWriter.WriteParts(parts, writer);
             return true;
         }
         if (node is SqlFragmentNode fragment)

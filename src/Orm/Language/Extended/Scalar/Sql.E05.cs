@@ -1118,42 +1118,42 @@ public static partial class Sql
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeAddNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeAdd operation with a structural calendar unit.</summary>
     public static Field<DateTime?> LocalDateTimeAdd(DateTime value, int amount, SqlDatePart part) =>
@@ -1198,42 +1198,42 @@ public static partial class Sql
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSub(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a day interval.</summary>
     public static Field<DateTime?> LocalDateTimeSubNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.LocalDateTimeSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL LocalDateTimeSub operation with a structural calendar unit.</summary>
     public static Field<DateTime?> LocalDateTimeSub(DateTime value, int amount, SqlDatePart part) =>
@@ -1278,42 +1278,42 @@ public static partial class Sql
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAdd(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a day interval.</summary>
     public static Field<DateTime?> TimestampAddNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampAdd, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampAdd operation with a structural calendar unit.</summary>
     public static Field<DateTime?> TimestampAdd(DateTime value, int amount, SqlDatePart part) =>
@@ -1358,42 +1358,42 @@ public static partial class Sql
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(DateTime value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(Field<DateTime> value, int amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, ExpressionOperand.Capture(amount, SqlTypes.Int32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(DateTime value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.Timestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSub(Field<DateTime> value, Field<int> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(DateTime? value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(Field<DateTime?> value, int? amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, ExpressionOperand.Capture(amount, SqlTypes.NullableInt32),
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(DateTime? value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a day interval.</summary>
     public static Field<DateTime?> TimestampSubNullable(Field<DateTime?> value, Field<int?> amount) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, amount,
-            SqlDatePart.Day, SqlTypes.NullableTimestamp);
+            null, SqlTypes.NullableTimestamp);
 
     /// <summary>Applies the SQL TimestampSub operation with a structural calendar unit.</summary>
     public static Field<DateTime?> TimestampSub(DateTime value, int amount, SqlDatePart part) =>

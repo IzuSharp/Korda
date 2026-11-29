@@ -26,7 +26,7 @@ public static class FetchOperations
     public static Query<T> Offset<T>(this Query<T> query, Field<long> count) => Page(query, count, true);
 
     private static Query<T> Page<T, TCount>(Query<T> query, Field<TCount> count, bool offset) =>
-        QueryOperations.Replace(query, SqlSemanticBuilder.Page(query.Node, count.Node, offset), count.Captured);
+        offset ? query.WithOffset(count) : query.WithLimit(count);
 
     /// <summary>Interprets the row limit as a percentage of the selected rows.</summary>
     public static Query<T> Percent<T>(this Query<T> query) => query.SetLimitPercent(true);

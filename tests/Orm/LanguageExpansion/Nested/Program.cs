@@ -56,6 +56,11 @@ Check(valuePath.TableField == rootColumn && valuePath.ParentField == path && val
     "UDT field qualifiers and root source identity");
 Reject("KORM-SCOPE-001", () => Sql.CompositePath(organization, Table.Define(Sql.Name("other")), rootColumn));
 var composite = pair.Construct(one, Sql.Literal("kept", SqlTypes.Text));
+IField[] arguments = [one, Sql.Literal("kept", SqlTypes.Text)];
+var constructor = pair.Constructor(arguments);
+arguments[0] = two;
+Check(constructor.Declaration == pair && constructor.Arguments[0] == one && constructor.Field.Node is UdtConstructorNode &&
+    constructor.Declaration.Package == null, "static composite qualifier and immutable constructor arguments");
 var label = pair.Member(composite, labelMember);
 Check(label.Node is UdtMemberNode { ConversionId: "fixture.label" } && pair.Type.Descriptor.Id.Value == "pg.composite|7:pg_temp|11:pair's type",
     "typed UDT and mapped attribute identity");
@@ -82,10 +87,12 @@ File.WriteAllText(Path.Combine(output, "udt-sequence.sql"), "CREATE TEMP TABLE \
     pgWriter.Render(sequence.NextVal().Node) + "; SELECT " + pgWriter.Render(sequence.CurrVal().Node) + "; SELECT " +
     pgWriter.Render(sequence.NextVal().Node) + "; " + pgWriter.Render(sequence.NextVals(two).Node) + ";");
 CollectionCases.Run(output);
+ReferenceCases.Run(output);
 TypeCases.Run(output);
 RowCases.Run(output);
 OptionalCases.Run(output);
-Console.WriteLine("Native document table shapes, scoped column access and unsupported paths passed.");
+LexicalCases.Run(args[1]);
+Console.WriteLine("Native row operands, captures, collection shapes, optional presence, document tables, typed declarations and lexical reference vectors passed.");
 
 static void Check(bool value, string role) { if (!value) throw new Exception(role); }
 static void Reject(string code, Action check)
@@ -112,6 +119,10 @@ internal sealed partial class Leaf(DatabaseFamily family) : ISqlWriter
         if (RowPredicatesWriter.TryWrite(node, this) || TryCollectionNode(node)) return;
         switch (node)
         {
+            case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); break;
+            case JunctionNode j:
+                Write("("); Visit(j.Left, 0); Write(j.Operation == BooleanKind.And ? " AND " : " OR "); Visit(j.Right, 0); Write(")");
+                break;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue n }: Write(n.Value.ToString(CultureInfo.InvariantCulture)); break;
             case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''") + "'"); break;
@@ -129,5 +140,11 @@ internal sealed partial class Leaf(DatabaseFamily family) : ISqlWriter
         }
     }
     public void VisitCore(SqlNode n, int precedence) => Visit(n, precedence);
-    public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) => throw new InvalidOperationException();
+    internal List<ParameterOccurrence> Parameters { get; } = [];
+    public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+    {
+        int ordinal = Parameters.Count;
+        Parameters.Add(new(slot, index, ordinal, "", type) { Constraint = constraint });
+        return family == DatabaseFamily.PostgreSql ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "?";
+    }
 }

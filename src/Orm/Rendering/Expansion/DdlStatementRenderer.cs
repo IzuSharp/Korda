@@ -145,6 +145,8 @@ internal sealed class DdlStatementRenderer
                 Need(false, "create.if-not-exists");
         }
         Text(d.Existence == DdlExistence.OrReplace ? "CREATE OR REPLACE " : "CREATE ");
+        if (action is DefineView { As: { } body } && ViewQueryWriter.Access(body) == ViewAccess.ReadOnly && Mysql)
+            Text("ALGORITHM=TEMPTABLE ");
         if (action is DefineTable t && t.Scope != DdlTableScope.Persistent)
         {
             if (t.Scope is DdlTableScope.GlobalTemporary or DdlTableScope.LocalTemporary)
@@ -164,7 +166,13 @@ internal sealed class DdlStatementRenderer
             case DefineIndex index: Index(index); break;
             case DefineView v:
                 if (!v.OutputNames.IsEmpty) Names(v.OutputNames);
-                Text(" AS "); Child(v.As!);
+                var access = ViewQueryWriter.Access(v.As!);
+                Need(access == ViewAccess.Default || d.Object == DdlObject.View, "view.access.materialized");
+                Need(access != ViewAccess.CheckOption || !Lite, "view.check-option.sqlite");
+                Need(access != ViewAccess.ReadOnly || !Pg || d.Existence != DdlExistence.OrReplace, "view.readonly.retained-update-rules");
+                Text(" AS ");
+                Child(ViewQueryWriter.Body(v.As!, family));
+                if (access == ViewAccess.CheckOption) Text(" WITH CASCADED CHECK OPTION");
                 if (v.Data != DdlDataMode.Default) Text(v.Data == DdlDataMode.WithData ? " WITH DATA" : " WITH NO DATA");
                 break;
             case DefineDomain dom:
@@ -216,6 +224,12 @@ internal sealed class DdlStatementRenderer
         {
             if (!Mysql) Missing("table.inline-comment-separate-statement");
             Text(" COMMENT "); Literal(t.Comment);
+        }
+        if (t.Storage is { } storage)
+        {
+            Need(t.As is null && t.OnCommit == DdlCommitMode.Default && t.Comment is null, "table.storage-combination");
+            Text(" ");
+            Child(storage);
         }
         if (t.As is not null) { Text(" AS "); Child(t.As); }
         if (t.Data != DdlDataMode.Default)
@@ -328,7 +342,7 @@ internal sealed class DdlStatementRenderer
         {
             IndexExpression(key);
             if (key.Sort is not { } sort) return;
-            Text(sort.Direction == SortDirection.Descending ? " DESC" : " ASC");
+            Text(sort.Direction.SqlSuffix());
             if (sort.Nulls != NullOrder.Unspecified)
             {
                 Need(Pg, "index.null-order"); Text(sort.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");

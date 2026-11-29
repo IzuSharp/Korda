@@ -85,7 +85,7 @@ internal static class TemporalParts
     }
 
     internal static Field<TResult> Shift<TDate, TNumber, TResult>(FunctionId operation, Field<TDate> value, Field<TNumber> amount,
-        SqlDatePart part, SqlType<TResult> result)
+        SqlDatePart? part, SqlType<TResult> result)
     {
         ArgumentNullException.ThrowIfNull(value);
         ArgumentNullException.ThrowIfNull(amount);
@@ -218,9 +218,9 @@ internal static partial class SqlSemanticBuilder
     }
 
     internal static FunctionNode TemporalShift(FunctionId operation, SqlNode value, SqlTypeDescriptor type,
-        SqlNode amount, SqlTypeDescriptor amountType, SqlDatePart part, SqlTypeDescriptor result)
+        SqlNode amount, SqlTypeDescriptor amountType, SqlDatePart? part, SqlTypeDescriptor result)
     {
-        if (!TemporalParts.IsShift(operation) || !TemporalParts.Truncatable(part))
+        if (!TemporalParts.IsShift(operation) || part.HasValue && !TemporalParts.Truncatable(part.Value))
             throw new KordaOrmException("KORM-QUERY-002", "TemporalShift", "Unsupported temporal shift operation or structural unit.");
         bool date = operation is FunctionId.DateAdd or FunctionId.DateSub or FunctionId.LocalDateAdd or FunctionId.LocalDateSub;
         var family = date ? ScalarType.Date : ScalarType.Timestamp;
@@ -230,7 +230,7 @@ internal static partial class SqlSemanticBuilder
             amountType != ScalarFunctions.Descriptor(ScalarType.Int32, amountType.Nullability == SqlNullability.Nullable) ||
             result != ScalarFunctions.Descriptor(family, true))
             throw new KordaOrmException("KORM-QUERY-002", "TemporalShift", "Invalid SQL operand or result descriptor.");
-        return Function(operation, [value, amount, TemporalParts.StructuralUnit(part)], result, null, false);
+        return Function(operation, part is { } unit ? [value, amount, TemporalParts.StructuralUnit(unit)] : [value, amount], result, null, false);
     }
 
     internal static FunctionNode TemporalTrunc(SqlNode value, SqlTypeDescriptor type, SqlDatePart part)

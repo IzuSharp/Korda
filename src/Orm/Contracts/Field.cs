@@ -13,7 +13,7 @@ public interface IGroupField { }
 public interface ISelectFieldOrAsterisk { }
 
 /// <summary>A SQL field whose type remains available in a variable-degree projection.</summary>
-public interface IField : IFieldOrRow, IGroupField, ISelectFieldOrAsterisk, IFieldOrAsterisk
+public interface IField : IOrderField, IFieldOrRow, IGroupField, ISelectFieldOrAsterisk, IFieldOrAsterisk
 {
     /// <summary>The SQL descriptor of the expression.</summary>
     SqlTypeDescriptor TypeDescriptor { get; }
@@ -24,6 +24,7 @@ internal interface IFieldPayload
     SqlNode Node { get; }
     ParameterValues Captured { get; }
     SqlName? PhysicalColumnOwner { get; }
+    IField WithExpression(SqlNode node, ParameterValues captured);
     IField RebindProjectedColumn(RelationId relation, ResultColumn column);
     IField CaptureInput(object? input, IFieldInputFactory factory);
     IField CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory);
@@ -35,18 +36,21 @@ internal interface IFieldInputFactory
 }
 
 /// <summary>A typed SQL expression with its frozen captured parameter values.</summary>
-public sealed class Field<T> : IField, IFieldPayload
+public sealed class Field<T> : IField, IFieldPayload, IOrderField<T>
 {
     /// <summary>The declared SQL type of the value.</summary>
     public SqlType<T> Type { get; }
     /// <summary>The SQL descriptor of the expression.</summary>
     public SqlTypeDescriptor TypeDescriptor => Type.Descriptor;
+    internal Condition? SourceCondition { get; init; }
     internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }
     SqlNode IFieldPayload.Node => Node;
     ParameterValues IFieldPayload.Captured => Captured;
     SqlName? IFieldPayload.PhysicalColumnOwner => PhysicalColumnOwner;
     private SqlName? PhysicalColumnOwner { get; }
+
+    IField IFieldPayload.WithExpression(SqlNode expression, ParameterValues captured) => new Field<T>(Type,expression,captured);
 
     IField IFieldPayload.RebindProjectedColumn(RelationId relation, ResultColumn column)
     {

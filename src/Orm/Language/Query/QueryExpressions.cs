@@ -32,7 +32,7 @@ internal static partial class QueryExpressions
         if (Equals(left, right)) return true;
         bool metadata = (left, right) switch
         {
-            (SqlFragmentNode a, SqlFragmentNode b) => a.Profile == b.Profile && a.ResultType == b.ResultType &&
+            (SqlFragmentNode a, SqlFragmentNode b) => a.Profile == b.Profile && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId &&
                 a.TextSegments.SequenceEqual(b.TextSegments, StringComparer.Ordinal),
             (ColumnNode a, ColumnNode b) => a.Relation == b.Relation && a.Type == b.Type &&
                 a.ConversionId == b.ConversionId && a.Name.Segments.SequenceEqual(b.Name.Segments, StringComparer.Ordinal),
@@ -84,6 +84,9 @@ internal static partial class QueryExpressions
         ParameterNode or DomainValueNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
             or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
         TryCastNode n => [n.Value],
+        SqlFragmentCommandNode n => [n.Fragment],
+        SqlFragmentStorageNode n => [n.Fragment],
+        SqlPartListNode n => n.Parts,
         SqlFragmentTableNode n => [n.Fragment],
         SqlFragmentQueryNode n => [n.Fragment],
         SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),
@@ -108,6 +111,7 @@ internal static partial class QueryExpressions
         RowInNode n => [n.Row, n.Query],
         ScalarSubqueryNode n => [n.Query],
         ExistsNode n => [n.Query],
+        SelectNullTestNode n => [n.Query],
         NamedWindowNode n => [n.Definition],
         WindowNode n => n.Partition.Concat(Order(n.Order)).Concat(Present(n.Frame?.Start.OffsetExpression, n.Frame?.End.OffsetExpression)),
         OverNode n => Present(n.Function, n.InlineWindow),
@@ -120,7 +124,8 @@ internal static partial class QueryExpressions
         SetNode n => n.Ctes.Cast<SqlNode>().Append(n.Left).Append(n.Right).Concat(Order(n.OrderBy)).Concat(Present(n.Limit, n.Offset)),
         CteDefinitionNode n => [n.Body],
         DerivedTableNode n => [n.Query],
-        JoinNode n => Present(n.Right, n.On, n.Constraint?.Predicate)
+        JoinedRelationNode n => [n.Left, n.Join],
+        JoinNode n => Present(n.Right, n.On, n.Constraint?.Predicate).Concat(n.LeftPartition).Concat(n.RightPartition)
             .Concat(n.Constraint?.Using ?? []).Concat(n.Constraint?.Keys.SelectMany(k => Present(k.Target, k.Value)) ?? []),
         AggregateCallNode n => n.Arguments.Concat(Present(n.Filter)).Concat(Order(n.WithinGroup)),
         WindowCallNode n => Present(n.Function, n.InlineWindow, n.Offset, n.Default),

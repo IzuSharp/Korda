@@ -34,19 +34,7 @@ public static partial class Sql
 
     /// <summary>Casts a scalar field to a supported SQL target, yielding NULL on invalid input.</summary>
     public static Field<TResult> TryCast<T,TResult>(Field<T> value, SqlType<TResult> type)
-    {
-        if (type.Descriptor.Nullability != SqlNullability.Nullable ||
-            type.Descriptor.Facets != new TypeFacets() || value.TypeDescriptor.Facets.Domain is not null ||
-            value.TypeDescriptor.Id.Value != "text" || type.Descriptor.Id.Value is not ("int16" or "int32" or "int64"))
-            throw SqlSemanticBuilder.UnsupportedType("TryCast.Type");
-        string? conversion = type.Descriptor.Id.Value switch
-        {
-            "int16" => "cast.int16.checked",
-            "int32" => "cast.int32.checked",
-            _ => null
-        };
-        return new(type, new TryCastNode(value.Node, value.TypeDescriptor, type.Descriptor, conversion), value.Captured);
-    }
+        => new(type, SqlSemanticBuilder.TryCastOperand(value.Node,value.TypeDescriptor,type.Descriptor),value.Captured);
 
     /// <summary>Captures the source value once and returns SQL NULL on invalid input.</summary>
     public static Field<TResult> TryCast<T,TResult>(T value, SqlType<T> source, SqlType<TResult> target) =>

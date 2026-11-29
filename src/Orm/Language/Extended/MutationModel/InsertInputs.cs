@@ -26,8 +26,7 @@ public sealed class MutationSelect
     {
         Node = node;
         Captured = MutationModel.Captures(node, captured);
-        while (node is SetNode set) node = set.Left;
-        Items = ((SelectNode)node).Projection;
+        Items = SqlSemanticBuilder.QueryOutputs(node);
     }
     /// <summary>Wraps a query without evaluating its values.</summary>
     public static MutationSelect From<T>(Query<T> query) => new(query.Node, query.Captured);
