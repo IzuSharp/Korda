@@ -4561,6 +4561,48 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "clock.currentLocalDateTime",
+      "AvailabilityId": "clock.currentLocalDateTime",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "LoweringRuleId": "clock.currentLocalDateTime.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "clock.currentTimestamp",
+      "AvailabilityId": "clock.currentTimestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "LoweringRuleId": "clock.currentTimestamp.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "clock.now",
+      "AvailabilityId": "clock.now",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "LoweringRuleId": "clock.now.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "comparison.quantified",
       "AvailabilityId": "subquery",
       "State": "Emulated",
@@ -15309,26 +15351,26 @@
     {
       "OperationId": "sequence.current",
       "AvailabilityId": "default",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "nested.postgresql-type",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "sequence.next",
       "AvailabilityId": "default",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "nested.postgresql-type",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

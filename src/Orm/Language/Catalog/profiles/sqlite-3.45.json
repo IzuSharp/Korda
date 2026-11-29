@@ -4549,6 +4549,48 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "clock.currentLocalDateTime",
+      "AvailabilityId": "clock.currentLocalDateTime",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "LoweringRuleId": "clock.currentLocalDateTime.sqlite",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "clock.currentTimestamp",
+      "AvailabilityId": "clock.currentTimestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "LoweringRuleId": "clock.currentTimestamp.sqlite",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "clock.now",
+      "AvailabilityId": "clock.now",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "LoweringRuleId": "clock.now.sqlite",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "comparison.quantified",
       "AvailabilityId": "subquery",
       "State": "Emulated",
