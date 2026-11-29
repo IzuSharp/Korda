@@ -5,13 +5,20 @@ namespace Korda.Orm;
 // lexicographic key preserves the full CLR decimal ordering and SQL NULL.
 internal sealed record SqliteProductKey(SqlNode Value) : SqlNode(NodeKind.Function)
 {
+    // A numeric literal containing more than fifteen digits can be parsed as REAL
+    // before CAST or JSON sees it. Keep the declared decimal's invariant spelling.
+    internal static void WriteValue(SqlNode value, ISqlWriter writer)
+    {
+        if (value is LiteralNode { Value: TypedLiteral.DecimalValue number })
+            writer.Write("'" + number.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "'");
+        else writer.Visit(value,0);
+    }
+
     internal static void Write(SqlNode value, ISqlWriter writer)
     {
         const string padding = "000000000000000000000000000000000000000000000000000000000000000";
         writer.Write("(WITH k_value(s) AS MATERIALIZED (SELECT lower(CAST(");
-        if (value is LiteralNode { Value: TypedLiteral.DecimalValue number })
-            writer.Write("'" + number.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "'");
-        else writer.Visit(value,0);
+        WriteValue(value, writer);
         writer.Write(" AS TEXT))), " +
             "k_sign(v,neg) AS (SELECT ltrim(s,'+-'),substr(s,1,1)='-' FROM k_value), " +
             "k_base(b,e,neg) AS (SELECT CASE WHEN instr(v,'e')=0 THEN v ELSE substr(v,1,instr(v,'e')-1) END," +

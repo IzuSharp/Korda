@@ -138,6 +138,7 @@ internal static class ProductSqlWriter
             writer.Write("CASE WHEN "); writer.Visit(call.Filter, 0); writer.Write(" THEN ");
             writer.Visit(value, 0); writer.Write(" END");
         }
+        else if (lite) SqliteProductKey.WriteValue(value, writer);
         else writer.Visit(value, 0);
         if (!pg && !lite) writer.Write(" AS CHAR)");
         if (maria) writer.Write(", 'n'), '#')");

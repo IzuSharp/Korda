@@ -70,6 +70,7 @@ def verify(path):
         check('constant',mixed,[(243,)])
         check('constant',[],[(None,)])
         check('constant-distinct',mixed,[(3,)])
+        check('decimal-literal',[(1,1)],[('1.0000000000000000000000000002',)])
         if lite:
             values = [*ordered, (8,'0.1'), (8,'0.1'), (9,None)]
             check('derived-below',values,[ordered[2],ordered[0],ordered[3],(8,'0.01'),ordered[6],ordered[5]],decimal=True)

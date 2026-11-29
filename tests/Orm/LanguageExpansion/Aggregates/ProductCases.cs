@@ -36,6 +36,7 @@ internal static class ProductCases
             Case("decimal", Sql.Select(Sql.Product(d)).From(t).Node);
             Case("distinct-decimal", Sql.Select(Sql.ProductDistinct(d)).From(t).Node);
             Case("constant", Sql.Select(Sql.Product(Sql.Literal(3))).From(t).Node);
+            Case("decimal-literal", Sql.Select(Sql.Product(Sql.Literal(1.0000000000000000000000000002m))).From(t).Node);
             Case("constant-distinct", Sql.Select(Sql.ProductDistinct(Sql.Literal(3))).From(t).Node);
             if (family == DatabaseFamily.Sqlite)
             {
