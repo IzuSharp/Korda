@@ -104,6 +104,20 @@ def observations(key, sql, family):
 
 def verify(path):
     trace=json.loads(Path(path).read_text())
+    comment = next(r for r in trace if r["family"] == "Sqlite" and r["id"] == "d01.create-table-comment.comment")
+    if (comment["diagnostic"], comment["reason"], comment["sql"]) != ("KORM-DIALECT-004", "sqlite.table-comment.no-catalog-metadata", ""):
+        raise AssertionError(f"SQLite table comment must fail before SQL emission: {comment}")
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE comment_probe(id INTEGER)")
+        for ddl in ("CREATE TABLE inline_comment(id INTEGER) COMMENT 'probe'",
+                    "COMMENT ON TABLE comment_probe IS 'probe'"):
+            try:
+                db.execute(ddl)
+            except sqlite3.OperationalError as error:
+                if "syntax error" not in str(error):
+                    raise
+            else:
+                raise AssertionError(f"SQLite unexpectedly accepted table catalog comments: {ddl}")
     catalog=Path(__file__).resolve().parents[3] / "src/Orm/Language/Catalog/operations"
     statement_ids={op["OperationId"] for f in ("D01","D02","D03","D04")
                    for op in json.loads((catalog / (f+".json")).read_text())["Operations"]
