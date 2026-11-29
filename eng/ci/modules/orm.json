@@ -125,9 +125,33 @@
     "tests": ["tests/Orm/Nested/"]
   },
   "orm-schema-tool": {
+    "sources": ["src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj", "src/Orm/SchemaTool/packages.lock.json"],
+    "depends": ["orm-generator"],
+    "includes": ["orm-schema-tool-cli", "orm-schema-acquire-sqlite", "orm-schema-acquire-postgres", "orm-schema-acquire-mysql", "orm-schema-acquire-mariadb"]
+  },
+  "orm-schema-tool-cli": {
     "sources": ["src/Orm/SchemaTool/"],
+    "depends": ["orm-schema", "orm-generator"]
+  },
+  "orm-schema-tool-tests": {
     "tests": ["tests/Orm/SchemaTool/"],
-    "depends": ["orm-generator"]
+    "depends": ["orm-schema-tool-cli"]
+  },
+  "orm-schema-acquire-sqlite": {
+    "tests": ["tests/Orm/SchemaTool/Sqlite/"],
+    "depends": ["orm-schema-tool-cli", "orm-sqlite-driver", "orm-sqlite-dialect"]
+  },
+  "orm-schema-acquire-postgres": {
+    "tests": ["tests/Orm/SchemaTool/PostgreSql/"],
+    "depends": ["orm-schema-tool-cli", "orm-postgres-driver", "orm-postgres-dialect"]
+  },
+  "orm-schema-acquire-mysql": {
+    "tests": ["tests/Orm/SchemaTool/MySql/"],
+    "depends": ["orm-schema-tool-cli", "orm-mysql-driver", "orm-mysql-dialect"]
+  },
+  "orm-schema-acquire-mariadb": {
+    "tests": ["tests/Orm/SchemaTool/MariaDb/"],
+    "depends": ["orm-schema-tool-cli", "orm-mysql-driver", "orm-mariadb-dialect"]
   },
   "orm-parser": {
     "sources": ["src/Orm/Parser/"],

@@ -106,7 +106,20 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm-package-postgres", p["module_packages"])
         self.assertNotIn("orm-package-sqlite", p["module_packages"])
         self.assertNotIn("orm.mysql.driver", actions(p))
+        self.assertIn("orm.postgres.acquire", actions(p))
+        self.assertNotIn("orm.mysql.acquire", actions(p))
+        self.assertNotIn("orm.mariadb.acquire", actions(p))
+        self.profile(p, "postgres")
         self.no_legacy(p)
+        for path in ("src/Orm/SchemaTool/Program.cs", "src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj",
+                     "tests/Orm/SchemaTool/check.sh"):
+            with self.subTest(path=path):
+                p = self.plan(path)
+                self.assertTrue({f"orm.{family}.acquire" for family in FAMILIES} <= actions(p))
+                self.assertIn("orm.schema.offline", actions(p))
+        p = self.plan("tests/Orm/SchemaTool/PostgreSql/Acquire.cs")
+        self.assertEqual(actions(p), {"orm.postgres.acquire"})
+        self.profile(p, "postgres")
         p = self.plan("tests/Orm/Providers/MySql/Common.cs")
         self.assertEqual(actions(p), {"orm.mysql.driver", "orm.mariadb.driver"})
         for family, folder in [("mysql", "MySql"), ("mariadb", "MariaDb")]:

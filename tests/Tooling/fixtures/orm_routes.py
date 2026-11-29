@@ -44,7 +44,10 @@ def activate(repo):
     checks("mysql-driver", "mysql.driver", "mariadb.driver")
     for family in ("mysql", "mariadb"):
         checks(family + "-driver-tests", family + ".driver")
-    checks("schema-tool", "schema.offline", *(f + ".acquire" for f in FAMILIES))
+    checks("schema-tool", "schema.offline")
+    checks("schema-tool-tests", "schema.offline", *(f + ".acquire" for f in FAMILIES))
+    for family in FAMILIES:
+        checks("schema-acquire-" + family, family + ".acquire")
     checks("batch", "batch.contracts.native")
     checks("multiresult", "multiresult.contracts.native")
     checks("rawsql", "rawsql.contracts", "rawsql.generator", "rawsql.sqlite.native")
