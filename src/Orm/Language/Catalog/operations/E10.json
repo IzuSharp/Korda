@@ -1,0 +1,795 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E10",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Field.avgOver.4bb34872251edabc330034e7",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<BigDecimal> avgOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.countOver.8391150f867069c765826f55",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<Integer> countOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.firstValue.c09e86d7aa543f65900372b0",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> firstValue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lag.01f11c179803851702c8ff26",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lag()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lag.96bc87a1dc4caf45fe53680d",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lag(int offset, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lag.af8d9ecd71b4a1c92be07a01",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lag(int offset, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lag.e07f99267daadf5956873001",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lag(int offset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lastValue.fe93a6e1bb68cadc849756fa",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lastValue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lead.0ada0abe21979f4f95b4c190",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lead(int offset, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lead.1e0c5ca21b9c12c719dc6237",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lead()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lead.6c5b5587d031783d250a5b52",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lead(int offset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.lead.8d63f257f7858ec7950f8621",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowIgnoreNullsStep<T> lead(int offset, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.maxOver.6f9d0a39a95d3a92fae381a6",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<T> maxOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.minOver.fc5e683232bcb323e23e0e7c",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<T> minOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.stddevPopOver.383f4ef4259c2d9f5eb3452e",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<BigDecimal> stddevPopOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.stddevSampOver.f472891f01d505832b8a2fd2",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<BigDecimal> stddevSampOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.sumOver.e8d2eca36619af0c05e3e0fc",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<BigDecimal> sumOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.varPopOver.c5b56c8ec6fae771cd7c186c",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<BigDecimal> varPopOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.varSampOver.1990cadec9bda7a51df80748",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "WindowPartitionByStep<BigDecimal> varSampOver()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowFromFirstLastStep.fromFirst.beed6d077ffdfdf1b1d18069",
+      "DeclaringType": "org.jooq.WindowFromFirstLastStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowFromFirstLastStep.java",
+      "Signature": "WindowIgnoreNullsStep<T> fromFirst()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowFromFirstLastStep.fromLast.b06df6c25de4044086f0a302",
+      "DeclaringType": "org.jooq.WindowFromFirstLastStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowFromFirstLastStep.java",
+      "Signature": "WindowIgnoreNullsStep<T> fromLast()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowIgnoreNullsStep.ignoreNulls.5905e2c10fb586bfbaf1cffa",
+      "DeclaringType": "org.jooq.WindowIgnoreNullsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowIgnoreNullsStep.java",
+      "Signature": "WindowOverStep<T> ignoreNulls()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowIgnoreNullsStep.respectNulls.a2d942b5b64cd0d1a4280abc",
+      "DeclaringType": "org.jooq.WindowIgnoreNullsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowIgnoreNullsStep.java",
+      "Signature": "WindowOverStep<T> respectNulls()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.cumeDist.0f9bc147e189d3b617fa34f7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<BigDecimal> cumeDist(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.cumeDist.b02bf6f31ab9d9a3b36912d9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<BigDecimal> cumeDist()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.cumeDist.dd5b204aebeb7afba3e6d695",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<BigDecimal> cumeDist(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.denseRank.7bd4cd0ba543f057f1698e54",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<Integer> denseRank()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.denseRank.85b9c957e49f634c193c08e8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<Integer> denseRank(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.denseRank.fb3f2fa63e48909266c0dfb0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<Integer> denseRank(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.firstValue.1f84b5a8970e2d2ff9540091",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> firstValue(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lag.1d558861c583ae36db88e504",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lag(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lag.2349e72959bb35ee97b32a4d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lag(Field<T> field, int offset, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lag.40d7eeebd2a20643d990bfba",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lag(Field<T> field, int offset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lag.6103e7c9b1d9b2296d4f61ed",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lag(Field<T> field, Field<Integer> offset, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lag.65524ca64cea60f66a46d0bf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lag(Field<T> field, int offset, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lag.73e597a0017372e5177d34dd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lag(Field<T> field, Field<Integer> offset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lag.ddedf7d36c72f67ff7dde466",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lag(Field<T> field, Field<Integer> offset, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lastValue.14a12526dc1d48cc684a9189",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lastValue(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lead.2fe712482d7b0496c0c08c3d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lead(Field<T> field, int offset, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lead.64becdf42f3a7907ed077a69",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lead(Field<T> field, int offset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lead.65aca2255d16d33571246b1a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lead(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lead.7fb6a28c0ca1f3bbcc1024b7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lead(Field<T> field, int offset, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lead.953075ba7a189a65432a9346",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lead(Field<T> field, Field<Integer> offset, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lead.bd8567883be9a85c66ae7e61",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lead(Field<T> field, Field<Integer> offset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lead.c2fdd3180bf56ef61f5a6674",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowIgnoreNullsStep<T> lead(Field<T> field, Field<Integer> offset, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nthValue.550a9979b2b223f644aa58f4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowFromFirstLastStep<T> nthValue(Field<T> field, Field<Integer> nth)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nthValue.b343525ca39647934429d05a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> WindowFromFirstLastStep<T> nthValue(Field<T> field, int nth)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ntile.0eab67217277e3cf5ac84797",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<Integer> ntile(Field<Integer> number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ntile.70034954e66f00b544cf134c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<Integer> ntile(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.percentRank.0cc89b0a5a5c188a8be21441",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<BigDecimal> percentRank(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.percentRank.8790c89f737060e6e38aae43",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<BigDecimal> percentRank()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.percentRank.d42644ab2ba5d2bb629abce2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<BigDecimal> percentRank(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rank.61355fafad163e57a659eca2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<Integer> rank(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rank.6bd83b89eff26c175d75f919",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<Integer> rank(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rank.cac87783fe1d9be9a2245782",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<Integer> rank()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ratioToReport.38f2c3c95b1b84b04e9be112",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<BigDecimal> ratioToReport(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ratioToReport.d461af9b4f8bbe58a7426e11",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<BigDecimal> ratioToReport(Number number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowNumber.39b4d4628737fc0a13b79658",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowOverStep<Integer> rowNumber()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.CumeDist",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CumeDist",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CumeDistAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CumeDistAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DenseRank",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DenseRank",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DenseRankAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DenseRankAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.FirstValue",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.FirstValue",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Lag",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Lag",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.LastValue",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.LastValue",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Lead",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Lead",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NthValue",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NthValue",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Ntile",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Ntile",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NullTreatmentWindowFunction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NullTreatmentWindowFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.PercentRank",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.PercentRank",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.PercentRankAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.PercentRankAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Rank",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Rank",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.RankAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.RankAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.RatioToReport",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.RatioToReport",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.RowNumber",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.RowNumber",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.WindowFunction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.WindowFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractLeadLag",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractLeadLag.java",
+      "Symbol": "org.jooq.impl.AbstractLeadLag.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CumeDist",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CumeDist.java",
+      "Symbol": "org.jooq.impl.CumeDist.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CumeDistAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CumeDistAgg.java",
+      "Symbol": "org.jooq.impl.CumeDistAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DenseRank",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DenseRank.java",
+      "Symbol": "org.jooq.impl.DenseRank.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DenseRankAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DenseRankAgg.java",
+      "Symbol": "org.jooq.impl.DenseRankAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.FirstValue",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FirstValue.java",
+      "Symbol": "org.jooq.impl.FirstValue.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.LastValue",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LastValue.java",
+      "Symbol": "org.jooq.impl.LastValue.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NthValue",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NthValue.java",
+      "Symbol": "org.jooq.impl.NthValue.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Ntile",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Ntile.java",
+      "Symbol": "org.jooq.impl.Ntile.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.PercentRank",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PercentRank.java",
+      "Symbol": "org.jooq.impl.PercentRank.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.PercentRankAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PercentRankAgg.java",
+      "Symbol": "org.jooq.impl.PercentRankAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Rank",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Rank.java",
+      "Symbol": "org.jooq.impl.Rank.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RankAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RankAgg.java",
+      "Symbol": "org.jooq.impl.RankAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RatioToReport",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RatioToReport.java",
+      "Symbol": "org.jooq.impl.RatioToReport.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RowNumber",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RowNumber.java",
+      "Symbol": "org.jooq.impl.RowNumber.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

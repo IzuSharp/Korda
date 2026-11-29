@@ -1,0 +1,848 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D04",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.AlterIndexOnStep.on.0baf44e0e970d628481c0970",
+      "DeclaringType": "org.jooq.AlterIndexOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexOnStep.java",
+      "Signature": "AlterIndexStep on(Name on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterIndexOnStep.on.53ecd2226c8cefcc990cca53",
+      "DeclaringType": "org.jooq.AlterIndexOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexOnStep.java",
+      "Signature": "AlterIndexStep on(String on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterIndexOnStep.on.833ae67d13b8dd026505bb2b",
+      "DeclaringType": "org.jooq.AlterIndexOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexOnStep.java",
+      "Signature": "AlterIndexStep on(Table<?> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterIndexStep.renameTo.35021d2f89772d3aa5dac576",
+      "DeclaringType": "org.jooq.AlterIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexStep.java",
+      "Signature": "AlterIndexFinalStep renameTo(Index renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterIndexStep.renameTo.c71e6368cbae0b5005a13503",
+      "DeclaringType": "org.jooq.AlterIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexStep.java",
+      "Signature": "AlterIndexFinalStep renameTo(String renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterIndexStep.renameTo.c8ea9d2c2f3076ad50eee3b6",
+      "DeclaringType": "org.jooq.AlterIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexStep.java",
+      "Signature": "AlterIndexFinalStep renameTo(Name renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexIncludeStep.include.0c7774099f1c6e1f20e9f492",
+      "DeclaringType": "org.jooq.CreateIndexIncludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexIncludeStep.java",
+      "Signature": "CreateIndexWhereStep include(Field<?>... include)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexIncludeStep.include.17b6b95067abb6e4b2c0eadd",
+      "DeclaringType": "org.jooq.CreateIndexIncludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexIncludeStep.java",
+      "Signature": "CreateIndexWhereStep include(String... include)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexIncludeStep.include.869014ea27470ad66431a9bf",
+      "DeclaringType": "org.jooq.CreateIndexIncludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexIncludeStep.java",
+      "Signature": "CreateIndexWhereStep include(Name... include)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexIncludeStep.include.ab800667085c87de38ec8537",
+      "DeclaringType": "org.jooq.CreateIndexIncludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexIncludeStep.java",
+      "Signature": "CreateIndexWhereStep include(Collection<? extends Field<?>> include)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexStep.on.1032eb794690678a75da867f",
+      "DeclaringType": "org.jooq.CreateIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
+      "Signature": "CreateIndexIncludeStep on(Table<?> table, OrderField<?>... on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexStep.on.1ba0b08baae1d07e4593df95",
+      "DeclaringType": "org.jooq.CreateIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
+      "Signature": "CreateIndexIncludeStep on(Name table, Collection<? extends Name> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexStep.on.2d0a0d1e40fb1127600be70e",
+      "DeclaringType": "org.jooq.CreateIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
+      "Signature": "CreateIndexIncludeStep on(Table<?> table, Collection<? extends OrderField<?>> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexStep.on.b8a80b355f11cfd062853eab",
+      "DeclaringType": "org.jooq.CreateIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
+      "Signature": "CreateIndexIncludeStep on(String table, String... on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexStep.on.dec2cba3791be8b93f817bd9",
+      "DeclaringType": "org.jooq.CreateIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
+      "Signature": "CreateIndexIncludeStep on(Name table, Name... on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexStep.on.f55284a74c862746dcd9a867",
+      "DeclaringType": "org.jooq.CreateIndexStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
+      "Signature": "CreateIndexIncludeStep on(String table, Collection<? extends String> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.excludeNullKeys.9eae6052d39cf61ec58221b7",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep excludeNullKeys()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.0d9b60d2df0f3b1625c9cb4b",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(SQL where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.2ae02f4fd359b54220711c48",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(Condition... where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.430b41db210d69e717ba51e7",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(Condition where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.5369be223ea0650c3b98ef93",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(String where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.70a53720bf1940bb6efe9669",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(String where, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.74b3f6db15fe686aaf685744",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(Field<Boolean> where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.74d2c7140e88343fff425553",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(String where, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateIndexWhereStep.where.e1df852df9f3a61939567683",
+      "DeclaringType": "org.jooq.CreateIndexWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Signature": "CreateIndexFinalStep where(Collection<? extends Condition> where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterIndex.4fdfd4dc34412f9b916f4a96",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterIndexOnStep alterIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterIndex.fd2640e73fc9ce136c19b384",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterIndexOnStep alterIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterIndex.fecc57a8f364a9280fc846b3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterIndexOnStep alterIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterIndexIfExists.6c0400403a54bdea496c4811",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterIndexOnStep alterIndexIfExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterIndexIfExists.956f2ec98d5325388ab52dcb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterIndexOnStep alterIndexIfExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterIndexIfExists.cc1a39e90d92b03fe39bd3a5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterIndexOnStep alterIndexIfExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndex.0f10d5711c537c7ba9b0fa0e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndex.2b190bb745f24a5b75b377ab",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndex.486b34c307c9b1a3b19af14b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndex()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndex.559cefce3b5cfb5296e9542b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndexIfNotExists.31d15567f12339ae7e3808fe",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndexIfNotExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndexIfNotExists.60a914a1feec9a1faf37414c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndexIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndexIfNotExists.ac01e8b72d15bdc4bee71d2c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndexIfNotExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createIndexIfNotExists.ef376d1304298c00c1de4c9e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createIndexIfNotExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndex.1cc9a029639d18f6561d3249",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndex.bfe3ad2a53f12f0cd1e88854",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndex.ca06a157fbc5b5dbb3be3923",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndex()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndex.fa21ad306752f07009bf3b37",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndexIfNotExists.0004f15e62ccaeeb7f78f6a2",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndexIfNotExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndexIfNotExists.373661a5b88911c4adb1122b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndexIfNotExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndexIfNotExists.6723b1724bae4a32da71438f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndexIfNotExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createUniqueIndexIfNotExists.8f468d7587fd4d33028c8b0a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateIndexStep createUniqueIndexIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropIndex.26ee1eebd2694d6588273328",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropIndexOnStep dropIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropIndex.84bfae6900fef8cfaef9ba0e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropIndexOnStep dropIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropIndex.d2cd4051dcef70f2afbbb0c1",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropIndexOnStep dropIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropIndexIfExists.48b7b8b1036b3ccc45898d0b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropIndexOnStep dropIndexIfExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropIndexIfExists.4ee22e58b2674a22a7966742",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropIndexOnStep dropIndexIfExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropIndexIfExists.4f93f00e1eee5170efedbfe6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropIndexOnStep dropIndexIfExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropIndexCascadeStep.cascade.b8a684a431d22a167aa36369",
+      "DeclaringType": "org.jooq.DropIndexCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexCascadeStep.java",
+      "Signature": "DropIndexFinalStep cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropIndexCascadeStep.restrict.0752cc6e9f201bc2df701e62",
+      "DeclaringType": "org.jooq.DropIndexCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexCascadeStep.java",
+      "Signature": "DropIndexFinalStep restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropIndexOnStep.on.01f668006020a65e7b0bef6c",
+      "DeclaringType": "org.jooq.DropIndexOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexOnStep.java",
+      "Signature": "DropIndexCascadeStep on(Name on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropIndexOnStep.on.efbebef569ccb8de639b000a",
+      "DeclaringType": "org.jooq.DropIndexOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexOnStep.java",
+      "Signature": "DropIndexCascadeStep on(Table<?> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropIndexOnStep.on.fb14220906a5563dec2a3e31",
+      "DeclaringType": "org.jooq.DropIndexOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexOnStep.java",
+      "Signature": "DropIndexCascadeStep on(String on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterIndex.2e364ba6519480b6943e4e5b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterIndexOnStep alterIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterIndex.3c2bef52454f0c7f234234f6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterIndexOnStep alterIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterIndex.a83804f07532b0457b8338f8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterIndexOnStep alterIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterIndexIfExists.51ddb3c61736f067a67e9e66",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterIndexOnStep alterIndexIfExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterIndexIfExists.924dfeb8aaef3d04f2762511",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterIndexOnStep alterIndexIfExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterIndexIfExists.fe48d10decbc5bf174799495",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterIndexOnStep alterIndexIfExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndex.2aea8a406112eaf20a85b9e3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndex.4a60dd2349011084f28b4ecc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndex.97df5e3382c7a620a95056ec",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndex()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndex.b5c259cbd066284d4606012b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndexIfNotExists.12d9872075d1bb99aa9caae5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndexIfNotExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndexIfNotExists.5d4330a7d211572a6dd04781",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndexIfNotExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndexIfNotExists.cc4a98e7f1620fa534811a3d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndexIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createIndexIfNotExists.eb572966d892d1cbe717172d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createIndexIfNotExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndex.381d274b1fb24fd094c58751",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndex.8c44f067107cd9340f295e85",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndex.e5cedd704cb1856eb1441353",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndex.ebd8447d98a41b04b34526a9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndex()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndexIfNotExists.312316ca5275309b620c7196",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndexIfNotExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndexIfNotExists.643cdb8a68c312ac7b63dfc9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndexIfNotExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndexIfNotExists.80373a910ac6dba01c3220a5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndexIfNotExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createUniqueIndexIfNotExists.b553fe5fea95b4be52cd5744",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateIndexStep createUniqueIndexIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropIndex.06469d819e1b71154d0185ce",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropIndexOnStep dropIndex(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropIndex.d4bb7c81d4a2a309eb0e23de",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropIndexOnStep dropIndex(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropIndex.e7aae6f82e05119efb14a0da",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropIndexOnStep dropIndex(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropIndexIfExists.4f55889d818d4c14914cb82c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropIndexOnStep dropIndexIfExists(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropIndexIfExists.7b46be19c71b7007dd3c633d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropIndexOnStep dropIndexIfExists(Name index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropIndexIfExists.8cb6173c7fe4ac8dd1d35453",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropIndexOnStep dropIndexIfExists(String index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.index.f640440512b535f61f0f26e5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Index index(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.AlterIndex",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AlterIndex",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CreateIndex",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CreateIndex",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DropIndex",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DropIndex",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AlterIndexImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AlterIndexImpl.java",
+      "Symbol": "org.jooq.impl.AlterIndexImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CreateIndexImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateIndexImpl.java",
+      "Symbol": "org.jooq.impl.CreateIndexImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DropIndexImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropIndexImpl.java",
+      "Symbol": "org.jooq.impl.DropIndexImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.IndexImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/IndexImpl.java",
+      "Symbol": "org.jooq.impl.IndexImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

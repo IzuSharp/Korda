@@ -1,0 +1,723 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D06",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.cache.166f27f6955c311c52f1b919",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> cache(T cache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.cache.6fd07a838c02cb2376ad04e5",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> cache(Field<T> cache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.cycle.330d2995927ad0d745dbd9e6",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> cycle()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.incrementBy.3f36566c22005c39824e3485",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> incrementBy(T incrementBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.incrementBy.7862abe5d0a5acd9dd99567d",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> incrementBy(Field<T> incrementBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.maxvalue.4a990ca7c8563400f9e03407",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> maxvalue(T maxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.maxvalue.87a1eb3acc652b8503fed379",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> maxvalue(Field<T> maxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.minvalue.22229ff2da66c962798e52e1",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> minvalue(T minvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.minvalue.40be27d3dbae80c832839152",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> minvalue(Field<T> minvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.noCache.1420b4e2c37b342ca85bf70b",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> noCache()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.noCycle.f4807cec4f5c8054303ffaa0",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> noCycle()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.noMaxvalue.eb703fffe51ed928b3d28440",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> noMaxvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.noMinvalue.aad883fc0cb4d39338e433a2",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> noMinvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.restart.e69140a95eab99eadd4f4c8a",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> restart()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.restartWith.32076e13194afbd894cf3c41",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> restartWith(Field<T> restartWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.restartWith.8477930cfdcd9b95c9e4b673",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> restartWith(T restartWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.startWith.4e84cf6226d48a7ebe1b70bf",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> startWith(T startWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceFlagsStep.startWith.f2242d691607989198066d78",
+      "DeclaringType": "org.jooq.AlterSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceFlagsStep.java",
+      "Signature": "AlterSequenceFlagsStep<T> startWith(Field<T> startWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceStep.renameTo.156bfcda54ba31b27ae9b4c4",
+      "DeclaringType": "org.jooq.AlterSequenceStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceStep.java",
+      "Signature": "AlterSequenceFinalStep renameTo(String renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceStep.renameTo.285f9b885ec7f5525ad64572",
+      "DeclaringType": "org.jooq.AlterSequenceStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceStep.java",
+      "Signature": "AlterSequenceFinalStep renameTo(Sequence<?> renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterSequenceStep.renameTo.9afee7a09d2ce7604f57145f",
+      "DeclaringType": "org.jooq.AlterSequenceStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterSequenceStep.java",
+      "Signature": "AlterSequenceFinalStep renameTo(Name renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceAsStep.as.39df44bf580f5d19ed94d0ff",
+      "DeclaringType": "org.jooq.CreateSequenceAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceAsStep.java",
+      "Signature": "<T extends Number> CreateSequenceFlagsStep<T> as(DataType<T> dataType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceAsStep.as.dc367759df97c156a7b6a964",
+      "DeclaringType": "org.jooq.CreateSequenceAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceAsStep.java",
+      "Signature": "<T extends Number> CreateSequenceFlagsStep<T> as(Class<T> dataType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.cache.2233d0e1929bffcb4a8ef442",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> cache(T cache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.cache.593b0662a2f061b61dcbed9a",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> cache(Field<T> cache)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.cycle.b449ec0a1e8d24c166e43355",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> cycle()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.incrementBy.8eab441e55b63312e5d6046b",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> incrementBy(T incrementBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.incrementBy.9c0cf48888c4117101457cae",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> incrementBy(Field<T> incrementBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.maxvalue.a1a07f3327526e333ee648bd",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> maxvalue(Field<T> maxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.maxvalue.af9ac774c481db8f1aa3cbd1",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> maxvalue(T maxvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.minvalue.2e61ea84bbf52ac4c426ff70",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> minvalue(Field<T> minvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.minvalue.5d92bf2b0ec2e4c66fc04fff",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> minvalue(T minvalue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.noCache.6e1855ae9fe16c0ef2fd81df",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> noCache()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.noCycle.6110cf7aa65e8ec9bc1aaa70",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> noCycle()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.noMaxvalue.020d83022bea994e66547462",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> noMaxvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.noMinvalue.222d91efd4dd0c80acf9ba12",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> noMinvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.startWith.391d0c9b35b27e5c65606ee0",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> startWith(Field<T> startWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateSequenceFlagsStep.startWith.fc38ebb7146cd4989d07bf05",
+      "DeclaringType": "org.jooq.CreateSequenceFlagsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateSequenceFlagsStep.java",
+      "Signature": "CreateSequenceFlagsStep<T> startWith(T startWith)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterSequence.668f2b8e42389bed42985016",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T extends Number> AlterSequenceStep<T> alterSequence(Sequence<T> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterSequence.835dbb0205bc470667e68560",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterSequenceStep<Number> alterSequence(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterSequence.9bfcd9e1ea045a3b455fe894",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterSequenceStep<Number> alterSequence(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterSequenceIfExists.6fb4dd39ebf2af4021fa23d9",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T extends Number> AlterSequenceStep<T> alterSequenceIfExists(Sequence<T> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterSequenceIfExists.7abbdbfd848be5434e983fbf",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterSequenceStep<Number> alterSequenceIfExists(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterSequenceIfExists.aca1cad893aa901b065667ea",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterSequenceStep<Number> alterSequenceIfExists(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createSequence.8d6235e9ecb2c72825fc2b25",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateSequenceAsStep<Number> createSequence(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createSequence.b0963ab6f8f9522c9c921b6b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateSequenceAsStep<Number> createSequence(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createSequence.c7075ed89bf82b7576cebc2f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateSequenceAsStep<Number> createSequence(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createSequenceIfNotExists.6d03de071a7882825b4ee612",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateSequenceAsStep<Number> createSequenceIfNotExists(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createSequenceIfNotExists.81ef4f8a8ce12f9c12c9ae25",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateSequenceAsStep<Number> createSequenceIfNotExists(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createSequenceIfNotExists.c2a2059d02dca9ff350dabbf",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateSequenceAsStep<Number> createSequenceIfNotExists(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropSequence.176c7378911817d5de993838",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropSequenceFinalStep dropSequence(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropSequence.2c6078606b84031776daf871",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropSequenceFinalStep dropSequence(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropSequence.43afc8053ee162192b0c4d65",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropSequenceFinalStep dropSequence(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropSequenceIfExists.2187048f49aad5a07571978b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropSequenceFinalStep dropSequenceIfExists(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropSequenceIfExists.334ac658abe0295076d035b1",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropSequenceFinalStep dropSequenceIfExists(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropSequenceIfExists.5ea71d688534363305b73352",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropSequenceFinalStep dropSequenceIfExists(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterSequence.21ffb326be935b64adf9d35b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterSequenceStep<Number> alterSequence(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterSequence.25e017ef52f077c0adbd540c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterSequenceStep<Number> alterSequence(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterSequence.7102d275c4437b7679dc1b66",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> org.jooq.AlterSequenceStep<T> alterSequence(Sequence<T> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterSequenceIfExists.9b16433a05a7fb728847f4ae",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterSequenceStep<Number> alterSequenceIfExists(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterSequenceIfExists.a1a2a79408dc2190338ff6d7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterSequenceStep<Number> alterSequenceIfExists(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterSequenceIfExists.f8489dc52e91e1ca47ed25b9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> org.jooq.AlterSequenceStep<T> alterSequenceIfExists(Sequence<T> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createSequence.7de7c9ef7b94567913f74f0f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateSequenceAsStep<Number> createSequence(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createSequence.efe9bf573033ce9668b59659",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateSequenceAsStep<Number> createSequence(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createSequence.fa256bf8910ad5f9f809b782",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateSequenceAsStep<Number> createSequence(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createSequenceIfNotExists.93a160956f4dd193ce49bf1f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateSequenceAsStep<Number> createSequenceIfNotExists(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createSequenceIfNotExists.b84affd831ee5902c88ffef0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateSequenceAsStep<Number> createSequenceIfNotExists(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createSequenceIfNotExists.c074a9731168e54a4be6145f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateSequenceAsStep<Number> createSequenceIfNotExists(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropSequence.01f33fa4cf9c728a22b4d92b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropSequenceFinalStep dropSequence(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropSequence.7f978bc8788398e61832a8a6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropSequenceFinalStep dropSequence(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropSequence.a7f244a5c617ee36cac794c6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropSequenceFinalStep dropSequence(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropSequenceIfExists.223ad19e0188f69c84705761",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropSequenceFinalStep dropSequenceIfExists(String sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropSequenceIfExists.72222709b021e0f020dc1919",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropSequenceFinalStep dropSequenceIfExists(Sequence<?> sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropSequenceIfExists.9e873572e1212d047727549a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropSequenceFinalStep dropSequenceIfExists(Name sequence)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.AlterSequence",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AlterSequence",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CreateSequence",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CreateSequence",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DropSequence",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DropSequence",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AlterSequenceImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AlterSequenceImpl.java",
+      "Symbol": "org.jooq.impl.AlterSequenceImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CreateSequenceImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateSequenceImpl.java",
+      "Symbol": "org.jooq.impl.CreateSequenceImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DropSequenceImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropSequenceImpl.java",
+      "Symbol": "org.jooq.impl.DropSequenceImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

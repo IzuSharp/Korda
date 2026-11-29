@@ -1,0 +1,253 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "Q06",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Select.$groupBy.7923405c119cd60db7d398a8",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> $groupBy(Collection<? extends GroupField> newGroupBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.$groupBy.cee0c9249b35f973b96f33aa",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "UnmodifiableList<? extends GroupField> $groupBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.$groupByDistinct.0ad1011193edf093f5db0094",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> $groupByDistinct(boolean newGroupByDistinct)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.$groupByDistinct.ec676a9ddac674ac3f5c4b5c",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "boolean $groupByDistinct()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectGroupByStep.groupBy.18972618d890b9aa2641b5c1",
+      "DeclaringType": "org.jooq.SelectGroupByStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
+      "Signature": "SelectHavingStep<R> groupBy(GroupField... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectGroupByStep.groupBy.74f36e712913ac143d881807",
+      "DeclaringType": "org.jooq.SelectGroupByStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
+      "Signature": "SelectHavingStep<R> groupBy(Collection<? extends GroupField> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectGroupByStep.groupByDistinct.10223ce14ebf2a5cea75bad7",
+      "DeclaringType": "org.jooq.SelectGroupByStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
+      "Signature": "SelectHavingStep<R> groupByDistinct(GroupField... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectGroupByStep.groupByDistinct.781ae2fea438719ac26f1227",
+      "DeclaringType": "org.jooq.SelectGroupByStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
+      "Signature": "SelectHavingStep<R> groupByDistinct(Collection<? extends GroupField> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addGroupBy.5ad1325832d1cba2044241ed",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addGroupBy(Collection<? extends GroupField> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addGroupBy.5cd498b6d8a705086ad15892",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addGroupBy(GroupField... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setGroupByDistinct.93e49fd1ad46945a3a0f29ec",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setGroupByDistinct(boolean groupByDistinct)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.cube.20cba47613caf9541d7ca08e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField cube(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.cube.7c3b8af4801d4061054a87c1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField cube(FieldOrRow... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.emptyGroupingSet.3394db67c1f773a9ba018787",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField emptyGroupingSet()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.grouping.c7921b74bdc0d497b7966191",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> grouping(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupingSets.6f60f7ab9a9eeda5ffe56ecd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField groupingSets(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupingSets.6ffe73fb2a214ffca9e86db9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField groupingSets(Collection<? extends Field<?>>... fieldSets)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupingSets.e479ea27dab9313edd9fdfc0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField groupingSets(Field<?>[]... fieldSets)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rollup.12566422f500e1652409b917",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField rollup(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rollup.365cf0a3c029a9d3353b61e9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupField rollup(FieldOrRow... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.Cube",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Cube",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.EmptyGroupingSet",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.EmptyGroupingSet",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.GroupingSets",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.GroupingSets",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Rollup",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Rollup",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Cube",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Cube.java",
+      "Symbol": "org.jooq.impl.Cube.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.EmptyGroupingSet",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/EmptyGroupingSet.java",
+      "Symbol": "org.jooq.impl.EmptyGroupingSet.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.GroupingSets",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/GroupingSets.java",
+      "Symbol": "org.jooq.impl.GroupingSets.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Rollup",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Rollup.java",
+      "Symbol": "org.jooq.impl.Rollup.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

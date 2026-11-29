@@ -1,0 +1,2899 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D07",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.ConstraintEnforcementStep.enforced.b6525b98c14801f5e3dd2ab3",
+      "DeclaringType": "org.jooq.ConstraintEnforcementStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintEnforcementStep.java",
+      "Signature": "ConstraintFinalStep enforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintEnforcementStep.notEnforced.773adb20f5f128e7e63a1a97",
+      "DeclaringType": "org.jooq.ConstraintEnforcementStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintEnforcementStep.java",
+      "Signature": "ConstraintFinalStep notEnforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onDelete.94a1f825d11b18e9b3c04db0",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onDelete(ForeignKeyRule rule)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteCascade.13c5e1d2b004433c1857d32c",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onDeleteCascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteNoAction.41a4fa915705cb7629f92add",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onDeleteNoAction()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteRestrict.39ee40cad2818dc9e45187e9",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onDeleteRestrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteSetDefault.a93bcced5607761293513326",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onDeleteSetDefault()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteSetNull.e5be47f6964bd5e30cb727e4",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onDeleteSetNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdate.fc1060d90453f0f834146b14",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onUpdate(ForeignKeyRule rule)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateCascade.a371fc622ff41ea1ec52b2bc",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onUpdateCascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateNoAction.1426b59036ef5c4c61584c66",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onUpdateNoAction()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateRestrict.c51673c4bc6e9f1aa49c055d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onUpdateRestrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateSetDefault.ec010a4133df68e754885c11",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onUpdateSetDefault()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateSetNull.a3a767339eaea1cb55cba370",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Signature": "ConstraintForeignKeyOnStep onUpdateSetNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.5c30876f38a7abc0ffd255f3",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.75008728f178d2ac073518c6",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.945794c8f8d6fdf63a105c5c",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep1",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.ab0667f7b64e775b328425e3",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.dea71fafef009ac459de7b15",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.e9e1383bb93a646cb482bc98",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep10",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.05e7f9559f12d530c4c9f1f9",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.20d866e709ca94a50dd821d8",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.9cc2a60a0a279be81ab5b04c",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep11",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.41a213afcfa9332cc38a94ea",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.60b105e6b11beea7ddc379c3",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.fd066fc2cb299ceccf7b83ee",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep12",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.88707cbb7ebf13cd44a8bb23",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.9faecb943f65e481bc31d778",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.d574612e55b1a68f28b1a253",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep13",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.831003a8ef904c649d42cfeb",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.83fe2a783f558da2c95606d1",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.a0db893bfb5f206fdb60f022",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep14",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.8be4caa5daa78f3e73196429",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.e3c90bd2083f9630cf9f39d2",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.eaf61523950bff725b8b98f5",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep15",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.78d17acf9c304907d803b174",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.a00a579d4039a019043d2ecb",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.bdba230991df9de06e0e1213",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep16",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.16813ce7b0c233621c146106",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.3c1f97dcf16310de73c7b589",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.c5194bb0c53945b556c998fe",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep17",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.23251e8f04a6d7ef5c961e45",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.38f0a0bf3f547249bebccc19",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.e38442bce9aeaf1c4960baec",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep18",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.530be9c908e1470c269a4955",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.934e4c58119f154ebc7e4f25",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.fccfec313d04ca4a67a62533",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep19",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.6b460298be62c256cf7a6d52",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.90e56316387bf6b1401bb4c3",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.e084fa3a4526c50ed9fc0463",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep2",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.1fe419dffb2f947615bbd1da",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.d4fe1fa68ceb15471a837c10",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.e5ddf383e26cb3eb06de751c",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep20",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.25332db612359f6be4d68809",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.491e382e562ed2275d09299f",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20, Name field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.eaf597024b6e51551f059009",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep21",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.ac0b30cbbcc5449caeaa6f2a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21, String field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.ed353400bd4e5457bd5ea0ad",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21, Field<T22> field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.fecc3122d5fc87fee7ab3846",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep22",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20, Name field21, Name field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.799fa2e14441f378027e2682",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.a9e55c0dbf7e11ddb28393c5",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.b98ea73a72599dcbd572fe29",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep3",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.7bbd1bad848891bbdada4d26",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.bfafd6b150b2224ac7a417fd",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.ccffe4c7713af9a7185e664f",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep4",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.13979cac0ba51a65c3d3142a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.2e6ab9c52c0e31c90ff0af3a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.9d1f3a5a1eec658839360b6f",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep5",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.2ff13edfd3db464ceae76dc1",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.9cf804f95ee98e57743b28c2",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.fc1092af803d93c1d8a33ec1",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep6",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.1d4560e2a93c129e5c598706",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.ab526e64f38bbdb647b41c41",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.f8de1d2e6b26754a801a0be7",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep7",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.7ddc368ae2aeb9c86d4a8c3d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.e28c9c23c3d4ed22bb280abf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.e2bc526056a23080ded8adf5",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep8",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.84088214c22cb520463f6721",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.beba8af31fbe26338595a6f7",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.f54d91dcb4aebf06c9fa59ae",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStep9",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.18eaaa194924c525ad4498ef",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.375206b6d82c79f2c59c11ac",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.3edede46284721fec2226100",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.634c058f9d14ace90cb3c2cb",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.82d3f882c361b5112e4dcfcf",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.a0477f4cb79969f2bcb3c42c",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.bd3c046defea3d6b0083a18d",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.bed1ef068d3bf9381f23c869",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Table<?> table, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.edbb112ed562cac51e311f5a",
+      "DeclaringType": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Signature": "ConstraintForeignKeyOnStep references(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.check.6fc644faaaa271d88679103e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep check(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.00244e0f5b2f110d730bba04",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5> ConstraintForeignKeyReferencesStep5<T1, T2, T3, T4, T5> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.092107914fd8d656f1fa9e09",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> ConstraintForeignKeyReferencesStep10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.106281e4a3da3c55e387f5ad",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4> ConstraintForeignKeyReferencesStep4<T1, T2, T3, T4> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.12443097b9bdbb4dd1e81235",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep11<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.1331ca4e9e0a394123223dae",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep17<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.142954ab97f54bc1f9ffb083",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep2<?, ?> foreignKey(Name field1, Name field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.170bcb7b03ce97b09018a575",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3> ConstraintForeignKeyReferencesStep3<T1, T2, T3> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.176fc1e9d02aeb7bffaabffa",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep15<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.1ca6d968e83866311fa6e4da",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep4<?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.1e706633a686aa1f2b0dd93a",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep14<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.2347a654da6712ca5423f349",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7> ConstraintForeignKeyReferencesStep7<T1, T2, T3, T4, T5, T6, T7> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.24616f0e30fc58fa8d65f6df",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> ConstraintForeignKeyReferencesStep14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.27e161ba95fa7add0e2ff8d9",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep21<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.2d79ffc5cce0b763eb3e569d",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1> ConstraintForeignKeyReferencesStep1<T1> foreignKey(Field<T1> field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.2e10218b604fa320af201c1b",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep10<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.2ea81469863b12e305e7a00c",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> ConstraintForeignKeyReferencesStep15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.3448ba6c2e6858c04c7c817c",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep13<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.346a5fc0fb814f1b79413669",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep16<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.35995de2ae4ea0603aebd8e0",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep18<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.36b8a4bfb2db1696fd65a1f0",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep16<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.37bdc51c42f3e954279d7381",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep5<?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.39440747b05c11dc8412660b",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep11<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.3a4efb78abac97bd533a95af",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep15<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.3ca0817072712a04b01c97b5",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep3<?, ?, ?> foreignKey(String field1, String field2, String field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.422f31fd9e6369ae453200bd",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep6<?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.4759567f7db1f783b0748a30",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> ConstraintForeignKeyReferencesStep20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.49e7da4d3fdf952e42b7d9aa",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> ConstraintForeignKeyReferencesStep12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.4e9c5865fe155fbd4eb0ead6",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> ConstraintForeignKeyReferencesStep17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.58a06bdc49b1cfc42e28e4d5",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep13<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.59646274e435237c2ead6e36",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep18<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.64c3f62952b6f4ec323bc5bf",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep4<?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.6728702b67281773d670d1d6",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep2<?, ?> foreignKey(String field1, String field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.6c1d7632b766908434846699",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep19<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.6d8f6883cf858bfa73457da4",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep8<?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.720ec4dd603225d37f28bc1e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.751da146ad2eb10f3d44521e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep7<?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.7521a676b86354d3e746e03e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> ConstraintForeignKeyReferencesStep9<T1, T2, T3, T4, T5, T6, T7, T8, T9> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.76a32252d9fd01d2d7176e75",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep20<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.79758f909d6a16a0e4e16362",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep12<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.8267de32e77bc335bdd96e7c",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> ConstraintForeignKeyReferencesStep22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21, Field<T22> field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.838d4927b6ed05821e869c72",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep9<?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.903be9d7929e74a55562d705",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep10<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.956d4e8f1310b4568658c818",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep17<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.99d334f0817dd776dfe1716b",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep6<?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.9c5e04d0090f6b43dbabcd9e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep9<?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.9cd7d2e1dd19bd41f8c8db0d",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep20<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.a2cde84b4bc4b2bba169a15e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep7<?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.a4de877380b59ca803534500",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.a5d893a40b2df8c846932764",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> ConstraintForeignKeyReferencesStep18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.a93cfc6a54c3196da4f62af8",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> ConstraintForeignKeyReferencesStep13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.acff29e1b56d2b439db53981",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep22<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20, Name field21, Name field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.afa963faadf70565f6f53364",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep19<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.afcc38cd633fe9633c51957a",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep8<?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.b0c67046b691a919db755163",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep22<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21, String field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.b893f7d4bc3020e152403c98",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep1<?> foreignKey(Name field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.bb2723528c03847c6d0d6e20",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> ConstraintForeignKeyReferencesStep8<T1, T2, T3, T4, T5, T6, T7, T8> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.c01abc5771e4820cf96dc292",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.c140fa8fd8f1059213c57550",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> ConstraintForeignKeyReferencesStep21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.c8dfbbc081c19cfbf1c1f1ca",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> ConstraintForeignKeyReferencesStep16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.d0d4ac7e309943bd418fbc57",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.d4df5f17ef562d219338f89d",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep12<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.da3bbbbb65506bd0ee07ea46",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep1<?> foreignKey(String field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.dce9bfda2ff943881b61b00c",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep21<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20, Name field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.e142e6ca416ce1ec9718408e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep3<?, ?, ?> foreignKey(Name field1, Name field2, Name field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.e52b09e4b1a277ac1a692676",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> ConstraintForeignKeyReferencesStep11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.ec76e815d58e72e6a527c78c",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2> ConstraintForeignKeyReferencesStep2<T1, T2> foreignKey(Field<T1> field1, Field<T2> field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.eebb6d0dc275a6b442b3247e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6> ConstraintForeignKeyReferencesStep6<T1, T2, T3, T4, T5, T6> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.f893d6cb33d7ba85d8afcf85",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep5<?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.f9c0ce023cf91fc6b29f6b4e",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintForeignKeyReferencesStep14<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.foreignKey.fb4f7c7da5830bde7f62e1aa",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> ConstraintForeignKeyReferencesStep19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.primaryKey.1529e0b4b8a860f438673935",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.primaryKey.992eeaf1c2639169d88930b0",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.primaryKey.9a0cffd1b2aaeccfa49f8f97",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.primaryKey.f05a0be0c2d013f8103c1b1c",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.unique.710f4efd5596c1386aed6203",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep unique(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.unique.76e3fbb2d2c5fe1d7ccf4f6f",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep unique(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.unique.ad15f6ff421593360d57a1aa",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep unique(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ConstraintTypeStep.unique.e44ea41bd3024e8b8ac707e6",
+      "DeclaringType": "org.jooq.ConstraintTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Signature": "ConstraintEnforcementStep unique(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.check.6fc644faaaa271d88679103e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintEnforcementStep check(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.constraint.29c21509f9573443b72dcd66",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintTypeStep constraint(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.constraint.d302e1d7fd0c1cc4b5de54f9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintTypeStep constraint(String name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.constraint.ec52e723a8f8000eea518481",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintTypeStep constraint()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.00244e0f5b2f110d730bba04",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5> ConstraintForeignKeyReferencesStep5<T1, T2, T3, T4, T5> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.092107914fd8d656f1fa9e09",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> ConstraintForeignKeyReferencesStep10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.106281e4a3da3c55e387f5ad",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4> ConstraintForeignKeyReferencesStep4<T1, T2, T3, T4> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.12443097b9bdbb4dd1e81235",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep11<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.1331ca4e9e0a394123223dae",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep17<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.142954ab97f54bc1f9ffb083",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep2<?, ?> foreignKey(Name field1, Name field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.170bcb7b03ce97b09018a575",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3> ConstraintForeignKeyReferencesStep3<T1, T2, T3> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.176fc1e9d02aeb7bffaabffa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep15<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.1ca6d968e83866311fa6e4da",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep4<?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.1e706633a686aa1f2b0dd93a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep14<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.2347a654da6712ca5423f349",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7> ConstraintForeignKeyReferencesStep7<T1, T2, T3, T4, T5, T6, T7> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.24616f0e30fc58fa8d65f6df",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> ConstraintForeignKeyReferencesStep14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.27e161ba95fa7add0e2ff8d9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep21<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.2d79ffc5cce0b763eb3e569d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1> ConstraintForeignKeyReferencesStep1<T1> foreignKey(Field<T1> field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.2e10218b604fa320af201c1b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep10<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.2ea81469863b12e305e7a00c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> ConstraintForeignKeyReferencesStep15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.3448ba6c2e6858c04c7c817c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep13<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.346a5fc0fb814f1b79413669",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep16<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.35995de2ae4ea0603aebd8e0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep18<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.36b8a4bfb2db1696fd65a1f0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep16<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.37bdc51c42f3e954279d7381",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep5<?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.39440747b05c11dc8412660b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep11<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.3a4efb78abac97bd533a95af",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep15<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.3ca0817072712a04b01c97b5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep3<?, ?, ?> foreignKey(String field1, String field2, String field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.422f31fd9e6369ae453200bd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep6<?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.4759567f7db1f783b0748a30",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> ConstraintForeignKeyReferencesStep20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.49e7da4d3fdf952e42b7d9aa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> ConstraintForeignKeyReferencesStep12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.4e9c5865fe155fbd4eb0ead6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> ConstraintForeignKeyReferencesStep17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.58a06bdc49b1cfc42e28e4d5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep13<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.59646274e435237c2ead6e36",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep18<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.64c3f62952b6f4ec323bc5bf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep4<?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.6728702b67281773d670d1d6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep2<?, ?> foreignKey(String field1, String field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.6c1d7632b766908434846699",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep19<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.6d8f6883cf858bfa73457da4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep8<?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.720ec4dd603225d37f28bc1e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.751da146ad2eb10f3d44521e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep7<?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.7521a676b86354d3e746e03e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> ConstraintForeignKeyReferencesStep9<T1, T2, T3, T4, T5, T6, T7, T8, T9> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.76a32252d9fd01d2d7176e75",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep20<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.79758f909d6a16a0e4e16362",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep12<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.8267de32e77bc335bdd96e7c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> ConstraintForeignKeyReferencesStep22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21, Field<T22> field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.838d4927b6ed05821e869c72",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep9<?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.903be9d7929e74a55562d705",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep10<?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.956d4e8f1310b4568658c818",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep17<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.99d334f0817dd776dfe1716b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep6<?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.9c5e04d0090f6b43dbabcd9e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep9<?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.9cd7d2e1dd19bd41f8c8db0d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep20<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.a2cde84b4bc4b2bba169a15e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep7<?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.a4de877380b59ca803534500",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.a5d893a40b2df8c846932764",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> ConstraintForeignKeyReferencesStep18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.a93cfc6a54c3196da4f62af8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> ConstraintForeignKeyReferencesStep13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.acff29e1b56d2b439db53981",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep22<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20, Name field21, Name field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.afa963faadf70565f6f53364",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep19<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.afcc38cd633fe9633c51957a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep8<?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.b0c67046b691a919db755163",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep22<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, String field21, String field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.b893f7d4bc3020e152403c98",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep1<?> foreignKey(Name field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.bb2723528c03847c6d0d6e20",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> ConstraintForeignKeyReferencesStep8<T1, T2, T3, T4, T5, T6, T7, T8> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.c01abc5771e4820cf96dc292",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.c140fa8fd8f1059213c57550",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> ConstraintForeignKeyReferencesStep21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.c8dfbbc081c19cfbf1c1f1ca",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> ConstraintForeignKeyReferencesStep16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.d0d4ac7e309943bd418fbc57",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStepN foreignKey(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.d4df5f17ef562d219338f89d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep12<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.da3bbbbb65506bd0ee07ea46",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep1<?> foreignKey(String field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.dce9bfda2ff943881b61b00c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep21<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(Name field1, Name field2, Name field3, Name field4, Name field5, Name field6, Name field7, Name field8, Name field9, Name field10, Name field11, Name field12, Name field13, Name field14, Name field15, Name field16, Name field17, Name field18, Name field19, Name field20, Name field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.e142e6ca416ce1ec9718408e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep3<?, ?, ?> foreignKey(Name field1, Name field2, Name field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.e52b09e4b1a277ac1a692676",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> ConstraintForeignKeyReferencesStep11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.ec76e815d58e72e6a527c78c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2> ConstraintForeignKeyReferencesStep2<T1, T2> foreignKey(Field<T1> field1, Field<T2> field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.eebb6d0dc275a6b442b3247e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6> ConstraintForeignKeyReferencesStep6<T1, T2, T3, T4, T5, T6> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.f893d6cb33d7ba85d8afcf85",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep5<?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.f9c0ce023cf91fc6b29f6b4e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintForeignKeyReferencesStep14<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> foreignKey(String field1, String field2, String field3, String field4, String field5, String field6, String field7, String field8, String field9, String field10, String field11, String field12, String field13, String field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.foreignKey.fb4f7c7da5830bde7f62e1aa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> ConstraintForeignKeyReferencesStep19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> foreignKey(Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.key.abaf9a271e0cb569b2dd65e1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONEntryValueStep key(Field<String> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.key.bd48a97de6aba8daed96ffa2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONEntryValueStep key(String key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.primaryKey.1529e0b4b8a860f438673935",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.primaryKey.992eeaf1c2639169d88930b0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.primaryKey.9a0cffd1b2aaeccfa49f8f97",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.primaryKey.f05a0be0c2d013f8103c1b1c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "ConstraintEnforcementStep primaryKey(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.Check",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Check",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ForeignKey",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ForeignKey",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.PrimaryKey",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.PrimaryKey",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.UniqueKey",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.UniqueKey",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractConstraint",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractConstraint.java",
+      "Symbol": "org.jooq.impl.AbstractConstraint.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractKey",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractKey.java",
+      "Symbol": "org.jooq.impl.AbstractKey.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CheckImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CheckImpl.java",
+      "Symbol": "org.jooq.impl.CheckImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ConstraintImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ConstraintImpl.java",
+      "Symbol": "org.jooq.impl.ConstraintImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

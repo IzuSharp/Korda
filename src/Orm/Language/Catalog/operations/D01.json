@@ -1,0 +1,3052 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D01",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.AlterTableAddStep.after.40bb462a3ddf24fd6859250a",
+      "DeclaringType": "org.jooq.AlterTableAddStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Signature": "AlterTableFinalStep after(Field<?> columnName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAddStep.after.78b402169157485aa25d3d9b",
+      "DeclaringType": "org.jooq.AlterTableAddStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Signature": "AlterTableFinalStep after(String columnName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAddStep.after.c3234f68ff0e7ef9a6558808",
+      "DeclaringType": "org.jooq.AlterTableAddStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Signature": "AlterTableFinalStep after(Name columnName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAddStep.before.7475d999ac0ab27cb984cad1",
+      "DeclaringType": "org.jooq.AlterTableAddStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Signature": "AlterTableFinalStep before(String columnName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAddStep.before.b9ac18e19c1f99a3c827f184",
+      "DeclaringType": "org.jooq.AlterTableAddStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Signature": "AlterTableFinalStep before(Field<?> columnName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAddStep.before.fccaff5ddea965061d6ab1d6",
+      "DeclaringType": "org.jooq.AlterTableAddStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Signature": "AlterTableFinalStep before(Name columnName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAddStep.first.4a408c5fd549f0ecf804118e",
+      "DeclaringType": "org.jooq.AlterTableAddStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Signature": "AlterTableFinalStep first()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterConstraintStep.enforced.185bc8061fd4abcaf2cbb8ff",
+      "DeclaringType": "org.jooq.AlterTableAlterConstraintStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterConstraintStep.java",
+      "Signature": "AlterTableFinalStep enforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterConstraintStep.notEnforced.70e6faac8b81645c988559e5",
+      "DeclaringType": "org.jooq.AlterTableAlterConstraintStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterConstraintStep.java",
+      "Signature": "AlterTableFinalStep notEnforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.defaultValue.06c2f71743792d590f1d57ee",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep defaultValue(T literal)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.defaultValue.67f3ff32a10d77c456374a41",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep defaultValue(Field<T> expression)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.default_.83304c50a979389f277a19fc",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep default_(Field<T> expression)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.default_.fb6d7cf985bc4b84fd3da7f5",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep default_(T literal)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.dropDefault.d1e580a78e8e119c69f533d2",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep dropDefault()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.dropGenerated.09179a641930a4749c62b967",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep dropGenerated()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.dropIdentity.b5860be7960b1fdad24c3910",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep dropIdentity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.dropNotNull.7989a358c0490921b3e74b44",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep dropNotNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.set.dda5be2777da3c7ce439d79e",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep set(DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.setDefault.0f5b385297c62f4bd67b2657",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep setDefault(T literal)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.setDefault.657305c6ebd498c5e3cd1e47",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep setDefault(Field<T> expression)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.setGeneratedAlwaysAs.c6f9dbd87ef0dbe6fe700041",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep setGeneratedAlwaysAs(Field<T> generatedAlwaysAsValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.setGeneratedAlwaysAs.c6fc699fb8e4025646c657f5",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep setGeneratedAlwaysAs(T generatedAlwaysAsValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.setGeneratedAlwaysAsIdentity.afbf9842db61392ef8b01e52",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep setGeneratedAlwaysAsIdentity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.setGeneratedByDefaultAsIdentity.e283c33faf08d1f37e804ec7",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep setGeneratedByDefaultAsIdentity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableAlterStep.setNotNull.781b979ac6f1dd06fe0363fb",
+      "DeclaringType": "org.jooq.AlterTableAlterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Signature": "AlterTableFinalStep setNotNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableChangeStep.set.dda5be2777da3c7ce439d79e",
+      "DeclaringType": "org.jooq.AlterTableChangeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableChangeStep.java",
+      "Signature": "AlterTableFinalStep set(DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableDropStep.cascade.a9b0301440e1f27b71e96868",
+      "DeclaringType": "org.jooq.AlterTableDropStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableDropStep.java",
+      "Signature": "AlterTableFinalStep cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableDropStep.restrict.da5abe5fc7237625d713c660",
+      "DeclaringType": "org.jooq.AlterTableDropStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableDropStep.java",
+      "Signature": "AlterTableFinalStep restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameColumnToStep.to.0b6cd353a27bcc490c181e9a",
+      "DeclaringType": "org.jooq.AlterTableRenameColumnToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameColumnToStep.java",
+      "Signature": "AlterTableFinalStep to(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameColumnToStep.to.4b666e5d32ddd5fd4cea1238",
+      "DeclaringType": "org.jooq.AlterTableRenameColumnToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameColumnToStep.java",
+      "Signature": "AlterTableFinalStep to(Field<?> newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameColumnToStep.to.6d1d08ff5dd8c536d954db52",
+      "DeclaringType": "org.jooq.AlterTableRenameColumnToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameColumnToStep.java",
+      "Signature": "AlterTableFinalStep to(String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameConstraintToStep.to.0b6cd353a27bcc490c181e9a",
+      "DeclaringType": "org.jooq.AlterTableRenameConstraintToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameConstraintToStep.java",
+      "Signature": "AlterTableFinalStep to(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameConstraintToStep.to.437280ed2333d9105fd6b06a",
+      "DeclaringType": "org.jooq.AlterTableRenameConstraintToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameConstraintToStep.java",
+      "Signature": "AlterTableFinalStep to(Constraint newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameConstraintToStep.to.6d1d08ff5dd8c536d954db52",
+      "DeclaringType": "org.jooq.AlterTableRenameConstraintToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameConstraintToStep.java",
+      "Signature": "AlterTableFinalStep to(String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameIndexToStep.to.0b6cd353a27bcc490c181e9a",
+      "DeclaringType": "org.jooq.AlterTableRenameIndexToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameIndexToStep.java",
+      "Signature": "AlterTableFinalStep to(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameIndexToStep.to.6d1d08ff5dd8c536d954db52",
+      "DeclaringType": "org.jooq.AlterTableRenameIndexToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameIndexToStep.java",
+      "Signature": "AlterTableFinalStep to(String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableRenameIndexToStep.to.b8953aab67b35f2f2e9356ec",
+      "DeclaringType": "org.jooq.AlterTableRenameIndexToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameIndexToStep.java",
+      "Signature": "AlterTableFinalStep to(Index newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.1a404b096338292788cd477a",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep add(String field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.1a4d1c79355729e4c237d4b5",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableUsingIndexStep add(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.52bf56043ba29128d0b3d2fe",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep add(TableElement... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.6981c80056c81feae55615a1",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAddStep add(Field<T> field, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.76221ef6dfca609a81a2a710",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep add(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.84053816eabd0d4d2e6c1f86",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep add(TableElement field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.de4b5892163deeca2beaaf5b",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep add(Collection<? extends TableElement> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.add.ed39465c542c1b809c8469ec",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep add(Name field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumn.673ee56d6d962bd84879b9a3",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addColumn(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumn.6fac77ba1cc941ef382ff07c",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addColumn(String field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumn.a992fe9e56179cfa6afb327e",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAddStep addColumn(Field<T> field, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumn.e91af0d9f41024c4baae4d09",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addColumn(Name field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumnIfNotExists.044caad8ef8d47a3d9a51705",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addColumnIfNotExists(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumnIfNotExists.8882f17fb73df83a56734f2a",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAddStep addColumnIfNotExists(Field<T> field, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumnIfNotExists.98224eee5c8d3768777fad47",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addColumnIfNotExists(Name field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addColumnIfNotExists.d87ca95f8c9da74e67664da4",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addColumnIfNotExists(String field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addIfNotExists.51dc7a093ff8c459d58f63a0",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAddStep addIfNotExists(Field<T> field, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addIfNotExists.55037ceb0080a9925cd3bc96",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addIfNotExists(String field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addIfNotExists.78c67061e1bbdedd5f61fce7",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addIfNotExists(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.addIfNotExists.c43567ae7adca8a7862835bf",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAddStep addIfNotExists(Name field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alter.1dc7d4e956bef54aed553691",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterConstraintStep alter(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alter.24975a831a731e00a6900bbe",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alter(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alter.5cd9a6ffa1b3333f6421865d",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alter(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alter.ea7f017ba76a121cbcfa1542",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAlterStep<T> alter(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterColumn.552ac564b73e68b5c6779ff2",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alterColumn(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterColumn.d56f8e950cfe802b6d336003",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAlterStep<T> alterColumn(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterColumn.e86ff66086500bba259923ef",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alterColumn(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterColumnIfExists.135fd2ae2492053b47fada28",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alterColumnIfExists(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterColumnIfExists.a77f2529e6fcbe2d8c32d8bb",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alterColumnIfExists(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterColumnIfExists.e3266106bd0fd38bc1a0acf4",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAlterStep<T> alterColumnIfExists(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterConstraint.7030a986acb8136ec39baffd",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterConstraintStep alterConstraint(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterConstraint.989150e3833c73e0f1a5a7e9",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterConstraintStep alterConstraint(String constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterConstraint.f94fd3d45fea3836a2d553c6",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterConstraintStep alterConstraint(Name constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterIfExists.118616b4709ba6bf29e9e2aa",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alterIfExists(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterIfExists.b8b54168cdb1e4cd3ac1a2b6",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableAlterStep<Object> alterIfExists(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.alterIfExists.d2c3072f8c76d9da6dca04b1",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableAlterStep<T> alterIfExists(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.change.3b3b3c8cd3a63842f606db53",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableChangeStep<T> change(Field<?> oldName, Field<T> newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.change.79aacfab9ff6f5e381a3d8a3",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> change(String oldName, String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.change.e4fead259607ca86a8dd0ef6",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> change(Name oldName, Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeColumn.22e77922d14df21919387702",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> changeColumn(Name oldName, Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeColumn.e15193920b38cd262ca0a601",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableChangeStep<T> changeColumn(Field<?> oldName, Field<T> newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeColumn.fa73a4f269c97ea87470a4f8",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> changeColumn(String oldName, String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeColumnIfExists.1736f42ef1b513fb18787615",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> changeColumnIfExists(Name oldName, Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeColumnIfExists.c0f0eb4e580d81e383806c00",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableChangeStep<T> changeColumnIfExists(Field<?> oldName, Field<T> newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeColumnIfExists.db8e4f13ccaa752b73f2f971",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> changeColumnIfExists(String oldName, String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeIfExists.648781302711bbb28dd88912",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "<T> AlterTableChangeStep<T> changeIfExists(Field<?> oldName, Field<T> newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeIfExists.b9f24cb0ee2de51b55d59b23",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> changeIfExists(Name oldName, Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.changeIfExists.d15b9ccd6b54aa85e3ecc370",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableChangeStep<Object> changeIfExists(String oldName, String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.comment.559ed7e5de0ee486ebf7dd59",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableFinalStep comment(String comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.comment.83ad81ed8814ec31bbdc182d",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableFinalStep comment(Comment comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.2a638c661c3185238c1ea29b",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.3909a2fce914ca221f281205",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.79c099bd099d7e45d17cc8a7",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.7c89b0c815b161c989f13e10",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.af4bf6594e2ed8ff71b04048",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.aff08798f439f1bc36d4d114",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.d203d9b1622caa28388bd6e6",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.drop.eaf9ba15ed0ccc8ea426f760",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep drop(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumn.4bcf097bf583f0d7ed19643b",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumn(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumn.67cc24bc6280db1f2fb34070",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumn(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumn.eb574dfc34c5f66770b99c83",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumn(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumnIfExists.8d66ebbed25711c7454211ad",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumnIfExists(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumnIfExists.96fcc1131b3c2605c7ae200e",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumnIfExists(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumnIfExists.b9e0b417e3ef49cec1d3dc77",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumnIfExists(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumns.0d03c66b62f2751cc2a9aff5",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumns(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumns.ae3a2bc668842e76c58ac9e3",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumns(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumns.b557c299da7bd90c275fe4b5",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumns(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropColumns.eaba3e4d59f60562cd0da2a1",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropColumns(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropConstraint.491d18b64bb65822214075d1",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropConstraint(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropConstraint.af2a478b11f0ef22c97e9008",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropConstraint(Name constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropConstraint.ca4dbf349f935112052247b2",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropConstraint(String constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropConstraintIfExists.61589922a273afb29b634b61",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropConstraintIfExists(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropConstraintIfExists.6a99fd25865236e2188726a8",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropConstraintIfExists(Name constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropConstraintIfExists.9a2d6c252149f2d2ee4a98ce",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropConstraintIfExists(String constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropForeignKey.38c838932f3ff63971739efe",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropForeignKey(String constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropForeignKey.69d500aff743a6547a3c54b8",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropForeignKey(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropForeignKey.b4e560474b7c3f52d8258617",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropForeignKey(Name constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropIfExists.5bf40bf272f8fbc86c20fe46",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropIfExists(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropIfExists.9152efcd7788f990246c438f",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropIfExists(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropIfExists.b8e4efb5bd8410febd41009f",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropIfExists(String field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropIfExists.da701b323a6272a285c3179e",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropIfExists(Name field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropPrimaryKey.981e2f81f99d0f52730f5c3a",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropPrimaryKey(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropPrimaryKey.9d0ea5103e44330b0c6c9325",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropPrimaryKey()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropPrimaryKey.c7e4b155e7e1b857ffbbbada",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropPrimaryKey(String constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropPrimaryKey.fab2c43083459d1e891caebd",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropPrimaryKey(Name constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropUnique.3175b0ab2f17ad61256c0e4f",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropUnique(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropUnique.a16503afd81dce9b9df88cca",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropUnique(String constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.dropUnique.d4bc4aa6b2b2df2908fb75a4",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableDropStep dropUnique(Name constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameColumn.082b2a5e6abc28b4ba5799e6",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameColumnToStep renameColumn(String oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameColumn.1403f93836b526284ba3485f",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameColumnToStep renameColumn(Name oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameColumn.b42e79ff572f54fc8c847daf",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameColumnToStep renameColumn(Field<?> oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameColumnIfExists.a531764e3b7aea24f4a5c17d",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameColumnToStep renameColumnIfExists(Field<?> oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameColumnIfExists.a7b426ddf7f1401927ad6797",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameColumnToStep renameColumnIfExists(Name oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameColumnIfExists.eb50f98a5ca7bea62254bf05",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameColumnToStep renameColumnIfExists(String oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameConstraint.aaf787783c170554df27aa40",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameConstraintToStep renameConstraint(Name oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameConstraint.d608523417e38997f84d7799",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameConstraintToStep renameConstraint(Constraint oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameConstraint.f10d9ad00253e89a3bd82f77",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameConstraintToStep renameConstraint(String oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameIndex.00684e5111377316248f9e45",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameIndexToStep renameIndex(String oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameIndex.39c8e69c487e6408fee88b1e",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameIndexToStep renameIndex(Name oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameIndex.cf483566769f664804b082f1",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableRenameIndexToStep renameIndex(Index oldName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameTo.8a777bae6435882b9c8ff2d8",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableFinalStep renameTo(String newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameTo.af30121341652ac0abd36a31",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableFinalStep renameTo(Table<?> newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTableStep.renameTo.edecca961363b9826664b767",
+      "DeclaringType": "org.jooq.AlterTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Signature": "AlterTableFinalStep renameTo(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableAsStep.as.27ad57124e375a27c3596468",
+      "DeclaringType": "org.jooq.CreateTableAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableAsStep.java",
+      "Signature": "CreateTableWithDataStep as(Select<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableCommentStep.comment.18a1ce6c0c9d375441775980",
+      "DeclaringType": "org.jooq.CreateTableCommentStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableCommentStep.java",
+      "Signature": "CreateTableStorageStep comment(String comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableCommentStep.comment.595555fe9c80980e64e95300",
+      "DeclaringType": "org.jooq.CreateTableCommentStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableCommentStep.java",
+      "Signature": "CreateTableStorageStep comment(Comment comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.check.eec6fa1424268638d6405ed5",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep check(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.column.671c37930cc6f55dca4345a8",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep column(Field<?> column)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.column.6e4fdf10100db6045ea93139",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep column(Field<?> field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.column.c3bf7e6c9584dd5cb28035ac",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep column(String field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.column.fdc3a9f78b706d08bc96091f",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep column(Name field, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.columns.060b1c466568e4fb7245b687",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep columns(Field<?>... columns)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.columns.388f971054cd78a086288dde",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep columns(String... columns)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.columns.6425501f580fe05abeda5fb8",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep columns(Name... columns)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.columns.f90eb4cb38175466a4896290",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep columns(Collection<? extends Field<?>> columns)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.constraint.d0a2fd558409364d8c05b26a",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep constraint(Constraint constraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.constraints.8d2e2558251ec0c6b0d0c7af",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep constraints(Constraint... constraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.constraints.bcc2c7b72eb5c4a6b0cc387e",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep constraints(Collection<? extends Constraint> constraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.index.5fab0d2d458c57559f7768eb",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep index(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.indexes.7b569298655b68b69f0d6359",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep indexes(Collection<? extends Index> indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.indexes.cf1096feb141f67188f62347",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep indexes(Index... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.primaryKey.793ba94242180a614d63f4ae",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep primaryKey(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.primaryKey.7e6ae0f14c2c794a50a7a45b",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep primaryKey(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.primaryKey.a8f37b99b133696e4815524a",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep primaryKey(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.primaryKey.f840a7e5173caec11f320e75",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep primaryKey(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.tableElements.5791a7241109d90f24640eb1",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep tableElements(TableElement... tableElements)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.tableElements.fd906e29738212080ed5e5a5",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep tableElements(Collection<? extends TableElement> tableElements)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.unique.0d20408d4ed569ebc1e54243",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep unique(Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.unique.682cd97e629e5123aad65f69",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep unique(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.unique.db2d31a9bb7446ed00566336",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep unique(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableElementListStep.unique.f74db4b08b1587427082b749",
+      "DeclaringType": "org.jooq.CreateTableElementListStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Signature": "CreateTableElementListStep unique(String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableOnCommitStep.onCommitDeleteRows.1fd468f9097482b0333dbbed",
+      "DeclaringType": "org.jooq.CreateTableOnCommitStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableOnCommitStep.java",
+      "Signature": "CreateTableCommentStep onCommitDeleteRows()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableOnCommitStep.onCommitDrop.2e20328baf57e5d9a1e5b51b",
+      "DeclaringType": "org.jooq.CreateTableOnCommitStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableOnCommitStep.java",
+      "Signature": "CreateTableCommentStep onCommitDrop()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableOnCommitStep.onCommitPreserveRows.423a3de9f2d5b6597e2cda1c",
+      "DeclaringType": "org.jooq.CreateTableOnCommitStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableOnCommitStep.java",
+      "Signature": "CreateTableCommentStep onCommitPreserveRows()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableWithDataStep.withData.458518eb9bd9db6104495735",
+      "DeclaringType": "org.jooq.CreateTableWithDataStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableWithDataStep.java",
+      "Signature": "CreateTableOnCommitStep withData()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTableWithDataStep.withNoData.9d505ce3790fb348c7e58c7b",
+      "DeclaringType": "org.jooq.CreateTableWithDataStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableWithDataStep.java",
+      "Signature": "CreateTableOnCommitStep withNoData()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTable.2386935137dc3ab3e04abd69",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTableStep alterTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTable.9d89ace5f3b8af4f3595f612",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTableStep alterTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTable.f377d4f03b5e29de4df41514",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTableStep alterTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTableIfExists.29f42fa62407a295287d6a6f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTableStep alterTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTableIfExists.7edfff0ddffe09e9024feead",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTableStep alterTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTableIfExists.afc9f55f947053bbd837c24a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTableStep alterTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createGlobalTemporaryTable.3a21330e035b56a267e9a04b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createGlobalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createGlobalTemporaryTable.ebc191cc08c48bd43c8339e5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createGlobalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createGlobalTemporaryTable.f59d071a48c8cc4b6b0869eb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createGlobalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createGlobalTemporaryTableIfNotExists.78392a3583a8b67610d85e78",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createGlobalTemporaryTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createGlobalTemporaryTableIfNotExists.89db2018dcdba440c29f09fa",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createGlobalTemporaryTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createGlobalTemporaryTableIfNotExists.9aadbcfe7b9b8eaba75d9cc7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createGlobalTemporaryTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createLocalTemporaryTable.ad6d04a9a7b882ec67e8bfa4",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createLocalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createLocalTemporaryTable.dd8bf935940c031577d9a253",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createLocalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createLocalTemporaryTable.ea07a51b1540e15cac830719",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createLocalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createLocalTemporaryTableIfNotExists.48adf70756fdca487646bb47",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createLocalTemporaryTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createLocalTemporaryTableIfNotExists.933beac8cb308bc97cf74889",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createLocalTemporaryTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createLocalTemporaryTableIfNotExists.9cc18d0c6bac10fc219fd275",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createLocalTemporaryTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTable.0541ff9a923cedbdb7920ec7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTable.27f25465b2e7cf465b49e709",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTable.3b84083f55ae2917f7bb6354",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTableIfNotExists.2d2ab86abab0488c21409308",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTableIfNotExists.9144072008bb7ba1049b6688",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTableIfNotExists.dae8705c8420bd77cab01182",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTemporaryTable.05893541281c095567973d3f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTemporaryTable.2e1cd6b979a4da2aee239ef9",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTemporaryTable.474ee6706f52f1014996aa57",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTemporaryTableIfNotExists.1247fb484d31afe9b039b26e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTemporaryTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTemporaryTableIfNotExists.944ee2e1e6c4c1472908516c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTemporaryTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTemporaryTableIfNotExists.a1a9463c7852927bb1842e7e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTableElementListStep createTemporaryTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropGlobalTemporaryTable.12f4ed3e2b226dc2fadedd57",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropGlobalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropGlobalTemporaryTable.63db0a4f19fa21dcd45c16a6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropGlobalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropGlobalTemporaryTable.b5b4f5aff366d7bd5806de7b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropGlobalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropGlobalTemporaryTableIfExists.30a84901a7810a1c38ad79d6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropGlobalTemporaryTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropGlobalTemporaryTableIfExists.3cd271649f260b3308ab7339",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropGlobalTemporaryTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropGlobalTemporaryTableIfExists.a25c8ac9f8f85675094264cd",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropGlobalTemporaryTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropLocalTemporaryTable.0a450f81fd8beed61413ea12",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropLocalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropLocalTemporaryTable.121fe9fdc235d847bccb5224",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropLocalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropLocalTemporaryTable.a815478093e590cb7888cbec",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropLocalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropLocalTemporaryTableIfExists.1c58e33f06019972405942f3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropLocalTemporaryTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropLocalTemporaryTableIfExists.4ba60cd412b274c7d535ebaa",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropLocalTemporaryTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropLocalTemporaryTableIfExists.c287b76022094c973fb08797",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropLocalTemporaryTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTable.48a3cd116dc2fdcfa793f240",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTable.fb5e3b66480204e4732fc4ef",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTable.fdcc78e4a4512f9d31aea722",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTableIfExists.187f6628a6b55b055648189b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTableIfExists.339f59df6b69642bf6e418d4",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTableIfExists.b77b4b3dd8f78f8fb9a4bca6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTemporaryTable.2fde57b8752d5558aca17fba",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTemporaryTable.4b55353791cfb6ffe1ca5356",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTemporaryTable.62845f4f72d3e3fa61c1beb8",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTemporaryTableIfExists.19696a3b00116c2121080445",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTemporaryTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTemporaryTableIfExists.a8a1e3f634156188ea5efffe",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTemporaryTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTemporaryTableIfExists.bc859791f99d576f74ed6d6e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTableStep dropTemporaryTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncate.36d88288522cf18842be5946",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncate(String... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncate.70209fef03bb08b4e531f2a7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<R extends Record> TruncateIdentityStep<R> truncate(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncate.99a2d4689e9e7633bc0aa83b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncate(Collection<? extends Table<?>> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncate.a4a5b1dbe710bdd51c6ed93f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncate(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncate.d8b8374ec8ab35ba5f7004e8",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncate(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncate.ec576ec74bafeba550274f6d",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncate(Table<?>... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncate.f21487a49df93d4326256bae",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncate(Name... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncateTable.08e1fa46531e8983749fb8c3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncateTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncateTable.48f746f45e784083ed205c9c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncateTable(Name... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncateTable.85f2774ae946185e1a6a82ba",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncateTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncateTable.89908268745ab9d751d6ee32",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncateTable(Table<?>... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncateTable.c11afad18900911878c55e6f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncateTable(Collection<? extends Table<?>> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncateTable.d1686cffa6bb475c157095e6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "TruncateIdentityStep<Record> truncateTable(String... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.truncateTable.e53aa900c71b6bfb1e08fa8c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<R extends Record> TruncateIdentityStep<R> truncateTable(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropTableStep.cascade.ba7d29e80f67a13ffc00c808",
+      "DeclaringType": "org.jooq.DropTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropTableStep.java",
+      "Signature": "DropTableFinalStep cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropTableStep.restrict.1b8857295bde914739df84df",
+      "DeclaringType": "org.jooq.DropTableStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropTableStep.java",
+      "Signature": "DropTableFinalStep restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TruncateCascadeStep.cascade.404021710174b081aeebeb1b",
+      "DeclaringType": "org.jooq.TruncateCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/TruncateCascadeStep.java",
+      "Signature": "TruncateFinalStep<R> cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TruncateCascadeStep.restrict.b82ea3ee2cc010c743f15125",
+      "DeclaringType": "org.jooq.TruncateCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/TruncateCascadeStep.java",
+      "Signature": "TruncateFinalStep<R> restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TruncateIdentityStep.continueIdentity.5412e98973b6e3152a19555f",
+      "DeclaringType": "org.jooq.TruncateIdentityStep",
+      "File": "jOOQ/src/main/java/org/jooq/TruncateIdentityStep.java",
+      "Signature": "TruncateCascadeStep<R> continueIdentity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TruncateIdentityStep.restartIdentity.35079e65ae48ccca8faa79ed",
+      "DeclaringType": "org.jooq.TruncateIdentityStep",
+      "File": "jOOQ/src/main/java/org/jooq/TruncateIdentityStep.java",
+      "Signature": "TruncateCascadeStep<R> restartIdentity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTable.2386935137dc3ab3e04abd69",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AlterTableStep alterTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTable.9d89ace5f3b8af4f3595f612",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AlterTableStep alterTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTable.f377d4f03b5e29de4df41514",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AlterTableStep alterTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTableIfExists.29f42fa62407a295287d6a6f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AlterTableStep alterTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTableIfExists.7edfff0ddffe09e9024feead",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AlterTableStep alterTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTableIfExists.afc9f55f947053bbd837c24a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AlterTableStep alterTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createGlobalTemporaryTable.02d65de7f99446a6796c2967",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createGlobalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createGlobalTemporaryTable.622c33d3482a3759aba08ee7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createGlobalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createGlobalTemporaryTable.c7518afdab0f1010c17fb212",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createGlobalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createGlobalTemporaryTableIfNotExists.048d19d0bba021c275be24a4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createGlobalTemporaryTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createGlobalTemporaryTableIfNotExists.3aa559cf9ffa80c4bb7c5d61",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createGlobalTemporaryTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createGlobalTemporaryTableIfNotExists.587d21694159d4ef2a044686",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createGlobalTemporaryTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createLocalTemporaryTable.240bab248b3395de18cdb971",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createLocalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createLocalTemporaryTable.705621f6297a240e31bb70dc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createLocalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createLocalTemporaryTable.a929536d68209c2e9f31fda8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createLocalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createLocalTemporaryTableIfNotExists.17a54b413a2d7a7e981bcb57",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createLocalTemporaryTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createLocalTemporaryTableIfNotExists.c2467028af7c5ec176aa0ab5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createLocalTemporaryTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createLocalTemporaryTableIfNotExists.d0a0baeddd78d79498bca9de",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createLocalTemporaryTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTable.7b45bac4fb1ccf7d430ba529",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTable.93bc6ccf5531cd569ea69fd5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTable.fe66a8b24ca5e481ae5e6844",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTableIfNotExists.a4882a7539aa07228ab0dc7e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTableIfNotExists.bc701a90480daed11c19006e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTableIfNotExists.feae6a24de4b9652142c24d5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTemporaryTable.3c7c5ac7580f7bf1a2a5e34e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTemporaryTable.81183c308669d765b3b78484",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTemporaryTable.acbb684ee3479c230aca1f2d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTemporaryTableIfNotExists.0b2ef490653e96716385484f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTemporaryTableIfNotExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTemporaryTableIfNotExists.d7661346d7a1c4ac04043cdc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTemporaryTableIfNotExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTemporaryTableIfNotExists.db79472674a1e14064afe0f3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTableElementListStep createTemporaryTableIfNotExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropGlobalTemporaryTable.0a2f7183bffd6574f212986b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropGlobalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropGlobalTemporaryTable.81e8b4fcc820fc181b7b3724",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropGlobalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropGlobalTemporaryTable.b5c94bf9d09e7fdd325456ef",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropGlobalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropGlobalTemporaryTableIfExists.91b5210df2fa8c93994f9905",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropGlobalTemporaryTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropGlobalTemporaryTableIfExists.b46be7dd1b9bc893a69e1581",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropGlobalTemporaryTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropGlobalTemporaryTableIfExists.d8ae2d1c7f184e73bc19980c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropGlobalTemporaryTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropLocalTemporaryTable.2b0a0ff848131c0fbadb32fb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropLocalTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropLocalTemporaryTable.30d462ccda96cbfe649a2e4b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropLocalTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropLocalTemporaryTable.d31a28208b7640318d96e0fb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropLocalTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropLocalTemporaryTableIfExists.107a85e33b8d6b7ef00a3c75",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropLocalTemporaryTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropLocalTemporaryTableIfExists.afeb0e767adb0acc283d0f38",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropLocalTemporaryTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropLocalTemporaryTableIfExists.b45e42eb8016e81544d718c9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropLocalTemporaryTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTable.5b69713ec75d1d98ac27894b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTable.6319ab9e48fedf7e6a99a8c6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTable.6ba8024ee9fee5f4318c9070",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTableIfExists.5a99b0c7d41d14b2901e19bf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTableIfExists.d07bc3e7fd42153444bd3688",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTableIfExists.ddd0c4dc7266398e4d0ed289",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTemporaryTable.6117e67e167c9ab22934629b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTemporaryTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTemporaryTable.ef5ed8fe466b7c228d33dee5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTemporaryTable(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTemporaryTable.f7a3ebc023629a82f9316c9d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTemporaryTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTemporaryTableIfExists.63a85ac67123415395ae4ff8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTemporaryTableIfExists(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTemporaryTableIfExists.7ae56db61290ea9100600174",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTemporaryTableIfExists(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTemporaryTableIfExists.85076a801efe11a84afc9b1e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTableStep dropTemporaryTableIfExists(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncate.15e2d2d7f11d00003d1c0297",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncate(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncate.20f5d717f6f74987e23de8c8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> org.jooq.TruncateIdentityStep<R> truncate(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncate.2de2853855a5bf50950bf441",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncate(Name... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncate.7589392bd4d7932b7253b7b8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncate(String... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncate.b67d415ffbe771297db70ffc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncate(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncate.c96c697d0d47641e5d40f73f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncate(Collection<? extends Table<?>> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncate.ca51803b5ad85d7fcf95b013",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncate(Table<?>... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncateTable.11d207760b7b342135028de2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncateTable(Name... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncateTable.2c1311707ad7bf00badc02da",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncateTable(Name table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncateTable.2ff71bb69864b4519de4dd8e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncateTable(String table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncateTable.3f6f566b752483dfb7d35055",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncateTable(String... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncateTable.d452b4d72fca65b1d9325639",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> org.jooq.TruncateIdentityStep<R> truncateTable(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncateTable.deec1828e7d6502e0c1e08ac",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncateTable(Collection<? extends Table<?>> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.truncateTable.f5ca4b68361e29790d064f9c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.TruncateIdentityStep<Record> truncateTable(Table<?>... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.CreateTriggerImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateTriggerImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Deleting",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Deleting.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DropTriggerImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropTriggerImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Inserting",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Inserting.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.TriggerImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/TriggerImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Updating",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Updating.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerActionStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerActionStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerEventOfStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerEventOfStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerEventOnStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerEventOnStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerEventOrStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerEventOrStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerEventStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerEventStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerForStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerForStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerReferencingStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerReferencingStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateTriggerWhenStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerWhenStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.DropTriggerOnStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/DropTriggerOnStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Trigger",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Trigger.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.TriggerEvent",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/TriggerEvent.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.TriggerExecution",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/TriggerExecution.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.TriggerTime",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/TriggerTime.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CreateTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CreateTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DropTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DropTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Truncate",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Truncate",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AlterTableImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AlterTableImpl.java",
+      "Symbol": "org.jooq.impl.AlterTableImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CreateTableImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateTableImpl.java",
+      "Symbol": "org.jooq.impl.CreateTableImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DropTableImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropTableImpl.java",
+      "Symbol": "org.jooq.impl.DropTableImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.TruncateImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/TruncateImpl.java",
+      "Symbol": "org.jooq.impl.TruncateImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

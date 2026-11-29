@@ -1,0 +1,1383 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D03",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.AlterDomainDropConstraintCascadeStep.cascade.b8a90f2b0f5dcec2b754223d",
+      "DeclaringType": "org.jooq.AlterDomainDropConstraintCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainDropConstraintCascadeStep.java",
+      "Signature": "AlterDomainFinalStep cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainDropConstraintCascadeStep.restrict.dee5b95acec38ba9c324df4c",
+      "DeclaringType": "org.jooq.AlterDomainDropConstraintCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainDropConstraintCascadeStep.java",
+      "Signature": "AlterDomainFinalStep restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainRenameConstraintStep.to.af9d01bd8ccad80eec6bd0cf",
+      "DeclaringType": "org.jooq.AlterDomainRenameConstraintStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainRenameConstraintStep.java",
+      "Signature": "AlterDomainFinalStep to(Name renameConstraintTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainRenameConstraintStep.to.c100a1f0532dd00829c957e1",
+      "DeclaringType": "org.jooq.AlterDomainRenameConstraintStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainRenameConstraintStep.java",
+      "Signature": "AlterDomainFinalStep to(String renameConstraintTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainRenameConstraintStep.to.ce38eef91bc6a884d98b1ec1",
+      "DeclaringType": "org.jooq.AlterDomainRenameConstraintStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainRenameConstraintStep.java",
+      "Signature": "AlterDomainFinalStep to(Constraint renameConstraintTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.add.afcde24af9c0f0c8aed2778a",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep add(Constraint addConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropConstraint.9c66c104982ad1805377bdbe",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainDropConstraintCascadeStep dropConstraint(String dropConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropConstraint.c4b567599bdc1ce895f2c393",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainDropConstraintCascadeStep dropConstraint(Constraint dropConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropConstraint.d45ee873e78ed73322485ef5",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainDropConstraintCascadeStep dropConstraint(Name dropConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropConstraintIfExists.0ccd32afa28431dd5f88b172",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainDropConstraintCascadeStep dropConstraintIfExists(Constraint dropConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropConstraintIfExists.5759bc8b513932b0227b7310",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainDropConstraintCascadeStep dropConstraintIfExists(Name dropConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropConstraintIfExists.b27d4c1a1a4035467acb26eb",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainDropConstraintCascadeStep dropConstraintIfExists(String dropConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropDefault.fa3a91f0e7f69ad0f7271e96",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep dropDefault()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.dropNotNull.73e7ab20eb3b5d86556de5a8",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep dropNotNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameConstraint.4c73dc293cef2029a7711953",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainRenameConstraintStep renameConstraint(String renameConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameConstraint.e566e39e3ee7b33bd164f495",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainRenameConstraintStep renameConstraint(Name renameConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameConstraint.eb498e26738b114e47ad9103",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainRenameConstraintStep renameConstraint(Constraint renameConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameConstraintIfExists.706e6f9cd9ecb4b90cf77003",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainRenameConstraintStep renameConstraintIfExists(Name renameConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameConstraintIfExists.abaae773f4594b3d6479e460",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainRenameConstraintStep renameConstraintIfExists(String renameConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameConstraintIfExists.d2fbfc1456fa420bc5baa927",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainRenameConstraintStep renameConstraintIfExists(Constraint renameConstraint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameTo.4247686e6a0ed09a07c197e4",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep renameTo(Name renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameTo.d158fde5d4415d5930e5d613",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep renameTo(Domain<?> renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.renameTo.f512a501bea61c71e10e098d",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep renameTo(String renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.setDefault.546b617c9aa9c3514f76d95c",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep setDefault(T setDefault)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.setDefault.a98d5fbc71a4960f02f88944",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep setDefault(Field<T> setDefault)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterDomainStep.setNotNull.c68d4d22b6c3c9c48904f462",
+      "DeclaringType": "org.jooq.AlterDomainStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
+      "Signature": "AlterDomainFinalStep setNotNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeRenameValueToStep.to.6fd5a8660adbe84500e16820",
+      "DeclaringType": "org.jooq.AlterTypeRenameValueToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeRenameValueToStep.java",
+      "Signature": "AlterTypeFinalStep to(String renameValueTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeRenameValueToStep.to.b2635e6134966f27164f7a89",
+      "DeclaringType": "org.jooq.AlterTypeRenameValueToStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeRenameValueToStep.java",
+      "Signature": "AlterTypeFinalStep to(Field<String> renameValueTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.addValue.6e2ab4fbadbec8d57197ece5",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep addValue(String addValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.addValue.c2b7778626eae4f089a9e34a",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep addValue(Field<String> addValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.renameTo.6f3d255a8c24e4477fcbbd3f",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep renameTo(Name renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.renameTo.8fe55c80cac7c740540deadb",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep renameTo(String renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.renameTo.aac8b7fc0b0218c7f4762c31",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep renameTo(Type<?> renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.renameValue.2377209bc9792bf8b02d7183",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeRenameValueToStep renameValue(String renameValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.renameValue.c93edf628d45403845812bf0",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeRenameValueToStep renameValue(Field<String> renameValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.setSchema.b08dd80e087be80637157b1e",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep setSchema(String setSchema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.setSchema.e9ebc449c6b9249bcedf3c36",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep setSchema(Name setSchema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterTypeStep.setSchema.f536bb3d9fb5da0ce34be896",
+      "DeclaringType": "org.jooq.AlterTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
+      "Signature": "AlterTypeFinalStep setSchema(Schema setSchema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateDomainAsStep.as.5b45b748f797ebd3b77e76ae",
+      "DeclaringType": "org.jooq.CreateDomainAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateDomainAsStep.java",
+      "Signature": "<T> CreateDomainDefaultStep<T> as(DataType<T> dataType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateDomainAsStep.as.ff3512d7919c078820048431",
+      "DeclaringType": "org.jooq.CreateDomainAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateDomainAsStep.java",
+      "Signature": "<T> CreateDomainDefaultStep<T> as(Class<T> dataType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateDomainConstraintStep.constraints.75d525e2b6324550c49609fe",
+      "DeclaringType": "org.jooq.CreateDomainConstraintStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateDomainConstraintStep.java",
+      "Signature": "CreateDomainConstraintStep constraints(Constraint... constraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateDomainConstraintStep.constraints.979bc004973c45cfb9bbc3d4",
+      "DeclaringType": "org.jooq.CreateDomainConstraintStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateDomainConstraintStep.java",
+      "Signature": "CreateDomainConstraintStep constraints(Collection<? extends Constraint> constraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateDomainDefaultStep.default_.829bd58edd63092a9829428d",
+      "DeclaringType": "org.jooq.CreateDomainDefaultStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateDomainDefaultStep.java",
+      "Signature": "CreateDomainConstraintStep default_(T default_)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateDomainDefaultStep.default_.a713f6aff3f8d35225eb9f26",
+      "DeclaringType": "org.jooq.CreateDomainDefaultStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateDomainDefaultStep.java",
+      "Signature": "CreateDomainConstraintStep default_(Field<T> default_)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTypeStep.as.30fee42251c274d85e4a2560",
+      "DeclaringType": "org.jooq.CreateTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
+      "Signature": "CreateTypeFinalStep as(Collection<? extends Field<?>> attributes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTypeStep.as.be16e3ce4190e04b43dea204",
+      "DeclaringType": "org.jooq.CreateTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
+      "Signature": "CreateTypeFinalStep as(Field<?>... attributes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTypeStep.asEnum.9e980430e3f7dd09e6472824",
+      "DeclaringType": "org.jooq.CreateTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
+      "Signature": "CreateTypeFinalStep asEnum(String... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTypeStep.asEnum.bc0ea8df3a7fc2603e752912",
+      "DeclaringType": "org.jooq.CreateTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
+      "Signature": "CreateTypeFinalStep asEnum(Collection<? extends Field<String>> values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTypeStep.asEnum.ebbee7114f2995c83214703f",
+      "DeclaringType": "org.jooq.CreateTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
+      "Signature": "CreateTypeFinalStep asEnum()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateTypeStep.asEnum.fc4104ed13a2821a91bb6449",
+      "DeclaringType": "org.jooq.CreateTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
+      "Signature": "CreateTypeFinalStep asEnum(Field<String>... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterDomain.21e024fa0e9de7670b845afb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T> AlterDomainStep<T> alterDomain(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterDomain.439eaf4ffb77690de3658abf",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T> AlterDomainStep<T> alterDomain(Domain<T> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterDomain.9af2af21a9755f3606f526d7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T> AlterDomainStep<T> alterDomain(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterDomainIfExists.163fecf2a4ae9541fb0799aa",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T> AlterDomainStep<T> alterDomainIfExists(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterDomainIfExists.2684dc243c6b9457879f03fd",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T> AlterDomainStep<T> alterDomainIfExists(Domain<T> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterDomainIfExists.b4044190b992cd77dff52b0f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<T> AlterDomainStep<T> alterDomainIfExists(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterType.90077128303d03786325440b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTypeStep alterType(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterType.ce406857dd8ef9c627ee8eec",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTypeStep alterType(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterType.eabef7e6583e97e573411f3c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTypeStep alterType(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTypeIfExists.6ba3c36bf561d9a0d592f753",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTypeStep alterTypeIfExists(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTypeIfExists.ec4eefff223bf07533a12789",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTypeStep alterTypeIfExists(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterTypeIfExists.f874ae1943a1bbea83138138",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterTypeStep alterTypeIfExists(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createDomain.277ef687c6bb59b981ae5a47",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateDomainAsStep createDomain(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createDomain.541eb8f1e7e450b0cc337dcf",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateDomainAsStep createDomain(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createDomain.b657d636b719805007f768fb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateDomainAsStep createDomain(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createDomainIfNotExists.1b3e2b67ee35517ba38759ad",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateDomainAsStep createDomainIfNotExists(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createDomainIfNotExists.e6408493168f0d034dd31abd",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateDomainAsStep createDomainIfNotExists(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createDomainIfNotExists.fb6661631322833d6f78b63a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateDomainAsStep createDomainIfNotExists(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createType.8e7bd002467b6041a2d37dab",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTypeStep createType(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createType.9ee9c595d5f687d1872eb12f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTypeStep createType(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createType.a996495ad866c599a1e3c700",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTypeStep createType(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTypeIfNotExists.7a5ae4945fbc067c654b1f47",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTypeStep createTypeIfNotExists(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTypeIfNotExists.8232ee4d462278d874c4c710",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTypeStep createTypeIfNotExists(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createTypeIfNotExists.e2d50d015a7d04464d274d31",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateTypeStep createTypeIfNotExists(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropDomain.83b87e027d86b82004cda209",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropDomainCascadeStep dropDomain(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropDomain.a19ee89466cde0b7eab581d1",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropDomainCascadeStep dropDomain(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropDomain.dc39c91f979a0d59b6880297",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropDomainCascadeStep dropDomain(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropDomainIfExists.167203b5677b23ab7ef5ba7b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropDomainCascadeStep dropDomainIfExists(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropDomainIfExists.3245fa79d3ff1001590a5b30",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropDomainCascadeStep dropDomainIfExists(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropDomainIfExists.bf479ba2bc774110a035a5c3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropDomainCascadeStep dropDomainIfExists(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropType.138db5d5f827650b7801a239",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropType(String... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropType.510397ac345ea0e400361ba8",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropType(Type<?>... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropType.99f7c808e5409056378a7dd7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropType(Name types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropType.a155f7cc55d07e0a67db3d1b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropType(Name... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropType.d1a06e5ab6f2c594844df98e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropType(Collection<? extends Type<?>> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropType.ec46e74a83de6cce5ce998cf",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropType(Type<?> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropType.fb27a146b7655f45ce886d9e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropType(String types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTypeIfExists.30939616e93c3156ddc09bfd",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropTypeIfExists(Type<?>... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTypeIfExists.51dc173ebbcc5d7f07fd39b0",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropTypeIfExists(Type<?> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTypeIfExists.586972b897e96c56647c3a9c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropTypeIfExists(Collection<? extends Type<?>> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTypeIfExists.608563f599985f4f76e109cb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropTypeIfExists(Name... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTypeIfExists.6f82e7c6b3d2523558829c3e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropTypeIfExists(String types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTypeIfExists.883f9c8f8b726aee1e113e68",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropTypeIfExists(Name types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropTypeIfExists.89bc8e432ea556e42d15c5ee",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropTypeStep dropTypeIfExists(String... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropDomainCascadeStep.cascade.3d10b9cd2983072347167da8",
+      "DeclaringType": "org.jooq.DropDomainCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropDomainCascadeStep.java",
+      "Signature": "DropDomainFinalStep cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropDomainCascadeStep.restrict.f6cc57b4f11f36a671b0d02b",
+      "DeclaringType": "org.jooq.DropDomainCascadeStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropDomainCascadeStep.java",
+      "Signature": "DropDomainFinalStep restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropTypeStep.cascade.39202b4b06276420912725ba",
+      "DeclaringType": "org.jooq.DropTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropTypeStep.java",
+      "Signature": "DropTypeFinalStep cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropTypeStep.restrict.66fa1c8ef1192d2a2aeac7c6",
+      "DeclaringType": "org.jooq.DropTypeStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropTypeStep.java",
+      "Signature": "DropTypeFinalStep restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterDomain.2ef11f17ed1281ad8b0eedd6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomain(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterDomain.48b7778ab98992bc7b75cfdc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomain(Domain<T> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterDomain.adb8ecdc46e79a26d2bf8631",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomain(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterDomainIfExists.370da5c5ebe3ceba1ad78c8c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomainIfExists(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterDomainIfExists.67b0842cfaf460e4a9b50e21",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomainIfExists(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterDomainIfExists.6e6c1c54a647559dfe07ca89",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomainIfExists(Domain<T> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterType.23133d762ca875f22cfea116",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterTypeStep alterType(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterType.74bccfa057146e41e97c64d4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterTypeStep alterType(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterType.7f50628fe217e21bc992b7b0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterTypeStep alterType(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTypeIfExists.2d0a247cbc492b7759b8d2e5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterTypeStep alterTypeIfExists(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTypeIfExists.430901a5bb805f875c69a718",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterTypeStep alterTypeIfExists(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterTypeIfExists.e96e7578511b5a93c4a8b877",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterTypeStep alterTypeIfExists(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createDomain.3a4dffbfdf06093846532756",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateDomainAsStep createDomain(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createDomain.53a88e52b3b78f13517fff49",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateDomainAsStep createDomain(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createDomain.cea9f4686b5fb4f2779c6728",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateDomainAsStep createDomain(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createDomainIfNotExists.3d070377dcb402705a77d842",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateDomainAsStep createDomainIfNotExists(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createDomainIfNotExists.752bf3141c6b4cd5617e8b09",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateDomainAsStep createDomainIfNotExists(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createDomainIfNotExists.b3c46fc0afc0f241e03208b9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateDomainAsStep createDomainIfNotExists(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createType.597c66f400cbf42911ddd517",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTypeStep createType(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createType.b57ecd7074c805af6aab0242",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTypeStep createType(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createType.fdf7da2fbe8a04d7ee9d9246",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTypeStep createType(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTypeIfNotExists.27fdb02ca2efbe1a377b42b8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTypeStep createTypeIfNotExists(Name type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTypeIfNotExists.8550a71ab429458c75a1fa14",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTypeStep createTypeIfNotExists(String type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createTypeIfNotExists.e1fe80ef253d7948d8172446",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateTypeStep createTypeIfNotExists(Type<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropDomain.44bf21984b49e919161f16bf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropDomainCascadeStep dropDomain(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropDomain.4db01e1d39c1471120937333",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropDomainCascadeStep dropDomain(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropDomain.9582b907f444a6c4faa691ea",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropDomainCascadeStep dropDomain(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropDomainIfExists.bdc2ff5997a8b8e90b66a532",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropDomainCascadeStep dropDomainIfExists(Name domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropDomainIfExists.f1583b8d758a033993597721",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropDomainCascadeStep dropDomainIfExists(String domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropDomainIfExists.fc9831e9abf2be8928b2e316",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropDomainCascadeStep dropDomainIfExists(Domain<?> domain)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropType.16027f16e10ac9b9850a8ebc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropType(String types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropType.62b4bd0de0ec04b020a298f5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropType(Type<?> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropType.69ae44d523f3824ef34077a7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropType(Type<?>... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropType.84489ca351b6095816f3d022",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropType(String... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropType.a94fd97a2e26943c7b599b65",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropType(Name types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropType.e01423b6a7c64b5c808c3ab7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropType(Collection<? extends Type<?>> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropType.f8b6f7c106f02c94fde47a91",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropType(Name... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTypeIfExists.0b5588fc9ca85972c022df05",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Type<?>... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTypeIfExists.0becb50343cd80e66a31eb1b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Collection<? extends Type<?>> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTypeIfExists.1b04096b1fcf8f2dcb69d599",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Name types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTypeIfExists.27f3738aeb65ba72e39cd2d5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Name... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTypeIfExists.3b6ad44a4e60fa8e7c236023",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropTypeIfExists(String... types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTypeIfExists.5ebc1d2d69e62584ebe0a9cc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Type<?> types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropTypeIfExists.fb9a75e7bd511fe758231611",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropTypeStep dropTypeIfExists(String types)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.AlterDomain",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AlterDomain",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.AlterType",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AlterType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CreateDomain",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CreateDomain",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CreateType",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CreateType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DropDomain",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DropDomain",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DropType",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DropType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AlterDomainImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AlterDomainImpl.java",
+      "Symbol": "org.jooq.impl.AlterDomainImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AlterTypeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AlterTypeImpl.java",
+      "Symbol": "org.jooq.impl.AlterTypeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CreateDomainImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateDomainImpl.java",
+      "Symbol": "org.jooq.impl.CreateDomainImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CreateTypeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateTypeImpl.java",
+      "Symbol": "org.jooq.impl.CreateTypeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DropDomainImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropDomainImpl.java",
+      "Symbol": "org.jooq.impl.DropDomainImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DropTypeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropTypeImpl.java",
+      "Symbol": "org.jooq.impl.DropTypeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "N02",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.JSONTableColumnForOrdinalityStep.forOrdinality.9bde425e31baaf4c45a1c0e7",
+      "DeclaringType": "org.jooq.JSONTableColumnForOrdinalityStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnForOrdinalityStep.java",
+      "Signature": "JSONTableColumnsStep forOrdinality()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONTableColumnPathStep.path.17b091075f7d67f11c6330c7",
+      "DeclaringType": "org.jooq.JSONTableColumnPathStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnPathStep.java",
+      "Signature": "JSONTableColumnsStep path(String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONTableColumnsFirstStep.column.119c619bdfdc1d2e308549fd",
+      "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
+      "Signature": "JSONTableColumnForOrdinalityStep column(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONTableColumnsFirstStep.column.3fd8f64ee6cb4a72d04ba0a2",
+      "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
+      "Signature": "JSONTableColumnPathStep column(Name name, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONTableColumnsFirstStep.column.46d77d076c2a99ff1eb026b1",
+      "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
+      "Signature": "JSONTableColumnPathStep column(String name, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONTableColumnsFirstStep.column.5c0dd01d6ac8dc9c4396dc51",
+      "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
+      "Signature": "JSONTableColumnPathStep column(Field<?> name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONTableColumnsFirstStep.column.ec51deafa67b3c7d39d503bb",
+      "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
+      "Signature": "JSONTableColumnForOrdinalityStep column(String name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONTableColumnsFirstStep.column.f6bbc9a53d61e4c574356141",
+      "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
+      "Signature": "JSONTableColumnPathStep column(Field<?> name, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonTable.3b83994597acb59d8652ebeb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONTableColumnsFirstStep jsonTable(JSON json, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonTable.58ca253a367ed440b34f3339",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONTableColumnsFirstStep jsonTable(Field<JSON> json, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbTable.56e35067ca6b00d3ff195161",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONTableColumnsFirstStep jsonbTable(JSONB json, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbTable.d0770cf7eb1f40f0a39bee80",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONTableColumnsFirstStep jsonbTable(Field<JSONB> json, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "renderer.JSONTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONTable.java",
+      "Symbol": "org.jooq.impl.JSONTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONTable.JSONTableColumn",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONTable.java",
+      "Symbol": "org.jooq.impl.JSONTable.JSONTableColumn.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}
