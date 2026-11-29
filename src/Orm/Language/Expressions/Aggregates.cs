@@ -1,3 +1,5 @@
+// SQL reference: jOOQ 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177), Apache-2.0.
+// Count, Sum, Min, Max, Avg. Independently implemented for immutable C# handles and frozen parameters.
 namespace Korda.Orm;
 
 public static partial class Sql
