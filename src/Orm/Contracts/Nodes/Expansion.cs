@@ -33,7 +33,7 @@ internal enum TableFunctionKind { Named, GenerateSeries, Unnest, JsonEach, JsonT
 internal enum DocumentNullPolicy { Default, Null, Absent }
 internal enum DocumentOnOutcome { Default, Null, Error, EmptyArray, EmptyObject, Value }
 internal enum JsonWrapper { Default, Without, Conditional, Unconditional }
-internal enum XmlConstruction { Document, Content, Element, Attributes, Forest, Pi, Serialize }
+internal enum XmlConstruction { Document, Content, Element, Attributes, Forest, Pi, Serialize, SerializeDocument, SerializeContent, Query, Exists }
 internal enum XmlPassing { Default, ByValue, ByReference }
 internal enum SequenceAction { Current, Next }
 
@@ -41,6 +41,8 @@ internal sealed record AggregateCallNode(AggregateId Operation, ImmutableArray<S
     bool Distinct, SqlNode? Filter, ImmutableArray<SortNode> WithinGroup,
     SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.AggregateCall)
 {
+    internal DocumentNullPolicy DocumentNulls { get; init; }
+    internal SqlTypeDescriptor? Returning { get; init; }
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
     public ImmutableArray<SortNode> WithinGroup { get; init => field = Frozen.Copy(value); } = Frozen.Copy(WithinGroup);
 }
@@ -120,6 +122,7 @@ internal sealed record JsonConstructionNode(FunctionId Operation, ImmutableArray
     ImmutableArray<SqlNode> Arguments, DocumentNullPolicy NullPolicy, SqlTypeDescriptor ResultType,
     JsonWrapper Wrapper, DocumentOutcome OnEmpty, DocumentOutcome OnError) : SqlNode(NodeKind.JsonConstruction)
 {
+    internal SqlTypeDescriptor? Returning { get; init; }
     /// <summary>The logical result members in projection order.</summary>
     public ImmutableArray<DocumentMemberNode> Members { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Members);
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
