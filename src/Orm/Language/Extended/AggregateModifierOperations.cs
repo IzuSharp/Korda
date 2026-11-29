@@ -74,6 +74,11 @@ public static class AggregateModifierOperations
         if (!withinGroup && value.Node is OverNode { InlineWindow: not null } or WindowCallNode { InlineWindow: not null })
             return value.WithWindowSpecification(value.GetWindowSpecification()!.OrderBy(fields));
         ArgumentNullException.ThrowIfNull(fields);
+        if (fields.Length > 0)
+        {
+            fields = PreferenceSort.Present(fields);
+            if (fields.Length == 0) return value;
+        }
         var order = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captured = value.Captured;
         foreach (var field in fields)

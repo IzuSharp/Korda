@@ -16,7 +16,7 @@ internal static class FetchPageLowering
             throw ExpansionSelect.Unsupported(profile, "fetch.ties-skip-locked");
         if (!percent && profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.MariaDb)
             return node;
-        var select = node is SetNode set ? SqlSemanticBuilder.WrapSet(set) : (SelectNode)node;
+        var select = SqlSemanticBuilder.ResolvePositions(node is SetNode set ? SqlSemanticBuilder.WrapSet(set) : (SelectNode)node);
         if (select.LockClause is not null) throw ExpansionSelect.Unsupported(profile, "fetch.lock-through-derived");
 
         var names = new ExpansionNames(select);

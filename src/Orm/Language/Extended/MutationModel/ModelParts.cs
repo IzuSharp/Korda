@@ -50,6 +50,7 @@ public sealed class MutationSort
     /// <summary>Wraps a declared sort term.</summary>
     public static MutationSort From(SortField key)
     {
+        if (key.Omit) throw DmlValidator.Invalid("MutationSort", "An absent order expression has no structural operand.");
         var f = MutationField.From(key.Field);
         var (nodes, _) = QueryOperations.OrderTerms([key]);
         return new(nodes[0], f.Captured);

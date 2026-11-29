@@ -11,6 +11,7 @@ internal static class RankedSelections
     {
         if (source.Distinct.Keys.IsEmpty)
             throw new KordaOrmException("KORM-QUERY-002", "DistinctOn", "DISTINCT ON requires a key.");
+        source = SqlSemanticBuilder.ResolvePositions(source);
         var keys = source.Distinct.Keys;
         var seen = new HashSet<int>();
         foreach (var order in source.OrderBy)
