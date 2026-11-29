@@ -39,7 +39,27 @@ def postgres(psql, sql_directory):
     duplicate = (sql_directory / "duplicate.sql").read_text()
     run(setup + "INSERT INTO incoming VALUES (11,22); DO $test$ BEGIN " + duplicate +
         "; RAISE EXCEPTION 'expected SQLSTATE 21000'; EXCEPTION WHEN cardinality_violation THEN NULL; END; $test$;")
-    print("PostgreSQL 18 verified final rows, returned images, delete-before-update and duplicate-source SQLSTATE 21000.")
+    trigger = (sql_directory / "keyed-trigger.sql").read_text()
+    rows = run("""CREATE TEMP TABLE books(id bigint primary key, sku bigint unique, price bigint);
+        INSERT INTO books VALUES (1,7,5);
+        CREATE FUNCTION pg_temp.change_price() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+            NEW.price := NEW.price + 100; RETURN NEW; END $$;
+        CREATE TRIGGER change_price BEFORE INSERT ON books FOR EACH ROW EXECUTE FUNCTION pg_temp.change_price();
+        """ + trigger + "; SELECT id,sku,price FROM books;")
+    if rows != ["3|7|12"]:
+        raise AssertionError(f"keyed input reused wrong conflict image: {rows}")
+    omitted = (sql_directory / "keyed-default.sql").read_text()
+    rows = run("CREATE TEMP TABLE books(id bigint default 7 primary key, price bigint); "
+               "INSERT INTO books VALUES (7,1);" + omitted + "; SELECT id,price FROM books;")
+    if rows != ["7|12"]:
+        raise AssertionError(f"default primary arbiter: {rows}")
+    query = (sql_directory / "keyed-select.sql").read_text()
+    rows = run(setup + query + "; SELECT id,price FROM books ORDER BY id;")
+    if rows != ["11|15", "12|20", "13|5"]:
+        raise AssertionError(f"reordered keyed SELECT: {rows}")
+    run(setup + "INSERT INTO incoming VALUES (11,22); DO $test$ BEGIN " + query +
+        "; RAISE EXCEPTION 'expected SQLSTATE 21000'; EXCEPTION WHEN cardinality_violation THEN NULL; END; $test$;")
+    print("PostgreSQL 18 verified final rows, returned images, delete-before-update, keyed arbitration, triggers and SQLSTATE 21000.")
 
 
 def degree_cases(path):
@@ -48,15 +68,29 @@ def degree_cases(path):
         columns = ", ".join(f"targets[{i}]" for i in range(degree))
         fields = ", ".join(f"sources[{i}]" for i in range(degree))
         values = ", ".join(f"{i + 1}L" for i in range(degree))
+        sql_values = ", ".join(f"Sql.Literal({i+1}L, SqlTypes.Int64)" for i in range(degree))
+        projection = "Sql.Select(" + fields + ")" + ".From(Incoming)"
         cases.extend([f"verify(row.ThenInsert({columns}).Values({fields}), {degree}, false);",
                       f"verify(row.ThenInsert({columns}).Values({values}), {degree}, true);",
-                      f"verify(row.Command.WhenNotMatchedThenInsert({columns}).Values({fields}), {degree}, false);"])
+                      f"verify(row.Command.WhenNotMatchedThenInsert({columns}).Values({fields}), {degree}, false);",
+                      f"keyed(Sql.MergeInto(Books, {columns}).Key(targets[0]).Values({values}), {degree});",
+                      f"keyed(Sql.MergeInto(Books).Columns({columns}).Key(targets[0]).Values({sql_values}), {degree});"])
+        if degree > 1:
+            cases.append(f"keyed(Sql.MergeInto(Books, {columns}).Key(targets[0]).Select({projection}), {degree});")
+        else:
+            cases.append(f'Fail("KORM-QUERY-002", () => Sql.MergeInto(Books, {columns}).Key(targets[0]).Select({projection}));')
     path.write_text("""
 using Korda.Orm;
 internal static partial class Program
 {
     static partial void CheckDegrees(MergeNewRow row, Field<long>[] targets, Field<long>[] sources, ref bool ran)
     {
+        void keyed(KeyedMerge command, int degree)
+        {
+            DmlValidator.Validate(command.Node, [], "Degree.Keyed");
+            var node = (KeyedMergeNode)command.Node;
+            Check(node.Columns.Length == degree && node.Keys.Length == 1, "typed keyed degree and explicit key");
+        }
         void verify(MergeBuilder command, int degree, bool captured)
         {
             var insert = (MergeInsert)command.Merge.Clauses.Single().Action;
@@ -91,10 +125,10 @@ def main():
     rejected = subprocess.run(["dotnet", "build", PROJECT, "-c", "Release", "-p:CheckRejectedMerge=true"],
                               cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     errors = [line for line in rejected.stdout.splitlines() if ": error " in line]
-    if rejected.returncode == 0 or any(f"Rejected.cs({line}," not in rejected.stdout for line in (6, 8, 10)) or any(
+    if rejected.returncode == 0 or any(f"Rejected.cs({line}," not in rejected.stdout for line in (6, 8, 10, 12, 14)) or any(
             "Rejected.cs" not in line for line in errors):
         raise SystemExit(rejected.stdout)
-    print("MERGE invalid value carrier, missing USING and illegal matched INSERT rejected.")
+    print("MERGE rejected invalid standard and keyed value/query carriers, missing USING and illegal matched INSERT.")
 
 
 if __name__ == "__main__":

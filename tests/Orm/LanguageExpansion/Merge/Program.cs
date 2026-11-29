@@ -30,6 +30,7 @@ internal static partial class Program
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Native AOT required.");
         AllDegrees();
+        KeyedCases(args.Length == 1 ? args[0] : null);
         var start = Start();
         var matched = start.WhenMatched().ThenUpdate(Sql.Set(Price, SourcePrice));
         var upsert = matched.WhenNotMatchedByTarget().ThenInsert(Id, Price).Values(SourceId, SourcePrice);
@@ -59,6 +60,15 @@ internal static partial class Program
         Check(Write(shortcut) == Write(upsert), "typed INSERT shortcut uses the same SQL");
         var incremental = assigned.WhenNotMatchedThenInsert().Set(Id, SourceId).Set(Price, SourcePrice);
         Check(Write(incremental) == Write(upsert), "assignment-form INSERT retains the source columns");
+        var dictionary = new Dictionary<IField, object?> { [Id] = SourceId, [Price] = 9L };
+        var mapped = assigned.WhenNotMatchedThenInsert().Set(dictionary);
+        dictionary[Price] = 100L;
+        var payload = (MergeInsert)mapped.Merge.Clauses[^1].Action;
+        var bound = mapped.Captured.GetCaptured(new Param<long>(((ParameterNode)payload.Values[1]).Slot, "read", SqlTypes.Int64));
+        Check(bound.Value == 9L && payload.Columns.Length == 2, "dictionary ordering and immediate snapshot");
+        var touched = start.WhenMatchedThenUpdate().Set([Sql.Set(Price, SourcePrice)]);
+        Check(((MergeUpdate)touched.Merge.Clauses[0].Action).Assignments is [{ Target.Name.Segments: ["price"] }],
+            "the touched field set leaves other record values untouched");
         var changedFilter = assigned.Where(Id.Eq(SourceId));
         Check(changedFilter.Merge.Clauses[0].Condition is CompareNode && assigned.Merge.Clauses[0].Condition is null,
             "post-action predicate is an immutable replacement");
@@ -128,6 +138,7 @@ internal static partial class Program
     private sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
     {
         private readonly StringBuilder sql = new();
+        private readonly Dictionary<RelationId, string> names = new() { [Books.Id] = "t", [Incoming.Id] = "s" };
         private int slots;
         public string Text => sql.ToString();
         public SqlProfile Profile { get; } = profile;
@@ -142,13 +153,32 @@ internal static partial class Program
             switch (node)
             {
                 case TableNode table:
+                    names[table.Relation] = table.Alias ?? table.Name.Segments[^1];
                     Write(Quote(table.Name));
                     if (table.Alias is not null) Write(" AS " + Quote(new([table.Alias])));
                     break;
                 case ColumnNode column:
-                    string alias = column.Relation == Books.Id ? "t" : column.Relation == Incoming.Id ? "s" :
-                        throw new InvalidOperationException("Unknown fixture relation.");
+                    string alias = names[column.Relation];
                     Write(Quote(new([alias])) + "." + Quote(column.Name));
+                    break;
+                case DerivedTableNode derived:
+                    names[derived.Relation] = derived.Alias;
+                    Write("("); Visit(derived.Query, 0); Write(") AS " + Quote(new([derived.Alias])));
+                    break;
+                case SelectNode select:
+                    if (select.From is TableNode from) names[from.Relation] = from.Alias ?? from.Name.Segments[^1];
+                    Write("SELECT ");
+                    foreach (var (item, index) in select.Projection.Select((item, index) => (item, index)))
+                    {
+                        if (index > 0) Write(", ");
+                        Visit(item.Expression, 0); Write(" AS " + Quote(new([item.Alias])));
+                    }
+                    if (select.From is { } relation) { Write(" FROM "); Visit(relation, 0); }
+                    break;
+                case JunctionNode junction:
+                    Write("("); Visit(junction.Left, 0);
+                    Write(junction.Operation == BooleanKind.And ? " AND " : " OR ");
+                    Visit(junction.Right, 0); Write(")");
                     break;
                 case CompareNode comparison:
                     Visit(comparison.Left, 0);

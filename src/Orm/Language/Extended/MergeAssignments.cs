@@ -143,6 +143,28 @@ public static partial class MergeOperations
     public static MergeAssigned SetReference<T>(this MergeAssigned step, Field<T?> column, Query<T> value) where T : class =>
         step.Set(Sql.Set(column, Sql.ScalarReference(value)));
 
+    /// <summary>Assigns the explicitly supplied physical columns in dictionary enumeration order.</summary>
+    public static MergeAssigned Set(this MergeAssignmentStep step, IReadOnlyDictionary<IField, object?> values) =>
+        step.Set(MapAssignments(values));
+
+    /// <summary>Appends the explicitly supplied physical columns in dictionary enumeration order.</summary>
+    public static MergeAssigned Set(this MergeAssigned command, IReadOnlyDictionary<IField, object?> values) =>
+        command.Set(MapAssignments(values));
+
+    private static Assignment[] MapAssignments(IReadOnlyDictionary<IField, object?> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        var assignments = new List<Assignment>(values.Count);
+        foreach (var (field, input) in values)
+        {
+            var column = DmlValidator.Column(field, "MergeSet");
+            var value = MergeInputRows.CaptureValue(field, input);
+            var payload = QueryProjection.Payload(value);
+            assignments.Add(new(SqlSemanticBuilder.AssignColumn(column, payload.Node, value.TypeDescriptor), payload.Captured));
+        }
+        return assignments.ToArray();
+    }
+
     private static Assignment MergeNull<T>(Field<T> column)
     {
         if (column.TypeDescriptor.Nullability != SqlNullability.Nullable)

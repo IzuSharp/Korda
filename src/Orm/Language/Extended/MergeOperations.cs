@@ -62,6 +62,14 @@ public static partial class MergeOperations
         return new(row.Command, row.Predicate, column, mode);
     }
 
+    /// <summary>Copies an ordered collection of target columns.</summary>
+    public static MergeInsertValuesN ThenInsert(this MergeNewRow row, IEnumerable<IField> columns) =>
+        row.ThenInsert(columns.ToArray());
+
+    /// <summary>Copies the absent-target INSERT columns in declaration order.</summary>
+    public static MergeInsertValuesN WhenNotMatchedThenInsert(this MergeBuilder command, IEnumerable<IField> columns) =>
+        command.WhenNotMatchedByTarget().ThenInsert(columns);
+
     /// <summary>Chooses an explicit runtime-degree list of target columns.</summary>
     public static MergeInsertValuesN ThenInsert(this MergeNewRow row, params IField[] columns) => new(row, columns);
 
