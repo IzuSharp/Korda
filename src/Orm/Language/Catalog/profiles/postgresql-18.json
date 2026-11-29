@@ -37774,6 +37774,38 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.values",
+      "AvailabilityId": "int16",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "cast.int16.checked"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "int32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.with-ordinality",
       "AvailabilityId": "default",
       "State": "Native",

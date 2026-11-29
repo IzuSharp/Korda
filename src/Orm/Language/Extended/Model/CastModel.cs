@@ -56,12 +56,6 @@ internal static partial class SqlSemanticBuilder
             target.Facets != new TypeFacets() || source.Facets.Domain is not null ||
             source.Id.Value != "text" || target.Id.Value is not ("int16" or "int32" or "int64"))
             throw SqlSemanticBuilder.UnsupportedType("TryCast.Type");
-        string? conversion = target.Id.Value switch
-        {
-            "int16" => "cast.int16.checked",
-            "int32" => "cast.int32.checked",
-            _ => null
-        };
-        return new(value,source,target,conversion);
+        return new(value,source,target,CheckedIntegerConversion(target));
     }
 }

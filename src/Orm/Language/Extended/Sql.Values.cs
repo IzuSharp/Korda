@@ -104,8 +104,10 @@ public static partial class Sql
         if (rows.Length == 0 || rows[0] is null)
             throw new KordaOrmException("KORM-QUERY-002", "Values", "At least one typed row is required.");
         var first = rows[0].Node.RequireDegree();
-        var columns = declaration ?? first.Types.Select((type, index) =>
+        var declared = declaration ?? first.Types.Select((type, index) =>
             new ResultColumn(index, "c" + (index + 1).ToString(CultureInfo.InvariantCulture), type, first.ConversionIds[index])).ToImmutableArray();
+        var columns = declared.Select(column => column.ConversionId is null && ValuesCheckedConversion(column.Type) is { } conversion
+            ? column with { ConversionId = conversion } : column).ToImmutableArray();
         var shape = ResultShape.Flat(columns);
         var captures = ParameterValues.Empty;
         var queries = new QueryNode[rows.Length];
@@ -126,10 +128,17 @@ public static partial class Sql
                     SqlSemanticBuilder.Set(SetOperationKind.UnionAll, queries[i], queries[i + 1], [], null, null, []);
         return new(SqlSemanticBuilder.DerivedTable(queries[0], RelationId.Allocate(), "v"), shape, captures);
     }
+    internal static string? ValuesCheckedConversion(SqlTypeDescriptor type) =>
+        type == SqlTypes.Int16.Descriptor || type == SqlTypes.NullableInt16.Descriptor ||
+        type == SqlTypes.Int32.Descriptor || type == SqlTypes.NullableInt32.Descriptor
+            ? SqlSemanticBuilder.CheckedIntegerConversion(type) : null;
+
     private static SqlNode ValuesCell(SqlNode expression, ResultColumn column)
     {
         // A NULL in the first prepared row must not determine the physical UNION column type.
-        if (expression is ParameterNode or LiteralNode { Value: TypedLiteral.NullValue })
+        if (expression is ParameterNode or LiteralNode { Value: TypedLiteral.NullValue } ||
+            column.ConversionId is not null && column.ConversionId == ValuesCheckedConversion(column.Type) ||
+            expression is LiteralNode && column.Type.Id.Value is ("int8" or "uint8" or "uint16" or "uint32" or "int64" or "uint64"))
             return new CastNode(expression, column.Type, column.ConversionId) { ValuesParameterType = true };
         return expression;
     }

@@ -1,0 +1,57 @@
+namespace Korda.Orm;
+
+internal static class ValuesSqlWriter
+{
+    internal static void Write(CastNode cell, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
+    {
+        var type = cell.ResultType;
+        var mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        if (Sql.ValuesCheckedConversion(type) is { } conversion && cell.ConversionId == conversion)
+        {
+            var row = capabilities.Require("relation.values", type.Id.Value);
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains(conversion))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            WriteCast(mysql ? "SIGNED" : writer.Profile.Family == DatabaseFamily.PostgreSql && type.Id.Value == "int16"
+                ? "SMALLINT" : "INTEGER");
+            return;
+        }
+        if (!mysql)
+        {
+            writer.Visit(cell.Value, parentPrecedence);
+            return;
+        }
+
+        var facets = type.Facets;
+        if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
+            throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        var target = type.Id.Value switch
+        {
+            "int64" when type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor => "SIGNED",
+            "uint64" when type == SqlTypes.UInt64.Descriptor || type == SqlTypes.NullableUInt64.Descriptor => "UNSIGNED",
+            "text" => "CHAR CHARACTER SET utf8mb4",
+            "binary" => "BINARY",
+            "date" => "DATE",
+            "time" or "timestamp" => FormattableString.Invariant(
+                $"{(type.Id.Value == "time" ? "TIME" : "DATETIME")}({facets.Precision ?? 6})"),
+            // 29 integral digits plus 28 fractional digits cover the entire CLR Decimal domain.
+            "decimal" when facets.Precision is null && facets.Scale is null => "DECIMAL(57,28)",
+            "decimal" when facets.Precision is int precision && (facets.Scale ?? 0) <= 30 =>
+                FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
+            _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
+        };
+        WriteCast(target);
+
+        void WriteCast(string storage)
+        {
+            // MariaDB can expose CAST(7 AS SIGNED) as LONG for literal or text-command inputs.
+            // A typed unreachable arm fixes the wire width without visiting the input twice.
+            bool pinWidth = writer.Profile.Family == DatabaseFamily.MariaDb && storage is "SIGNED" or "UNSIGNED";
+            if (pinWidth) writer.Write("CASE WHEN TRUE THEN ");
+            writer.Write("CAST(");
+            writer.Visit(cell.Value, 0);
+            writer.Write(" AS " + storage + ")");
+            if (pinWidth) writer.Write(storage == "SIGNED" ? " ELSE CAST(9223372036854775807 AS SIGNED) END" :
+                " ELSE CAST(18446744073709551615 AS UNSIGNED) END");
+        }
+    }
+}

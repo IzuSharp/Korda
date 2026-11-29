@@ -6,6 +6,8 @@ import sqlite3
 import subprocess
 import tempfile
 
+from narrow_values import verify as verify_narrow_values
+
 here = Path(__file__).resolve().parent
 root = here.parents[3]
 with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
@@ -111,6 +113,7 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
                ((7, 1, 2), []), ((1, 7, -2), []), ((0, 0, -2147483648), [(0,1)]),
                ((2147483647, 2147483647, 1), [(2147483647,1)]),
                ((2147483647, -2147483648, -2147483648), [(2147483647,1),(-1,2)])]
+    verify_narrow_values(out, "Sqlite")
     values_data = (7, None, 7, None, 4, 5)
     def statements(family):
         series = (out / ("series-" + family + ".sql")).read_text()
@@ -132,6 +135,7 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
         if not command:
             continue
         cmd = json.loads(command)
+        verify_narrow_values(out, family, cmd)
         series, values = statements(family)
         postgres = family == "PostgreSql"
         def prepared(sql, arguments, extra=""):

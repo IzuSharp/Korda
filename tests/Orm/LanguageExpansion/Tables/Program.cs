@@ -128,6 +128,7 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
     if (recursionSql.Occurrences.Count != 3 || recursionSql.Slots.Distinct().Count() != 3)
         throw new Exception("Each bound of a stepped series is evaluated and emitted exactly once.");
     File.WriteAllText(Path.Combine(args[0], "series-" + profile.Family + ".sql"), recursionSql.ToString());
+    NarrowValuesCases.Run(profile, args[0]);
     var values = Sql.Values(Sql.Row(Sql.Value(7, SqlTypes.Int32), Sql.Value((int?)null, SqlTypes.NullableInt32)),
                             Sql.Row(Sql.Value(7, SqlTypes.Int32), Sql.Value((int?)null, SqlTypes.NullableInt32)),
                             Sql.Row(Sql.Value(4, SqlTypes.Int32), Sql.Value((int?)5, SqlTypes.NullableInt32)));
@@ -248,6 +249,7 @@ static void Reject(string code, Action action)
 sealed class Writer(SqlProfile profile, DialectCapabilitySet? capabilities = null) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
+    private readonly Dictionary<RelationId, string> aliases = [];
     internal List<SlotId> Slots { get; } = [];
     internal List<ParameterOccurrence> Occurrences { get; } = [];
     public SqlProfile Profile => profile;
@@ -267,9 +269,10 @@ sealed class Writer(SqlProfile profile, DialectCapabilitySet? capabilities = nul
     {
         switch (node)
         {
-            case ColumnNode c: Write(Quote(new(["s", c.Name.Segments[^1]]))); break;
+            case ColumnNode c: Write(Quote(new([aliases.GetValueOrDefault(c.Relation, "s"), c.Name.Segments[^1]]))); break;
             case AliasNode a: Visit(a.Expression, 0); break;
             case SelectNode select:
+                if (select.From is DerivedTableNode from) aliases[from.Relation] = from.Alias;
                 Write("SELECT ");
                 for (int i = 0; i < select.Projection.Length; i++)
                 {
@@ -277,6 +280,8 @@ sealed class Writer(SqlProfile profile, DialectCapabilitySet? capabilities = nul
                     Visit(select.Projection[i].Expression, 0);
                     Write(" AS " + Quote(new([select.Projection[i].Alias])));
                 }
+                if (select.From is not null) { Write(" FROM "); Visit(select.From, 0); }
+                if (select.Where is not null) { Write(" WHERE "); Visit(select.Where, 0); }
                 break;
             case DerivedTableNode derived: Write("("); Visit(derived.Query, 0); Write(") AS " + Quote(new([derived.Alias]))); break;
             case TableNode t: Write(Quote(t.Name)); if (t.Alias is { } alias) Write(" AS " + Quote(new([alias]))); break;
