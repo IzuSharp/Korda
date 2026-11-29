@@ -6,6 +6,7 @@ from pathlib import Path
 def row_sources(directory: Path, role: str) -> None:
     facade = ["    public static RowExpressionN Row(params IField[] fields) => throw null!;"]
     operations = []
+    insert_values = []
     consumers = []
     for degree in range(1, 23):
         parameters = [f"T{i}" for i in range(1, degree + 1)]
@@ -14,15 +15,18 @@ def row_sources(directory: Path, role: str) -> None:
         expression = "RowExpression" + generics
         query = "Query<" + (parameters[0] if degree == 1 else row) + ">"
         fields = ", ".join(f"Field<{t}> f{i}" for i, t in enumerate(parameters, 1))
+        values = ", ".join(f"Field<{t}> value{i}" for i, t in enumerate(parameters, 1))
+        insert_values.append(f"    public static InsertBuilder Values{generics}(this InsertBuilder command, {values}) => throw null!;")
         arguments = ", ".join(f"f{i}" for i in range(1, degree + 1))
         facade.append(f"    public static {expression} Row{generics}({fields}) => throw null!;")
         if degree > 2:
             facade.append(f"    public static {query} Select{generics}({fields}) => throw null!;")
         checks = [
-            f"    internal static void Degree{degree}{generics}({fields}, {row} row)",
+            f"    internal static void Degree{degree}{generics}(InsertBuilder insert, {fields}, {row} row)",
             "    {",
             f"        {query} query = Sql.Select({arguments});",
             f"        {expression} left = Sql.Row({arguments});",
+            f"        InsertBuilder appended = insert.Values{generics}({arguments});",
         ]
         for name in ("Eq", "Ne", "Lt", "Le", "Gt", "Ge"):
             for typ, variable in ((expression, "left"), (row, "row")):
@@ -53,7 +57,7 @@ def row_sources(directory: Path, role: str) -> None:
     if role == "language":
         (directory / "RowOverloads.cs").write_text("\n".join([
             "namespace Korda.Orm;", "", "public static partial class Sql", "{", *facade, "",
-            *any_degree, "}", ""
+            *any_degree, "}", "", "public static partial class DmlOperations", "{", *insert_values, "}", ""
         ]))
         return
     (directory / "RowConsumer.cs").write_text("\n".join([

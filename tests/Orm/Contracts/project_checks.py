@@ -166,6 +166,7 @@ def main():
     equal("FND-10 known project set", projects.keys(), REFERENCES.keys())
     check_projects(projects)
     check_registry(projects)
+    subprocess.run([sys.executable, str(Path(__file__).with_name("routing_checks.py"))], check=True)
     check_host_entrypoints(projects)
     check_restored_assets(projects)
     print("FND-08/10/21/28 passed: assembly, locked-restore and package dependency boundaries")

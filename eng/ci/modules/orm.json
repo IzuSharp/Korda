@@ -1,7 +1,10 @@
 {
   "orm-contracts": {
-    "sources": ["src/Orm/Contracts/"],
-    "tests": ["tests/Orm/Contracts/"],
+    "sources": ["src/Orm/Contracts/"]
+  },
+  "orm-foundation-tests": {
+    "tests": ["tests/Orm/Contracts/", "eng/ci/modules/orm.json"],
+    "depends": ["orm-contracts", "orm-compiler", "orm-precompile-build", "orm-schema-tool", "orm-parser", "orm-generator"],
     "run": ["python3", "tests/Orm/Contracts/verify.py"],
     "resources": ["dotnet", "native"]
   },

@@ -14,7 +14,7 @@ public static partial class Sql
     public static Assignment Set<T>(Field<T> column, T value) => throw null!;
 }
 
-public static class DmlOperations
+public static partial class DmlOperations
 {
     public static InsertBuilder Values(this InsertBuilder command, params IField[] row) => throw null!;
     public static InsertBuilder FromSelect<T>(this InsertBuilder command, Query<T> source) => throw null!;
