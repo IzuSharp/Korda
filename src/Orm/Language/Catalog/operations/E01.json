@@ -3,6 +3,227 @@
   "FamilyId": "E01",
   "Operations": [
     {
+      "OperationId": "arithmetic.abs",
+      "FamilyId": "E01",
+      "NodeKind": "Arithmetic",
+      "OrderedChildRoles": [
+        "left"
+      ],
+      "BuilderTransition": "Typed numeric field operands -> one promoted scalar.",
+      "TypeRule": "A signed integer operand widens to int64 and a floating operand widens to float64 before ABS. Decimal retains its exact SQL identity.",
+      "NullRule": "Propagate operand nullability.",
+      "ConversionRule": "Insert the reviewed widening casts before arithmetic. Use the computed result descriptor and neutral conversion.",
+      "ScopeRule": "Preserve the scope of all scalar children.",
+      "ResultShapeRule": "One promoted numeric field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.PromotedArithmetic",
+      "Renderer": "Korda.Orm.ArithmeticScalarWriter.Write",
+      "AvailabilityId": "arithmetic.abs",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "ValuePolicy": "Evaluate the operand once. Preserve the database overflow for abs(Int64.MinValue).",
+      "Upstream": "Korda NumericFields receiver with explicit widening; jOOQ DSL.abs(Field<T>) retains T.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Decimal>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Decimal>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Double>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Double>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int16>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Single>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NumericFields",
+          "MethodName": "Abs",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Single>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Double>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-NUMERIC",
+        "EXPRESSIONS-ARITHMETIC"
+      ]
+    },
+    {
       "OperationId": "arithmetic.add",
       "FamilyId": "E01",
       "NodeKind": "Arithmetic",
@@ -15034,6 +15255,187 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E01"
+      ]
+    },
+    {
+      "OperationId": "scalar.operator-view",
+      "FamilyId": "E01",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "function",
+        "ordered-type-witnesses"
+      ],
+      "BuilderTransition": "Typed scalar Field and zero to four operand witnesses -> structural SQL operator view.",
+      "TypeRule": "Validate the function arity and each supplied SqlType witness against the corresponding operand.",
+      "NullRule": "Retain nullability on every operand witness and on the original result.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Expose captured typed operands and a reconstruction function preserving the original function result.",
+      "SemanticConstructor": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "scalar.operator-view",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "Korda typed witness adapter for the pinned QOM.Operator0 through Operator4 model.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+          "MethodName": "GetScalarOperator",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple,Korda.Orm.Field`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+          "MethodName": "GetScalarOperator",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type1",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<Korda.Orm.Field`1<!!1>>,Korda.Orm.Field`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+          "MethodName": "GetScalarOperator",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type1",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type2",
+              "Type": "Korda.Orm.SqlType`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<Korda.Orm.Field`1<!!1>,Korda.Orm.Field`1<!!2>>,Korda.Orm.Field`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+          "MethodName": "GetScalarOperator",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type1",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type2",
+              "Type": "Korda.Orm.SqlType`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type3",
+              "Type": "Korda.Orm.SqlType`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<Korda.Orm.Field`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>>,Korda.Orm.Field`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+          "MethodName": "GetScalarOperator",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type1",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type2",
+              "Type": "Korda.Orm.SqlType`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type3",
+              "Type": "Korda.Orm.SqlType`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type4",
+              "Type": "Korda.Orm.SqlType`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<Korda.Orm.Field`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>,Korda.Orm.Field`1<!!4>>,Korda.Orm.Field`1<!!0>>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Operands/OperatorModels.cs",
+        "tests/Orm/LanguageExpansion/Scalar/verify.py"
       ]
     },
     {

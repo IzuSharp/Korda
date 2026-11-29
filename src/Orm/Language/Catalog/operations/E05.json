@@ -3144,6 +3144,65 @@
       ]
     },
     {
+      "OperationId": "scalar.datepart-token",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "date-part-token"
+      ],
+      "BuilderTransition": "Read the finite keyword or unquoted name token.",
+      "TypeRule": "Return the stored SqlDatePart or its closed source spelling.",
+      "NullRule": "The structural input is required.",
+      "ConversionRule": "No provider conversion is involved.",
+      "ScopeRule": "Structural metadata has no relation scope.",
+      "ResultShapeRule": "The token yields its structural enum or canonical string.",
+      "SemanticConstructor": "Korda.Orm.DatePartNames.ToSql",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "scalar.datepart-token",
+      "ValidatorIds": [
+        "datepart.closed-value"
+      ],
+      "ValuePolicy": "Return a fixed token without a parameter or SQL expression.",
+      "Upstream": "Korda typed date-part name and keyword token metadata.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDatePartKeyword",
+          "MethodName": "get_Part",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlDatePart"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDatePartKeyword",
+          "MethodName": "get_Text",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDatePartName",
+          "MethodName": "get_Part",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlDatePart"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDatePartName",
+          "MethodName": "get_Segment",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-DATEPART-VOCABULARY"
+      ]
+    },
+    {
       "OperationId": "scalar.day",
       "FamilyId": "E05",
       "NodeKind": "Function",

@@ -1345,6 +1345,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "arithmetic.abs",
+      "AvailabilityId": "arithmetic.abs",
+      "State": "Native",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "arithmetic.abs",
+      "AvailabilityId": "arithmetic.abs.decimal",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "arithmetic.type",
+        "arithmetic.arity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.arithmetic.decimal-abs.no-exact-numeric",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "arithmetic.add",
       "AvailabilityId": "arithmetic.add",
       "State": "Native",
@@ -13067,6 +13095,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "join.complete-optional",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "join.cross",
       "AvailabilityId": "default",
       "State": "Native",
@@ -13593,6 +13635,34 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "join.path-endpoint",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "join.project-as",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "LoweringRuleId": "join.project-as.derived-select",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -31854,6 +31924,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "scalar.datepart-token",
+      "AvailabilityId": "scalar.datepart-token",
+      "State": "Native",
+      "ValidatorIds": [
+        "datepart.closed-value"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "scalar.day",
       "AvailabilityId": "scalar.day",
       "State": "Emulated",
@@ -32531,6 +32614,21 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "timetz.offset-preservation-unavailable",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.operator-view",
+      "AvailabilityId": "scalar.operator-view",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -34636,6 +34734,21 @@
       ],
       "LoweringRuleId": "temporal.trunc.sqlite",
       "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "text.charLength64",
+      "AvailabilityId": "text.charLength64",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

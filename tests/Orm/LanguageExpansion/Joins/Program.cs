@@ -50,6 +50,8 @@ if (!ReferenceEquals(remaining.Node, withCaptured.Node) || remaining.Id != withC
     throw new InvalidOperationException("Optional path leaked qualifications, ignored a real source or changed its identity.");
 Reject("KORM-QUERY-002", () => missingGroup.GetTable1());
 Reject("KORM-QUERY-002", () => Sql.Select(x).From(a).InnerJoin(c).OnKey());
+var completed = a.Join(b).Complete();
+if (completed.Group.Join.On is null) throw new InvalidOperationException("Missing ON TRUE for optional inner join.");
 var extended = joined.AndNot(x.Eq(Sql.Literal(2))).OrExists(Sql.Select(Sql.Literal(1)).Where(Sql.False()));
 Reject("KORM-QUERY-002", () => Sql.Select(x).From(a).Join(bc).Using(Sql.JoinColumns(x, y)));
 var common = b.Join(c).Using(Sql.JoinColumns(y, z));
@@ -72,6 +74,8 @@ var emptyDivision = skills.DivideBy(emptyNeed).On(skill.Eq(emptyNeed.Column("ski
     .Returning("q_empty", [worker]);
 var impossible = div.And(Sql.False()).Returning("q_none", [worker]);
 var key = Sql.ForeignKey(y).References(a, x);
+var endpoint = new JoinPath(b, key);
+if (!ReferenceEquals(endpoint.Endpoint, b)) throw new InvalidOperationException("Join path lost its endpoint identity.");
 var inverse = key.Inverse();
 if (!ReferenceEquals(key, inverse.GetForeignKey()) || inverse.GetForeignKeyFields() is not [var field] ||
     !QueryExpressions.Equivalent(field.AsField(SqlTypes.Int32).Node, y.Node) ||
@@ -211,6 +215,13 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     var fragments = Sql.Select(x).From(a).InnerJoin(profile, "jb", "raw_side", Sql.Project<int>(y).Shape)
         .On(profile, "{0} = raw_side.id", SqlTemplatePart.From(x));
     Emit("fragment", fragments.Node);
+    Emit("optional-complete", Sql.Select(x).From(completed).Node);
+    var requested = Sql.Select(z).From(c).Where(z.Eq(x));
+    Emit("typed-exists", Sql.Select(x).From(a).InnerJoin(b).On(x.Eq(y)).AndExists(requested).Node);
+    Emit("typed-not-exists", Sql.Select(x).From(a.InnerJoin(b).On(x.Eq(y)).AndNotExists(requested)).Node);
+    Emit("named-semi", Sql.Select(x).From(a).LeftSemiJoin(Sql.Name("jc")).On(Sql.True()).Node);
+    Emit("fragment-anti", Sql.Select(x).From(a.LeftAntiJoin(Sql.Fragment(profile, "jc"), "member", Sql.Project<int>(z).Shape)
+        .On(profile, "{0} = member.id", SqlTemplatePart.From(x))).Node);
     var right = Sql.Select(x.As("x"), z.Nullable().As("z")).From(c).RightOuterJoin(a).On(z.Eq(x));
     Emit("right", right.Node);
     Emit("natural-right", Sql.Select(x).From(c).NaturalRightOuterJoin(a).Node);

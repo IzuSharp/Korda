@@ -66,6 +66,14 @@ internal static partial class Program
             Add("arithmetic-divide", integer.IntegerDivide(2), "-3");
             Add("arithmetic-zero", integer.IntegerDivide(0), family == DatabaseFamily.PostgreSql ? "error-22012" : null);
             Add("arithmetic-remainder", integer.Modulo(2), "-1");
+            Add("promoted-abs-overflow", ExpressionOperand.Capture(long.MinValue, SqlTypes.Int64).Abs(), "error-22003");
+            Add("promoted-abs-min-int", ExpressionOperand.Capture(int.MinValue, SqlTypes.Int32).Abs(), "2147483648");
+            Add("promoted-abs-float", ExpressionOperand.Capture(-2.75D, SqlTypes.Float64).Abs(), "2.75");
+            Add("promoted-abs-null", ExpressionOperand.Capture((int?)null, SqlTypes.NullableInt32).Abs(), null);
+            Add("promoted-abs-decimal", ExpressionOperand.Capture(decimal.MinValue, SqlTypes.Decimal).Abs(), "79228162514264337593543950335");
+            Add("promoted-abs-scale", ExpressionOperand.Capture(-0.0000000000000000000000000001m, SqlTypes.Decimal).Abs(), "0.0000000000000000000000000001");
+            Add("text-length64", ExpressionOperand.Capture("a😀é", SqlTypes.Text).Length(), "3");
+            Add("text-length64-null", ExpressionOperand.Capture((string?)null, SqlTypes.NullableText).LengthNullable(), null);
             Add("arithmetic-negative", integer.Negate(), "7");
             Add("arithmetic-add", integer.Add(9), "2");
             Add("arithmetic-subtract", integer.Subtract(3), "-10");

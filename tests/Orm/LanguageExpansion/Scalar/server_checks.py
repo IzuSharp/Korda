@@ -12,7 +12,7 @@ ENGINES = {
     "MariaDb": ("KORDA_SCALAR_MARIADB_CLIENT", "11.8."),
 }
 PG_TYPES = {
-    "int32": "integer", "int64": "bigint", "float64": "double precision", "text": "text",
+    "decimal": "numeric", "int32": "integer", "int64": "bigint", "float64": "double precision", "text": "text",
     "date": "date", "time": "time", "timestamp": "timestamp", "timestamptz": "timestamptz", "binary": "bytea", "uuid": "uuid", "timetz": "timetz",
 }
 
@@ -24,6 +24,8 @@ def data(arg, pg):
     if sql_type in ("int32", "int64", "float64"):
         assert type(value) in (int, float)
         return str(value)
+    if sql_type == "decimal":
+        return format(Decimal(value), "f")
     if sql_type == "binary":
         raw = bytes.fromhex(value).hex()
         return f"decode('{raw}', 'hex')" if pg else f"X'{raw}'"
@@ -75,6 +77,9 @@ def verify(path):
                 sql = f"(({sql}) = CURRENT_TIME)"
             if case["type"] == "interval-day-second" and pg:
                 sql = f"CAST(EXTRACT(EPOCH FROM ({sql})) * 1000000 AS bigint)"
+            if pg and case["case"] == "text-length64":
+                # Keep the operand occurrence count stable and check the physical PostgreSQL type.
+                sql = f"(SELECT CASE WHEN pg_typeof(n) = 'bigint'::regtype THEN n END FROM (SELECT ({sql}) AS n) AS len)"
             if case["type"] == "binary":
                 sql = f"encode(({sql}), 'hex')" if pg else f"LOWER(HEX(({sql})))"
             sql = f"SELECT COALESCE(CAST(({sql}) AS " + ("text" if pg else "CHAR") + "), '<sql-null>')"
@@ -103,8 +108,8 @@ def verify(path):
                 if error.returncode == 0 or "21000" not in error.stderr:
                     raise AssertionError(f"{engine}.{case['case']} did not reject invalid runtime precision")
                 continue
-            if not pg and case["expected"] == "error-22003":
-                fail = subprocess.run(client, input=command, text=True, capture_output=True)
+            if case["expected"] == "error-22003":
+                fail = subprocess.run(client, input=("\\set VERBOSITY sqlstate\n" if pg else "") + command, text=True, capture_output=True)
                 if fail.returncode == 0 or "22003" not in fail.stderr:
                     raise AssertionError(f"{engine}.{case['case']} failed to signal integer overflow: {fail.stderr}")
                 continue
@@ -122,6 +127,8 @@ def verify(path):
                 raise AssertionError(f"{engine}.{case['case']} returned {output}")
             if case["type"] == "float64" and expected != "<sql-null>":
                 equal = abs(Decimal(output[0]) - Decimal(expected)) <= Decimal("0.000000000001")
+            elif case["type"] == "decimal" and expected != "<sql-null>":
+                equal = Decimal(output[0]) == Decimal(expected)
             elif case["type"] == "timestamp" and expected not in ("<sql-null>", "true"):
                 equal = datetime.fromisoformat(output[0]) == datetime.fromisoformat(expected)
             else:

@@ -8,6 +8,23 @@ internal static class ScalarFunctionWriter
     // A missing grammar within an owned operation fails closed before visiting any operand.
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (node.Function == FunctionId.Length)
+        {
+            if (node.Distinct || node.Arguments is not [var value] || node.ResultType.Id != SqlTypes.Int64.Descriptor.Id ||
+                SqlSemanticBuilder.RelationalFieldType(value)?.Id != SqlTypes.Text.Descriptor.Id)
+                throw new KordaOrmException("KORM-QUERY-002", "Text.Length", "Expected one text operand and a signed 64-bit result.");
+            var (prefix, suffix) = writer.Profile.Family switch
+            {
+                DatabaseFamily.Sqlite => ("LENGTH(", ")"),
+                DatabaseFamily.PostgreSql => ("CAST(CHAR_LENGTH(", ") AS BIGINT)"),
+                DatabaseFamily.MySql or DatabaseFamily.MariaDb => ("CAST(CHAR_LENGTH(", ") AS SIGNED)"),
+                _ => throw ExpansionSelect.Unsupported(writer.Profile, "text.length64.profile")
+            };
+            writer.Write(prefix);
+            writer.Visit(value, 0);
+            writer.Write(suffix);
+            return true;
+        }
         if (node.Function is FunctionId.Extract or FunctionId.ExtractLarge)
         {
             TemporalExtractWriter.Write(node, writer);

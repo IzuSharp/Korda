@@ -29,6 +29,19 @@ def generate(path):
             if "Field<Boolean> condition" in src: assert any("Boolean" in t for t in types), row["Id"]
             methods[(method["DeclaringType"], method["MethodName"], tuple(types))] = method
 
+    # Korda also exposes typed projection and template adapters for operations whose
+    # Java declaration uses a single TableLike carrier. Compile their own identities.
+    for op in data["Operations"]:
+        if op["OperationId"] not in {"join.complete-optional", "join.project-as", "join.membership", "join.divide-by"}:
+            continue
+        for method in op["CSharpMethods"]:
+            host, name = method["DeclaringType"], method["MethodName"]
+            types = tuple(p["Type"] for p in method["Parameters"])
+            if host == "Korda.Orm.JoinOperations" and name in ("LeftAntiJoin", "LeftSemiJoin") or (
+                host in ("Korda.Orm.JoinOnStep`1", "Korda.Orm.JoinedTable", "Korda.Orm.DivideByCondition")
+                and name in ("Complete", "As", "Returning")):
+                methods[host, name, types] = method
+
     setup = """using Korda.Orm;
 internal static class JoinSourceCalls
 {
@@ -61,7 +74,7 @@ internal static class JoinSourceCalls
         host = host.split(".")[-1]
         on = host in ("JoinOnStep`1", "DivideByOnStep", "DivideByCondition", "InverseForeignKey")
         receiver = {"JoinOnStep`1": "stage", "DivideByOnStep": "division", "DivideByCondition": "match",
-                    "InverseForeignKey": "inverse"}.get(host, host)
+                    "InverseForeignKey": "inverse", "JoinedTable": "group"}.get(host, host)
         prep = []
         for i,p in enumerate(m["Parameters"]):
             kind = p["Type"].replace("Korda.Orm.", "").replace("System.Collections.Generic.", "").replace("System.", "")
@@ -70,8 +83,9 @@ internal static class JoinSourceCalls
             role = p["Name"]
             if kind == "TableLike":
                 expr = "a" if i == 0 and host == "JoinOperations" or name == "WithTable1" else "b"
-            elif kind == "Query`1<!!0>":
-                expr = "qualified" if name.startswith(("And","Or")) else "start"
+            elif kind in ("Query`1<!!0>", "Query`1<!!1>"):
+                expr = "qualified" if host == "JoinOperations" and i == 0 and name.startswith(("And", "Or")) else "start"
+            elif kind == "Projection`1<!!0>": expr = 'Sql.Project<int>(x.As("id"))'
             elif kind == "JoinedTable":
                 expr = "a.FullJoin(b).On(cond)" if "PartitionBy" in name else "group"
             elif kind == "SqlFragment": expr = "relation" if relation_text else "predicate"

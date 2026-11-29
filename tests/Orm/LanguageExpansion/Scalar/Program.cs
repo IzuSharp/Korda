@@ -39,6 +39,13 @@ internal static partial class Program
         Sqlite("arithmetic-divide", integer.IntegerDivide(2));
         Sqlite("arithmetic-zero", integer.IntegerDivide(0));
         Sqlite("arithmetic-remainder", integer.Modulo(2));
+        Sqlite("promoted-abs-overflow", ExpressionOperand.Capture(long.MinValue, SqlTypes.Int64).Abs());
+        Sqlite("promoted-abs-min-int", ExpressionOperand.Capture(int.MinValue, SqlTypes.Int32).Abs());
+        Sqlite("promoted-abs-float", ExpressionOperand.Capture(-2.75D, SqlTypes.Float64).Abs());
+        Sqlite("promoted-abs-null", ExpressionOperand.Capture((int?)null, SqlTypes.NullableInt32).Abs());
+        Expect("KORM-DIALECT-001", () => Render(ExpressionOperand.Capture(decimal.MinValue, SqlTypes.Decimal).Abs(), DatabaseFamily.Sqlite));
+        Sqlite("text-length64", ExpressionOperand.Capture("a😀é", SqlTypes.Text).Length());
+        Sqlite("text-length64-null", ExpressionOperand.Capture((string?)null, SqlTypes.NullableText).LengthNullable());
         Sqlite("arithmetic-negative", integer.Negate());
         Sqlite("arithmetic-add", integer.Add(9));
         Sqlite("arithmetic-subtract", integer.Subtract(3));
@@ -408,7 +415,9 @@ internal static partial class Program
             switch (value)
             {
                 case null: writer.WriteNull("value"); break;
+                case long l: writer.WriteNumber("value", l); break;
                 case int i: writer.WriteNumber("value", i); break;
+                case decimal m: writer.WriteString("value", m.ToString(CultureInfo.InvariantCulture)); break;
                 case double d: writer.WriteNumber("value", d); break;
                 case string s: writer.WriteString("value", s); break;
                 case DateOnly date: writer.WriteString("value", date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)); break;
