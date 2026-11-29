@@ -50,12 +50,16 @@ internal static class JsonArrayQueryWriter
             "int16" or "int32" or "int64" or "float32" or "float64" or "text" => column,
             _ => throw Unsupported("scalar-encoding")
         };
-        if (single) writer.Write("COALESCE((SELECT JSON_ARRAY(" + value + ")");
+        void MariaValue() => MariaJsonAggregateWriter.WriteValue(item.Type.Id.Value, () => writer.Write(column), writer);
+        if (single)
+        {
+            writer.Write("COALESCE((SELECT JSON_ARRAY("); MariaValue(); writer.Write(")");
+        }
         else if (maria)
         {
             if (item.Type.Id.Value is "float32" or "float64") throw Unsupported("scalar-encoding");
             writer.Write("COALESCE((SELECT ");
-            MariaJsonAggregateWriter.WriteArray(() => writer.Write(value), Order, writer);
+            MariaJsonAggregateWriter.WriteArray(MariaValue, Order, writer);
         }
         else if (sqlite)
         {
