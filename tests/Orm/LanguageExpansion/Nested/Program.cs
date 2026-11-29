@@ -54,6 +54,7 @@ File.WriteAllText(Path.Combine(output, "udt-sequence.sql"), "CREATE TEMP TABLE \
     pgWriter.Render(sequence.NextVal().Node) + "; SELECT " + pgWriter.Render(sequence.CurrVal().Node) + "; SELECT " +
     pgWriter.Render(sequence.NextVal().Node) + ";");
 CollectionCases.Run(output);
+TypeCases.Run(output);
 Console.WriteLine("Native document table shapes, scoped column access and unsupported paths passed.");
 
 static void Check(bool value, string role) { if (!value) throw new Exception(role); }
@@ -85,6 +86,7 @@ internal sealed partial class Leaf(DatabaseFamily family) : ISqlWriter
             case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''") + "'"); break;
             case JsonConstructionNode json: JsonFunctionWriter.Write(json, this); break;
             case XmlConstructionNode xml: XmlFunctionWriter.Write(xml, this); break;
+            case RangeContainsNode r: PostgresTypeWriter.Write(r, this); break;
             case UdtConstructorNode c: CompositeWriter.Write(c, this); break;
             case UdtMemberNode m: CompositeWriter.Write(m, this); break;
             case SequenceValueNode sequence: CompositeWriter.Write(sequence, this); break;
