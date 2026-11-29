@@ -79,6 +79,9 @@ internal static class ExpansionSqlWriter
             case UpdateNode or DeleteNode:
                 MutationStatementRenderer.Write((DmlNode)node, writer);
                 return true;
+            case RelationDecorationNode { Sample: not null } sampled:
+                TableSampleWriter.Write(sampled, writer);
+                return true;
             case TableNode { IndexHints.IsEmpty: false } hinted:
                 TableIndexWriter.Write(hinted, writer);
                 return true;

@@ -66,10 +66,12 @@ public static partial class FieldOperations
             ParameterValues.MergeCaptured(left.Captured, query.Captured));
     }
 
-    internal static SqlTypeDescriptor NullableSubqueryType<T>(SqlTypeDescriptor source)
+    internal static SqlTypeDescriptor NullableSubqueryType<T>(SqlTypeDescriptor source) => NullableSubqueryType(source, typeof(T).IsValueType);
+
+    internal static SqlTypeDescriptor NullableSubqueryType(SqlTypeDescriptor source, bool valueType)
     {
         if (source.Nullability == SqlNullability.Nullable) return source;
-        if (!typeof(T).IsValueType) return source with { Nullability = SqlNullability.Nullable };
+        if (!valueType) return source with { Nullability = SqlNullability.Nullable };
         var nullable = source.Id.Value switch
         {
             "int16" => SqlTypes.NullableInt16.Descriptor, "int32" => SqlTypes.NullableInt32.Descriptor,
