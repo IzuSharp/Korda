@@ -67,6 +67,23 @@ Check(Sql.Case().When(Sql.Unknown(), Sql.Select(I(1).As("n"))).Node.ResultType =
     "Deferred scalar subquery CASE infers nullable carrier");
 Fail("KORM-QUERY-002", () => pending.MapFields(Array.Empty<KeyValuePair<Field<int>,Field<int>>>()));
 Check(Sql.GetDataType<int?>().Descriptor == SqlTypes.NullableInt32.Descriptor, "Closed SQL descriptor lookup");
+var cteQuery = Sql.Select(I(2).As("original"), S("text").As("caption"));
+var cteName = Sql.Name("group");
+var cte = cteName.Fields("renamed", "order").AsMaterialized(cteQuery);
+var cteRef = cte.As("rows");
+var projectedCte = Sql.Select(cteRef.Column("order", SqlTypes.Text)).From(cteRef).With(cte);
+QueryValidator.Validate(projectedCte.Node);
+Check(cte.Node.Materialization == CteMaterialization.Materialized && cte.Node.Columns.Columns[0].Alias == "renamed"
+    && !(ReferenceEquals(cteQuery.Projection.Shape, cte.Node.Columns)), "Fixed CTE declarations retain aliases and type");
+var mutableNames = new[] { "a", "b" };
+var variableCte = cteName.Fields(mutableNames);
+mutableNames[0] = "changed";
+Check(variableCte.As(cteQuery).Node.Columns.Columns[0].Alias == "a", "Erased CTE declarations snapshot names");
+Fail("KORM-QUERY-002", () => variableCte.As(Sql.Select(I(2))));
+Fail("KORM-SCOPE-002", () => cteName.Fields("a", "a"));
+var qualifiedName = Sql.Name("a").Append(Sql.Name("b", "c"));
+Check(qualifiedName.PartsCount() == 3 && qualifiedName.QualifierQualified() && qualifiedName.Qualifier()!.Last() == "b",
+    "Identifier qualification remains segment based");
 SqlNode[] ordinary =
 [
     S("Ada").Like(S("A%")).Node,

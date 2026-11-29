@@ -1,6 +1,7 @@
 """Publish the native atom fixture and execute its emitted SQL against the specified servers."""
 
 import argparse
+import re
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -27,6 +28,13 @@ def main():
         subprocess.run(["dotnet", "publish", here / "Atoms" / "Atoms.csproj", "-c", "Release",
                         "-r", "linux-x64", "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out], check=True)
+
+        negative = subprocess.run(["dotnet", "build", here / "Atoms" / "Atoms.csproj", "-c", "Release",
+                                   "--no-dependencies", "-p:NegativeCase=DerivedDegree"],
+                                  text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        errors = set(re.findall(r"([^/\s]+\.cs)\((\d+),\d+\): error (CS\d+)", negative.stdout))
+        if negative.returncode == 0 or errors != {("DerivedDegree.cs", "8", "CS0411")}:
+            raise RuntimeError("Unexpected fixed-degree compile result:\n" + negative.stdout)
 
         def query(family):
             return "SELECT " + ", ".join((out / (family + ".sql")).read_text().splitlines()) + ";"
