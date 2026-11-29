@@ -1,0 +1,558 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E07",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Field.avg.552e32411ce006ed71e58695",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<BigDecimal> avg()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.count.0274ec4627ebda8265443866",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<Integer> count()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.countDistinct.f4bf3631ee7898b6dde52adb",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<Integer> countDistinct()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.max.0bacc63fac95c43a02b738f0",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> max()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.min.91d0bfce3b81a5b47bba3c04",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> min()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.sum.82ef63d2ffa81fc5f399b568",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<BigDecimal> sum()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.anyValue.0f4b9a5946da74ea02faba24",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> AggregateFunction<T> anyValue(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.approxCountDistinct.574b5fa71ddaed12db637976",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> approxCountDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.approxCountLargeDistinct.35cb111184b36fc0aef6c41e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> approxCountLargeDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.avg.e840e9b0dfb47bdfc3d5689c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<BigDecimal> avg(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.avgDistinct.8deee4c3d651b641298037e4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<BigDecimal> avgDistinct(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.count.3842a2efa833b391a23bed27",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> count(SelectFieldOrAsterisk field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.count.52af5d1f60518ce1e550c72d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> count(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.count.792432fd5d96b99a4e82718f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> count()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.count.e74c6b51dec27a98e377571e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> count(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countDistinct.76cb97928fb974bff15de136",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> countDistinct(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countDistinct.8c12cc99408fcd0b5d7d9ce2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> countDistinct(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countDistinct.8ef6179af56c5a10b5265044",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> countDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countDistinct.b1f7a152648bfb1a7f0fb30f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> countDistinct(SelectFieldOrAsterisk field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countDistinct.bf9a485b22b187050b6ada93",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Integer> countDistinct(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLarge.0004ab854ae6fae497d29165",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLarge(SelectFieldOrAsterisk field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLarge.07c6c0c27eee8c657f26f2ea",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLarge(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLarge.07e9e7264fccbc6a804dfdae",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLarge(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLarge.1d394280e0f3b9ebe91d3ae8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLarge()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLargeDistinct.130ab775c6332dad25f4524c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLargeDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLargeDistinct.3c7f4eb46769afb65df0e1ba",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLargeDistinct(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLargeDistinct.9fa170a96493bb7375f32e68",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLargeDistinct(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLargeDistinct.a26ee49683697925c9fa5e7f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLargeDistinct(SelectFieldOrAsterisk field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.countLargeDistinct.b50a607904b15f4c492a8c1d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Long> countLargeDistinct(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.max.54eb49bc3eaedf0f4c96885a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> AggregateFunction<T> max(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.maxDistinct.fdf522554a0775107f297c3b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> AggregateFunction<T> maxDistinct(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.min.df4222eb7dc03571a89d1008",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> AggregateFunction<T> min(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.minDistinct.1071f695ae7eaf1acd6013aa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> AggregateFunction<T> minDistinct(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.product.2f7f22217662a4bdab4b54ed",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<BigDecimal> product(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.productDistinct.72086a3c6e74e097bed5a8e8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<BigDecimal> productDistinct(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.sum.3dffbbd86ddde945f0d9e9ab",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<BigDecimal> sum(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.sumDistinct.edbc606cb9a885a18eb7f97e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<BigDecimal> sumDistinct(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.AnyValue",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AnyValue",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ApproxCountDistinct",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ApproxCountDistinct",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ApproxCountLargeDistinct",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ApproxCountLargeDistinct",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Avg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Avg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Count",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Count",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CountLarge",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CountLarge",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CountLargeMultiple",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CountLargeMultiple",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CountLargeTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CountLargeTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CountMultiple",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CountMultiple",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CountTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CountTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Max",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Max",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Min",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Min",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Product",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Product",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Sum",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Sum",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ApproxCountDistinct",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ApproxCountDistinct.java",
+      "Symbol": "org.jooq.impl.ApproxCountDistinct.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ApproxCountLargeDistinct",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ApproxCountLargeDistinct.java",
+      "Symbol": "org.jooq.impl.ApproxCountLargeDistinct.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Avg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Avg.java",
+      "Symbol": "org.jooq.impl.Avg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Count",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Count.java",
+      "Symbol": "org.jooq.impl.Count.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CountLarge",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CountLarge.java",
+      "Symbol": "org.jooq.impl.CountLarge.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CountLargeMultiple",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CountLargeMultiple.java",
+      "Symbol": "org.jooq.impl.CountLargeMultiple.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CountLargeTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CountLargeTable.java",
+      "Symbol": "org.jooq.impl.CountLargeTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CountMultiple",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CountMultiple.java",
+      "Symbol": "org.jooq.impl.CountMultiple.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CountTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CountTable.java",
+      "Symbol": "org.jooq.impl.CountTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Max",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Max.java",
+      "Symbol": "org.jooq.impl.Max.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Min",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Min.java",
+      "Symbol": "org.jooq.impl.Min.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Product",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Product.java",
+      "Symbol": "org.jooq.impl.Product.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Sum",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Sum.java",
+      "Symbol": "org.jooq.impl.Sum.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

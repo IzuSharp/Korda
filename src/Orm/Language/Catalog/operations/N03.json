@@ -1,0 +1,169 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "N03",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.XMLTableColumnForOrdinalityStep.forOrdinality.a57e9d385371d12f58457491",
+      "DeclaringType": "org.jooq.XMLTableColumnForOrdinalityStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnForOrdinalityStep.java",
+      "Signature": "XMLTableColumnsStep forOrdinality()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTableColumnPathStep.path.17cab393ebf3aafacbc39fcb",
+      "DeclaringType": "org.jooq.XMLTableColumnPathStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnPathStep.java",
+      "Signature": "XMLTableColumnsStep path(String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTableColumnsFirstStep.column.2a52b335a4c29a466c0613b6",
+      "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
+      "Signature": "XMLTableColumnForOrdinalityStep column(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTableColumnsFirstStep.column.3a920145fd65cdb5361af40b",
+      "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
+      "Signature": "XMLTableColumnPathStep column(Name name, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTableColumnsFirstStep.column.8439189dedea15426b6bd71d",
+      "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
+      "Signature": "XMLTableColumnForOrdinalityStep column(String name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTableColumnsFirstStep.column.9b9e1beb077c19d9e62a55ca",
+      "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
+      "Signature": "XMLTableColumnPathStep column(Field<?> name, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTableColumnsFirstStep.column.b31abd98e276290d4eabf1ed",
+      "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
+      "Signature": "XMLTableColumnPathStep column(String name, DataType<?> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTableColumnsFirstStep.column.daf56e812edae9012fb32ab1",
+      "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
+      "Signature": "XMLTableColumnPathStep column(Field<?> name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTablePassingStep.passing.6582b953a386853d784efbad",
+      "DeclaringType": "org.jooq.XMLTablePassingStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTablePassingStep.java",
+      "Signature": "XMLTableColumnsFirstStep passing(Field<XML> xml)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTablePassingStep.passing.cc4bf5727ddf1111038e2d21",
+      "DeclaringType": "org.jooq.XMLTablePassingStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTablePassingStep.java",
+      "Signature": "XMLTableColumnsFirstStep passing(XML xml)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTablePassingStep.passingByRef.2b9e86b7d2ea624a0117d029",
+      "DeclaringType": "org.jooq.XMLTablePassingStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTablePassingStep.java",
+      "Signature": "XMLTableColumnsFirstStep passingByRef(XML xml)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTablePassingStep.passingByRef.7e6a371f92b0ee9416f5c5c0",
+      "DeclaringType": "org.jooq.XMLTablePassingStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTablePassingStep.java",
+      "Signature": "XMLTableColumnsFirstStep passingByRef(Field<XML> xml)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTablePassingStep.passingByValue.6a46b5d1942c73207e1df779",
+      "DeclaringType": "org.jooq.XMLTablePassingStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTablePassingStep.java",
+      "Signature": "XMLTableColumnsFirstStep passingByValue(XML xml)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.XMLTablePassingStep.passingByValue.e5ecf2397e3a2bd224bc91f8",
+      "DeclaringType": "org.jooq.XMLTablePassingStep",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTablePassingStep.java",
+      "Signature": "XMLTableColumnsFirstStep passingByValue(Field<XML> xml)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.xmltable.4376c7ce8ce4f51cdb6b64f6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "XMLTablePassingStep xmltable(String xpath)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.xmltable.6f9016c24922d965c98ddc6c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "XMLTablePassingStep xmltable(Field<String> xpath)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "renderer.XMLTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/XMLTable.java",
+      "Symbol": "org.jooq.impl.XMLTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.XMLTable.XMLTableColumn",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/XMLTable.java",
+      "Symbol": "org.jooq.impl.XMLTable.XMLTableColumn.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

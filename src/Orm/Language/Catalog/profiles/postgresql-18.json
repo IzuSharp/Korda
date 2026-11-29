@@ -1,0 +1,16 @@
+{
+  "FormatVersion": 1,
+  "RuleSetId": "postgresql-18",
+  "ProfileDomain": {
+    "Family": "PostgreSql",
+    "MinimumVersion": "18.0.0",
+    "MaximumExclusive": "19.0.0",
+    "Placeholders": "Numbered",
+    "RequiredSettings": {
+      "max_parameters": "65535",
+      "rules_version": "0.3.0",
+      "standard_conforming_strings": "on"
+    }
+  },
+  "Entries": []
+}

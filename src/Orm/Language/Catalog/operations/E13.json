@@ -1,0 +1,2099 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E13",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Field.isJson.cc1bbc054769fc1e624c9933",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Condition isJson()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.isNotJson.e76d9c5630a2e35d702d14b8",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Condition isNotJson()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayAggNullStep.absentOnNull.641c0d921c77e536793774a7",
+      "DeclaringType": "org.jooq.JSONArrayAggNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayAggNullStep.java",
+      "Signature": "JSONArrayAggReturningStep<T> absentOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayAggNullStep.nullOnNull.4b100df46389d884a65ced8a",
+      "DeclaringType": "org.jooq.JSONArrayAggNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayAggNullStep.java",
+      "Signature": "JSONArrayAggReturningStep<T> nullOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayAggOrderByStep.orderBy.ee21f992ee88f85f4204aae0",
+      "DeclaringType": "org.jooq.JSONArrayAggOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayAggOrderByStep.java",
+      "Signature": "JSONArrayAggNullStep<J> orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayAggOrderByStep.orderBy.fa55ba68d1de5eb33875fbc3",
+      "DeclaringType": "org.jooq.JSONArrayAggOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayAggOrderByStep.java",
+      "Signature": "JSONArrayAggNullStep<J> orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayAggReturningStep.returning.0ce4f4be4eb3c2b41e2e1be6",
+      "DeclaringType": "org.jooq.JSONArrayAggReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayAggReturningStep.java",
+      "Signature": "AggregateFilterStep<T> returning(DataType<?> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayNullStep.absentOnNull.f658cf8fb0414a15f2abda2b",
+      "DeclaringType": "org.jooq.JSONArrayNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayNullStep.java",
+      "Signature": "JSONArrayReturningStep<T> absentOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayNullStep.nullOnNull.5f9b2d44e804a1ad70a4be4c",
+      "DeclaringType": "org.jooq.JSONArrayNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayNullStep.java",
+      "Signature": "JSONArrayReturningStep<T> nullOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayQueryNullStep.absentOnNull.fb7f2176f0e259be36d05a55",
+      "DeclaringType": "org.jooq.JSONArrayQueryNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayQueryNullStep.java",
+      "Signature": "JSONArrayQueryReturningStep<T> absentOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayQueryNullStep.nullOnNull.a07be323bff71f796b0eace0",
+      "DeclaringType": "org.jooq.JSONArrayQueryNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayQueryNullStep.java",
+      "Signature": "JSONArrayQueryReturningStep<T> nullOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayQueryReturningStep.returning.123abae578f565e46045ae17",
+      "DeclaringType": "org.jooq.JSONArrayQueryReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayQueryReturningStep.java",
+      "Signature": "Field<T> returning(DataType<?> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONArrayReturningStep.returning.123abae578f565e46045ae17",
+      "DeclaringType": "org.jooq.JSONArrayReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONArrayReturningStep.java",
+      "Signature": "Field<T> returning(DataType<?> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONEntry.$key.28ead7658f6abec386d2d56c",
+      "DeclaringType": "org.jooq.JSONEntry",
+      "File": "jOOQ/src/main/java/org/jooq/JSONEntry.java",
+      "Signature": "Field<String> $key()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONEntry.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.JSONEntry",
+      "File": "jOOQ/src/main/java/org/jooq/JSONEntry.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONEntry.key.dbdbfebb9a7d329c188a8c10",
+      "DeclaringType": "org.jooq.JSONEntry",
+      "File": "jOOQ/src/main/java/org/jooq/JSONEntry.java",
+      "Signature": "Field<String> key()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONEntry.value.75e494a0c2c989e0c1865485",
+      "DeclaringType": "org.jooq.JSONEntry",
+      "File": "jOOQ/src/main/java/org/jooq/JSONEntry.java",
+      "Signature": "Field<T> value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONEntryValueStep.value.6233a7ec84034516fa5f3959",
+      "DeclaringType": "org.jooq.JSONEntryValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONEntryValueStep.java",
+      "Signature": "<T> JSONEntry<T> value(T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONEntryValueStep.value.97809d7fb192315a34867bca",
+      "DeclaringType": "org.jooq.JSONEntryValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONEntryValueStep.java",
+      "Signature": "<T> JSONEntry<T> value(Select<? extends Record1<T>> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONEntryValueStep.value.d1889aefdfe77af0150249bf",
+      "DeclaringType": "org.jooq.JSONEntryValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONEntryValueStep.java",
+      "Signature": "<T> JSONEntry<T> value(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONObjectAggNullStep.absentOnNull.629740ebc037266c56226ad5",
+      "DeclaringType": "org.jooq.JSONObjectAggNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONObjectAggNullStep.java",
+      "Signature": "JSONObjectAggReturningStep<T> absentOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONObjectAggNullStep.nullOnNull.c0b5ae7e3a3ca877385e4f96",
+      "DeclaringType": "org.jooq.JSONObjectAggNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONObjectAggNullStep.java",
+      "Signature": "JSONObjectAggReturningStep<T> nullOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONObjectAggReturningStep.returning.0ce4f4be4eb3c2b41e2e1be6",
+      "DeclaringType": "org.jooq.JSONObjectAggReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONObjectAggReturningStep.java",
+      "Signature": "AggregateFilterStep<T> returning(DataType<?> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONObjectNullStep.absentOnNull.d1b3e4afab5bd8ab7a1e091e",
+      "DeclaringType": "org.jooq.JSONObjectNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONObjectNullStep.java",
+      "Signature": "JSONObjectReturningStep<T> absentOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONObjectNullStep.nullOnNull.83de6568aafe93e1a30fcf27",
+      "DeclaringType": "org.jooq.JSONObjectNullStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONObjectNullStep.java",
+      "Signature": "JSONObjectReturningStep<T> nullOnNull()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONObjectReturningStep.returning.123abae578f565e46045ae17",
+      "DeclaringType": "org.jooq.JSONObjectReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONObjectReturningStep.java",
+      "Signature": "Field<T> returning(DataType<?> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONQueryOnStep.errorOnEmpty.6636f29ec5c1bdbdc35ef017",
+      "DeclaringType": "org.jooq.JSONQueryOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONQueryOnStep.java",
+      "Signature": "JSONQueryOnStep<T> errorOnEmpty()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONQueryOnStep.errorOnError.8bb55460f6d84a934fe1140f",
+      "DeclaringType": "org.jooq.JSONQueryOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONQueryOnStep.java",
+      "Signature": "JSONQueryOnStep<T> errorOnError()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONQueryOnStep.nullOnEmpty.91eb6c6db150a825fb1a7114",
+      "DeclaringType": "org.jooq.JSONQueryOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONQueryOnStep.java",
+      "Signature": "JSONQueryOnStep<T> nullOnEmpty()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONQueryOnStep.nullOnError.1e4775196ad005021bcfffda",
+      "DeclaringType": "org.jooq.JSONQueryOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONQueryOnStep.java",
+      "Signature": "JSONQueryOnStep<T> nullOnError()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONQueryReturningStep.returning.123abae578f565e46045ae17",
+      "DeclaringType": "org.jooq.JSONQueryReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONQueryReturningStep.java",
+      "Signature": "Field<T> returning(DataType<?> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueDefaultStep.onEmpty.9800aff47cc3bb66b5fc7df7",
+      "DeclaringType": "org.jooq.JSONValueDefaultStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueDefaultStep.java",
+      "Signature": "JSONValueOnStep<T> onEmpty()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueDefaultStep.onError.289543c56521b3d4036786a3",
+      "DeclaringType": "org.jooq.JSONValueDefaultStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueDefaultStep.java",
+      "Signature": "JSONValueOnStep<T> onError()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueOnStep.default_.280fe713d8a5a189151aed8c",
+      "DeclaringType": "org.jooq.JSONValueOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueOnStep.java",
+      "Signature": "JSONValueDefaultStep<T> default_(Field<?> default_)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueOnStep.errorOnEmpty.111d2a66a6263e0f3d44da25",
+      "DeclaringType": "org.jooq.JSONValueOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueOnStep.java",
+      "Signature": "JSONValueOnStep<T> errorOnEmpty()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueOnStep.errorOnError.4b7f3546e3ebef12ffa9a945",
+      "DeclaringType": "org.jooq.JSONValueOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueOnStep.java",
+      "Signature": "JSONValueOnStep<T> errorOnError()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueOnStep.nullOnEmpty.12ca4d21235dc634edd04c88",
+      "DeclaringType": "org.jooq.JSONValueOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueOnStep.java",
+      "Signature": "JSONValueOnStep<T> nullOnEmpty()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueOnStep.nullOnError.497c0101703617517c1da535",
+      "DeclaringType": "org.jooq.JSONValueOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueOnStep.java",
+      "Signature": "JSONValueOnStep<T> nullOnError()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.JSONValueReturningStep.returning.123abae578f565e46045ae17",
+      "DeclaringType": "org.jooq.JSONValueReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/JSONValueReturningStep.java",
+      "Signature": "Field<T> returning(DataType<?> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonArray.01ec076832ebeffc6d728b12",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONArrayQueryNullStep<JSON> jsonArray(Select<? extends Record1<?>> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonArray.0267da581901b1917cb13f4a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayNullStep<JSON> jsonArray(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonArray.4a53a002748eb400ca8c68a2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayNullStep<JSON> jsonArray(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonArrayAgg.b8bb748dee3a676df6febfec",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayAggOrderByStep<JSON> jsonArrayAgg(Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonArrayAggDistinct.45f7abde94dc46eb1e0ddf02",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayAggOrderByStep<JSON> jsonArrayAggDistinct(Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonArrayLength.37987ca7bf83e05a58e265f4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> jsonArrayLength(Field<JSON> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonArrayLength.a40b2c864298e181910bb850",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> jsonArrayLength(JSON field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonEntry.4eca8664ef97f6d201399bc3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> jsonEntry(String key, Select<? extends Record1<T>> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> jsonEntry(Field<String> key, Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonEntry.5ad4f8d296fd0d000f10b3fe",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> jsonEntry(String key, Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonEntry.85e4b5dfaaff22a8390e97dd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> jsonEntry(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonEntry.b77188246f0daae47abf9dde",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> jsonEntry(Field<String> key, T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonEntry.c403c8ed0fa2342f457ec6ec",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> jsonEntry(Field<String> key, Select<? extends Record1<T>> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonEntry.f8d98a1ae9f4bdf218a07b84",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> jsonEntry(String key, T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonExists.0a1b52dd967df7f4ab8fae46",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONExistsOnStep jsonExists(Field<JSON> field, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonExists.1bae63c43bc9c62628a73897",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONExistsOnStep jsonExists(Field<JSON> field, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttribute.0115384be4f96075d5624a97",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetAttribute(Field<JSON> field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttribute.25078a7e51abf5132f95c0ce",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetAttribute(Field<JSON> field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttribute.29bd03e95d559659f45018e2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetAttribute(JSON field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttribute.8b73c9f0cf2d06d76c17a355",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetAttribute(JSON field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.209348c488416b8785d2cb9d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetAttributeAsText(JSON field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.50f355392b761f149148a8f5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetAttributeAsText(JSON field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.7526c4e51ec920449428fba1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetAttributeAsText(Field<JSON> field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.d8cc7d3c091235c986e188a4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetAttributeAsText(Field<JSON> field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElement.2d3c37fb8ab24f534e362435",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetElement(Field<JSON> field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElement.45396bb62bc8ea8d30d60ad6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetElement(JSON field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElement.789ecd51d7d8f07ca1c1e588",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetElement(Field<JSON> field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElement.f7ed6a21638fdee4eadb4f0e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonGetElement(JSON field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElementAsText.253d6771d838f18bd05f3f91",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetElementAsText(Field<JSON> field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElementAsText.695fcc6dd2ebea9f98757d54",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetElementAsText(JSON field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElementAsText.89745479c724bc06854c2505",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetElementAsText(Field<JSON> field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonGetElementAsText.978040652efa045813a26dfd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonGetElementAsText(JSON field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonInsert.068306175114ac1a7cd8219f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonInsert(Field<JSON> field, Field<String> path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonInsert.1e48ae39a531ba57945cb84e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonInsert(Field<JSON> field, Field<String> path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonInsert.8c96179778c08c16ddc191ec",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonInsert(Field<JSON> field, String path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonInsert.c56ad6e10bd26f2fd320edd5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonInsert(Field<JSON> field, String path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonKeyExists.1cd553117710bb14f54d4aa8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonKeyExists(JSON json, Field<String> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonKeyExists.4d913c91d2613cf241be671d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonKeyExists(Field<JSON> json, String key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonKeyExists.91016617f8d684e2e6d87b46",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonKeyExists(Field<JSON> json, Field<String> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonKeyExists.a554c831417c96b977735fbb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonKeyExists(JSON json, String key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonKeys.769e07366f8e327b79fa6afe",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonKeys(Field<JSON> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonKeys.a4504dc4e9ad04f1e5e78bd2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonKeys(JSON field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObject.284d9ce643aaff32b2a8334e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSON> jsonObject(Field<?>... entries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObject.2f2b47ff1e2bba1170a239a1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSON> jsonObject(JSONEntry<?>... entries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObject.56c7765a1b14b07fe73d5d94",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSON> jsonObject(Field<String> key, Select<? extends Record1<?>> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObject.789794393561da45648aa408",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSON> jsonObject(String key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObject.b92f3dc880ba3455a1490f19",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSON> jsonObject()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObject.c975a513b1ea00d1e1a35ddb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSON> jsonObject(Collection<? extends JSONEntry<?>> entries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObject.fb06d388d272794a20239241",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSON> jsonObject(Field<String> key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObjectAgg.15be32cd59ad8ce818eadb98",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSON> jsonObjectAgg(JSONEntry<?> entry)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObjectAgg.74b10d3750aa94126ac08bc5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSON> jsonObjectAgg(Field<String> key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObjectAgg.82740e70f52f41006740b9ec",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSON> jsonObjectAgg(String key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonObjectAgg.f70c3e2d4edfbee6c97cb64e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSON> jsonObjectAgg(Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonQuery.7999623b0e7923ac1f113cf1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONQueryOnStep<JSON> jsonQuery(Field<JSON> json, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonQuery.e1b7eba5091f828046c4fb4d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONQueryOnStep<JSON> jsonQuery(Field<JSON> json, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonRemove.7c53dd0a17e34db6dbf32d28",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonRemove(Field<JSON> field, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonRemove.b23b4f36e2077ecd0fe2eb31",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonRemove(Field<JSON> field, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonReplace.6ab4abab895983c7fe4141cb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonReplace(Field<JSON> field, Field<String> path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonReplace.71ed3112da76512a55bde0ab",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonReplace(Field<JSON> field, Field<String> path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonReplace.76b7550543385d2f4c0bd6b0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonReplace(Field<JSON> field, String path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonReplace.ad5d3b13551e40cda94f02fe",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonReplace(Field<JSON> field, String path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonSet.07e7bd8cb5e0ef9edb41983e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonSet(Field<JSON> field, Field<String> path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonSet.341bbd4668e02d87ed1e9681",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonSet(Field<JSON> field, String path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonSet.3d643342123ed808bda87fce",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonSet(Field<JSON> field, String path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonSet.45cdabc12e6eaa44c68f64de",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSON> jsonSet(Field<JSON> field, Field<String> path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonValue.18c955b5daea170d1e3799b9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONValueOnStep<JSON> jsonValue(Field<JSON> json, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonValue.f1c0f54a9895eb8385876f7d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONValueOnStep<JSON> jsonValue(Field<JSON> json, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbArray.347d6184b4802e82f552508c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayNullStep<JSONB> jsonbArray(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbArray.c16394c8eb34fbac9df03f80",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONArrayQueryNullStep<JSONB> jsonbArray(Select<? extends Record1<?>> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbArray.ff4b041a9231270251b827d2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayNullStep<JSONB> jsonbArray(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbArrayAgg.610fd60370ae26b959911c15",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayAggOrderByStep<JSONB> jsonbArrayAgg(Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbArrayAggDistinct.2b5ad3ded9e192a0d250c73d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONArrayAggOrderByStep<JSONB> jsonbArrayAggDistinct(Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbArrayLength.3d79bff560012793a0da14d3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> jsonbArrayLength(JSONB field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbArrayLength.495f896dd74c816d9eb169d3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> jsonbArrayLength(Field<JSONB> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbExists.2a02f75426f6f97d81f5c830",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONExistsOnStep jsonbExists(Field<JSONB> field, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbExists.e51e3b12fba535e94534cf40",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONExistsOnStep jsonbExists(Field<JSONB> field, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttribute.886c09a67a999d804bce5cf8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetAttribute(Field<JSONB> field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttribute.92be49e2d2e8653a32d12b3c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetAttribute(Field<JSONB> field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttribute.d425d8d4ced56fee35e18c7c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetAttribute(JSONB field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttribute.fbc7a166536409d73ed870be",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetAttribute(JSONB field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.377cf8b5b18aaf673285c19d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetAttributeAsText(JSONB field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.4135e228c5793d43e85d46ea",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetAttributeAsText(Field<JSONB> field, Field<String> attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.7afbfb2c7317679882ae7935",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetAttributeAsText(JSONB field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.fb58c179f7d5d6c7f66d74b6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetAttributeAsText(Field<JSONB> field, String attribute)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElement.24a1dc860f6166a5696103dd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetElement(Field<JSONB> field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElement.6a4b965853bf48d41ba7da9a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetElement(JSONB field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElement.bb58abb1c6ea7e797f9a408b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetElement(Field<JSONB> field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElement.fd1d20711cb9eb5b3ee447f7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbGetElement(JSONB field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.026605b358f60334047635b2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetElementAsText(Field<JSONB> field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.940682a879942f4d5561b51a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetElementAsText(JSONB field, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.b1314a62c3185325b488c68b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetElementAsText(Field<JSONB> field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.ec832952972986a94db9e48f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> jsonbGetElementAsText(JSONB field, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbInsert.07598d0e5785e972177af759",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbInsert(Field<JSONB> field, String path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbInsert.0c08cd473da7a60d6d4d163f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbInsert(Field<JSONB> field, Field<String> path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbInsert.5df032d5f224284dabbb039e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbInsert(Field<JSONB> field, Field<String> path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbInsert.b1db27493bcc45a42edcefc0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbInsert(Field<JSONB> field, String path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbKeyExists.6fd3c3bb62c4ebe39ef5234c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonbKeyExists(JSONB json, Field<String> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbKeyExists.ab21a9f3fa3bb29425139d9d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonbKeyExists(Field<JSONB> json, String key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbKeyExists.d047fd882faf2eb6035aa642",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonbKeyExists(Field<JSONB> json, Field<String> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbKeyExists.e19efd329d6af01a944f5d29",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition jsonbKeyExists(JSONB json, String key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbKeys.0f8a54d79d1ba4708ffd7b7d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbKeys(Field<JSONB> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbKeys.6fb612ce6f1a6b19856478c5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbKeys(JSONB field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObject.5ca239163cb6999d184e3a84",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSONB> jsonbObject()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObject.877f8a3ac2b19ac5c32850ce",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSONB> jsonbObject(Field<String> key, Select<? extends Record1<?>> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObject.ae50c9458234da56a4298ec7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSONB> jsonbObject(Field<String> key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObject.b959b7f22080c33e280081b9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSONB> jsonbObject(JSONEntry<?>... entries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObject.c2e9948b983f456761c52e33",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSONB> jsonbObject(String key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObject.e595d1275adc52b554984324",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSONB> jsonbObject(Field<?>... entries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObject.f983176a08e1542360398af7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectNullStep<JSONB> jsonbObject(Collection<? extends JSONEntry<?>> entries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObjectAgg.8191cc3555a14e4751fc92fd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSONB> jsonbObjectAgg(String key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObjectAgg.86e903232049ec16376ced07",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSONB> jsonbObjectAgg(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObjectAgg.d2e7ba26d4954e029706c2ca",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSONB> jsonbObjectAgg(JSONEntry<?> entry)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbObjectAgg.d6e71147f00301047716bfbb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONObjectAggNullStep<JSONB> jsonbObjectAgg(Field<String> key, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbQuery.73610ddf350798baa480bde4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONQueryOnStep<JSONB> jsonbQuery(Field<JSONB> json, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbQuery.a277488034c6ac239e330793",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONQueryOnStep<JSONB> jsonbQuery(Field<JSONB> json, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbRemove.7345e7fa49e319bfcb8ccbeb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbRemove(Field<JSONB> field, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbRemove.c70baa938e2652ca74aa34cf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbRemove(Field<JSONB> field, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbReplace.15b176c4285e188f68accbf7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbReplace(Field<JSONB> field, Field<String> path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbReplace.42af095627b93e164392fae6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbReplace(Field<JSONB> field, String path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbReplace.532c93b65acc18d680f8b051",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbReplace(Field<JSONB> field, Field<String> path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbReplace.8e971fa2a2c71aeca6f35e35",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbReplace(Field<JSONB> field, String path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbSet.18c9ab21368525889fc278ed",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbSet(Field<JSONB> field, String path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbSet.21109317bb1ac2058752caea",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbSet(Field<JSONB> field, String path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbSet.758664bd8659390b06c109d4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbSet(Field<JSONB> field, Field<String> path, Object value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbSet.7da8a1b5061a84046333c139",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<JSONB> jsonbSet(Field<JSONB> field, Field<String> path, Field<?> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbValue.43c30a067d807656c27b47e7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONValueOnStep<JSONB> jsonbValue(Field<JSONB> json, Field<String> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.jsonbValue.e3ad44dfde140a20c595c61e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONValueOnStep<JSONB> jsonbValue(Field<JSONB> json, String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.noJsonEntry.0fdebe23a048c3e15f04d5c5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> noJsonEntry(Class<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.noJsonEntry.2a7e0801afcc0d7f03be5f9f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "JSONEntry<?> noJsonEntry()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.noJsonEntry.939ac0c32b25e3852707efe4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> noJsonEntry(DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.noJsonEntry.ff9f92e3cc587b4c304ed8ff",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> JSONEntry<T> noJsonEntry(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.OracleJSONKeys",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/OracleJSONKeys.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.IsJson",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.IsJson",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.IsNotJson",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.IsNotJson",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONArray",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONArray",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONArrayAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONArrayAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONArrayLength",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONArrayLength",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONArrayQuery",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONArrayQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBArrayLength",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBArrayLength",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBGetAttribute",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBGetAttribute",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBGetAttributeAsText",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBGetAttributeAsText",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBGetElement",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBGetElement",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBGetElementAsText",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBGetElementAsText",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBInsert",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBInsert",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBKeyExists",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBKeyExists",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBKeys",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBKeys",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBRemove",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBRemove",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBReplace",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBReplace",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONBSet",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONBSet",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONGetAttribute",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONGetAttribute",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONGetAttributeAsText",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONGetAttributeAsText",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONGetElement",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONGetElement",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONGetElementAsText",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONGetElementAsText",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONInsert",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONInsert",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONKeyExists",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONKeyExists",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONKeys",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONKeys",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONObject",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONObject",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONObjectAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONObjectAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONQuery",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONRemove",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONRemove",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONReplace",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONReplace",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONSet",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONSet",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JSONValue",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JSONValue",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.IsJson",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/IsJson.java",
+      "Symbol": "org.jooq.impl.IsJson.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.IsNotJson",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/IsNotJson.java",
+      "Symbol": "org.jooq.impl.IsNotJson.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONArray",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONArray.java",
+      "Symbol": "org.jooq.impl.JSONArray.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONArrayAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONArrayAgg.java",
+      "Symbol": "org.jooq.impl.JSONArrayAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONArrayLength",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONArrayLength.java",
+      "Symbol": "org.jooq.impl.JSONArrayLength.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONArrayQuery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONArrayQuery.java",
+      "Symbol": "org.jooq.impl.JSONArrayQuery.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBArrayLength",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBArrayLength.java",
+      "Symbol": "org.jooq.impl.JSONBArrayLength.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBGetAttribute",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBGetAttribute.java",
+      "Symbol": "org.jooq.impl.JSONBGetAttribute.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBGetAttributeAsText",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBGetAttributeAsText.java",
+      "Symbol": "org.jooq.impl.JSONBGetAttributeAsText.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBGetElement",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBGetElement.java",
+      "Symbol": "org.jooq.impl.JSONBGetElement.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBGetElementAsText",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBGetElementAsText.java",
+      "Symbol": "org.jooq.impl.JSONBGetElementAsText.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBInsert",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBInsert.java",
+      "Symbol": "org.jooq.impl.JSONBInsert.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBKeyExists",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBKeyExists.java",
+      "Symbol": "org.jooq.impl.JSONBKeyExists.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBKeys",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBKeys.java",
+      "Symbol": "org.jooq.impl.JSONBKeys.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBRemove",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBRemove.java",
+      "Symbol": "org.jooq.impl.JSONBRemove.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBReplace",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBReplace.java",
+      "Symbol": "org.jooq.impl.JSONBReplace.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONBSet",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONBSet.java",
+      "Symbol": "org.jooq.impl.JSONBSet.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONConcat",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONConcat.java",
+      "Symbol": "org.jooq.impl.JSONConcat.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONEntryImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONEntryImpl.java",
+      "Symbol": "org.jooq.impl.JSONEntryImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONExists",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONExists.java",
+      "Symbol": "org.jooq.impl.JSONExists.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONFromText",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONFromText.java",
+      "Symbol": "org.jooq.impl.JSONFromText.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONGetAttribute",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONGetAttribute.java",
+      "Symbol": "org.jooq.impl.JSONGetAttribute.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONGetAttributeAsText",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONGetAttributeAsText.java",
+      "Symbol": "org.jooq.impl.JSONGetAttributeAsText.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONGetElement",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONGetElement.java",
+      "Symbol": "org.jooq.impl.JSONGetElement.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONGetElementAsText",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONGetElementAsText.java",
+      "Symbol": "org.jooq.impl.JSONGetElementAsText.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONInsert",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONInsert.java",
+      "Symbol": "org.jooq.impl.JSONInsert.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONKeyExists",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONKeyExists.java",
+      "Symbol": "org.jooq.impl.JSONKeyExists.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONKeys",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONKeys.java",
+      "Symbol": "org.jooq.impl.JSONKeys.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONNull",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONNull.java",
+      "Symbol": "org.jooq.impl.JSONNull.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONObject",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONObject.java",
+      "Symbol": "org.jooq.impl.JSONObject.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONObjectAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONObjectAgg.java",
+      "Symbol": "org.jooq.impl.JSONObjectAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONQuery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONQuery.java",
+      "Symbol": "org.jooq.impl.JSONQuery.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONRemove",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONRemove.java",
+      "Symbol": "org.jooq.impl.JSONRemove.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONReplace",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONReplace.java",
+      "Symbol": "org.jooq.impl.JSONReplace.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONReturning",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONReturning.java",
+      "Symbol": "org.jooq.impl.JSONReturning.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONSet",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONSet.java",
+      "Symbol": "org.jooq.impl.JSONSet.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JSONValue",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JSONValue.java",
+      "Symbol": "org.jooq.impl.JSONValue.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NoJSONEntry",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NoJSONEntry.java",
+      "Symbol": "org.jooq.impl.NoJSONEntry.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

@@ -1,0 +1,1354 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E11",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.impl.DSL.array.37c0b765b50d82be4959fd13",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> array(Field<T>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.array.46e786e467ad9ad15fb663c0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> array(Select<? extends Record1<T>> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.array.c81681161e44269345fa312e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> array(T... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.array.cd3cb8ec1ed73eeea4331b5f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> array(Collection<? extends Field<T>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAllMatch.3ac415c25bb466c44e542982",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAllMatch(Field<T[]> array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAllMatch.6f89e19903412abb8f5b5f46",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAllMatch(Field<T[]> array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAllMatch.76f69a6d78b4aaf9b358549b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAllMatch(T[] array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAllMatch.c3401bbdb89f19506bedcac4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAllMatch(T[] array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAnyMatch.6b249667a466be95fe487224",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAnyMatch(T[] array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAnyMatch.74d36c4243a15879847c1182",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAnyMatch(T[] array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAnyMatch.c907d448b738de41446df425",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAnyMatch(Field<T[]> array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAnyMatch.e478ba769e01ecb2e134ec52",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayAnyMatch(Field<T[]> array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAppend.13cfbecb54e7f2ab035b0b74",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(Field<T[]> array, T append)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAppend.223ea476c03363eb0408e2d1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(T[] array, T append)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAppend.277ab1bb2db21a8e893b5b17",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(Field<T[]> array, Field<T> append)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAppend.2aebd5f9059b9574452d9b64",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(T[] array, Field<T> append)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayConcat.19407c2966f4828a2fa5a831",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayConcat(T[] array1, T[] array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayConcat.87bf54cb6f51a5b741288085",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayConcat(Field<T[]> array1, Field<T[]> array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayConcat.92a0d3abf63cd4b76cdda95c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayConcat(Field<T[]> array1, T[] array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayConcat.d2dd7bc9081a154a048426ed",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayConcat(T[] array1, Field<T[]> array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayContains.a380b0c557ff5779b3f0163d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayContains(Field<T[]> array, Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayContains.d028831d849bafa8c50accc7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayContains(T[] array, T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayFilter.0f6ede09d3ab99882901bfd8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayFilter(Field<T[]> array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayFilter.1a97c64882ebf1f8197dcb4b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayFilter(Field<T[]> array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayFilter.67e0793c737c9ad84f50e9ea",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayFilter(T[] array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayFilter.92e73006898138a063d78b62",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayFilter(T[] array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayGet.57d3e9e217cd52af3773c1ef",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> arrayGet(Field<T[]> array, Field<Integer> index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayGet.f1209e644c7de7a29e02e9dc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> arrayGet(Field<T[]> array, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayMap.287b5b2be08df2c7fdc1c489",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T, U> Field<U[]> arrayMap(Field<T[]> array, Lambda1<Field<T>, Field<U>> mapper)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayMap.2d6561d97fe618eeec735977",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T, U> Field<U[]> arrayMap(T[] array, Lambda1<Field<T>, Field<U>> mapper)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayMap.41f53dcf5eb452e490901fa8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T, U> Field<U[]> arrayMap(T[] array, Function1<? super Field<T>, ? extends Field<U>> mapper)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayMap.4e50b84eefc99c432d9fe367",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T, U> Field<U[]> arrayMap(Field<T[]> array, Function1<? super Field<T>, ? extends Field<U>> mapper)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayNoneMatch.81ce24148eb870747b0ff2d1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayNoneMatch(T[] array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayNoneMatch.ab2e3a453b17c455159bee04",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayNoneMatch(Field<T[]> array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayNoneMatch.de759a3fb200e3d590acd12a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayNoneMatch(T[] array, Function1<? super Field<T>, ? extends Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayNoneMatch.ebf468e016d21070c777d37a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayNoneMatch(Field<T[]> array, Lambda1<Field<T>, Condition> predicate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayOverlap.23411261d63241cb47c2b19b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayOverlap(Field<T[]> array1, T[] array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayOverlap.2b6b8225ec9f3434cf82c581",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayOverlap(T[] array1, Field<T[]> array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayOverlap.3004fdac6a077c0dd113a753",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayOverlap(T[] array1, T[] array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayOverlap.6aedb20e8331f427a98b11e1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Condition arrayOverlap(Field<T[]> array1, Field<T[]> array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayPrepend.063456391f73aafaa042c550",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(T prepend, T[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayPrepend.16286dd3d8dc1ab72ed6121d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(Field<T> prepend, T[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayPrepend.af7a1c2b684b9f8ef5266038",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(Field<T> prepend, Field<T[]> array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayPrepend.b475947f49d14937775a4688",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(T prepend, Field<T[]> array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayRemove.003f25bbe211f846eaad4cb3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(Field<T[]> array, T remove)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayRemove.006d657150b297558066a9e7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(T[] array, Field<T> remove)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayRemove.0ab5cd49a32db7fcb93621b8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(T[] array, T remove)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayRemove.4f084735c72786f1abcc89f0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(Field<T[]> array, Field<T> remove)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayReplace.131b6194f94aecf8601c87a2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayReplace(Field<T[]> array, Field<T> search, Field<T> replace)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayReplace.c18089a831adf24493fae4f0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayReplace(T[] array, T search, T replace)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayReverse.5579c7cf6bd456dc0546040a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayReverse(Field<T[]> array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayReverse.e47b524da2b9f050acf5082d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T[]> arrayReverse(T[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayToString.7206a80b54d7a3bd393d87a2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> arrayToString(Object[] array, String delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayToString.787ca9a0c15910d651495cda",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> arrayToString(Field<? extends Object[]> array, Field<String> delimiter, Field<String> nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayToString.79249f5254c1f330e9fee094",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> arrayToString(Object[] array, String delimiter, String nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayToString.a95bb940dcbfab62c0360776",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> arrayToString(Field<? extends Object[]> array, Field<String> delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.cardinality.ef87cfa8bfdad02210bb22b3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> cardinality(Field<? extends Object[]> array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringToArray.0e843bd8b9699ba0eeeb89c9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String[]> stringToArray(String string, String delimiter, String nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringToArray.50e36bb8859ba00ae776d0b4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String[]> stringToArray(Field<String> string, Field<String> delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringToArray.be89873ef19e0178d1b5ca13",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String[]> stringToArray(String string, String delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringToArray.f27f1606990b607e67c1fa99",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String[]> stringToArray(Field<String> string, Field<String> delimiter, Field<String> nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayAppend.32b7cf0415393a21e6996d03",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(T[] array, T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayAppend.3ca94fa457c76bbb9f4f223f",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(T[] array, Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayAppend.7bf21458f10aaf54a8080d37",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(Field<T[]> array, Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayAppend.dca51b913612fc662ca40bdb",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayAppend(Field<T[]> array, T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayCat.1d469bcd9b7adba7ddcd3891",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayCat(Field<T[]> array1, T[] array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayCat.29ee3def57aa816642844865",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayCat(Field<T[]> array1, Field<T[]> array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayCat.2df4d1373345e3261142df7b",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayCat(T[] array1, Field<T[]> array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayCat.e80c3ebf6955072163355b4b",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayCat(T[] array1, T[] array2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.1b48e07ccb78612288b14eea",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Integer[] dimensions, Integer[] bounds)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.6d52b4f52493bdfd0c8797d3",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Integer[] dimensions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.7d54a02cfe2e056b483e37f2",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(T value, Field<Integer[]> dimensions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.990750a7f2b4b03347286971",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(T value, Integer[] dimensions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.b584d9e21b4f47a689e4bb52",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Field<Integer[]> dimensions, Field<Integer[]> bounds)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.c6dc1146669d29163f5fd33c",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(T value, Integer[] dimensions, Integer[] bounds)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.dd80e6a4805b98edd9212952",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(T value, Field<Integer[]> dimensions, Field<Integer[]> bounds)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.fb690da3e4f887cc5d9eb708",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Field<Integer[]> dimensions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayLength.ba2fba2b6cf17fd2506f2a21",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<Integer> arrayLength(Field<? extends Object[]> array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayLength.d9190852b0d1eb3098ff5ce2",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<Integer> arrayLength(Object[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayOverlap.19cc6e773e796b95424c879f",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Condition arrayOverlap(Field<T[]> left, T[] right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayOverlap.c8d9cd7f6941dcbb29abf9d2",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Condition arrayOverlap(T[] left, T[] right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayOverlap.d8d5a7e4068f506b2488612d",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Condition arrayOverlap(T[] left, Field<T[]> right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayOverlap.f8c82154556836e84b2d2f71",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Condition arrayOverlap(Field<T[]> left, Field<T[]> right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayPrepend.55a9d4d1d4fbf972f16da42c",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(T value, T[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayPrepend.75dfbf03e681070838d11d15",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(Field<T> value, T[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayPrepend.a689c9cf414c0f89e16b5a6e",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(T value, Field<T[]> array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayPrepend.d576474800b71dc6158b694d",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayPrepend(Field<T> value, Field<T[]> array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayRemove.8057c59e31404f5e18f20bf5",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(T[] array, T element)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayRemove.a8c0a763063c81dea18cc094",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(Field<T[]> array, Field<T> element)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayRemove.c2fde08a843e7a7efbe2976e",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(Field<T[]> array, T element)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayRemove.dc8f2171c48ff721964c0448",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayRemove(T[] array, Field<T> element)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayReplace.116c51d121e4f2fbe62a4755",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayReplace(T[] array, Field<T> search, Field<T> replace)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayReplace.131b6194f94aecf8601c87a2",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayReplace(Field<T[]> array, Field<T> search, Field<T> replace)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayReplace.6b1dd66f45e95bd6f264c0d6",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayReplace(Field<T[]> array, T search, T replace)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayReplace.c18089a831adf24493fae4f0",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "<T> Field<T[]> arrayReplace(T[] array, T search, T replace)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayToString.1678636ceb2360e40402db93",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String> arrayToString(Object[] array, Field<String> delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayToString.7206a80b54d7a3bd393d87a2",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String> arrayToString(Object[] array, String delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayToString.835b0d7d8e71909def49a585",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String> arrayToString(Field<? extends Object[]> array, String delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.arrayToString.a95bb940dcbfab62c0360776",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String> arrayToString(Field<? extends Object[]> array, Field<String> delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.0e843bd8b9699ba0eeeb89c9",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(String string, String delimiter, String nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.182b378c063eb2eb90b7fa03",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(String string, Field<String> delimiter, Field<String> nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.18629c45995e80d91e537fbf",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(String string, Field<String> delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.50e36bb8859ba00ae776d0b4",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(Field<String> string, Field<String> delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.528c70c3901653a186846541",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(Field<String> string, String delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.b2402391e8f02c44acb6e21c",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(Field<String> string, String delimiter, String nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.be89873ef19e0178d1b5ca13",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(String string, String delimiter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.stringToArray.f27f1606990b607e67c1fa99",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<String[]> stringToArray(Field<String> string, Field<String> delimiter, Field<String> nullString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.Array",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Array",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayAllMatch",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayAllMatch",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayAnyMatch",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayAnyMatch",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayAppend",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayAppend",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayConcat",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayConcat",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayContains",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayContains",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayFilter",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayFilter",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayGet",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayGet",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayMap",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayMap",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayNoneMatch",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayNoneMatch",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayOverlap",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayOverlap",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayPrepend",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayPrepend",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayQuery",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayRemove",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayRemove",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayReplace",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayReplace",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayReverse",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayReverse",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayToString",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayToString",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Cardinality",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Cardinality",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.StringToArray",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.StringToArray",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Array",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Array.java",
+      "Symbol": "org.jooq.impl.Array.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayAllMatch",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayAllMatch.java",
+      "Symbol": "org.jooq.impl.ArrayAllMatch.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayAnyMatch",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayAnyMatch.java",
+      "Symbol": "org.jooq.impl.ArrayAnyMatch.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayAppend",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayAppend.java",
+      "Symbol": "org.jooq.impl.ArrayAppend.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayConcat",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayConcat.java",
+      "Symbol": "org.jooq.impl.ArrayConcat.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayContains",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayContains.java",
+      "Symbol": "org.jooq.impl.ArrayContains.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayFilter",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayFilter.java",
+      "Symbol": "org.jooq.impl.ArrayFilter.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayGet",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayGet.java",
+      "Symbol": "org.jooq.impl.ArrayGet.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayGet.Standard",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayGet.java",
+      "Symbol": "org.jooq.impl.ArrayGet.Standard.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayMap",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayMap.java",
+      "Symbol": "org.jooq.impl.ArrayMap.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayNoneMatch",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayNoneMatch.java",
+      "Symbol": "org.jooq.impl.ArrayNoneMatch.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayOfValues",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayOfValues.java",
+      "Symbol": "org.jooq.impl.ArrayOfValues.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q03"
+      ]
+    },
+    {
+      "Id": "renderer.ArrayOfValues.ClickHouseUnnest",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayOfValues.java",
+      "Symbol": "org.jooq.impl.ArrayOfValues.ClickHouseUnnest.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q03"
+      ]
+    },
+    {
+      "Id": "renderer.ArrayOfValues.StandardUnnest",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayOfValues.java",
+      "Symbol": "org.jooq.impl.ArrayOfValues.StandardUnnest.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q03"
+      ]
+    },
+    {
+      "Id": "renderer.ArrayOverlap",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayOverlap.java",
+      "Symbol": "org.jooq.impl.ArrayOverlap.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayPrepend",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayPrepend.java",
+      "Symbol": "org.jooq.impl.ArrayPrepend.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayQuery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayQuery.java",
+      "Symbol": "org.jooq.impl.ArrayQuery.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayRemove",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayRemove.java",
+      "Symbol": "org.jooq.impl.ArrayRemove.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayReplace",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayReplace.java",
+      "Symbol": "org.jooq.impl.ArrayReplace.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayReverse",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayReverse.java",
+      "Symbol": "org.jooq.impl.ArrayReverse.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayTable.java",
+      "Symbol": "org.jooq.impl.ArrayTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q03"
+      ]
+    },
+    {
+      "Id": "renderer.ArrayTable.ClickHouseUnnest",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayTable.java",
+      "Symbol": "org.jooq.impl.ArrayTable.ClickHouseUnnest.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q03"
+      ]
+    },
+    {
+      "Id": "renderer.ArrayTable.StandardUnnest",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayTable.java",
+      "Symbol": "org.jooq.impl.ArrayTable.StandardUnnest.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q03"
+      ]
+    },
+    {
+      "Id": "renderer.ArrayTableEmulation",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayTableEmulation.java",
+      "Symbol": "org.jooq.impl.ArrayTableEmulation.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q03"
+      ]
+    },
+    {
+      "Id": "renderer.ArrayToString",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayToString.java",
+      "Symbol": "org.jooq.impl.ArrayToString.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Cardinality",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Cardinality.java",
+      "Symbol": "org.jooq.impl.Cardinality.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.StringToArray",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StringToArray.java",
+      "Symbol": "org.jooq.impl.StringToArray.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "M03",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.delete.c40ec408de70d5aeb5a9dc68",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<R extends Record> DeleteUsingStep<R> delete(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.deleteFrom.cdaf93b79002f3289b200541",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<R extends Record> DeleteUsingStep<R> deleteFrom(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.deleteQuery.2563e556732f3404f731a39a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "<R extends Record> DeleteQuery<R> deleteQuery(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.and.5b4016bf094371b141f513e5",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> and(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.and.7d91ca71421b2f76481086e8",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> and(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.and.8ce793cb189788208e1fb5ca",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> and(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.and.cb8acde32e0fdf90f78c9625",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> and(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.and.e22fa7725390c6bc8975d032",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> and(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.and.e98d2d4250fc95ff4dd56b0e",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> and(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.andExists.0862dbf12d6ce68a199ad034",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> andExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.andNot.530b2f10201484dafbe73097",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> andNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.andNot.afb05fe1e88548a3f9db0774",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> andNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.andNotExists.f31a05219e89aa0157890f11",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> andNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.or.07d612feeb120e809d9bf785",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> or(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.or.7a8e952543d9cf2d4b76a8db",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> or(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.or.8ac8664a54c0e7bf5a934d23",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> or(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.or.9bbabb533396a6ed3a5a6b82",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> or(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.or.c821d9f34aa5029e26d3c9a7",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> or(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.or.dd7986cfe076d0220a14612d",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> or(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.orExists.c2d2b5463debdccbc82f6030",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> orExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.orNot.289e4af56bd3739f04b6cef1",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> orNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.orNot.3628726e2c3ed0d96c6c74db",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> orNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteConditionStep.orNotExists.4baae015c1706f1092046daa",
+      "DeclaringType": "org.jooq.DeleteConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteConditionStep.java",
+      "Signature": "DeleteConditionStep<R> orNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteLimitStep.limit.8fca06f4d5050a84447b5c1c",
+      "DeclaringType": "org.jooq.DeleteLimitStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteLimitStep.java",
+      "Signature": "DeleteReturningStep<R> limit(Field<? extends Number> numberOfRows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteLimitStep.limit.ad8c2139abf0acfd54397e56",
+      "DeclaringType": "org.jooq.DeleteLimitStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteLimitStep.java",
+      "Signature": "DeleteReturningStep<R> limit(Number numberOfRows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteOrderByStep.orderBy.1f0202ba20e05f72857af496",
+      "DeclaringType": "org.jooq.DeleteOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteOrderByStep.java",
+      "Signature": "DeleteLimitStep<R> orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteOrderByStep.orderBy.f19a150ff8460bd0d3c7e453",
+      "DeclaringType": "org.jooq.DeleteOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteOrderByStep.java",
+      "Signature": "DeleteLimitStep<R> orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteOrderByStep.orderBy.f68133d0d13efefdce72b865",
+      "DeclaringType": "org.jooq.DeleteOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteOrderByStep.java",
+      "Signature": "DeleteLimitStep<R> orderBy(int... fieldIndexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addConditions.260b26a6173db86fe1b25628",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addConditions(Operator operator, Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addConditions.50dcdc103c75bdde3c7d7588",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addConditions(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addConditions.59541224cea95b5b7e2e4bbc",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addConditions(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addConditions.9052a333a1319f4e741bb5d8",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addConditions(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addConditions.b6fb77ee9a7d6142a1cfb4d3",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addConditions(Operator operator, Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addConditions.e90709097b09272d58b8e45b",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addConditions(Operator operator, Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addLimit.69e3a1fd074e0b5fcf0804c0",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addLimit(Number numberOfRows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addLimit.faca757bbc0ad853d072f377",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addLimit(Field<? extends Number> numberOfRows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addOrderBy.3d27a6fa064a5efc9243b364",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addOrderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addOrderBy.e0ae2e508c8f3555101ff31d",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addOrderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addUsing.187d30ffc6152e567b4655e6",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addUsing(TableLike<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addUsing.977685d5ce7803ea712d9fa8",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addUsing(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.addUsing.9c7d9ba953aec910e57dcb1d",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void addUsing(Collection<? extends TableLike<?>> tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.getReturnedRecord.3ca4cdec6d8fc92d8db73570",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "R getReturnedRecord()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.getReturnedRecords.a1aea544d8d74b8d9a9351ce",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "Result<R> getReturnedRecords()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.05b3bd21e15b51159903d94e",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(Collection<? extends TableLike<?>> tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.30271beb41d794092ac8698d",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.3f49ccdc97ae31b7796b8745",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(TableLike<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.68cf5ce09ce722cd9b7e67f0",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.89047f5c6f83de8c3c253cdd",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.b845f63323cacaf904001711",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.e40957e240a0f5120e9b68e4",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteUsingStep.using.f4211286ddb2ba26beead92d",
+      "DeclaringType": "org.jooq.DeleteUsingStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteUsingStep.java",
+      "Signature": "DeleteWhereStep<R> using(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.1441cafc2bb29fd2e9bf6c17",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.31295e8f1a1bfcadf42fb4ac",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.5e70a2dd94c781ee1cd09197",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.704cc14e4421cbfa969bb92d",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.830a4e06a5ae11792b4c7fc0",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.8dee30827b3cf3273982ac41",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.bb952c53270ded13f9828963",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.where.f5fb326ca66aa496a94dca18",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> where(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.whereExists.014d20a9120c551b7b2d20f1",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> whereExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteWhereStep.whereNotExists.ee96fe1f44376bee0b5529f4",
+      "DeclaringType": "org.jooq.DeleteWhereStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteWhereStep.java",
+      "Signature": "DeleteConditionStep<R> whereNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.delete.c40ec408de70d5aeb5a9dc68",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> DeleteUsingStep<R> delete(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.deleteFrom.cdaf93b79002f3289b200541",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> DeleteUsingStep<R> deleteFrom(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.Delete",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Delete",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DeleteReturning",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DeleteReturning",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DeleteQueryImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DeleteQueryImpl.java",
+      "Symbol": "org.jooq.impl.DeleteQueryImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}
