@@ -31,6 +31,7 @@ internal static partial class Program
         VerifyOffsetTimes();
         VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
+        WriteSqliteMathCases(Path.Combine(Path.GetDirectoryName(args[0])!, "sqlite-math.json"));
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
         output.WriteStartArray();
@@ -200,6 +201,19 @@ internal static partial class Program
         Sqlite("uuid-roundtrip", Sql.BinToUuid(Sql.UuidToBin(uuid)));
         Sqlite("uuid-null", Sql.BinToUuidNullable((byte[]?)null));
         Sqlite("new-uuid", Sql.Uuid());
+        Sqlite("portable-ascii", Sql.Ascii("😀a"));
+        Sqlite("portable-ascii-empty", Sql.Ascii(""));
+        Sqlite("portable-reverse", Sql.Reverse("A😀\0ç"));
+        Sqlite("portable-translate", Sql.Translate("a🎉b🎉c", "🎉acab", "😀X"));
+        Sqlite("portable-translate-nul", Sql.Translate("a\0b", "\0", "x"));
+        Sqlite("portable-split-negative", Sql.SplitPart("a::😀::::z","::",-2));
+        Sqlite("portable-split-last", Sql.SplitPart("a::😀::::z","::",-1));
+        Sqlite("portable-split-alignment", Sql.SplitPart("AA","䄀",1));
+        Sqlite("portable-split-alignment-be", Sql.SplitPart("䄀䄀","A",1));
+        Sqlite("portable-split-empty", Sql.SplitPart("abc","",1));
+        Sqlite("portable-index-nul", Sql.SubstringIndex("a\0b\0c","\0",2));
+        Sqlite("portable-index-negative", Sql.SubstringIndex("a::b::::c","::",-2));
+        Sqlite("portable-index-over", Sql.SubstringIndex("abc","::",int.MinValue));
         Sqlite("portable-pi", Sql.Pi());
         Sqlite("portable-e", Sql.E());
         Sqlite("portable-tau", Sql.Tau());
@@ -406,15 +420,15 @@ internal static partial class Program
         return writer;
     }
 
-    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null, bool vendorSettings = false) : ISqlWriter
+    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null, bool vendorSettings = false, bool math = false) : ISqlWriter
     {
         private readonly StringBuilder output = new();
         public string Sql => output.ToString();
         public List<ParameterOccurrence> Parameters { get; } = [];
         public SqlProfile Profile { get; } = new(family,
             family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.MySql => new(8, 4), DatabaseFamily.MariaDb => new(11, 8), _ => new(3, 45) },
-            family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
-            PlaceholderStyle.Named, vendorSettings
+            family == DatabaseFamily.PostgreSql ? new(19, 0) : math ? new(4, 0) : new(99, 0),
+            PlaceholderStyle.Named, math ? ImmutableDictionary<string,string>.Empty.Add(SqliteMathWriter.Setting, "1") : vendorSettings
                 ? ImmutableDictionary<string, string>.Empty.Add("TimeZone", "UTC").Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
                 : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);

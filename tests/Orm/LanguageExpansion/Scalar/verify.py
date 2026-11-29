@@ -32,7 +32,17 @@ def main():
         use_servers = any(os.getenv(key) for key, _ in server_checks.ENGINES.values())
         native = [str(work / "publish/Korda.Orm.LanguageExpansion.Tests"), str(cases)]
         subprocess.run([*native, str(server)] if use_servers else native, cwd=ROOT, check=True)
+        math_env = os.environ.copy()
+        math_lib = math_env.get("KORDA_SQLITE_MATH_LIBDIR")
+        if math_lib:
+            math_env["LD_LIBRARY_PATH"] = math_lib + os.pathsep + math_env.get("LD_LIBRARY_PATH", "")
+        subprocess.run(["python3", HERE / "sqlite_math_checks.py", work / "sqlite-math.json",
+                        *(["require"] if math_lib else [])], env=math_env, check=True)
         expected = {
+            "portable-ascii": 128512, "portable-ascii-empty": 0, "portable-reverse": "ç\0😀A",
+            "portable-translate": "X😀😀", "portable-translate-nul": "axb", "portable-split-negative": "",
+            "portable-split-last": "z", "portable-split-alignment": "AA", "portable-split-alignment-be": "䄀䄀", "portable-split-empty": "abc", "portable-index-nul": "a\0b",
+            "portable-index-negative": "::c", "portable-index-over": "abc",
             "portable-pi": 3.141592653589793, "portable-e": 2.718281828459045, "portable-tau": 6.283185307179586,
             "portable-deg": 0.0, "portable-rad": 3.141592653589793, "portable-sign": -1, "portable-ceil": -1.0,
             "portable-floor": -2.0, "portable-huge": 1e150, "portable-left": "😀a", "portable-right": "😀",
@@ -85,6 +95,16 @@ def main():
         clocks = {"server-clock-precision": "CURRENT_TIMESTAMP", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
                   "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
         expected.update(dict.fromkeys(clocks, True))
+        encoded_cases = [case for case in json.loads(cases.read_text())
+                         if case["case"].startswith(("portable-reverse", "portable-translate", "portable-split", "portable-index"))]
+        for encoding in ("UTF-8", "UTF-16le", "UTF-16be"):
+            with sqlite3.connect(":memory:") as encoded:
+                encoded.execute(f"PRAGMA encoding='{encoding}'")
+                encoded.execute("CREATE TABLE encoding_fixture(i INTEGER)")
+                for case in encoded_cases:
+                    value = encoded.execute("SELECT " + case["sql"], [arg["value"] for arg in case["arguments"]]).fetchone()[0]
+                    if value != expected[case["case"]]:
+                        raise AssertionError(f"{encoding} {case['case']} returned {value!r}")
         with sqlite3.connect(":memory:") as connection:
             results = {}
             for case in json.loads(cases.read_text()):

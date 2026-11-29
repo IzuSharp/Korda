@@ -6,6 +6,7 @@ internal static class PortableScalarWriter
 {
     internal static bool TryWrite(FunctionNode field, ISqlWriter writer)
     {
+        if (PortableTextWriter.TryWrite(field, writer)) return true;
         var family = writer.Profile.Family;
         if (family == DatabaseFamily.Sqlite && Sqlite(field, writer)) return true;
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && MySql(field, writer)) return true;
@@ -31,7 +32,7 @@ internal static class PortableScalarWriter
             FunctionId.Pi => "3.141592653589793", FunctionId.E => "2.718281828459045",
             FunctionId.Tau => "6.283185307179586", FunctionId.Rand => "CAST(RANDOM() AS REAL)",
             FunctionId.Deg => "a*57.29577951308232", FunctionId.Rad => "a*0.017453292519943295",
-            FunctionId.Sign => "SIGN(a)",
+            FunctionId.Sign => "SIGN(a)", FunctionId.Ascii => "COALESCE(UNICODE(SUBSTR(a,1,1)),0)",
             FunctionId.Ceil => $"CASE WHEN {integral} THEN a ELSE CAST(CAST(a AS INTEGER)+(a>CAST(a AS INTEGER)) AS REAL) END",
             FunctionId.Floor => $"CASE WHEN {integral} THEN a ELSE CAST(CAST(a AS INTEGER)-(a<CAST(a AS INTEGER)) AS REAL) END",
             FunctionId.Left => "SUBSTR(a,1,b)", FunctionId.Right => "SUBSTR(a,-b)",
@@ -59,6 +60,11 @@ internal static class PortableScalarWriter
             FunctionId.Atanh => "LN((1.0+a)/(1.0-a))/2.0", FunctionId.Acoth => "LN((a+1.0)/(a-1.0))/2.0",
             FunctionId.Cosh => "(EXP(2.0*a)+1.0)/(2.0*EXP(a))", FunctionId.Sinh => "(EXP(2.0*a)-1.0)/(2.0*EXP(a))",
             FunctionId.Tanh => "(EXP(2.0*a)-1.0)/(EXP(2.0*a)+1.0)", FunctionId.Coth => "(EXP(2.0*a)+1.0)/(EXP(2.0*a)-1.0)",
+            FunctionId.SplitPart => "SUBSTRING(SUBSTRING_INDEX(a,b,c),CASE c WHEN 1 THEN 1 ELSE CHAR_LENGTH(SUBSTRING_INDEX(a,b,c-1))+CHAR_LENGTH(b)+1 END)",
+            FunctionId.BinaryLtrim or FunctionId.BinaryRtrim or FunctionId.BinaryTrim => BinaryTrim(field.Function, writer.Profile.Family),
+            FunctionId.EpochLarge => "TIMESTAMPDIFF(SECOND,DATE '1970-01-01',a)",
+            FunctionId.Epoch => "CASE WHEN TIMESTAMPDIFF(SECOND,DATE '1970-01-01',a) BETWEEN -2147483648 AND 2147483647 " +
+                "THEN TIMESTAMPDIFF(SECOND,DATE '1970-01-01',a) ELSE ABS(CAST('-9223372036854775808' AS SIGNED)) END",
             FunctionId.Cbrt => "POWER(a,1e0/3e0)", FunctionId.ToHex => "HEX(CAST(a AS SIGNED))",
             FunctionId.WidthBucket => "CASE WHEN a<b THEN 0 WHEN a>=c THEN d+1 ELSE FLOOR((a-b)*d/(c-b))+1 END",
             FunctionId.BitSet => field.Arguments.Length == 2 ? Signed("(a | (1 << b))") :
@@ -83,10 +89,21 @@ internal static class PortableScalarWriter
             bits + " & 2147483648)<>0 THEN 4294967296 ELSE 0 END)";
     }
 
+    private static string BinaryTrim(FunctionId id, DatabaseFamily family)
+    {
+        // A byte set becomes alternatives of fixed-width hexadecimal pairs.
+        // Anchoring at a byte-aligned end keeps matching independent of text encoding.
+        string separator = family == DatabaseFamily.MySql ? "'$1|'" : "CHAR(92,49,124)";
+        string bytes = $"REGEXP_REPLACE(CONVERT(HEX(b) USING utf8mb4),'(..)(?=..)',{separator})";
+        string leading = $"'^(?:',{bytes},')+'", trailing = $"'(?:',{bytes},')+$'";
+        string pattern = id == FunctionId.BinaryLtrim ? leading : id == FunctionId.BinaryRtrim ? trailing : leading + ",'|'," + trailing;
+        return "CASE WHEN OCTET_LENGTH(b)=0 THEN a ELSE UNHEX(REGEXP_REPLACE(CONVERT(HEX(a) USING utf8mb4),CONCAT(" + pattern + "),'')) END";
+    }
+
     private static bool HasRelation(SqlNode node) => node is ColumnNode or SqlFragmentNode or QueryNode ||
         QueryExpressions.Children(node).Any(HasRelation);
 
-    private static void WithArgs(FunctionNode field, ISqlWriter writer, string formula, string materialization, bool preventMerge = false)
+    internal static void WithArgs(FunctionNode field, ISqlWriter writer, string formula, string materialization, bool preventMerge = false)
     {
         var names = "abcd"[..field.Arguments.Length];
         writer.Write("(WITH scalar_args(" + string.Join(",", names.AsEnumerable()) + ") " + materialization + " (SELECT ");
@@ -104,7 +121,8 @@ internal static class PortableScalarWriter
         for (int i = 0; i < expression.Length; i++)
         {
             char c = expression[i];
-            if (c < 'a' || c > 'd') continue;
+            if (c < 'a' || c > 'd' || i>0 && char.IsAsciiLetterOrDigit(expression[i-1]) ||
+                i+1<expression.Length && char.IsAsciiLetterOrDigit(expression[i+1])) continue;
             writer.Write(expression[start..i]);
             writer.Write("("); writer.Visit(field.Arguments[c-'a'], 0); writer.Write(")");
             start = i + 1;
@@ -117,7 +135,14 @@ internal static class PortableScalarWriter
         for (int i = 0; i < field.Arguments.Length; i++)
         {
             if (i > 0) writer.Write(", ");
-            writer.Visit(field.Arguments[i], 0);
+            var argument = field.Arguments[i];
+            // MySQL derives a bare parameter's CTE column from the connection charset.
+            // Invalid UTF-8 bytes can disappear before HEX inspects the value.
+            bool binary = writer.Profile.Family == DatabaseFamily.MySql &&
+                SqlSemanticBuilder.RelationalFieldType(argument)?.Id.Value == "binary";
+            if (binary) writer.Write("CAST(");
+            writer.Visit(argument, 0);
+            if (binary) writer.Write(" AS BINARY)");
         }
     }
 }

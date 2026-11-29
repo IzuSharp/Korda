@@ -49,12 +49,7 @@ internal static class ScalarFunctionWriter
 
         if (PortableScalarWriter.TryWrite(node, writer)) return true;
 
-        // SQLite's math extension is optional. The maintained baseline profile does
-        // not guarantee it, even when the workstation's own SQLite happens to have it.
-        if (sqlite && (spec.Result == ScalarType.Float64 && node.Function is not
-                (FunctionId.Minus or FunctionId.Neg or FunctionId.Abs or FunctionId.Square or FunctionId.Round) ||
-                node.Function is FunctionId.Cot or FunctionId.Sign or FunctionId.WidthBucket))
-            throw Unimplemented();
+        if (SqliteMathWriter.TryWrite(node, writer)) return true;
 
         if (TemporalScalarWriter.TryWrite(node, writer)) return true;
 

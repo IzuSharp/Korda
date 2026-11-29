@@ -90,6 +90,11 @@ def verify(path):
                 if error.returncode == 0 or "21000" not in error.stderr:
                     raise AssertionError(f"{engine}.{case['case']} did not reject invalid runtime precision")
                 continue
+            if not pg and case["expected"] == "error-22003":
+                fail = subprocess.run(client, input=command, text=True, capture_output=True)
+                if fail.returncode == 0 or "22003" not in fail.stderr:
+                    raise AssertionError(f"{engine}.{case['case']} failed to signal integer overflow: {fail.stderr}")
+                continue
             if pg and case["expected"] == "error-22012":
                 fail = subprocess.run(client, input="\\set VERBOSITY sqlstate\n" + command, text=True, capture_output=True)
                 if fail.returncode == 0 or "22012" not in fail.stderr:
