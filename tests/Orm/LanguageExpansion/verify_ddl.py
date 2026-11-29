@@ -19,7 +19,10 @@ def main():
     rejected = subprocess.run([*build, "--no-restore", "-p:CheckInvalidDdl=true"], cwd=ROOT,
                               text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     failures = set(re.findall(r"Rejected\.cs\((\d+),\d+\): error (CS\d+)", rejected.stdout))
-    if not rejected.returncode or failures != {("7", "CS0029"), ("8", "CS1929")}:
+    if not rejected.returncode or {line for line, _ in failures} != {"7", "8", "10"} or not (
+        {("7", "CS0029"), ("8", "CS1929")} <= failures and
+        all(code in {"CS1503", "CS1929", "CS0411"} for line, code in failures if line == "10")
+    ):
         raise RuntimeError(f"Unexpected DDL pair/command diagnostics: {rejected.stdout}")
     artifacts = ROOT / "artifacts/orm/ddl"
     artifacts.mkdir(parents=True, exist_ok=True)

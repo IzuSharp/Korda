@@ -124,6 +124,46 @@ internal static class Program
         Check(sig.Node.Actions is [CommentOn { ParametersSpecified: true, HasValue: true, Comment: null }], "Routine comment signature");
         Reject(() => Sql.CommentOnProcedure(N("p")).Parameters().Parameters());
 
+        var author = Table.Define(N("Author"));
+        var authorId = author.Column("Id", SqlTypes.Int64);
+        var typed = Sql.Constraint("author_fk").ForeignKey(id);
+        var complete = typed.References(author, authorId);
+        Check(complete.Node.SourceRelation == book.Id && complete.Node.ReferencedRelation == author.Id &&
+            complete.Node.ColumnTypes.SequenceEqual([SqlTypes.Int64.Descriptor]) &&
+            complete.Node.ReferencedTypes.SequenceEqual([SqlTypes.Int64.Descriptor]), "Typed foreign key lineage");
+        Reject(() => typed.References(author, id), "KORM-SCOPE-001");
+        var domainId = author.Column("Id", SqlTypes.Define<long>(SqlTypes.Int64.Descriptor with { Id = new("domain-id") }));
+        Reject(() => typed.References(author, domainId));
+        var degree22 = Sql.ForeignKey(
+            book.Column("C0", SqlTypes.Int32), book.Column("C1", SqlTypes.Int32),
+            book.Column("C2", SqlTypes.Int32), book.Column("C3", SqlTypes.Int32),
+            book.Column("C4", SqlTypes.Int32), book.Column("C5", SqlTypes.Int32),
+            book.Column("C6", SqlTypes.Int32), book.Column("C7", SqlTypes.Int32),
+            book.Column("C8", SqlTypes.Int32), book.Column("C9", SqlTypes.Int32),
+            book.Column("C10", SqlTypes.Int32), book.Column("C11", SqlTypes.Int32),
+            book.Column("C12", SqlTypes.Int32), book.Column("C13", SqlTypes.Int32),
+            book.Column("C14", SqlTypes.Int32), book.Column("C15", SqlTypes.Int32),
+            book.Column("C16", SqlTypes.Int32), book.Column("C17", SqlTypes.Int32),
+            book.Column("C18", SqlTypes.Int32), book.Column("C19", SqlTypes.Int32),
+            book.Column("C20", SqlTypes.Int32), book.Column("C21", SqlTypes.Int32));
+        var fk22 = degree22.References(author,
+            author.Column("K0", SqlTypes.Int32), author.Column("K1", SqlTypes.Int32),
+            author.Column("K2", SqlTypes.Int32), author.Column("K3", SqlTypes.Int32),
+            author.Column("K4", SqlTypes.Int32), author.Column("K5", SqlTypes.Int32),
+            author.Column("K6", SqlTypes.Int32), author.Column("K7", SqlTypes.Int32),
+            author.Column("K8", SqlTypes.Int32), author.Column("K9", SqlTypes.Int32),
+            author.Column("K10", SqlTypes.Int32), author.Column("K11", SqlTypes.Int32),
+            author.Column("K12", SqlTypes.Int32), author.Column("K13", SqlTypes.Int32),
+            author.Column("K14", SqlTypes.Int32), author.Column("K15", SqlTypes.Int32),
+            author.Column("K16", SqlTypes.Int32), author.Column("K17", SqlTypes.Int32),
+            author.Column("K18", SqlTypes.Int32), author.Column("K19", SqlTypes.Int32),
+            author.Column("K20", SqlTypes.Int32), author.Column("K21", SqlTypes.Int32));
+        Check(fk22.Node.Columns.Length == 22 && fk22.Node.Columns[^1].Segments[0] == "C21" &&
+            fk22.Node.ReferencedColumns[^1].Segments[0] == "K21", "Degree-22 key order");
+        var fkN = Sql.ForeignKey(Enumerable.Range(0, 23).Select(i => (IField)book.Column("f" + i, SqlTypes.Int32)));
+        var refN = fkN.References(author, Enumerable.Range(0, 23).Select(i => (IField)author.Column("r" + i, SqlTypes.Int32)));
+        Check(refN.Node.ReferencedTypes.Length == 23, "Variable-degree typed foreign key");
+        Reject(() => fkN.References(author, new IField[] { authorId }));
         var routine = Sql.InOut("setting", SqlTypes.NullableText);
         Check(routine.Mode == RoutineParameterMode.InputOutput && routine.Type.Descriptor == SqlTypes.NullableText.Descriptor, "Routine direction and type");
         var slot = new Param<long>("setting", SqlTypes.Int64);
