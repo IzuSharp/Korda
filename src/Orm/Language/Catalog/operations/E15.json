@@ -1,15 +1,193 @@
 {
   "FormatVersion": 1,
   "FamilyId": "E15",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "function.aggregate",
+      "FamilyId": "E15",
+      "NodeKind": "NamedFunction",
+      "OrderedChildRoles": [
+        "declared-name",
+        "typed-arguments"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Match the declared signature and result type; retain its declared volatility and capability ID.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DeclaredRoutine",
+      "Renderer": "Korda.Orm.NamedFunctionWriter.Write",
+      "AvailabilityId": "declared-routine",
+      "ValidatorIds": [
+        "function.signature"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.aggregate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Aggregate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "function.aggregate-distinct",
+      "FamilyId": "E15",
+      "NodeKind": "NamedFunction",
+      "OrderedChildRoles": [
+        "declared-name",
+        "typed-arguments"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Match the declared signature and result type; retain its declared volatility and capability ID.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DeclaredRoutine",
+      "Renderer": "Korda.Orm.NamedFunctionWriter.Write",
+      "AvailabilityId": "declared-routine",
+      "ValidatorIds": [
+        "function.signature"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.aggregateDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "function.scalar",
+      "FamilyId": "E15",
+      "NodeKind": "NamedFunction",
+      "OrderedChildRoles": [
+        "declared-name",
+        "typed-arguments"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Match the declared signature and result type; retain its declared volatility and capability ID.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DeclaredRoutine",
+      "Renderer": "Korda.Orm.NamedFunctionWriter.Write",
+      "AvailabilityId": "declared-routine",
+      "ValidatorIds": [
+        "function.signature"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.function",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.impl.DSL.aggregate.1677f7bc1881f66e6c5cd314",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregate(String name, DataType<T> type, Field<?>... arguments)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "function.aggregate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Aggregate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +195,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregate(Name name, DataType<T> type, Field<?>... arguments)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "function.aggregate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Aggregate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -26,7 +228,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregate(String name, Class<T> type, Field<?>... arguments)",
-      "OperationId": null,
+      "OperationId": "function.aggregate",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -35,7 +237,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregate(Name name, Class<T> type, Field<?>... arguments)",
-      "OperationId": null,
+      "OperationId": "function.aggregate",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -44,8 +246,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregateDistinct(String name, DataType<T> type, Field<?>... arguments)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "function.aggregate-distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -53,7 +279,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregateDistinct(Name name, Class<T> type, Field<?>... arguments)",
-      "OperationId": null,
+      "OperationId": "function.aggregate-distinct",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -62,7 +288,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregateDistinct(String name, Class<T> type, Field<?>... arguments)",
-      "OperationId": null,
+      "OperationId": "function.aggregate-distinct",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -71,8 +297,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregateDistinct(Name name, DataType<T> type, Field<?>... arguments)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "function.aggregate-distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +330,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(Name name, DataType<T> type, Field<?>... arguments)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "function.scalar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -89,8 +363,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(String name, DataType<T> type, Field<?>... arguments)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "function.scalar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "routine",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,7 +396,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(String name, Class<T> type, Field<?>... arguments)",
-      "OperationId": null,
+      "OperationId": "function.scalar",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -107,7 +405,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(Name name, Class<T> type, Collection<? extends Field<?>> arguments)",
-      "OperationId": null,
+      "OperationId": "function.scalar",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -116,7 +414,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(String name, DataType<T> type, Collection<? extends Field<?>> arguments)",
-      "OperationId": null,
+      "OperationId": "function.scalar",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -125,7 +423,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(String name, Class<T> type, Collection<? extends Field<?>> arguments)",
-      "OperationId": null,
+      "OperationId": "function.scalar",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -134,7 +432,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(Name name, DataType<T> type, Collection<? extends Field<?>> arguments)",
-      "OperationId": null,
+      "OperationId": "function.scalar",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -143,7 +441,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(Name name, Class<T> type, Field<?>... arguments)",
-      "OperationId": null,
+      "OperationId": "function.scalar",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     }

@@ -29,6 +29,19 @@ internal static class DocumentCases
 
         var integerArray = Sql.ArrayType(SqlTypes.Int32);
         var input = Sql.Array(integerArray, one, one, two);
+        int callbackCount = 0;
+        var capturedMap = Sql.ArrayMap(integerArray, SqlArray<int>.Create(SqlTypes.Int32, [1, 2]), integerArray, item =>
+        {
+            callbackCount++;
+            return item;
+        });
+        Check(callbackCount == 1 && capturedMap.Node is FunctionNode { Arguments: [ParameterNode, SQLLambdaNode] }, "captured array and one-shot SQL callback");
+        var capturedDocument = Sql.JsonGetAttribute(JsonText.Parse("{\"k\":1}"), "k");
+        Check(capturedDocument.Node is JsonConstructionNode { Arguments: [ParameterNode first, ParameterNode second] } &&
+            first.Slot != second.Slot, "document and key retain separate capture slots");
+        var memberEntry = Sql.JsonEntry("amount", 31, SqlTypes.Int32);
+        Check(memberEntry.Value.Node is ParameterNode && memberEntry.Key.Node is ParameterNode &&
+            Sql.JsonObjectAgg(memberEntry).Node is AggregateCallNode { Arguments: [ParameterNode, ParameterNode] }, "typed JSON member accessors");
         var xml = SqlTypes.Define<string>(new(new("xml"), typeof(string), SqlNullability.NonNull, new()), static v => v);
         var doc = Sql.XmlElement(new(["r"]), Sql.XmlAttributes(one.As("id")), xml, Str("<&"));
         var query = Sql.XmlQuery(Str("/r/text()"), doc, SqlTypes.NullableReference(xml));

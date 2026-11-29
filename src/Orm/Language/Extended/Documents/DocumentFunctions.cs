@@ -3,11 +3,22 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 /// <summary>An optional key/value pair of a SQL/JSON object constructor.</summary>
-public sealed class SqlJsonEntry
+public class SqlJsonEntry
 {
     internal DocumentMemberNode? Member { get; }
     internal ParameterValues Captured { get; }
     internal SqlJsonEntry(DocumentMemberNode? member, ParameterValues captured) => (Member, Captured) = (member, captured);
+}
+
+/// <summary>A SQL/JSON object member with inspectable, typed key and value expressions.</summary>
+public sealed class SqlJsonEntry<T> : SqlJsonEntry
+{
+    /// <summary>The SQL text expression that supplies the member name.</summary>
+    public Field<string> Key { get; }
+    /// <summary>The SQL expression that supplies the member value.</summary>
+    public Field<T> Value { get; }
+    internal SqlJsonEntry(Field<string> key, Field<T> value)
+        : base(new(key.Node, value.Node), ParameterValues.MergeCaptured(key.Captured, value.Captured)) => (Key, Value) = (key, value);
 }
 
 public static partial class Sql
@@ -20,15 +31,14 @@ public static partial class Sql
     internal static readonly SqlType<JsonbText?> NullableJsonbType = SqlTypes.Nullable(JsonbType);
 
     /// <summary>Creates a SQL/JSON member from a typed key and value.</summary>
-    public static SqlJsonEntry JsonEntry<T>(Field<string> key, Field<T> value) =>
-        new(new(key.Node, value.Node), ParameterValues.MergeCaptured(key.Captured, value.Captured));
+    public static SqlJsonEntry<T> JsonEntry<T>(Field<string> key, Field<T> value) => new(key, value);
 
     /// <summary>Captures a member key and retains the supplied value expression.</summary>
-    public static SqlJsonEntry JsonEntry<T>(string key, Field<T> value) =>
+    public static SqlJsonEntry<T> JsonEntry<T>(string key, Field<T> value) =>
         JsonEntry(ExpressionOperand.Capture(key, SqlTypes.Text), value);
 
     /// <summary>Creates a JSON member using the declared projection or column name as its key.</summary>
-    public static SqlJsonEntry JsonEntry<T>(Field<T> value)
+    public static SqlJsonEntry<T> JsonEntry<T>(Field<T> value)
     {
         var name = value.Node switch
         {
@@ -36,8 +46,7 @@ public static partial class Sql
             ColumnNode column => column.Name.Segments[^1],
             _ => throw new KordaOrmException("KORM-QUERY-002", "JsonEntry", "The JSON object member requires a declared key.")
         };
-        return new(new(SqlSemanticBuilder.Literal(new TypedLiteral.TextValue(name), SqlTypes.Text.Descriptor),
-            SqlSemanticBuilder.Unalias(value.Node)), value.Captured);
+        return new(Literal(name, SqlTypes.Text), new Field<T>(value.Type, SqlSemanticBuilder.Unalias(value.Node), value.Captured));
     }
 
     /// <summary>Omits a member from the JSON object.</summary>
