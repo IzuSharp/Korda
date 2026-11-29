@@ -777,6 +777,39 @@
       ]
     },
     {
+      "OperationId": "data-change.shape",
+      "FamilyId": "M05",
+      "NodeKind": "ColumnNode",
+      "OrderedChildRoles": [
+        "delta table"
+      ],
+      "BuilderTransition": "Read declared row-image columns, conversion identities and nullability independently of which provider can render its parent command.",
+      "TypeRule": "Read declared row-image columns, conversion identities and nullability independently of which provider can render its parent command.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read declared row-image columns, conversion identities and nullability independently of which provider can render its parent command.",
+      "SemanticConstructor": "Korda.Orm.DataChangeDeltaNode.get_Shape",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "data-change.shape",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+          "MethodName": "get_Shape",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ResultShape"
+        }
+      ],
+      "Fixtures": [
+        "Returning/Program.cs"
+      ]
+    },
+    {
       "OperationId": "returning.delete.all",
       "FamilyId": "M05",
       "NodeKind": "ReturningProjection",

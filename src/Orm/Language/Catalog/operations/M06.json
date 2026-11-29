@@ -81,6 +81,39 @@
       ]
     },
     {
+      "OperationId": "statement-collection.count",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [
+        "statement collection"
+      ],
+      "BuilderTransition": "Read the number of frozen statement handles.",
+      "TypeRule": "Read the number of frozen statement handles.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read the number of frozen statement handles.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.get_Statements",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "statement-collection.count",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "get_Count",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int32"
+        }
+      ],
+      "Fixtures": [
+        "Returning/Program.cs"
+      ]
+    },
+    {
       "OperationId": "statement-collection.create",
       "FamilyId": "M06",
       "NodeKind": "StatementSequence",
@@ -138,6 +171,81 @@
       "Fixtures": [
         "LANGX-14",
         "Returning"
+      ]
+    },
+    {
+      "OperationId": "statement-collection.enumerate",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [
+        "statement collection"
+      ],
+      "BuilderTransition": "Enumerate the original handles and repeated positions without executing any statement.",
+      "TypeRule": "Enumerate the original handles and repeated positions without executing any statement.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Enumerate the original handles and repeated positions without executing any statement.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.get_Statements",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "statement-collection.enumerate",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "GetEnumerator",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Generic.IEnumerator`1<Korda.Orm.IStatementPart>"
+        }
+      ],
+      "Fixtures": [
+        "Returning/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "statement-collection.item",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [
+        "statement collection",
+        "index"
+      ],
+      "BuilderTransition": "Read a zero-based statement handle without changing the command/result effect.",
+      "TypeRule": "Read a zero-based statement handle without changing the command/result effect.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read a zero-based statement handle without changing the command/result effect.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.get_Statements",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "statement-collection.item",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "get_Item",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "index",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IStatementPart"
+        }
+      ],
+      "Fixtures": [
+        "Returning/Program.cs"
       ]
     },
     {

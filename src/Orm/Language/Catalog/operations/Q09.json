@@ -3,6 +3,72 @@
   "FamilyId": "Q09",
   "Operations": [
     {
+      "OperationId": "order.directed.field",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "sort model"
+      ],
+      "BuilderTransition": "Read the original typed expression under the directed ordering.",
+      "TypeRule": "Read the original typed expression under the directed ordering.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read the original typed expression under the directed ordering.",
+      "SemanticConstructor": "Korda.Orm.DirectedOrder`1.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.directed.field",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DirectedOrder`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.directed.term",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "sort model"
+      ],
+      "BuilderTransition": "Read the complete stored sort term.",
+      "TypeRule": "Read the complete stored sort term.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read the complete stored sort term.",
+      "SemanticConstructor": "Korda.Orm.DirectedOrder`1.get_Term",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.directed.term",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DirectedOrder`1",
+          "MethodName": "get_Term",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SortField"
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
       "OperationId": "order.key",
       "FamilyId": "Q09",
       "NodeKind": "Sort",
@@ -544,29 +610,13 @@
       "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
       "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
       "ResultShapeRule": "Recover the original typed sort key or replay its directed sort term without changing null ordering, direction, sidecars or read conversion.",
-      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort | Korda.Orm.DirectedOrder`1.get_Field | Korda.Orm.DirectedOrder`1.get_Term | Korda.Orm.SqlSortOperand.get_Field | Korda.Orm.SqlSortOperand.get_Nulls | Korda.Orm.SqlSortOperand.get_Direction",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [],
       "ValuePolicy": "Capture runtime values once. Existing SQL children retain their slot identities.",
       "Upstream": "Korda typed construction and model adapter",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DirectedOrder`1",
-          "MethodName": "get_Field",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DirectedOrder`1",
-          "MethodName": "get_Term",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SortField"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlSortOperand",
@@ -582,7 +632,32 @@
             }
           ],
           "ReturnType": "Korda.Orm.SortField"
-        },
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.operand.direction",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "sort model"
+      ],
+      "BuilderTransition": "Read the stored sort direction.",
+      "TypeRule": "Read the stored sort direction.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read the stored sort direction.",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.get_Direction",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.operand.direction",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlSortOperand",
@@ -590,7 +665,32 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SortDirection"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.operand.field",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "sort model"
+      ],
+      "BuilderTransition": "Recover the frozen scalar operand with its capture identities.",
+      "TypeRule": "Recover the frozen scalar operand with its capture identities.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Recover the frozen scalar operand with its capture identities.",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.operand.field",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlSortOperand",
@@ -598,7 +698,32 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Fetch/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "order.operand.nulls",
+      "FamilyId": "Q09",
+      "NodeKind": "Sort",
+      "OrderedChildRoles": [
+        "sort model"
+      ],
+      "BuilderTransition": "Read the stored NULL ordering independent of default profile placement.",
+      "TypeRule": "Read the stored NULL ordering independent of default profile placement.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read the stored NULL ordering independent of default profile placement.",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.get_Nulls",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "order.operand.nulls",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlSortOperand",
@@ -609,7 +734,7 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Fetch/Program.cs"
+        "Fetch/Program.cs"
       ]
     },
     {
@@ -3946,6 +4071,29 @@
               "Type": "Korda.Orm.IOrderField`1<!!22>",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],

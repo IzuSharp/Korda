@@ -363,3 +363,13 @@ R02	r02.model.setcommand.value.replace	control statement|setting value
 R02	r02.model.setschema.schema.replace	control statement|schema name
 X01	declared.template-child	typed expression or condition
 E05	scalar.datepart-token.part	date-part-token
+M05	data-change.shape	delta table
+M06	statement-collection.count	statement collection
+M06	statement-collection.item	statement collection|index
+M06	statement-collection.enumerate	statement collection
+X01	declared.command-effect	declared command
+Q09	order.directed.field	sort model
+Q09	order.directed.term	sort model
+Q09	order.operand.field	sort model
+Q09	order.operand.direction	sort model
+Q09	order.operand.nulls	sort model

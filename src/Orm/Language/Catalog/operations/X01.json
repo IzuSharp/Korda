@@ -118,6 +118,39 @@
       ]
     },
     {
+      "OperationId": "declared.command-effect",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragmentCommand",
+      "OrderedChildRoles": [
+        "declared command"
+      ],
+      "BuilderTransition": "Read the declared DML command result. INSERT, UPDATE and DELETE expose a row count without a result rowset.",
+      "TypeRule": "Read the declared DML command result. INSERT, UPDATE and DELETE expose a row count without a result rowset.",
+      "NullRule": "Keep the immutable model and its established nullable operands.",
+      "ConversionRule": "Retain the declared types and conversion identities of the model.",
+      "ScopeRule": "Read this model without evaluating any SQL statement.",
+      "ResultShapeRule": "Read the declared DML command result. INSERT, UPDATE and DELETE expose a row count without a result rowset.",
+      "SemanticConstructor": "Korda.Orm.DeclaredSqlCommand.get_DeclaredResult",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "declared.command-effect",
+      "ValidatorIds": [],
+      "ValuePolicy": "Reading an existing immutable model preserves its capture sidecar.",
+      "Upstream": "Korda typed model accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DeclaredSqlCommand",
+          "MethodName": "get_DeclaredResult",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ResultShape"
+        }
+      ],
+      "Fixtures": [
+        "Templates/RoleCases.cs"
+      ]
+    },
+    {
       "OperationId": "declared.condition",
       "FamilyId": "X01",
       "NodeKind": "SqlFragment",

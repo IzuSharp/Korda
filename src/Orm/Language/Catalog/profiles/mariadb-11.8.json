@@ -10638,6 +10638,17 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "data-change.shape",
+      "AvailabilityId": "data-change.shape",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "declared.command",
       "AvailabilityId": "declared.command",
       "State": "Native",
@@ -10646,6 +10657,17 @@
         "declared.role",
         "declared.typed-holes"
       ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "declared.command-effect",
+      "AvailabilityId": "declared.command-effect",
+      "State": "Native",
+      "ValidatorIds": [],
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
@@ -33865,6 +33887,28 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "order.directed.field",
+      "AvailabilityId": "order.directed.field",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "order.directed.term",
+      "AvailabilityId": "order.directed.term",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "order.key",
       "AvailabilityId": "default",
       "State": "Native",
@@ -33948,6 +33992,39 @@
     {
       "OperationId": "order.model-operand",
       "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "order.operand.direction",
+      "AvailabilityId": "order.operand.direction",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "order.operand.field",
+      "AvailabilityId": "order.operand.field",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "order.operand.nulls",
+      "AvailabilityId": "order.operand.nulls",
       "State": "Native",
       "ValidatorIds": [],
       "LoweringRuleId": null,
@@ -40402,12 +40479,45 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "statement-collection.count",
+      "AvailabilityId": "statement-collection.count",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "statement-collection.create",
       "AvailabilityId": "statement-collection.create",
       "State": "Native",
       "ValidatorIds": [
         "statement-collection.boundaries"
       ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "statement-collection.enumerate",
+      "AvailabilityId": "statement-collection.enumerate",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "statement-collection.item",
+      "AvailabilityId": "statement-collection.item",
+      "State": "Native",
+      "ValidatorIds": [],
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,

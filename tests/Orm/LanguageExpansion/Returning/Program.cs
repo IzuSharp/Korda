@@ -39,6 +39,12 @@ if (!RuntimeFeature.IsDynamicCodeSupported)
     var all = ordered.Concat(Sql.Queries(captureTwo,captureOne));
     Check(all.Count == 5 && ReferenceEquals(all[0], all[4]) && ReferenceEquals(all[3],captureTwo) && all.Node.Result == StatementResultEffect.Mixed,
         "Statement ordering, duplicates and source snapshot");
+    using (var entries = all.GetEnumerator())
+    {
+        foreach (var entry in new IStatementPart[]{ captureOne, update, output, captureTwo, captureOne })
+            Check(entries.MoveNext() && ReferenceEquals(entries.Current, entry), "Enumeration keeps each original statement and its ordinal");
+        Check(!entries.MoveNext(), "Enumeration stops after the repeated statement");
+    }
     var mutable = ordered.Queries(); mutable[0] = delete;
     Check(ReferenceEquals(ordered.QueryStream().First(),captureOne) && ReferenceEquals(all[0].StatementCaptures,captureOne.Captured) &&
         !ReferenceEquals(all[0].StatementCaptures,all[3].StatementCaptures) && ReferenceEquals(all[2].DeclaredResult,output.Projection.Shape),
@@ -51,6 +57,8 @@ if (!RuntimeFeature.IsDynamicCodeSupported)
     var oldUpdate = Sql.OldTable(update).As("_korda_delta");
     var newUpdate = Sql.NewTable(update);
     Check(oldUpdate.Image == DataChangeImage.Old && ReferenceEquals(oldUpdate.Command,update), "Stable command and event metadata");
+    Check(newUpdate.Shape.Columns.Select(c => c.Alias).SequenceEqual(["id","title"]) &&
+        newUpdate.Shape.Columns[1].ConversionId == "book.title", "The image exposes its typed shape before profile rendering");
     Emit("old-update", oldUpdate);
     Emit("new-update", newUpdate);
     Emit("old-delete", Sql.OldTable(delete));

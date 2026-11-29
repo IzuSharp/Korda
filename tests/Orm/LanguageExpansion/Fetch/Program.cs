@@ -29,6 +29,13 @@ if (declaredOrder.GetName() != "ordered" || declaredOrder.GetSortOrder() != Sort
 if (query.OrderBy().GetOrderBy().Length != 0 || query.AddOrderBy().GetOrderBy().Length != 1 ||
     query.OrderBy(value, value.Desc()).GetOrderBy() is not [{ Direction: SortDirection.Default }, { Direction: SortDirection.Descending }])
     throw new Exception("Mixed explicit and implicit directions.");
+var directed = value.Order(SortDirection.Descending);
+var sortOperand = Sql.Window().OrderBy(directed.Term.NullsLast()).GetOrderBy().Single();
+if (!ReferenceEquals(directed.Field, value) || directed.Term.GetSortOrder() != SortDirection.Descending ||
+    sortOperand.Field.Type != SqlTypes.Int32.Descriptor || sortOperand.Direction != SortDirection.Descending ||
+    sortOperand.Nulls != NullOrder.Last || sortOperand.AsSort(SqlTypes.Int32).GetNullOrdering() != NullOrder.Last)
+    throw new Exception("Sort operands preserve their type, direction and NULL ordering.");
+Reject("KORM-TYPE-003", () => sortOperand.AsSort(SqlTypes.Int64));
 var degree22 = OrderFields.OrderBy(query, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value);
 if (degree22.GetOrderBy().Length != 22 || degree22.GetOrderBy()[0].Direction != SortDirection.Descending)
     throw new Exception("Fixed-degree typed order field closure.");
