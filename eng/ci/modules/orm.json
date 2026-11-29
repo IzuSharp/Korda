@@ -29,7 +29,9 @@
   "orm-query": {
     "sources": ["src/Orm/Language/Query/"],
     "tests": ["tests/Orm/Query/"],
-    "depends": ["orm-contracts", "orm-types"]
+    "depends": ["orm-contracts", "orm-types"],
+    "run": ["python3", "tests/Orm/Query/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-expressions": {
     "sources": ["src/Orm/Language/Expressions/"],
