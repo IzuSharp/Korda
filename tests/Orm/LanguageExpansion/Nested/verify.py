@@ -5,6 +5,7 @@ import os
 import sqlite3
 from pathlib import Path
 import platform
+import re
 import shlex
 import subprocess
 import tempfile
@@ -54,7 +55,8 @@ def main():
         out, sql = Path(tmp) / "publish", Path(tmp) / "sql"
         subprocess.run(["dotnet", "publish", HERE / "Nested.csproj", "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-o", out], check=True)
-        subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql, HERE / "decfloat-vectors.tsv"], check=True)
+        subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql, HERE / "decfloat-vectors.tsv",
+                        HERE.parents[3] / "src/Orm/Language/Catalog/profiles"], check=True)
         sqlite_version = sqlite3.sqlite_version
         assert sqlite3.sqlite_version_info >= (3,45,0), "Collection aggregate sorting requires the SQLite 3.45 profile."
         check_collections(run_sqlite, sql, "Sqlite")
@@ -79,8 +81,18 @@ def main():
                 assert run((sql / "extension-types.sql").read_text()) == ["f\tf\tf\tt\tt\tf\tt"]
                 assert run((sql / "range.sql").read_text()) == ["f","t","f","","t"]
                 assert run((sql / "xml.sql").read_text()) == ["1\t1","2\t2"]
+                assert run((sql / "wide-pg.sql").read_text()) == [
+                    "-9007199254740993", "bigint\t-9007199254740993", "9223372036854775806", "9223372036854775807"]
                 assert run((sql / "udt-sequence.sql").read_text()) == ["kept", "11", "11", "12", "13", "14"]
             if family == "MariaDb":
+                assert run((sql / "wide-maria.sql").read_text()) == [
+                    "NULL", "-9007199254740993", "-9007199254740993", "NULL", "9223372036854775810", "9223372036854775810"]
+                # Protocol column flags distinguish signed from unsigned LONGLONG, even above Int64.MaxValue.
+                wire = subprocess.run(shlex.split(os.environ[var]) + ["--column-type-info", "--table"],
+                                      input=(sql / "wide-maria.sql").read_text(), text=True, check=True,
+                                      stdout=subprocess.PIPE).stdout
+                flags = re.findall(r"Type:\s+LONGLONG\b.*?Flags:\s*([^\n]*)", wire, re.S)
+                assert len(flags) == 6 and ["UNSIGNED" in f for f in flags] == [False] * 3 + [True] * 3, flags
                 assert run((sql / "maria-sequence.sql").read_text()) == ["NULL","11","11","12"]
             print(f"{family} {version} verified correlated collections, row predicates, optional presence and document-table values.")
 

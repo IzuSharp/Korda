@@ -192,6 +192,8 @@ public static partial class DdlOperations
     private static SqlNode SequenceLiteral(DdlCommandNode command, long value)
     {
         var type = command.DeclaredSequenceType ?? SqlTypes.Int64.Descriptor;
+        // A BigInteger result declaration changes the reader. The SQL option passed here is a physical Int64 literal.
+        if (type.Id.Value == "decimal-integer") type = SqlTypes.Int64.Descriptor;
         if (type.Id.Value == "int16" && (value < short.MinValue || value > short.MaxValue) ||
             type.Id.Value == "int32" && (value < int.MinValue || value > int.MaxValue))
             throw Invalid("A sequence option exceeds its declared base type.");

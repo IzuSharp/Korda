@@ -31015,6 +31015,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "sequence.current",
+      "AvailabilityId": "sequence.current.decimal-integer",
+      "State": "Native",
+      "ValidatorIds": [
+        "sequence.result.decimal-integer"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.decimal-integer.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "sequence.declaration",
       "AvailabilityId": "default",
       "State": "Native",
@@ -31041,6 +31056,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "sequence.next",
+      "AvailabilityId": "sequence.next.decimal-integer",
+      "State": "Native",
+      "ValidatorIds": [
+        "sequence.result.decimal-integer"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.decimal-integer.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "sequence.next-values",
       "AvailabilityId": "default",
       "State": "Native",
@@ -31051,6 +31081,21 @@
       "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "sequence.next-values",
+      "AvailabilityId": "sequence.next-values.decimal-integer",
+      "State": "Native",
+      "ValidatorIds": [
+        "sequence.result.decimal-integer"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.decimal-integer.exact.v1"
+      ],
       "Transport": "Any"
     },
     {

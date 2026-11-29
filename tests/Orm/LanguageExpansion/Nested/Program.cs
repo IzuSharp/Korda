@@ -86,6 +86,7 @@ File.WriteAllText(Path.Combine(output, "udt-sequence.sql"), "CREATE TEMP TABLE \
     "CREATE TEMP SEQUENCE \"Book' sequence\" START 11; SELECT " + pgWriter.Render(label.Node) + "; SELECT " +
     pgWriter.Render(sequence.NextVal().Node) + "; SELECT " + pgWriter.Render(sequence.CurrVal().Node) + "; SELECT " +
     pgWriter.Render(sequence.NextVal().Node) + "; " + pgWriter.Render(sequence.NextVals(two).Node) + ";");
+BigIntegerSequenceCases.Run(output, args[2]);
 CollectionCases.Run(output);
 ReferenceCases.Run(output);
 RecordTypeCases.Run();
@@ -105,10 +106,10 @@ static void Reject(string code, Action check)
     throw new Exception("Expected " + code);
 }
 
-internal sealed partial class Leaf(DatabaseFamily family) : ISqlWriter
+internal sealed partial class Leaf(DatabaseFamily family, SqlProfile? registered = null) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
-    public SqlProfile Profile { get; } = new(family, new(1,0), new(2,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
+    public SqlProfile Profile { get; } = registered ?? new(family, new(1,0), new(2,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
     public string Render(SqlNode node) { sql.Clear(); Visit(node, 0); return sql.ToString(); }
     public void Write(string text) => sql.Append(text);
     public string Quote(SqlName name)

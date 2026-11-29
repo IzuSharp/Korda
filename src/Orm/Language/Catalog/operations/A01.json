@@ -11205,11 +11205,11 @@
         "name"
       ],
       "BuilderTransition": "Freeze declared structural inputs, or inspect the existing immutable SQL declaration.",
-      "TypeRule": "Keep closed SQL descriptors and exact CLR carriers; resolve named fields through static relation metadata.",
-      "NullRule": "Preserve nullable SQL fields, unknown optional metadata, and empty or missing lookup results independently.",
-      "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
-      "ScopeRule": "Match names using their owning declaration, exact identifier segments, and the per-signature fallback.",
-      "ResultShapeRule": "Retain the declared field order and degree, including empty records and repeated names where valid.",
+      "TypeRule": "Preserve the supplied integer descriptor or use decimal-integer / BigInteger for a name without a type.",
+      "NullRule": "The default descriptor is non-null. A nullable declared reader can preserve MariaDB PREVIOUS VALUE before NEXT.",
+      "ConversionRule": "Retain the logical result descriptor independently of the physical sequence increment domain.",
+      "ScopeRule": "Preserve each identifier segment of the qualified declaration.",
+      "ResultShapeRule": "Expose the same logical descriptor for NEXT, CURRENT and the NEXT VALUES projection.",
       "SemanticConstructor": "Korda.Orm.Sql.Sequence",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.dsl.sequence",
@@ -11217,9 +11217,25 @@
         "metadata.declared-shape",
         "metadata.scope"
       ],
-      "ValuePolicy": "Read statically declared inputs. Consume input sequences once and keep captured query parameters as sidecars.",
+      "ValuePolicy": "Constructing or inspecting a sequence never advances it.",
       "Upstream": "org.jooq.impl.DSL.sequence",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Sequence",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<System.Numerics.BigInteger>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -11262,7 +11278,7 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "BigIntegerSequenceCases"
       ]
     },
     {
@@ -29446,8 +29462,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Sequence<BigInteger> sequence(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.dsl.sequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Sequence",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<System.Numerics.BigInteger>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
