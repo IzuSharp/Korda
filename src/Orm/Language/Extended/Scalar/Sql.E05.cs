@@ -147,4 +147,572 @@ public static partial class Sql
     /// <summary>Constructs the SQL CurrentDate operation.</summary>
     public static Field<DateOnly> CurrentDate() =>
         ScalarFunctions.Create(FunctionId.CurrentDate, SqlTypes.Date);
+
+    /// <summary>Constructs the SQL DayOfWeek operation.</summary>
+    public static Field<int> DayOfWeek(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.DayOfWeek, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL DayOfWeek operation.</summary>
+    public static Field<int> DayOfWeek(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.DayOfWeek, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL DayOfWeek operation for nullable operands.</summary>
+    public static Field<int?> DayOfWeekNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.DayOfWeek, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL DayOfWeek operation for nullable operands.</summary>
+    public static Field<int?> DayOfWeekNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.DayOfWeek, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL DayOfYear operation.</summary>
+    public static Field<int> DayOfYear(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.DayOfYear, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL DayOfYear operation.</summary>
+    public static Field<int> DayOfYear(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.DayOfYear, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL DayOfYear operation for nullable operands.</summary>
+    public static Field<int?> DayOfYearNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.DayOfYear, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL DayOfYear operation for nullable operands.</summary>
+    public static Field<int?> DayOfYearNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.DayOfYear, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL IsoDayOfWeek operation.</summary>
+    public static Field<int> IsoDayOfWeek(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.IsoDayOfWeek, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL IsoDayOfWeek operation.</summary>
+    public static Field<int> IsoDayOfWeek(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.IsoDayOfWeek, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL IsoDayOfWeek operation for nullable operands.</summary>
+    public static Field<int?> IsoDayOfWeekNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.IsoDayOfWeek, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL IsoDayOfWeek operation for nullable operands.</summary>
+    public static Field<int?> IsoDayOfWeekNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.IsoDayOfWeek, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Century operation.</summary>
+    public static Field<int> Century(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.Century, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL Century operation.</summary>
+    public static Field<int> Century(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Century, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Century operation for nullable operands.</summary>
+    public static Field<int?> CenturyNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Century, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL Century operation for nullable operands.</summary>
+    public static Field<int?> CenturyNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Century, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Decade operation.</summary>
+    public static Field<int> Decade(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.Decade, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL Decade operation.</summary>
+    public static Field<int> Decade(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Decade, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Decade operation for nullable operands.</summary>
+    public static Field<int?> DecadeNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Decade, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL Decade operation for nullable operands.</summary>
+    public static Field<int?> DecadeNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Decade, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Millennium operation.</summary>
+    public static Field<int> Millennium(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.Millennium, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL Millennium operation.</summary>
+    public static Field<int> Millennium(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Millennium, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Millennium operation for nullable operands.</summary>
+    public static Field<int?> MillenniumNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Millennium, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL Millennium operation for nullable operands.</summary>
+    public static Field<int?> MillenniumNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Millennium, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Quarter operation.</summary>
+    public static Field<int> Quarter(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.Quarter, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL Quarter operation.</summary>
+    public static Field<int> Quarter(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Quarter, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Quarter operation for nullable operands.</summary>
+    public static Field<int?> QuarterNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Quarter, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL Quarter operation for nullable operands.</summary>
+    public static Field<int?> QuarterNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Quarter, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Week operation.</summary>
+    public static Field<int> Week(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.Week, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL Week operation.</summary>
+    public static Field<int> Week(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Week, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Week operation for nullable operands.</summary>
+    public static Field<int?> WeekNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Week, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL Week operation for nullable operands.</summary>
+    public static Field<int?> WeekNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Week, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL EpochLarge operation.</summary>
+    public static Field<long> EpochLarge(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.EpochLarge, SqlTypes.Int64,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL EpochLarge operation.</summary>
+    public static Field<long> EpochLarge(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.EpochLarge, SqlTypes.Int64,
+            value);
+
+    /// <summary>Constructs the SQL EpochLarge operation for nullable operands.</summary>
+    public static Field<long?> EpochLargeNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.EpochLarge, SqlTypes.NullableInt64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL EpochLarge operation for nullable operands.</summary>
+    public static Field<long?> EpochLargeNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.EpochLarge, SqlTypes.NullableInt64,
+            value);
+
+    /// <summary>Constructs the SQL Hour operation.</summary>
+    public static Field<int> Hour(TimeOnly value) =>
+        ScalarFunctions.Create(FunctionId.Hour, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Time));
+
+    /// <summary>Constructs the SQL Hour operation.</summary>
+    public static Field<int> Hour(Field<TimeOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Hour, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Hour operation for nullable operands.</summary>
+    public static Field<int?> HourNullable(TimeOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Hour, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTime));
+
+    /// <summary>Constructs the SQL Hour operation for nullable operands.</summary>
+    public static Field<int?> HourNullable(Field<TimeOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Hour, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Minute operation.</summary>
+    public static Field<int> Minute(TimeOnly value) =>
+        ScalarFunctions.Create(FunctionId.Minute, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Time));
+
+    /// <summary>Constructs the SQL Minute operation.</summary>
+    public static Field<int> Minute(Field<TimeOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Minute, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Minute operation for nullable operands.</summary>
+    public static Field<int?> MinuteNullable(TimeOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Minute, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTime));
+
+    /// <summary>Constructs the SQL Minute operation for nullable operands.</summary>
+    public static Field<int?> MinuteNullable(Field<TimeOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Minute, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Second operation.</summary>
+    public static Field<int> Second(TimeOnly value) =>
+        ScalarFunctions.Create(FunctionId.Second, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Time));
+
+    /// <summary>Constructs the SQL Second operation.</summary>
+    public static Field<int> Second(Field<TimeOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Second, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL Second operation for nullable operands.</summary>
+    public static Field<int?> SecondNullable(TimeOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Second, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTime));
+
+    /// <summary>Constructs the SQL Second operation for nullable operands.</summary>
+    public static Field<int?> SecondNullable(Field<TimeOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Second, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL DateDiff operation.</summary>
+    public static Field<int> DateDiff(DateOnly endDate, DateOnly startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.Int32,
+            ExpressionOperand.Capture(endDate, SqlTypes.Date), ExpressionOperand.Capture(startDate, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL DateDiff operation.</summary>
+    public static Field<int> DateDiff(Field<DateOnly> endDate, DateOnly startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.Int32,
+            endDate, ExpressionOperand.Capture(startDate, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL DateDiff operation.</summary>
+    public static Field<int> DateDiff(DateOnly endDate, Field<DateOnly> startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.Int32,
+            ExpressionOperand.Capture(endDate, SqlTypes.Date), startDate);
+
+    /// <summary>Constructs the SQL DateDiff operation.</summary>
+    public static Field<int> DateDiff(Field<DateOnly> endDate, Field<DateOnly> startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.Int32,
+            endDate, startDate);
+
+    /// <summary>Constructs the SQL DateDiff operation for nullable operands.</summary>
+    public static Field<int?> DateDiffNullable(DateOnly? endDate, DateOnly? startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(endDate, SqlTypes.NullableDate), ExpressionOperand.Capture(startDate, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL DateDiff operation for nullable operands.</summary>
+    public static Field<int?> DateDiffNullable(Field<DateOnly?> endDate, DateOnly? startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.NullableInt32,
+            endDate, ExpressionOperand.Capture(startDate, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL DateDiff operation for nullable operands.</summary>
+    public static Field<int?> DateDiffNullable(DateOnly? endDate, Field<DateOnly?> startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(endDate, SqlTypes.NullableDate), startDate);
+
+    /// <summary>Constructs the SQL DateDiff operation for nullable operands.</summary>
+    public static Field<int?> DateDiffNullable(Field<DateOnly?> endDate, Field<DateOnly?> startDate) =>
+        ScalarFunctions.Create(FunctionId.DateDiff, SqlTypes.NullableInt32,
+            endDate, startDate);
+
+    /// <summary>Constructs the SQL LocalDateDiff operation.</summary>
+    public static Field<int> LocalDateDiff(DateOnly endDate, DateOnly startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.Int32,
+            ExpressionOperand.Capture(endDate, SqlTypes.Date), ExpressionOperand.Capture(startDate, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL LocalDateDiff operation.</summary>
+    public static Field<int> LocalDateDiff(Field<DateOnly> endDate, DateOnly startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.Int32,
+            endDate, ExpressionOperand.Capture(startDate, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL LocalDateDiff operation.</summary>
+    public static Field<int> LocalDateDiff(DateOnly endDate, Field<DateOnly> startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.Int32,
+            ExpressionOperand.Capture(endDate, SqlTypes.Date), startDate);
+
+    /// <summary>Constructs the SQL LocalDateDiff operation.</summary>
+    public static Field<int> LocalDateDiff(Field<DateOnly> endDate, Field<DateOnly> startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.Int32,
+            endDate, startDate);
+
+    /// <summary>Constructs the SQL LocalDateDiff operation for nullable operands.</summary>
+    public static Field<int?> LocalDateDiffNullable(DateOnly? endDate, DateOnly? startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(endDate, SqlTypes.NullableDate), ExpressionOperand.Capture(startDate, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL LocalDateDiff operation for nullable operands.</summary>
+    public static Field<int?> LocalDateDiffNullable(Field<DateOnly?> endDate, DateOnly? startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.NullableInt32,
+            endDate, ExpressionOperand.Capture(startDate, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL LocalDateDiff operation for nullable operands.</summary>
+    public static Field<int?> LocalDateDiffNullable(DateOnly? endDate, Field<DateOnly?> startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(endDate, SqlTypes.NullableDate), startDate);
+
+    /// <summary>Constructs the SQL LocalDateDiff operation for nullable operands.</summary>
+    public static Field<int?> LocalDateDiffNullable(Field<DateOnly?> endDate, Field<DateOnly?> startDate) =>
+        ScalarFunctions.Create(FunctionId.LocalDateDiff, SqlTypes.NullableInt32,
+            endDate, startDate);
+
+    /// <summary>Constructs the SQL LocalDateAdd operation.</summary>
+    public static Field<DateOnly?> LocalDateAdd(DateOnly date, int days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.Date), ExpressionOperand.Capture(days, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL LocalDateAdd operation.</summary>
+    public static Field<DateOnly?> LocalDateAdd(Field<DateOnly> date, int days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            date, ExpressionOperand.Capture(days, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL LocalDateAdd operation.</summary>
+    public static Field<DateOnly?> LocalDateAdd(DateOnly date, Field<int> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.Date), days);
+
+    /// <summary>Constructs the SQL LocalDateAdd operation.</summary>
+    public static Field<DateOnly?> LocalDateAdd(Field<DateOnly> date, Field<int> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            date, days);
+
+    /// <summary>Constructs the SQL LocalDateAdd operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateAddNullable(DateOnly? date, int? days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.NullableDate), ExpressionOperand.Capture(days, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL LocalDateAdd operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateAddNullable(Field<DateOnly?> date, int? days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            date, ExpressionOperand.Capture(days, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL LocalDateAdd operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateAddNullable(DateOnly? date, Field<int?> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.NullableDate), days);
+
+    /// <summary>Constructs the SQL LocalDateAdd operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateAddNullable(Field<DateOnly?> date, Field<int?> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateAdd, SqlTypes.NullableDate,
+            date, days);
+
+    /// <summary>Constructs the SQL LocalDateSub operation.</summary>
+    public static Field<DateOnly?> LocalDateSub(DateOnly date, int days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.Date), ExpressionOperand.Capture(days, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL LocalDateSub operation.</summary>
+    public static Field<DateOnly?> LocalDateSub(Field<DateOnly> date, int days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            date, ExpressionOperand.Capture(days, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL LocalDateSub operation.</summary>
+    public static Field<DateOnly?> LocalDateSub(DateOnly date, Field<int> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.Date), days);
+
+    /// <summary>Constructs the SQL LocalDateSub operation.</summary>
+    public static Field<DateOnly?> LocalDateSub(Field<DateOnly> date, Field<int> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            date, days);
+
+    /// <summary>Constructs the SQL LocalDateSub operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateSubNullable(DateOnly? date, int? days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.NullableDate), ExpressionOperand.Capture(days, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL LocalDateSub operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateSubNullable(Field<DateOnly?> date, int? days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            date, ExpressionOperand.Capture(days, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL LocalDateSub operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateSubNullable(DateOnly? date, Field<int?> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(date, SqlTypes.NullableDate), days);
+
+    /// <summary>Constructs the SQL LocalDateSub operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateSubNullable(Field<DateOnly?> date, Field<int?> days) =>
+        ScalarFunctions.Create(FunctionId.LocalDateSub, SqlTypes.NullableDate,
+            date, days);
+
+    /// <summary>Constructs the SQL CurrentLocalDate operation.</summary>
+    public static Field<DateOnly> CurrentLocalDate() =>
+        ScalarFunctions.Create(FunctionId.CurrentLocalDate, SqlTypes.Date);
+
+    /// <summary>Constructs the SQL CurrentLocalTime operation.</summary>
+    public static Field<TimeOnly> CurrentLocalTime() =>
+        ScalarFunctions.Create(FunctionId.CurrentLocalTime, SqlTypes.Time);
+
+    /// <summary>Constructs the SQL CurrentTime operation.</summary>
+    public static Field<TimeOnly> CurrentTime() =>
+        ScalarFunctions.Create(FunctionId.CurrentTime, SqlTypes.Time);
+
+    /// <summary>Constructs the SQL CurrentTimestamp operation.</summary>
+    public static Field<DateTime> CurrentTimestamp() =>
+        ScalarFunctions.Create(FunctionId.CurrentTimestamp, SqlTypes.Timestamp);
+
+    /// <summary>Constructs the SQL CurrentLocalDateTime operation.</summary>
+    public static Field<DateTime> CurrentLocalDateTime() =>
+        ScalarFunctions.Create(FunctionId.CurrentLocalDateTime, SqlTypes.Timestamp);
+
+    /// <summary>Constructs the SQL Now operation.</summary>
+    public static Field<DateTime> Now() =>
+        ScalarFunctions.Create(FunctionId.Now, SqlTypes.Timestamp);
+
+    /// <summary>Constructs the SQL CurrentInstant operation.</summary>
+    public static Field<DateTimeOffset> CurrentInstant() =>
+        ScalarFunctions.Create(FunctionId.CurrentInstant, SqlTypes.TimestampTz);
+
+    /// <summary>Constructs the SQL Date operation.</summary>
+    public static Field<DateOnly> Date(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.Date, SqlTypes.Date,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL Date operation.</summary>
+    public static Field<DateOnly> Date(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Date, SqlTypes.Date,
+            value);
+
+    /// <summary>Constructs the SQL Date operation for nullable operands.</summary>
+    public static Field<DateOnly?> DateNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Date, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL Date operation for nullable operands.</summary>
+    public static Field<DateOnly?> DateNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Date, SqlTypes.NullableDate,
+            value);
+
+    /// <summary>Constructs the SQL LocalDate operation.</summary>
+    public static Field<DateOnly> LocalDate(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.LocalDate, SqlTypes.Date,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL LocalDate operation.</summary>
+    public static Field<DateOnly> LocalDate(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.LocalDate, SqlTypes.Date,
+            value);
+
+    /// <summary>Constructs the SQL LocalDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.LocalDate, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL LocalDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> LocalDateNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.LocalDate, SqlTypes.NullableDate,
+            value);
+
+    /// <summary>Constructs the SQL Time operation.</summary>
+    public static Field<TimeOnly> Time(TimeOnly value) =>
+        ScalarFunctions.Create(FunctionId.Time, SqlTypes.Time,
+            ExpressionOperand.Capture(value, SqlTypes.Time));
+
+    /// <summary>Constructs the SQL Time operation.</summary>
+    public static Field<TimeOnly> Time(Field<TimeOnly> value) =>
+        ScalarFunctions.Create(FunctionId.Time, SqlTypes.Time,
+            value);
+
+    /// <summary>Constructs the SQL Time operation for nullable operands.</summary>
+    public static Field<TimeOnly?> TimeNullable(TimeOnly? value) =>
+        ScalarFunctions.Create(FunctionId.Time, SqlTypes.NullableTime,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTime));
+
+    /// <summary>Constructs the SQL Time operation for nullable operands.</summary>
+    public static Field<TimeOnly?> TimeNullable(Field<TimeOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.Time, SqlTypes.NullableTime,
+            value);
+
+    /// <summary>Constructs the SQL LocalTime operation.</summary>
+    public static Field<TimeOnly> LocalTime(TimeOnly value) =>
+        ScalarFunctions.Create(FunctionId.LocalTime, SqlTypes.Time,
+            ExpressionOperand.Capture(value, SqlTypes.Time));
+
+    /// <summary>Constructs the SQL LocalTime operation.</summary>
+    public static Field<TimeOnly> LocalTime(Field<TimeOnly> value) =>
+        ScalarFunctions.Create(FunctionId.LocalTime, SqlTypes.Time,
+            value);
+
+    /// <summary>Constructs the SQL LocalTime operation for nullable operands.</summary>
+    public static Field<TimeOnly?> LocalTimeNullable(TimeOnly? value) =>
+        ScalarFunctions.Create(FunctionId.LocalTime, SqlTypes.NullableTime,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTime));
+
+    /// <summary>Constructs the SQL LocalTime operation for nullable operands.</summary>
+    public static Field<TimeOnly?> LocalTimeNullable(Field<TimeOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.LocalTime, SqlTypes.NullableTime,
+            value);
+
+    /// <summary>Constructs the SQL Timestamp operation.</summary>
+    public static Field<DateTime> Timestamp(DateTime value) =>
+        ScalarFunctions.Create(FunctionId.Timestamp, SqlTypes.Timestamp,
+            ExpressionOperand.Capture(value, SqlTypes.Timestamp));
+
+    /// <summary>Constructs the SQL Timestamp operation.</summary>
+    public static Field<DateTime> Timestamp(Field<DateTime> value) =>
+        ScalarFunctions.Create(FunctionId.Timestamp, SqlTypes.Timestamp,
+            value);
+
+    /// <summary>Constructs the SQL Timestamp operation for nullable operands.</summary>
+    public static Field<DateTime?> TimestampNullable(DateTime? value) =>
+        ScalarFunctions.Create(FunctionId.Timestamp, SqlTypes.NullableTimestamp,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp));
+
+    /// <summary>Constructs the SQL Timestamp operation for nullable operands.</summary>
+    public static Field<DateTime?> TimestampNullable(Field<DateTime?> value) =>
+        ScalarFunctions.Create(FunctionId.Timestamp, SqlTypes.NullableTimestamp,
+            value);
+
+    /// <summary>Constructs the SQL LocalDateTime operation.</summary>
+    public static Field<DateTime> LocalDateTime(DateTime value) =>
+        ScalarFunctions.Create(FunctionId.LocalDateTime, SqlTypes.Timestamp,
+            ExpressionOperand.Capture(value, SqlTypes.Timestamp));
+
+    /// <summary>Constructs the SQL LocalDateTime operation.</summary>
+    public static Field<DateTime> LocalDateTime(Field<DateTime> value) =>
+        ScalarFunctions.Create(FunctionId.LocalDateTime, SqlTypes.Timestamp,
+            value);
+
+    /// <summary>Constructs the SQL LocalDateTime operation for nullable operands.</summary>
+    public static Field<DateTime?> LocalDateTimeNullable(DateTime? value) =>
+        ScalarFunctions.Create(FunctionId.LocalDateTime, SqlTypes.NullableTimestamp,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp));
+
+    /// <summary>Constructs the SQL LocalDateTime operation for nullable operands.</summary>
+    public static Field<DateTime?> LocalDateTimeNullable(Field<DateTime?> value) =>
+        ScalarFunctions.Create(FunctionId.LocalDateTime, SqlTypes.NullableTimestamp,
+            value);
+
+    /// <summary>Constructs the SQL Instant operation.</summary>
+    public static Field<DateTimeOffset> Instant(DateTimeOffset value) =>
+        ScalarFunctions.Create(FunctionId.Instant, SqlTypes.TimestampTz,
+            ExpressionOperand.Capture(value, SqlTypes.TimestampTz));
+
+    /// <summary>Constructs the SQL Instant operation.</summary>
+    public static Field<DateTimeOffset> Instant(Field<DateTimeOffset> value) =>
+        ScalarFunctions.Create(FunctionId.Instant, SqlTypes.TimestampTz,
+            value);
+
+    /// <summary>Constructs the SQL Instant operation for nullable operands.</summary>
+    public static Field<DateTimeOffset?> InstantNullable(DateTimeOffset? value) =>
+        ScalarFunctions.Create(FunctionId.Instant, SqlTypes.NullableTimestampTz,
+            ExpressionOperand.Capture(value, SqlTypes.NullableTimestampTz));
+
+    /// <summary>Constructs the SQL Instant operation for nullable operands.</summary>
+    public static Field<DateTimeOffset?> InstantNullable(Field<DateTimeOffset?> value) =>
+        ScalarFunctions.Create(FunctionId.Instant, SqlTypes.NullableTimestampTz,
+            value);
 }

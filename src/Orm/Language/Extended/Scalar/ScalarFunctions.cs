@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 
 namespace Korda.Orm;
 
-internal enum ScalarType { Float64, Int32, Text, Binary, Date, Uuid }
+internal enum ScalarType { Float64, Int32, Int64, Text, Binary, Date, Time, Timestamp, TimestampTz, Uuid }
 internal sealed record ScalarFunctionSignature(ScalarType Result, ImmutableArray<ScalarType> Inputs,
     int MinimumArguments, bool MayReturnNull, SqlVolatility Volatility);
 
@@ -118,6 +118,36 @@ internal static class ScalarFunctions
         [FunctionId.BinaryTrim] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, false, SqlVolatility.Immutable),
         [FunctionId.BinaryOverlay] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary, ScalarType.Int32, ScalarType.Int32], 3, false, SqlVolatility.Immutable),
         [FunctionId.BinaryPosition] = new(ScalarType.Int32, [ScalarType.Binary, ScalarType.Binary, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.DayOfWeek] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.DayOfYear] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.IsoDayOfWeek] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Century] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Decade] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Millennium] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Quarter] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Week] = new(ScalarType.Int32, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.EpochLarge] = new(ScalarType.Int64, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Hour] = new(ScalarType.Int32, [ScalarType.Time], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Minute] = new(ScalarType.Int32, [ScalarType.Time], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Second] = new(ScalarType.Int32, [ScalarType.Time], 1, false, SqlVolatility.Immutable),
+        [FunctionId.DateDiff] = new(ScalarType.Int32, [ScalarType.Date, ScalarType.Date], 2, false, SqlVolatility.Immutable),
+        [FunctionId.LocalDateDiff] = new(ScalarType.Int32, [ScalarType.Date, ScalarType.Date], 2, false, SqlVolatility.Immutable),
+        [FunctionId.LocalDateAdd] = new(ScalarType.Date, [ScalarType.Date, ScalarType.Int32], 2, true, SqlVolatility.Immutable),
+        [FunctionId.LocalDateSub] = new(ScalarType.Date, [ScalarType.Date, ScalarType.Int32], 2, true, SqlVolatility.Immutable),
+        [FunctionId.CurrentLocalDate] = new(ScalarType.Date, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.CurrentLocalTime] = new(ScalarType.Time, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.CurrentTime] = new(ScalarType.Time, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.CurrentTimestamp] = new(ScalarType.Timestamp, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.CurrentLocalDateTime] = new(ScalarType.Timestamp, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.Now] = new(ScalarType.Timestamp, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.CurrentInstant] = new(ScalarType.TimestampTz, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.Date] = new(ScalarType.Date, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.LocalDate] = new(ScalarType.Date, [ScalarType.Date], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Time] = new(ScalarType.Time, [ScalarType.Time], 1, false, SqlVolatility.Immutable),
+        [FunctionId.LocalTime] = new(ScalarType.Time, [ScalarType.Time], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Timestamp] = new(ScalarType.Timestamp, [ScalarType.Timestamp], 1, false, SqlVolatility.Immutable),
+        [FunctionId.LocalDateTime] = new(ScalarType.Timestamp, [ScalarType.Timestamp], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Instant] = new(ScalarType.TimestampTz, [ScalarType.TimestampTz], 1, false, SqlVolatility.Immutable),
     }.ToFrozenDictionary();
 
     internal static ScalarFunctionSignature? Signature(FunctionId operation) => Signatures.GetValueOrDefault(operation);
@@ -152,6 +182,10 @@ internal static class ScalarFunctions
         ScalarType.Text => nullable ? SqlTypes.NullableText.Descriptor : SqlTypes.Text.Descriptor,
         ScalarType.Binary => nullable ? SqlTypes.NullableBinary.Descriptor : SqlTypes.Binary.Descriptor,
         ScalarType.Date => nullable ? SqlTypes.NullableDate.Descriptor : SqlTypes.Date.Descriptor,
+        ScalarType.Int64 => nullable ? SqlTypes.NullableInt64.Descriptor : SqlTypes.Int64.Descriptor,
+        ScalarType.Time => nullable ? SqlTypes.NullableTime.Descriptor : SqlTypes.Time.Descriptor,
+        ScalarType.Timestamp => nullable ? SqlTypes.NullableTimestamp.Descriptor : SqlTypes.Timestamp.Descriptor,
+        ScalarType.TimestampTz => nullable ? SqlTypes.NullableTimestampTz.Descriptor : SqlTypes.TimestampTz.Descriptor,
         ScalarType.Uuid => nullable ? SqlTypes.NullableUuid.Descriptor : SqlTypes.Uuid.Descriptor,
         _ => throw new ArgumentOutOfRangeException(nameof(type))
     };
@@ -184,6 +218,9 @@ internal static partial class SqlSemanticBuilder
                     { ExpressionPath = $"Arguments[{i}]" };
             nullable |= type.Nullability == SqlNullability.Nullable;
         }
+        if (operation is FunctionId.Date or FunctionId.LocalDate or FunctionId.Time or FunctionId.LocalTime
+                or FunctionId.Timestamp or FunctionId.LocalDateTime or FunctionId.Instant && types[0] != result)
+            throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "A temporal identity constructor must preserve its operand's exact descriptor.");
         if (result != ScalarFunctions.Descriptor(spec.Result, nullable))
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "The declared result differs from the scalar function type rule.");
         if (operation is FunctionId.Shl or FunctionId.Shr or FunctionId.BitSet or FunctionId.BitGet && arguments[1] is LiteralNode { Value: TypedLiteral.IntegerValue { Value: < 0 or >= 32 } })

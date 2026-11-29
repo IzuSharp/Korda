@@ -45,6 +45,9 @@ def generate_consumer(root, target):
         "System.String": ("string", "Text", '"test"'),
         "System.Byte[]": ("byte[]", "Binary", "new byte[] { 0, 255 }"),
         "System.DateOnly": ("DateOnly", "Date", "new DateOnly(2024, 2, 29)"),
+        "System.TimeOnly": ("TimeOnly", "Time", "new TimeOnly(12, 34, 56)"),
+        "System.DateTime": ("DateTime", "Timestamp", "new DateTime(2024, 2, 29, 12, 34, 56)"),
+        "System.DateTimeOffset": ("DateTimeOffset", "TimestampTz", "DateTimeOffset.UnixEpoch"),
         "System.Guid": ("Guid", "Uuid", "Guid.Empty"),
     }
 
