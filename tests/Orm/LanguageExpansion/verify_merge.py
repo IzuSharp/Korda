@@ -27,6 +27,7 @@ def postgres(psql, sql_directory):
         raise ValueError("Expected PostgreSQL 18.")
     for name, expected_rows, expected_returned in (
         ("upsert", ["11|15", "12|20", "13|5"], ["11|15", "13|5"]),
+        ("fragments", ["11|15", "13|5"], ["11|15", "12|20", "13|5"]),
         ("remove", ["11|15", "13|5"], ["11|15", "12|20", "13|5"]),
         ("nothing", ["11|15", "12|20"], ["11|15"]),
         ("delete-first", ["11|15", "12|20", "13|5"], ["11|15", "13|5"]),

@@ -31,6 +31,7 @@ internal static partial class Program
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Native AOT required.");
         AllDegrees();
         KeyedCases(args.Length == 1 ? args[0] : null);
+        FragmentCases(args.Length == 1 ? args[0] : null);
         var start = Start();
         var matched = start.WhenMatched().ThenUpdate(Sql.Set(Price, SourcePrice));
         var upsert = matched.WhenNotMatchedByTarget().ThenInsert(Id, Price).Values(SourceId, SourcePrice);
@@ -152,6 +153,9 @@ internal static partial class Program
         {
             switch (node)
             {
+                case SqlFragmentNode fragment:
+                    SqlFragmentWriter.Write(fragment, this);
+                    break;
                 case TableNode table:
                     names[table.Relation] = table.Alias ?? table.Name.Segments[^1];
                     Write(Quote(table.Name));
