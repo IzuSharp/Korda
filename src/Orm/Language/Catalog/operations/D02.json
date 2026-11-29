@@ -23,7 +23,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterDatabaseStep",
+      "Upstream": "org.jooq.AlterDatabaseStep, org.jooq.impl.AlterDatabaseImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -97,7 +97,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.AlterSchemaStep",
+      "Upstream": "org.jooq.AlterSchemaStep, org.jooq.impl.AlterSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -171,7 +171,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DropSchemaStep",
+      "Upstream": "org.jooq.DropSchemaStep, org.jooq.impl.DropSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -215,7 +215,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DropSchemaStep",
+      "Upstream": "org.jooq.DropSchemaStep, org.jooq.impl.DropSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -259,7 +259,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterDatabaseImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -319,7 +319,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterDatabaseImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -379,7 +379,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -439,7 +439,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.AlterSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -499,7 +499,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateDatabaseImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -559,7 +559,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateDatabaseImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -619,7 +619,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -679,7 +679,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.CreateSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -739,7 +739,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropDatabaseImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -799,7 +799,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropDatabaseImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -859,7 +859,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -919,7 +919,7 @@
         "ddl.d02.scope"
       ],
       "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
-      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.DropSchemaImpl",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -965,8 +965,32 @@
       "DeclaringType": "org.jooq.AlterDatabaseStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDatabaseStep.java",
       "Signature": "AlterDatabaseFinalStep renameTo(Catalog renameTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.alter-database.rename-to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1073,8 +1097,32 @@
       "DeclaringType": "org.jooq.AlterSchemaStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterSchemaStep.java",
       "Signature": "AlterSchemaFinalStep renameTo(Schema renameTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.alter-schema.rename-to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1115,8 +1163,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterDatabaseStep alterDatabase(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-database",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDatabase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1202,8 +1267,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterDatabaseStep alterDatabaseIfExists(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-database-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDatabaseIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1237,8 +1319,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterSchemaStep alterSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1324,8 +1423,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterSchemaStep alterSchemaIfExists(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-schema-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterSchemaIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1359,8 +1475,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDatabaseFinalStep createDatabase(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-database",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDatabase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1472,8 +1605,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDatabaseFinalStep createDatabaseIfNotExists(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-database-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDatabaseIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1507,8 +1657,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateSchemaFinalStep createSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1568,8 +1735,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateSchemaFinalStep createSchemaIfNotExists(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-schema-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateSchemaIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1603,8 +1787,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDatabaseFinalStep dropDatabase(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-database",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDatabase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1716,8 +1917,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDatabaseFinalStep dropDatabaseIfExists(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-database-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDatabaseIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1777,8 +1995,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropSchemaStep dropSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1838,8 +2073,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropSchemaStep dropSchemaIfExists(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-schema-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropSchemaIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1925,8 +2177,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterDatabaseStep alterDatabase(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-database",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDatabase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1986,8 +2255,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterDatabaseStep alterDatabaseIfExists(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-database-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDatabaseIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2047,8 +2333,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterSchemaStep alterSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2108,8 +2411,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterSchemaStep alterSchemaIfExists(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.alter-schema-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterSchemaIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2169,8 +2489,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDatabaseFinalStep createDatabase(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-database",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDatabase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2204,8 +2541,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDatabaseFinalStep createDatabaseIfNotExists(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-database-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDatabaseIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2317,8 +2671,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateSchemaFinalStep createSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2326,8 +2697,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateSchemaFinalStep createSchemaIfNotExists(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.create-schema-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateSchemaIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2387,8 +2775,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDatabaseFinalStep dropDatabase(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-database",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDatabase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2500,8 +2905,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDatabaseFinalStep dropDatabaseIfExists(Catalog database)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-database-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDatabaseIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2535,8 +2957,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropSchemaStep dropSchema(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2570,8 +3009,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropSchemaStep dropSchemaIfExists(Schema schema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d02.entry.drop-schema-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropSchemaIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
