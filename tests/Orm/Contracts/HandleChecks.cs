@@ -54,13 +54,20 @@ internal static class HandleChecks
         ExpectCode("KORM-MAP-002", () => dynamicRow.Get("price", type));
         ExpectCode("KORM-MAP-002", () => dynamicRow.Get(-1, type));
 
-        var leaf = table.Column("id", type).Node;
+        TableLike source = cte;
+        Check(ReferenceEquals(source.Node, cte.Node) && ReferenceEquals(source.Captured, cte.Captured),
+            "a type-erased relation must retain its original node and capture sidecar");
+        var field = table.Column("id", type);
+        var leaf = field.Node;
         SqlNode[] nodes = [leaf];
         var degreeOne = new RowValueNode(ImmutableCollectionsMarshal.AsImmutableArray(nodes), [type.Descriptor], [null]);
         nodes[0] = new TruthNode(false);
         Check(ReferenceEquals(degreeOne.Items[0], leaf), "FND-19 row node retained a caller array");
-        _ = new RowExpression<long>(degreeOne, ParameterValues.Empty);
-        ExpectArgument("KORM-QUERY-002", () => new RowExpression<long, long>(degreeOne, ParameterValues.Empty));
+        var fields = new IField[] { field };
+        var row = new RowExpression<long>(degreeOne, ParameterValues.Empty, ImmutableCollectionsMarshal.AsImmutableArray(fields));
+        fields[0] = table.Column("other", type);
+        Check(ReferenceEquals(row.Fields.Single(), field), "a typed row must retain its original field capture policy");
+        ExpectArgument("KORM-QUERY-002", () => new RowExpression<long, long>(degreeOne, ParameterValues.Empty, [field]));
         var degree23 = new RowExpressionN(new(Enumerable.Repeat(leaf, 23).ToImmutableArray(),
             Enumerable.Repeat(type.Descriptor, 23).ToImmutableArray(), Enumerable.Repeat<string?>(null, 23).ToImmutableArray()),
             ParameterValues.Empty);
