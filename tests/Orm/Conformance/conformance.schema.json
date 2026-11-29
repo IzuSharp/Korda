@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Korda ORM conformance case (version 1)",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ORACLE-[A-Z0-9-]+$"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/profile"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "upstream": {
+      "$ref": "#/$defs/upstream"
+    },
+    "construction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      }
+    },
+    "result": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/column"
+      }
+    },
+    "expectedSql": {
+      "type": "object",
+      "properties": {
+        "postgres-18": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sqlite-3.45": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mysql-8.4": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mariadb-11.8": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "expectedRows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/value"
+        }
+      }
+    },
+    "expectedDiagnostic": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^KORM-[A-Z][A-Z0-9]*-[0-9]{3}$"
+        },
+        {
+          "$ref": "#/$defs/databaseError"
+        }
+      ]
+    },
+    "difference": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/difference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rowComparison": {
+      "$ref": "#/$defs/rowComparison"
+    },
+    "floatTolerance": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "family",
+    "profiles",
+    "upstream",
+    "construction",
+    "parameters",
+    "result",
+    "expectedSql",
+    "expectedRows",
+    "expectedDiagnostic",
+    "difference"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "profile": {
+      "enum": [
+        "postgres-18",
+        "sqlite-3.45",
+        "mysql-8.4",
+        "mariadb-11.8"
+      ]
+    },
+    "upstream": {
+      "type": "object",
+      "properties": {
+        "commit": {
+          "const": "3c58109e7ab69772de75e640852935ee7e284177"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "commit",
+        "symbol",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "parameter": {
+      "type": "object",
+      "properties": {
+        "logicalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elementIndex": {
+          "type": "integer",
+          "minimum": -1
+        },
+        "sqlType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nullable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "logicalId",
+        "ordinal",
+        "elementIndex",
+        "sqlType",
+        "nullable"
+      ],
+      "additionalProperties": false
+    },
+    "column": {
+      "type": "object",
+      "properties": {
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sqlType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "nested": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/column"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collectionOrder": {
+          "enum": [
+            "ordered",
+            "bag"
+          ]
+        }
+      },
+      "required": [
+        "ordinal",
+        "alias",
+        "sqlType",
+        "nullable",
+        "nested"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "null"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "boolean"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "int64"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)$"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "decimal"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "double"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^(0[xX])?[0-9a-fA-F]{16}$"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "bytes"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{2})*$"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "array"
+            },
+            "value": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "row"
+            },
+            "value": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "difference": {
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedKorda": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstreamBehavior": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ruleId",
+        "reason",
+        "expectedKorda",
+        "upstreamBehavior"
+      ],
+      "additionalProperties": false
+    },
+    "databaseError": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "enum": [
+            "cardinality-violation"
+          ]
+        },
+        "driverCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "category",
+        "driverCodes"
+      ],
+      "additionalProperties": false
+    },
+    "rowComparison": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "bag",
+            "ordered",
+            "grouped"
+          ]
+        },
+        "keyOrdinals": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "mode",
+        "keyOrdinals"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

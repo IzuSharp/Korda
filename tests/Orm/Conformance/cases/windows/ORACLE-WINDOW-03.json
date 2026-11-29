@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-WINDOW-03",
+  "family": "windows",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "WindowSpecificationImpl.accept",
+    "path": "jOOQ/src/main/java/org/jooq/impl/WindowSpecificationImpl.java"
+  },
+  "construction": "window-03",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": null,
+    "sqlite-3.45": null,
+    "mysql-8.4": null,
+    "mariadb-11.8": null
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-QUERY-004",
+  "difference": {
+    "reason": "RANGE BETWEEN 1 PRECEDING AND CURRENT ROW has two order keys, id and age.",
+    "ruleId": "KORM-QUERY-004",
+    "expectedKorda": "Reject before rendering or dispatch.",
+    "upstreamBehavior": "The DSL admits independent ordering and frame construction."
+  }
+}

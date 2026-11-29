@@ -1,4 +1,11 @@
 {
+  "orm-oracle": {
+    "sources": ["eng/orm-oracle/"],
+    "tests": ["tests/Orm/Conformance/"],
+    "depends": ["orm-contracts"],
+    "run": ["python3", "tests/Orm/Conformance/verify.py"],
+    "resources": ["dotnet", "native"]
+  },
   "orm-contracts": {
     "sources": ["src/Orm/Contracts/"],
     "shared_inputs": ["Directory.Build.props", "global.json", "NuGet.Config"]
@@ -362,11 +369,6 @@
   "orm-precompile-native-mariadb-tests": {
     "tests": ["tests/Orm/Precompile/Native/MySql/MariaDb/"],
     "depends": ["orm-precompile-verify", "orm-mysql-driver", "orm-mariadb-dialect"]
-  },
-  "orm-oracle": {
-    "sources": ["eng/orm-oracle/"],
-    "tests": ["tests/Orm/Conformance/"],
-    "depends": ["orm-contracts"]
   },
   "orm-performance": {
     "run_on": "direct",

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-A07",
+  "family": "A07",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "Coalesce",
+    "path": "jOOQ/src/main/java/org/jooq/impl/Coalesce.java"
+  },
+  "construction": "family-a07",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "int32",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT COALESCE(NULL, 7) AS \"Value\"",
+    "sqlite-3.45": "SELECT COALESCE(NULL, 7) AS \"Value\"",
+    "mysql-8.4": "SELECT COALESCE(NULL, 7) AS `Value`",
+    "mariadb-11.8": "SELECT COALESCE(NULL, 7) AS `Value`"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "7"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-E09",
+  "family": "E09",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "BoolAnd",
+    "path": "jOOQ/src/main/java/org/jooq/impl/BoolAnd.java"
+  },
+  "construction": "family-e09",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "boolean",
+      "nullable": true,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT BOOL_AND(\"price\" > 0) AS \"Value\" FROM \"book\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "boolean",
+        "value": true
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

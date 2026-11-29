@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-E01",
+  "family": "E01",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "Abs",
+    "path": "jOOQ/src/main/java/org/jooq/impl/Abs.java"
+  },
+  "construction": "family-e01",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT ABS(CAST(-3 AS BIGINT)) AS \"Value\"",
+    "sqlite-3.45": "SELECT ABS(CAST(-3 AS BIGINT)) AS \"Value\"",
+    "mysql-8.4": "SELECT ABS(CAST(-3 AS SIGNED)) AS `Value`",
+    "mariadb-11.8": "SELECT ABS(CAST(-3 AS SIGNED)) AS `Value`"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "3"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": {
+    "reason": "The C# integral arithmetic contract promotes its result to Int64.",
+    "ruleId": "integral-promotion",
+    "expectedKorda": "Widen to BIGINT before ABS.",
+    "upstreamBehavior": "The literal Java Integer retains its native integer type."
+  }
+}

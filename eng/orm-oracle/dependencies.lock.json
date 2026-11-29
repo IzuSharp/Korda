@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "coordinates": "org.jooq:jooq:3.21.10",
+      "url": "https://repo.maven.apache.org/maven2/org/jooq/jooq/3.21.10/jooq-3.21.10.jar",
+      "sha256": "e02139e3f7538b969fccc0173650462b16bf60d909732a42b6f45f48f31a90cd"
+    },
+    {
+      "coordinates": "org.reactivestreams:reactive-streams:1.0.4",
+      "url": "https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+      "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+    },
+    {
+      "coordinates": "io.r2dbc:r2dbc-spi:1.0.0.RELEASE",
+      "url": "https://repo.maven.apache.org/maven2/io/r2dbc/r2dbc-spi/1.0.0.RELEASE/r2dbc-spi-1.0.0.RELEASE.jar",
+      "sha256": "a5846c59fea336431a4ae72ca14edbf5299b78486fa308eafb383f4ae0ea74e5"
+    }
+  ]
+}

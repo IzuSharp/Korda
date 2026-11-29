@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-A03",
+  "family": "A03",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "Cast.accept",
+    "path": "jOOQ/src/main/java/org/jooq/impl/Cast.java"
+  },
+  "construction": "family-a03",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "int32",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT CAST('12' AS INTEGER) AS \"Value\"",
+    "sqlite-3.45": "SELECT CAST('12' AS INTEGER) AS \"Value\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "12"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

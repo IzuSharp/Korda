@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-NESTED-06",
+  "family": "nested",
+  "profiles": [
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "Multiset",
+    "path": "jOOQ/src/main/java/org/jooq/impl/Multiset.java"
+  },
+  "construction": "nested-06",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Children",
+      "sqlType": "array<text>",
+      "nullable": false,
+      "nested": [
+        {
+          "ordinal": 0,
+          "alias": "Name",
+          "sqlType": "text",
+          "nullable": false,
+          "nested": null
+        }
+      ]
+    }
+  ],
+  "expectedSql": {
+    "mariadb-11.8": "SELECT CASE WHEN COUNT(*) = 0 THEN JSON_ARRAY() WHEN SUM(OCTET_LENGTH(JSON_ARRAY(`name`))) + COUNT(*) + 1 > LEAST(2, @@session.group_concat_max_len) THEN JSON_OBJECT('$korda_error', 'nested-budget') ELSE JSON_ARRAYAGG(JSON_ARRAY(`name`) ORDER BY `id` ASC) END AS `Children` FROM `users`"
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-NESTED-005",
+  "difference": {
+    "reason": "The two-byte budget admits an empty collection only.",
+    "ruleId": "nested-byte-budget",
+    "expectedKorda": "A guarded single SELECT emits the exact nested-budget sentinel before truncation, preserving session settings.",
+    "upstreamBehavior": "The reference may raise and restore the session group_concat_max_len setting."
+  }
+}

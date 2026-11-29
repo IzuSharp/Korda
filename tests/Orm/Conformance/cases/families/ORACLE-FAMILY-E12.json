@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-E12",
+  "family": "E12",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "ArrayMap",
+    "path": "jOOQ/src/main/java/org/jooq/impl/ArrayMap.java"
+  },
+  "construction": "family-e12",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "array<int32?>",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT ARRAY(SELECT \"x\" + 1 FROM UNNEST(ARRAY[1, 2, CAST(NULL AS INTEGER)]) WITH ORDINALITY AS \"v\"(\"x\", \"ord\") ORDER BY \"ord\" ASC) AS \"Value\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "array",
+        "value": [
+          {
+            "kind": "int64",
+            "value": "2"
+          },
+          {
+            "kind": "int64",
+            "value": "3"
+          },
+          {
+            "kind": "null"
+          }
+        ]
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": {
+    "reason": "Mapping a SQL array must preserve order and its NULL element.",
+    "ruleId": "sql-array-lambda-order",
+    "expectedKorda": "Use UNNEST WITH ORDINALITY and order the projected elements before constructing the result array.",
+    "upstreamBehavior": "ArrayMap renders a scalar UNNEST and aggregates the lambda projection."
+  }
+}

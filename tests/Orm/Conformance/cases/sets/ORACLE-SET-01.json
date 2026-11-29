@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-SET-01",
+  "family": "sets",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "SelectQueryImpl.union",
+    "path": "jOOQ/src/main/java/org/jooq/impl/SelectQueryImpl.java"
+  },
+  "construction": "set-01",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "int32",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT 1 AS \"Value\" UNION SELECT \"Value\" FROM (SELECT 2 AS \"Value\" EXCEPT SELECT 1 AS \"Value\") AS \"rhs\"",
+    "sqlite-3.45": "SELECT 1 AS \"Value\" UNION SELECT \"Value\" FROM (SELECT 2 AS \"Value\" EXCEPT SELECT 1 AS \"Value\") AS \"rhs\"",
+    "mysql-8.4": "SELECT 1 AS `Value` UNION SELECT `Value` FROM (SELECT 2 AS `Value` EXCEPT SELECT 1 AS `Value`) AS `rhs`",
+    "mariadb-11.8": "SELECT 1 AS `Value` UNION SELECT `Value` FROM (SELECT 2 AS `Value` EXCEPT SELECT 1 AS `Value`) AS `rhs`"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "1"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "2"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": {
+    "reason": "Changing association may change UNION and EXCEPT semantics.",
+    "ruleId": "nested-set-grouping",
+    "expectedKorda": "Isolate the EXCEPT operand in a derived relation, preserving portable grouping.",
+    "upstreamBehavior": "The pinned renderer uses dialect-specific parentheses or derived wrapping for nested set operands."
+  }
+}

@@ -9,6 +9,7 @@ EXTENSIONS = {
     "c-header": (".h",),
     "rust": (".rs",),
     "go": (".go",),
+    "java": (".java",),
     "python": (".py", ".pyi"),
     "cmake": (".cmake",),
     "shell": (".sh",),

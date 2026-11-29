@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-TRUTH-07",
+  "family": "truth",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "And.accept",
+    "path": "jOOQ/src/main/java/org/jooq/impl/And.java"
+  },
+  "construction": "truth-07",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "boolean",
+      "nullable": true,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT (NULL AND TRUE) AS \"Value\"",
+    "sqlite-3.45": "SELECT (NULL AND 1 = 1) AS \"Value\"",
+    "mysql-8.4": "SELECT (NULL AND TRUE) AS `Value`",
+    "mariadb-11.8": "SELECT (NULL AND TRUE) AS `Value`"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "null"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-DML-05",
+  "family": "dml",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "FieldMapForUpdate",
+    "path": "jOOQ/src/main/java/org/jooq/impl/FieldMapForUpdate.java"
+  },
+  "construction": "dml-05",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": null,
+    "sqlite-3.45": null,
+    "mysql-8.4": null,
+    "mariadb-11.8": null
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-QUERY-002",
+  "difference": {
+    "reason": "The same target age receives both 24 and 36 in a single UPDATE.",
+    "ruleId": "KORM-QUERY-002",
+    "expectedKorda": "Reject before rendering or dispatch.",
+    "upstreamBehavior": "A mutable field map can replace an earlier assignment."
+  }
+}

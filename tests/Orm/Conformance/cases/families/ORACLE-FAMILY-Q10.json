@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-Q10",
+  "family": "Q10",
+  "profiles": [
+    "postgres-18",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "ForLock",
+    "path": "jOOQ/src/main/java/org/jooq/impl/ForLock.java"
+  },
+  "construction": "family-q10",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT \"id\" AS \"Id\" FROM \"book\" ORDER BY \"id\" ASC FOR UPDATE NOWAIT",
+    "mysql-8.4": "SELECT `id` AS `Id` FROM `book` ORDER BY `id` ASC FOR UPDATE NOWAIT",
+    "mariadb-11.8": "SELECT `id` AS `Id` FROM `book` ORDER BY `id` ASC FOR UPDATE NOWAIT"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "11"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "12"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "13"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null,
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      0
+    ]
+  }
+}
