@@ -9,9 +9,9 @@ def verify(client, family, directory):
     expressions = {p.stem.split('-')[-1]:p.read_text() for p in Path(directory).glob(prefix+'-ordered-json-*.sql')}
     def string(value):
         return 'NULL' if value is None else f"CONVERT(X'{value.encode().hex()}' USING utf8mb4)"
-    def probe(which, rows, cap, expected, *, overflow=False):
-        sql = """SET NAMES utf8mb4; USE mysql; CREATE TEMPORARY TABLE matrix_ordered
-(k INTEGER, v BIGINT, t TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci, j LONGTEXT, b TINYINT);"""
+    def probe(which, rows, cap, expected, *, overflow=False, integer_type="BIGINT", unordered=False):
+        sql = f"""SET NAMES utf8mb4; USE mysql; CREATE TEMPORARY TABLE matrix_ordered
+(k INTEGER, v {integer_type}, t TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci, j LONGTEXT, b TINYINT);"""
         if rows:
             sql+='INSERT INTO matrix_ordered VALUES '+','.join('('+','.join([
                 'NULL' if k is None else str(k),'NULL' if v is None else str(v),string(t),string(j),'NULL' if b is None else str(b)
@@ -26,8 +26,11 @@ def verify(client, family, directory):
             return
         assert not run.returncode,(prefix,which,run.stderr)
         result,wrapped=run.stdout.rstrip('\n').split('\t')
-        assert (None if result=='NULL' else json.loads(result))==expected,(prefix,which,cap,result,expected)
-        assert json.loads(wrapped)==[expected],(prefix,which,wrapped,expected)
+        actual = None if result=='NULL' else json.loads(result)
+        assert json.loads(wrapped)==[actual],(prefix,which,wrapped,actual)
+        if unordered:
+            actual=sorted(actual,key=lambda item:(item is not None,item))
+        assert actual==expected,(prefix,which,cap,result,expected)
 
     values=[12,-4,12,None,20,-22,-4,None,0,-9223372036854775808,9223372036854775807]
     rows=[(i,v,None,None,None) for i,v in enumerate(values)]
@@ -37,6 +40,12 @@ def verify(client, family, directory):
     probe('unique',rows,size,descending)
     probe('unique',rows,size-1,None,overflow=True)
     probe('nullable',rows,size,[*distinct,None])
+    probe('unordered',rows,size,[None,*distinct],unordered=True)
+    for which,sql_type,low,high in [('small','SMALLINT',-32768,32767),('standard','INTEGER',-2147483648,2147483647)]:
+        sample=[(i,v,None,None,None) for i,v in enumerate([low,high,low,None])]
+        width=len(json.dumps([None,high,low],separators=(',',':')).encode())-2
+        probe(which,sample,width,[None,high,low],integer_type=sql_type)
+        probe(which,sample,width-1,None,integer_type=sql_type,overflow=True)
     probe('unique',[],4,None)
     probe('unique',[(1,None,None,None,None),(2,None,None,None,None)],4,[None])
 

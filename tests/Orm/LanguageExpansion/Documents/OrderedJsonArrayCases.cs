@@ -25,6 +25,11 @@ internal static class OrderedJsonArrayCases
 
         StoredAggregateInputs.Validate(Sql.Select(Sql.JsonArrayAggDistinct(number)).From(table).Node,profile);
         Save("unique",Sql.JsonArrayAggDistinct(number).OrderBy(number.Desc(NullOrder.First)));
+        Save("unordered",Sql.JsonArrayAggDistinct(number));
+        var small = table.Column("v",SqlTypes.NullableInt16);
+        var standard = table.Column("v",SqlTypes.NullableInt32);
+        Save("small",Sql.JsonArrayAggDistinct(small).OrderBy(small.Desc(NullOrder.First)));
+        Save("standard",Sql.JsonArrayAggDistinct(standard).OrderBy(standard.Desc(NullOrder.First)));
         Save("nullable",Sql.JsonArrayAggDistinct(number).NullOnNull().OrderBy(number.Asc(NullOrder.Last)));
         Save("text",Sql.JsonArrayAgg(text).OrderBy(key.Asc(NullOrder.Last),number.Desc()));
         Save("nested",Sql.JsonArrayAgg(doc).OrderBy(key.Asc()));
