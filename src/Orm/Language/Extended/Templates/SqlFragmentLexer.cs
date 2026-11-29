@@ -34,8 +34,11 @@ internal static class SqlFragmentLexer
             sqlite = profile.Family == DatabaseFamily.Sqlite;
             profile.Settings.TryGetValue("sql_mode", out var mode);
             var modes = (mode ?? "").Split(',', StringSplitOptions.TrimEntries);
-            ansiQuotes = mysql && modes.Contains("ANSI_QUOTES", StringComparer.OrdinalIgnoreCase);
-            stringBackslashes = (mysql && !modes.Contains("NO_BACKSLASH_ESCAPES", StringComparer.OrdinalIgnoreCase)) ||
+            bool Mode(string name) => profile.Settings.TryGetValue(name, out var value)
+                ? string.Equals(value, "on", StringComparison.OrdinalIgnoreCase)
+                : modes.Contains(name, StringComparer.OrdinalIgnoreCase);
+            ansiQuotes = mysql && Mode("ANSI_QUOTES");
+            stringBackslashes = (mysql && !Mode("NO_BACKSLASH_ESCAPES")) ||
                 (postgres && profile.Settings.TryGetValue("standard_conforming_strings", out var standard) &&
                  string.Equals(standard, "off", StringComparison.OrdinalIgnoreCase));
         }

@@ -36,7 +36,7 @@ public sealed class SqlFragment
     public Field<T> AsField<T>(SqlType<T> type)
     {
         ArgumentNullException.ThrowIfNull(type);
-        return new(type, node with { ResultType = type.Descriptor }, captured);
+        return new(type, SqlSemanticBuilder.FragmentResult(node, type.Descriptor), captured);
     }
 
     /// <summary>Declares a SQL predicate evaluated using database three-valued logic.</summary>
@@ -63,6 +63,8 @@ public static partial class Sql
 
 internal static partial class SqlSemanticBuilder
 {
+    internal static SqlFragmentNode FragmentResult(SqlFragmentNode node, SqlTypeDescriptor result) => node with { ResultType = result };
+
     internal static SqlFragmentNode Fragment(SqlProfile profile, string text, ImmutableArray<SqlNode> children)
     {
         ArgumentNullException.ThrowIfNull(profile);
