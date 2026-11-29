@@ -50,7 +50,7 @@ internal static class DocumentAggregateWriter
             var sort = node.WithinGroup[i];
             writer.Write(i == 0 ? " ORDER BY " : ", ");
             writer.Visit(sort.Expression, 0);
-            writer.Write(sort.Direction == SortDirection.Ascending ? " ASC" : " DESC");
+            writer.Write(sort.Direction.SqlSuffix());
             if (sort.Nulls != NullOrder.Unspecified) writer.Write(sort.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
         }
         if (standard)

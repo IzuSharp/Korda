@@ -504,6 +504,916 @@
       "Fixtures": [
         "LANGX-11"
       ]
+    },
+    {
+      "OperationId": "model.d08.comment.text",
+      "FamilyId": "D08",
+      "NodeKind": "CommentOn",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.SqlComment.get_Text",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.comment.text",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.Comment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComment",
+          "MethodName": "get_Text",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetComment",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetComment",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetComment",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlComment>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetField",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetField",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetField",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCommentColumn"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetFunction",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetFunction",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetFunction",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFunction",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetIsMaterializedView",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetIsMaterializedView",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetIsMaterializedView",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIsMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetIsView",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetIsView",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetIsView",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIsView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetObjectType",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetObjectType",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetObjectType",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetObjectType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlCommentObjectType>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetParameters",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetParameters",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetParameters",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetParameters",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetProcedure",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetProcedure",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetProcedure",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetProcedure",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.GetTable",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.GetTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithComment",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithComment",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithComment",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.Nullable`1<Korda.Orm.SqlComment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithField",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithField",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithField",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithFunction",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithFunction",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithFunction",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFunction",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithIsMaterializedView",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithIsMaterializedView",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithIsMaterializedView",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIsMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithIsView",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithIsView",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithIsView",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIsView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithObjectType",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithObjectType",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithObjectType",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithObjectType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "System.Nullable`1<Korda.Orm.SqlCommentObjectType>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithParameters",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithParameters",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithParameters",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithParameters",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parameters",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.RoutineParameterMetadata>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithProcedure",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithProcedure",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithProcedure",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithProcedure",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d08.commenton.WithTable",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d08.commenton.WithTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CommentOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D08-COMMENT-MODEL"
+      ]
     }
   ],
   "Signatures": [
@@ -512,8 +1422,17 @@
       "DeclaringType": "org.jooq.Comment",
       "File": "jOOQ/src/main/java/org/jooq/Comment.java",
       "Signature": "String $comment()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.comment.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComment",
+          "MethodName": "get_Text",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "SQL comment value and structural text."
     },
@@ -522,8 +1441,17 @@
       "DeclaringType": "org.jooq.Comment",
       "File": "jOOQ/src/main/java/org/jooq/Comment.java",
       "Signature": "String getComment()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.comment.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComment",
+          "MethodName": "get_Text",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "SQL comment value and structural text."
     },
@@ -1314,8 +2242,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $comment(Comment comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithComment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.Nullable`1<Korda.Orm.SqlComment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1324,8 +2276,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Comment $comment()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetComment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlComment>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1334,8 +2303,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCommentColumn"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1344,8 +2330,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $field(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1354,8 +2364,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $function()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetFunction",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFunction",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1364,8 +2391,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $function(Name function)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithFunction",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFunction",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1374,8 +2425,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $isMaterializedView()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetIsMaterializedView",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIsMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1384,8 +2452,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $isMaterializedView(boolean isMaterializedView)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithIsMaterializedView",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIsMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1394,8 +2486,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $isView()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetIsView",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIsView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1404,8 +2513,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $isView(boolean isView)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithIsView",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIsView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1414,8 +2547,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentObjectType $objectType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetObjectType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetObjectType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlCommentObjectType>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1424,8 +2574,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $objectType(CommentObjectType objectType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithObjectType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithObjectType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "System.Nullable`1<Korda.Orm.SqlCommentObjectType>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1434,8 +2608,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Parameter<?>> $parameters()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetParameters",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetParameters",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1444,8 +2635,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $parameters(Collection<? extends Parameter<?>> parameters)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithParameters",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithParameters",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parameters",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.RoutineParameterMetadata>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1454,8 +2669,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $procedure()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetProcedure",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetProcedure",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1464,8 +2696,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $procedure(Name procedure)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithProcedure",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithProcedure",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1474,8 +2730,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.GetTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1484,8 +2757,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CommentOn",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CommentOn $table(Table<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d08.commenton.WithTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

@@ -21,7 +21,21 @@ internal static class GroupedMembership
         return select;
     }
 
-    private static SelectNode Materialize(SelectNode owner, JoinedRelationNode target, SqlProfile profile)
+    internal static bool Contains(DmlNode mutation) => Sources(mutation).Any(Contains);
+
+    internal static DmlNode Prepare(DmlNode mutation, SqlProfile profile)
+    {
+        while (Sources(mutation).FirstOrDefault(Contains) is JoinedRelationNode group)
+            mutation = Materialize(mutation, group, profile);
+        return mutation;
+    }
+
+    private static ImmutableArray<SqlNode> Sources(DmlNode owner) => owner switch
+    {
+        UpdateNode u => u.From, DeleteNode d => d.Using, _ => []
+    };
+
+    private static T Materialize<T>(T owner, JoinedRelationNode target, SqlProfile profile) where T : SqlNode
     {
         var locals = SqlSemanticBuilder.SourceRelations(target).ToImmutableHashSet();
         var items = new List<ProjectionItem>();
@@ -37,11 +51,11 @@ internal static class GroupedMembership
                 throw ExpansionSelect.Unsupported(profile, "join.membership.implicit-columns-through-derived");
             foreach (var column in table.DeclaredColumns) Ship(column);
         }
-        var tail = (SelectNode)new Columns(target, locals, Ship, profile).Children(owner);
+        var tail = new Columns(target, locals, Ship, profile).Children(owner);
         if (items.Count == 0) items.Add(new(ExpansionSelect.Number(1), names.Take("__korda_unit"), ExpansionSelect.Int));
         var input = MembershipJoins.Lower(ExpansionSelect.From(target, [.. items]), profile);
         var derived = new DerivedTableNode(input, id, names.Take("__korda_members"));
-        return (SelectNode)new Substitute(target, derived).Visit(tail);
+        return (T)new Substitute(target, derived).Visit(tail);
 
         bool HasImplicit(SqlNode node)
         {

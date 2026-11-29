@@ -22,8 +22,26 @@ def transaction_sequence(controls):
             begin, "INSERT INTO ddl_tx VALUES (4)", rollback, "SELECT n FROM ddl_tx ORDER BY n"]
 
 
-def sqlite_cases(statements, controls, raw_view):
+def foreign_key_sql(statements):
+    parent, child, drop_child, drop_parent = statements
+    return [parent, child, "INSERT INTO ddl_parent VALUES (1)", "INSERT INTO ddl_child VALUES (1)",
+            "DELETE FROM ddl_parent WHERE id=1", "SELECT count(*) FROM ddl_child", drop_child, drop_parent]
+
+
+def sqlite_cases(statements, controls, raw_view, foreign, index_model):
     with sqlite3.connect(":memory:") as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        create_table, create_index, drop_index = index_model
+        db.execute(create_table)
+        db.execute(create_index)
+        assert db.execute("SELECT name, desc FROM pragma_index_xinfo('ddl_mixed') WHERE key=1 ORDER BY seqno").fetchall() == [
+            ("a", 1), ("b", 0), ("c", 0)]
+        assert "IS NOT NULL" in db.execute("SELECT sql FROM sqlite_schema WHERE name='ddl_mixed'").fetchone()[0]
+        db.execute(drop_index)
+        db.execute("DROP TABLE ddl_index_model")
+        for sql in foreign_key_sql(foreign):
+            rows = db.execute(sql).fetchall()
+            if sql.startswith("SELECT"): assert rows == [(0,)]
         create, drop = raw_view
         db.execute(create)
         assert db.execute("SELECT n FROM ddl_raw_view").fetchall() == [(7,), (7,)]
@@ -47,7 +65,7 @@ def sqlite_cases(statements, controls, raw_view):
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view):
+def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view, foreign, index_model):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -97,13 +115,31 @@ def server_cases(family, client, statements, controls, domain_statements, routin
         if postgres:
             sql.append("ROLLBACK;")
         assert execute("\n".join(sql)) == ["7", "7"]
+        sql = [prefix, *(statement + ";" for statement in foreign_key_sql(foreign))]
+        if postgres:
+            sql.append("ROLLBACK;")
+        assert execute("\n".join(sql)) == ["0"]
         if sequence_statements:
-            create, restart = sequence_statements
+            create, restart, rename = sequence_statements
             next_value = "SELECT nextval('ddl_seq');" if postgres else "SELECT NEXT VALUE FOR ddl_seq;"
-            sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value]
+            sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value, rename + ";",
+                   next_value.replace("ddl_seq", "ddl_renamed_seq")]
             if postgres:
                 sql.append("ROLLBACK;")
-            assert execute("\n".join(sql)) == ["3", "5", "9"]
+            assert execute("\n".join(sql)) == ["3", "5", "9", "11"]
+        make_table, make_index, rename_index, drop_index = index_model
+        sql = [prefix, make_table + ";", make_index + ";", rename_index + ";"]
+        if postgres:
+            sql.append("SELECT indnkeyatts || '/' || indnatts || '/' || (indpred IS NOT NULL) "
+                       "FROM pg_index WHERE indexrelid='ddl_renamed'::regclass;")
+            expected = "2/3/true"
+        else:
+            sql.append("SELECT group_concat(column_name ORDER BY seq_in_index) FROM information_schema.statistics "
+                       "WHERE table_schema=DATABASE() AND table_name='ddl_index_model' AND index_name='ddl_renamed';")
+            expected = "a,b,c"
+        sql += [drop_index + ";", "DROP TABLE ddl_index_model;"]
+        if postgres: sql.append("ROLLBACK;")
+        assert execute("\n".join(sql)) == [expected]
         tx = [stmt + ";" for stmt in transaction_sequence(controls)]
         if not postgres:
             tx.insert(0, prefix)
@@ -136,7 +172,9 @@ def main():
         subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
         sqlite_cases((directory / "Sqlite.sql").read_text().splitlines(),
                      (directory / "Sqlite.tx.sql").read_text().splitlines(),
-                     (directory / "Sqlite.raw-view.sql").read_text().splitlines())
+                     (directory / "Sqlite.raw-view.sql").read_text().splitlines(),
+                     (directory / "Sqlite.foreign.sql").read_text().splitlines(),
+                     (directory / "Sqlite.index-model.sql").read_text().splitlines())
         for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):
@@ -146,7 +184,9 @@ def main():
                              (directory / "PostgreSql.routine.sql").read_text().strip() if family == "PostgreSql" else "",
                              (directory / (family + ".sequence.sql")).read_text().splitlines()
                              if family in {"PostgreSql", "MariaDb"} else [],
-                             (directory / (family + ".raw-view.sql")).read_text().splitlines())
+                             (directory / (family + ".raw-view.sql")).read_text().splitlines(),
+                             (directory / (family + ".foreign.sql")).read_text().splitlines(),
+                             (directory / (family + ".index-model.sql")).read_text().splitlines())
 
 
 if __name__ == "__main__":

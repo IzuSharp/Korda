@@ -2119,6 +2119,96 @@
       ]
     },
     {
+      "OperationId": "model.d06.altersequence.GetCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetCycle",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetCycle",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetCycle",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<System.Boolean>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
       "OperationId": "model.d06.altersequence.GetIfExists",
       "FamilyId": "D06",
       "NodeKind": "DdlCommandNode",
@@ -2164,6 +2254,276 @@
       ]
     },
     {
+      "OperationId": "model.d06.altersequence.GetIncrementBy",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetIncrementBy",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetIncrementBy",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetNoCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetNoCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetNoCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetNoMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetNoMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetNoMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetNoMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetNoMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetNoMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
       "OperationId": "model.d06.altersequence.GetRenameTo",
       "FamilyId": "D06",
       "NodeKind": "DdlCommandNode",
@@ -2206,6 +2566,297 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetRestart",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetRestart",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetRestart",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetRestart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetRestartWith",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetRestartWith",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetRestartWith",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetRestartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetSequence",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetSequence",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetSequence",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.GetStartWith",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetStartWith",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.GetStartWith",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithCycle",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithCycle",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithCycle",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "cycle",
+              "Type": "System.Nullable`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
       ]
     },
     {
@@ -2261,6 +2912,318 @@
       ]
     },
     {
+      "OperationId": "model.d06.altersequence.WithIncrementBy",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithIncrementBy",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithIncrementBy",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithNoCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithNoCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithNoCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithNoMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithNoMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithNoMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithNoMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithNoMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithNoMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
       "OperationId": "model.d06.altersequence.WithRenameTo",
       "FamilyId": "D06",
       "NodeKind": "DdlCommandNode",
@@ -2313,6 +3276,349 @@
       ]
     },
     {
+      "OperationId": "model.d06.altersequence.WithRestart",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithRestart",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithRestart",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithRestart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "restart",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithRestartWith",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithRestartWith",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithRestartWith",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithRestartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithSequence",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithSequence",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithSequence",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sequence",
+              "Type": "Korda.Orm.SqlSequence`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.altersequence.WithStartWith",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithStartWith",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.altersequence.WithStartWith",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.AlterSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetCycle",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetCycle",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetCycle",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<System.Boolean>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetDataType",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetDataType",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetDataType",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetDataType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
       "OperationId": "model.d06.createsequence.GetIfNotExists",
       "FamilyId": "D06",
       "NodeKind": "DdlCommandNode",
@@ -2355,6 +3661,529 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetIncrementBy",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetIncrementBy",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetIncrementBy",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetNoCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetNoCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetNoCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetNoMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetNoMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetNoMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetNoMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetNoMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetNoMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetSequence",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetSequence",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetSequence",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.GetStartWith",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetStartWith",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.GetStartWith",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithCycle",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithCycle",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithCycle",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "cycle",
+              "Type": "System.Nullable`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithDataType",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithDataType",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithDataType",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithDataType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlTypeDescriptor",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
       ]
     },
     {
@@ -2410,6 +4239,422 @@
       ]
     },
     {
+      "OperationId": "model.d06.createsequence.WithIncrementBy",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithIncrementBy",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithIncrementBy",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithNoCache",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithNoCache",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithNoCache",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithNoMaxValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithNoMaxValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithNoMaxValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithNoMinValue",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithNoMinValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithNoMinValue",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithSequence",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithSequence",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithSequence",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sequence",
+              "Type": "Korda.Orm.SqlSequence`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d06.createsequence.WithStartWith",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithStartWith",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.createsequence.WithStartWith",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
+      ]
+    },
+    {
       "OperationId": "model.d06.dropsequence.GetIfExists",
       "FamilyId": "D06",
       "NodeKind": "DdlCommandNode",
@@ -2452,6 +4697,58 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d06.dropsequence.GetSequence",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetSequence",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.dropsequence.GetSequence",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
       ]
     },
     {
@@ -2504,6 +4801,58 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d06.dropsequence.WithSequence",
+      "FamilyId": "D06",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithSequence",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d06.dropsequence.WithSequence",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sequence",
+              "Type": "Korda.Orm.SqlSequence`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
+      "Fixtures": [
+        "D06-SEQUENCE-MODEL"
       ]
     }
   ],
@@ -4872,8 +7221,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $cache(Field<T> cache)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4882,8 +7255,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $cache()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4892,8 +7282,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $cycle(CycleOption cycle)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithCycle",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "cycle",
+              "Type": "System.Nullable`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4902,8 +7316,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CycleOption $cycle()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetCycle",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<System.Boolean>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4973,8 +7404,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $incrementBy()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetIncrementBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4983,8 +7431,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $incrementBy(Field<T> incrementBy)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithIncrementBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4993,8 +7465,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $maxvalue(Field<T> maxvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5003,8 +7499,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $maxvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5013,8 +7526,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $minvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5023,8 +7553,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $minvalue(Field<T> minvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5033,8 +7587,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $noCache()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetNoCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5043,8 +7614,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $noCache(boolean noCache)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithNoCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5053,8 +7648,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $noMaxvalue(boolean noMaxvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithNoMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5063,8 +7682,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $noMaxvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetNoMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5073,8 +7709,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $noMinvalue(boolean noMinvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithNoMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5083,8 +7743,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $noMinvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetNoMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5154,8 +7831,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $restart()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetRestart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetRestart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5164,8 +7858,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $restart(boolean restart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithRestart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithRestart",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "restart",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5174,8 +7892,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $restartWith(Field<T> restartWith)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithRestartWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithRestartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5184,8 +7926,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $restartWith()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetRestartWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetRestartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5194,8 +7953,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $sequence(Sequence<T> sequence)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sequence",
+              "Type": "Korda.Orm.SqlSequence`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5204,8 +7987,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Sequence<T> $sequence()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5214,8 +8021,32 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "AlterSequence<T> $startWith(Field<T> startWith)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.WithStartWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5224,8 +8055,25 @@
       "DeclaringType": "org.jooq.impl.QOM.AlterSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $startWith()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.altersequence.GetStartWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5234,8 +8082,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $cache()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5244,8 +8109,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $cache(Field<T> cache)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5254,8 +8143,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $cycle(CycleOption cycle)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithCycle",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "cycle",
+              "Type": "System.Nullable`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5264,8 +8177,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CycleOption $cycle()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetCycle",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCycle",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<System.Boolean>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5274,8 +8204,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DataType<T> $dataType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetDataType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5284,8 +8231,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $dataType(DataType<T> dataType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithDataType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlTypeDescriptor",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5355,8 +8326,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $incrementBy()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetIncrementBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5365,8 +8353,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $incrementBy(Field<T> incrementBy)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithIncrementBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithIncrementBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5375,8 +8387,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $maxvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5385,8 +8414,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $maxvalue(Field<T> maxvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5395,8 +8448,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $minvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5405,8 +8475,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $minvalue(Field<T> minvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5415,8 +8509,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $noCache(boolean noCache)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithNoCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5425,8 +8543,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $noCache()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetNoCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoCache",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5435,8 +8570,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $noMaxvalue(boolean noMaxvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithNoMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5445,8 +8604,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $noMaxvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetNoMaxValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMaxValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5455,8 +8631,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $noMinvalue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetNoMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5465,8 +8658,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $noMinvalue(boolean noMinvalue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithNoMinValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithNoMinValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5475,8 +8692,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $sequence(Sequence<?> sequence)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sequence",
+              "Type": "Korda.Orm.SqlSequence`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5485,8 +8726,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Sequence<?> $sequence()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5495,8 +8760,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $startWith()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.GetStartWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5505,8 +8787,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateSequence<T> $startWith(Field<T> startWith)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.createsequence.WithStartWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithStartWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5576,8 +8882,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DropSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Sequence<?> $sequence()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.dropsequence.GetSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5586,8 +8916,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DropSequence",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DropSequence $sequence(Sequence<?> sequence)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d06.dropsequence.WithSequence",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSequence",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sequence",
+              "Type": "Korda.Orm.SqlSequence`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Sequence>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

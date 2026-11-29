@@ -54,12 +54,13 @@ public static partial class QueryOperations
     public static Query<TRow> OrderBy<TRow>(this Query<TRow> query, params SortField[] fields)
     {
         var (nodes, captures) = OrderTerms(fields);
-        return Replace(query, SqlSemanticBuilder.OrderBy(query.Node, nodes), captures);
+        return QueryOrderModel.SetOrder(query, nodes, captures);
     }
 
     internal static (ImmutableArray<SortNode> Nodes, ParameterValues Captures) OrderTerms(SortField[] fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
+        fields = PreferenceSort.Present(fields);
         var nodes = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captures = ParameterValues.Empty;
         foreach (var field in fields)
@@ -95,8 +96,7 @@ public static partial class QueryOperations
     public static Query<TRow> LimitLiteral<TRow>(this Query<TRow> query, int count)
     {
         if (count < 0) throw Diagnostics.Range("KORM-QUERY-001", nameof(count), "A row limit must be nonnegative.");
-        return Replace(query, SqlSemanticBuilder.Page(query.Node,
-            SqlSemanticBuilder.Literal(new TypedLiteral.IntegerValue(count), SqlTypes.Int32.Descriptor), offset: false));
+        return query.WithLimit(Sql.Literal(count));
     }
 
     /// <summary>Replaces the parameterized offset, freezing its value immediately.</summary>

@@ -23,6 +23,8 @@ public enum SortDirection
     Ascending,
     /// <summary>The descending option.</summary>
     Descending,
+    /// <summary>Omit the direction keyword and use the SQL default.</summary>
+    Default,
 }
 /// <summary>The position of NULLs in an ordered result.</summary>
 public enum NullOrder
@@ -66,5 +68,14 @@ public enum JoinKind
     /// <summary>Require the database to respect the declared join order.</summary>
     Straight,
 }
+/// <summary>A scalar expression or explicitly directed SQL ordering key.</summary>
+public interface IOrderField { }
+
+/// <summary>An order field retaining its declared scalar CLR carrier.</summary>
+public interface IOrderField<T> : IOrderField { }
+
 /// <summary>An order key, direction and explicit or default NULL placement.</summary>
-public sealed record SortField(IField Field, SortDirection Direction, NullOrder Nulls);
+public sealed record SortField(IField Field, SortDirection Direction, NullOrder Nulls) : IOrderField
+{
+    internal bool Omit { get; init; }
+}

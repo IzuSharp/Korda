@@ -5,6 +5,9 @@ using System.Text;
 using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
+#if JOIN_SOURCE_CALLS
+JoinSourceCalls.Verify();
+#endif
 var a = Table.Define(Sql.Name("ja"));
 var b = Table.Define(Sql.Name("jb"));
 var c = Table.Define(Sql.Name("jc"));
@@ -14,7 +17,7 @@ var z = c.Column("id", SqlTypes.Int32);
 a = a.WithColumns(x); b = b.WithColumns(y); c = c.WithColumns(z);
 var bc = b.InnerJoin(c).On(y.Eq(z));
 var group = a.LeftOuterJoin(bc).On(x.Eq(y));
-var grouped = Sql.Select(x.As("x"), y.As("y"), z.As("z")).From(group);
+var grouped = Sql.Select(x.As("x"), y.Nullable().As("y"), z.Nullable().As("z")).From(group);
 var flat = Sql.Select(x.As("x"), y.As("y"), z.As("z")).From(a).LeftJoin(b).On(x.Eq(y)).InnerJoin(c).On(y.Eq(z));
 var alias = group.As("wrapped", Sql.Project<int>(x.As("only_x")));
 var scoped = Sql.Select(alias.Column("only_x", SqlTypes.Int32)).From(alias);
@@ -92,6 +95,34 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     Emit("division-impossible", Sql.Select(impossible.Column("worker", SqlTypes.NullableInt32)).From(impossible).Node);
     var inner = Sql.Select(z).From(c).AsTable("ci");
     var correlated = Sql.Select(z).From(c).Where(z.Eq(x)).AsTable("cc");
+    var profile = new Fixture(family).Profile;
+    var fragments = Sql.Select(x).From(a).InnerJoin(profile, "jb", "raw_side", Sql.Project<int>(y).Shape)
+        .On(profile, "{0} = raw_side.id", SqlTemplatePart.From(x));
+    Emit("fragment", fragments.Node);
+    var right = Sql.Select(x.As("x"), z.Nullable().As("z")).From(c).RightOuterJoin(a).On(z.Eq(x));
+    Emit("right", right.Node);
+    Emit("natural-right", Sql.Select(x).From(c).NaturalRightOuterJoin(a).Node);
+    Emit("natural-left", Sql.Select(x).From(a).NaturalLeftOuterJoin(c).Node);
+    var full = Sql.Select(x.Nullable().As("x"), z.Nullable().As("z")).From(a).FullOuterJoin(c).On(x.Eq(z));
+    var naturalFull = Sql.Select(x.Nullable().As("x"), z.Nullable().As("z")).From(a).NaturalFullOuterJoin(c);
+    var straight = Sql.Select(x).From(a).StraightJoin(c).On(x.Eq(z));
+    if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+    {
+        Reject("KORM-DIALECT-001", () => Emit("full", full.Node));
+        Reject("KORM-DIALECT-001", () => Emit("natural-full", naturalFull.Node));
+        Emit("straight", straight.Node);
+    }
+    else
+    {
+        Emit("full", full.Node);
+        Emit("natural-full", naturalFull.Node);
+        Reject("KORM-DIALECT-001", () => Emit("straight", straight.Node));
+    }
+    var update = Sql.Update(a).Set(x, x).From(semi).Where(x.Eq(y));
+    DmlValidator.Validate(update.Node, [], "Update");
+    var loweredUpdate = (UpdateNode)GroupedMembership.Prepare(update.Node, profile);
+    DmlValidator.Validate(loweredUpdate, [], "Update");
+    if (loweredUpdate.From is not [DerivedTableNode]) throw new InvalidOperationException("Unlowered DML membership.");
     Emit("apply-table", Sql.Select(x).From(a).CrossApply(c).Node);
     Emit("apply-independent", Sql.Select(x).From(a).OuterApply(inner).Node);
     var dependent = Sql.Select(x.As("x"), correlated.Column("id", SqlTypes.Int32).As("z")).From(a).OuterApply(correlated);
@@ -182,6 +213,9 @@ sealed class Fixture(DatabaseFamily family) : ISqlWriter
             case ExistsNode ex: Write("EXISTS ("); Visit(ex.Query, 0); Write(")"); break;
             case NotNode n: Write("NOT ("); Visit(n.Expression, 0); Write(")"); break;
             case TruthNode t: Write(t.Value is true ? "TRUE" : t.Value is false ? "FALSE" : "NULL"); break;
+            case SqlFragmentTableNode f: SqlFragmentWriter.WriteTable(f, this); break;
+            case SqlFragmentNode f: SqlFragmentWriter.Write(f, this); break;
+            case NullabilityNode nullable: Visit(nullable.Value, 0); break;
             case AliasNode a: Visit(a.Expression, 0); break;
             case LiteralNode {Value: TypedLiteral.IntegerValue n}: Write(n.Value.ToString(CultureInfo.InvariantCulture)); break;
             default: throw new InvalidOperationException(node.Kind.ToString());

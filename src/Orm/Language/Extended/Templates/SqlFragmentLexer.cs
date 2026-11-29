@@ -65,7 +65,10 @@ internal static partial class SqlFragmentLexer
                 if (char.IsWhiteSpace(c)) { position++; continue; }
                 bool escapedLiteral = postgres && (c is 'E' or 'e') && At(position + 1) == '\'';
                 if (escapedLiteral || !IdentifierStart(c))
+                {
+                    if (SelectHint.HasValue) CheckSelectSymbol(c);
                     OnRoleSymbol(escapedLiteral ? '\'' : c, queryDepth);
+                }
                 groupStart = openedGroup;
                 openedGroup = c == '(';
                 if (!started && (!IdentifierStart(c) || escapedLiteral)) { invalidQuery = true; started = true; }
@@ -119,6 +122,7 @@ internal static partial class SqlFragmentLexer
             while (position < text.Length && (IdentifierPart(text[position]) || (!sqlite && text[position] == '$')))
                 position++;
             var word = text.AsSpan(start, position - start);
+            if (SelectHint.HasValue) CheckSelectWord(word);
             OnRoleWord(word, queryDepth);
             if (!started)
             {

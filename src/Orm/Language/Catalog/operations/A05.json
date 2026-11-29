@@ -3080,6 +3080,1424 @@
         ]
       },
       "Disposition": "required-planned"
+    },
+    {
+      "OperationId": "model.a05.extendedrowoperations.converse",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "predicate"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Converse",
+      "Renderer": "Korda.Orm.ExtendedRowOperations.Converse",
+      "AvailabilityId": "model.a05.extendedrowoperations.converse",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Ge.$converse, org.jooq.impl.QOM.Gt.$converse, org.jooq.impl.QOM.Le.$converse, org.jooq.impl.QOM.Lt.$converse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.fieldoperations.in",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "field",
+        "records"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.In",
+      "Renderer": "Korda.Orm.FieldOperations.In",
+      "AvailabilityId": "model.a05.fieldoperations.in",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Field.in",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.fieldoperations.notin",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "field",
+        "records"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.NotIn",
+      "Renderer": "Korda.Orm.FieldOperations.NotIn",
+      "AvailabilityId": "model.a05.fieldoperations.notin",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Field.notIn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NotIn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.operatormetadata.inverse",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "comparison"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.Inverse",
+      "Renderer": "Korda.Orm.OperatorMetadata.Inverse",
+      "AvailabilityId": "model.a05.operatormetadata.inverse",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Comparator.inverse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "Inverse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComparator"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.operatormetadata.mirror",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "comparison"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.Mirror",
+      "Renderer": "Korda.Orm.OperatorMetadata.Mirror",
+      "AvailabilityId": "model.a05.operatormetadata.mirror",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Comparator.mirror",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "Mirror",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlComparator>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.operatormetadata.supportsnulls",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "comparison"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.SupportsNulls",
+      "Renderer": "Korda.Orm.OperatorMetadata.SupportsNulls",
+      "AvailabilityId": "model.a05.operatormetadata.supportsnulls",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Comparator.supportsNulls",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "SupportsNulls",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.operatormetadata.supportsquantifier",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "comparison"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.SupportsQuantifier",
+      "Renderer": "Korda.Orm.OperatorMetadata.SupportsQuantifier",
+      "AvailabilityId": "model.a05.operatormetadata.supportsquantifier",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Comparator.supportsQuantifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "SupportsQuantifier",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.operatormetadata.supportssubselect",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "comparison"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.SupportsSubselect",
+      "Renderer": "Korda.Orm.OperatorMetadata.SupportsSubselect",
+      "AvailabilityId": "model.a05.operatormetadata.supportssubselect",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Comparator.supportsSubselect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "SupportsSubselect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.operatormetadata.tokeyword",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "comparison"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.ToKeyword",
+      "Renderer": "Korda.Orm.OperatorMetadata.ToKeyword",
+      "AvailabilityId": "model.a05.operatormetadata.tokeyword",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Comparator.toKeyword",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.operatormetadata.tosql",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "comparison"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.OperatorMetadata.ToSql",
+      "Renderer": "Korda.Orm.OperatorMetadata.ToSql",
+      "AvailabilityId": "model.a05.operatormetadata.tosql",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Comparator.toSQL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToSql",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getarray.array",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetArray",
+      "Renderer": "Korda.Orm.PredicateModel.GetArray",
+      "AvailabilityId": "model.a05.predicatemodel.getarray.array",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedArray.$array",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getexistsquery",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetExistsQuery",
+      "Renderer": "Korda.Orm.PredicateModel.GetExistsQuery",
+      "AvailabilityId": "model.a05.predicatemodel.getexistsquery",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Exists.$query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetExistsQuery",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getinfield",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetInField",
+      "Renderer": "Korda.Orm.PredicateModel.GetInField",
+      "AvailabilityId": "model.a05.predicatemodel.getinfield",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.InList.$field, org.jooq.impl.QOM.NotInList.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetInField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getinlist",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetInList",
+      "Renderer": "Korda.Orm.PredicateModel.GetInList",
+      "AvailabilityId": "model.a05.predicatemodel.getinlist",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.InList.$list, org.jooq.impl.QOM.NotInList.$list",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetInList",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getnulltestfield",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetNullTestField",
+      "Renderer": "Korda.Orm.PredicateModel.GetNullTestField",
+      "AvailabilityId": "model.a05.predicatemodel.getnulltestfield",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.IsNotNull.$field, org.jooq.impl.QOM.IsNull.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetNullTestField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getnulltestquery",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetNullTestQuery",
+      "Renderer": "Korda.Orm.PredicateModel.GetNullTestQuery",
+      "AvailabilityId": "model.a05.predicatemodel.getnulltestquery",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.SelectIsNotNull.$field, org.jooq.impl.QOM.SelectIsNull.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetNullTestQuery",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getquantifier.array",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetQuantifier",
+      "Renderer": "Korda.Orm.PredicateModel.GetQuantifier",
+      "AvailabilityId": "model.a05.predicatemodel.getquantifier.array",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedArray.$quantifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Quantifier"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getquantifier.query",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetQuantifier",
+      "Renderer": "Korda.Orm.PredicateModel.GetQuantifier",
+      "AvailabilityId": "model.a05.predicatemodel.getquantifier.query",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedSelect.$quantifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Quantifier"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getquery.query",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetQuery",
+      "Renderer": "Korda.Orm.PredicateModel.GetQuery",
+      "AvailabilityId": "model.a05.predicatemodel.getquery.query",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedSelect.$query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getsymmetric",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetSymmetric",
+      "Renderer": "Korda.Orm.PredicateModel.GetSymmetric",
+      "AvailabilityId": "model.a05.predicatemodel.getsymmetric",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Between.$symmetric",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetSymmetric",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.getuniquequery",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.GetUniqueQuery",
+      "Renderer": "Korda.Orm.PredicateModel.GetUniqueQuery",
+      "AvailabilityId": "model.a05.predicatemodel.getuniquequery",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Unique.$query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetUniqueQuery",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.witharray.array",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value",
+        "array"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithArray",
+      "Renderer": "Korda.Orm.PredicateModel.WithArray",
+      "AvailabilityId": "model.a05.predicatemodel.witharray.array",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedArray.$array",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.withexistsquery",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition",
+        "query"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithExistsQuery",
+      "Renderer": "Korda.Orm.PredicateModel.WithExistsQuery",
+      "AvailabilityId": "model.a05.predicatemodel.withexistsquery",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Exists.$query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithExistsQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.withnulltestfield",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value",
+        "field"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithNullTestField",
+      "Renderer": "Korda.Orm.PredicateModel.WithNullTestField",
+      "AvailabilityId": "model.a05.predicatemodel.withnulltestfield",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.IsNotNull.$field, org.jooq.impl.QOM.IsNull.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithNullTestField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.withquantifier.array",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value",
+        "quantifier"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithQuantifier",
+      "Renderer": "Korda.Orm.PredicateModel.WithQuantifier",
+      "AvailabilityId": "model.a05.predicatemodel.withquantifier.array",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedArray.$quantifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "quantifier",
+              "Type": "Korda.Orm.Quantifier",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.withquantifier.query",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value",
+        "quantifier"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithQuantifier",
+      "Renderer": "Korda.Orm.PredicateModel.WithQuantifier",
+      "AvailabilityId": "model.a05.predicatemodel.withquantifier.query",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedSelect.$quantifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "quantifier",
+              "Type": "Korda.Orm.Quantifier",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.withquery.query",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "value",
+        "query"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithQuery",
+      "Renderer": "Korda.Orm.PredicateModel.WithQuery",
+      "AvailabilityId": "model.a05.predicatemodel.withquery.query",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.QuantifiedSelect.$query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.withsymmetric",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition",
+        "symmetric"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithSymmetric",
+      "Renderer": "Korda.Orm.PredicateModel.WithSymmetric",
+      "AvailabilityId": "model.a05.predicatemodel.withsymmetric",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Between.$symmetric",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithSymmetric",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "symmetric",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.predicatemodel.withuniquequery",
+      "FamilyId": "A05",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "condition",
+        "query"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.PredicateModel.WithUniqueQuery",
+      "Renderer": "Korda.Orm.PredicateModel.WithUniqueQuery",
+      "AvailabilityId": "model.a05.predicatemodel.withuniquequery",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Unique.$query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithUniqueQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a05.sql.unique.constraint",
+      "FamilyId": "A05",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "columns"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "NullRule": "Inspect or replace the declared comparison operand, validating SQL type, element degree, capture scope and quantifier.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.Sql.Unique",
+      "Renderer": "Korda.Orm.Sql.Unique",
+      "AvailabilityId": "model.a05.sql.unique.constraint",
+      "ValidatorIds": [
+        "model.a05.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.DSL.unique",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
     }
   ],
   "Signatures": [
@@ -3140,8 +4558,25 @@
       "DeclaringType": "org.jooq.Comparator",
       "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
       "Signature": "Comparator inverse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.operatormetadata.inverse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "Inverse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComparator"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Comparison operator capabilities and structural identity."
     },
@@ -3150,8 +4585,25 @@
       "DeclaringType": "org.jooq.Comparator",
       "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
       "Signature": "Comparator mirror()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.operatormetadata.mirror",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "Mirror",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlComparator>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Comparison operator capabilities and structural identity."
     },
@@ -3160,8 +4612,25 @@
       "DeclaringType": "org.jooq.Comparator",
       "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
       "Signature": "boolean supportsNulls()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.operatormetadata.supportsnulls",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "SupportsNulls",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Comparison operator capabilities and structural identity."
     },
@@ -3170,8 +4639,25 @@
       "DeclaringType": "org.jooq.Comparator",
       "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
       "Signature": "boolean supportsQuantifier()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.operatormetadata.supportsquantifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "SupportsQuantifier",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Comparison operator capabilities and structural identity."
     },
@@ -3180,8 +4666,25 @@
       "DeclaringType": "org.jooq.Comparator",
       "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
       "Signature": "boolean supportsSubselect()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.operatormetadata.supportssubselect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "SupportsSubselect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Comparison operator capabilities and structural identity."
     },
@@ -3190,8 +4693,25 @@
       "DeclaringType": "org.jooq.Comparator",
       "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
       "Signature": "Keyword toKeyword()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.operatormetadata.tokeyword",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Comparison operator capabilities and structural identity."
     },
@@ -3200,8 +4720,25 @@
       "DeclaringType": "org.jooq.Comparator",
       "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
       "Signature": "String toSQL()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.operatormetadata.tosql",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OperatorMetadata",
+          "MethodName": "ToSql",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Comparison operator capabilities and structural identity."
     },
@@ -3928,7 +5465,8 @@
       "Signature": "boolean equals(Object other)",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language",
+      "DispositionReason": "This Java Object.equals override returns a host boolean. At jOOQ 3c58109, AbstractQueryPart.equals renders each QueryPart inlined with its attached Configuration and compares the resulting strings, falling back to false for other objects. It does not construct or execute SQL comparison grammar."
     },
     {
       "Id": "org.jooq.Field.ge.62d08891d329ed9ef4ea76f2",
@@ -4529,8 +6067,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition in(Result<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.fieldoperations.in",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5971,8 +7533,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition notIn(Result<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.fieldoperations.notin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NotIn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6407,8 +7993,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintEnforcementStep unique(Name... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.sql.unique.constraint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6416,8 +8019,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintEnforcementStep unique(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.sql.unique.constraint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6451,8 +8071,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintEnforcementStep unique(String... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.sql.unique.constraint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6460,8 +8097,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "ConstraintEnforcementStep unique(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.sql.unique.constraint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unique",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlConstraint"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6469,8 +8123,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Between",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $symmetric()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getsymmetric",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetSymmetric",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6479,8 +8150,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Between",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Between<T> $symmetric(boolean symmetric)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withsymmetric",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithSymmetric",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "symmetric",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6489,8 +8184,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Exists",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Exists $query(TableLike<?> newQuery)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withexistsquery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithExistsQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6499,8 +8218,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Exists",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "TableLike<?> $query()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getexistsquery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetExistsQuery",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6509,8 +8245,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Ge",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Le<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.extendedrowoperations.converse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6519,8 +8272,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Gt",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Lt<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.extendedrowoperations.converse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6529,8 +8299,25 @@
       "DeclaringType": "org.jooq.impl.QOM.InList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getinfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetInField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6539,8 +8326,25 @@
       "DeclaringType": "org.jooq.impl.QOM.InList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<T>> $list()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getinlist",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetInList",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6549,8 +8353,25 @@
       "DeclaringType": "org.jooq.impl.QOM.IsNotNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getnulltestfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetNullTestField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6559,8 +8380,32 @@
       "DeclaringType": "org.jooq.impl.QOM.IsNotNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "IsNotNull $field(Field<?> newField)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withnulltestfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithNullTestField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6569,8 +8414,32 @@
       "DeclaringType": "org.jooq.impl.QOM.IsNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "IsNull $field(Field<?> newField)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withnulltestfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithNullTestField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6579,8 +8448,25 @@
       "DeclaringType": "org.jooq.impl.QOM.IsNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getnulltestfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetNullTestField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6589,8 +8475,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Le",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Ge<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.extendedrowoperations.converse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6599,8 +8502,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Lt",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Gt<T> $converse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.extendedrowoperations.converse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Converse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6609,8 +8529,25 @@
       "DeclaringType": "org.jooq.impl.QOM.NotInList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getinfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetInField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6619,8 +8556,25 @@
       "DeclaringType": "org.jooq.impl.QOM.NotInList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<T>> $list()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getinlist",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetInList",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6629,8 +8583,25 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getarray.array",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6639,8 +8610,32 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "QuantifiedArray<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.witharray.array",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6649,8 +8644,32 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "QuantifiedArray<T> $quantifier(Quantifier newQuantifier)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withquantifier.array",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "quantifier",
+              "Type": "Korda.Orm.Quantifier",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6659,8 +8678,25 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Quantifier $quantifier()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getquantifier.array",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Quantifier"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6669,8 +8705,32 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "QuantifiedSelect<R> $quantifier(Quantifier newQuantifier)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withquantifier.query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "quantifier",
+              "Type": "Korda.Orm.Quantifier",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6679,8 +8739,25 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Quantifier $quantifier()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getquantifier.query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetQuantifier",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Quantifier"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6689,8 +8766,32 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "QuantifiedSelect<R> $query(Select<R> newSelect)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withquery.query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6699,8 +8800,25 @@
       "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Select<R> $query()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getquery.query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6709,8 +8827,25 @@
       "DeclaringType": "org.jooq.impl.QOM.SelectIsNotNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Select<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getnulltestquery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetNullTestQuery",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6719,8 +8854,25 @@
       "DeclaringType": "org.jooq.impl.QOM.SelectIsNull",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Select<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getnulltestquery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetNullTestQuery",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6729,8 +8881,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Unique",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Unique $query(Select<?> newQuery)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.withuniquequery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "WithUniqueQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6739,8 +8915,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Unique",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Select<?> $query()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a05.predicatemodel.getuniquequery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PredicateModel",
+          "MethodName": "GetUniqueQuery",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

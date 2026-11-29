@@ -55,6 +55,7 @@ public enum SetOperationKind
 
 internal enum ViewAccess { Default, CheckOption, ReadOnly }
 
+internal sealed record FixedSelectText(SqlProfile Profile, string Text);
 internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls)
 {
     internal SqlTypeDescriptor? Type { get; init; }
@@ -81,6 +82,7 @@ internal sealed record SelectNode(
     DistinctSpecNode Distinct, ImmutableArray<CteDefinitionNode> Ctes,
     LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
 {
+    internal FixedSelectText? Hint { get; init; }
     internal ViewAccess ViewAccess { get; init; }
     internal bool LimitPercent { get; init; }
     internal bool LimitWithTies { get; init; }

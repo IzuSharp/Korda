@@ -68,7 +68,10 @@ public sealed class SqlConstraint : SqlTableElement
 /// <summary>A named user or role in a SQL privilege statement.</summary>
 public sealed class SqlPrincipal
 {
-    internal SqlName Name { get; }
+    /// <summary>The declared SQL name of the role or user.</summary>
+    public SqlName Name { get; }
+    /// <summary>Indicates that this declaration explicitly identifies a role.</summary>
+    public bool IsRole => Kind == DdlPrincipalKind.Role;
     internal DdlPrincipalKind Kind { get; }
     internal SqlPrincipal(SqlName name, DdlPrincipalKind kind) => (Name, Kind) = (name ?? throw new ArgumentNullException(nameof(name)), kind);
 }

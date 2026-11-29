@@ -9,7 +9,7 @@ internal static class SeekLowering
     internal static SelectNode Lower(SelectNode select, SqlProfile profile)
     {
         if (select.Seek is not { } seek) return select;
-        if (select.OrderBy.Length != seek.Keys.Length || !SameOrder(select.OrderBy, seek.Order))
+        if (select.OrderBy.Length != seek.Keys.Length || !SqlSemanticBuilder.SameSeekOrder(select.OrderBy, seek.Order))
             throw new KordaOrmException("KORM-QUERY-002", "Seek", "ORDER BY changed after keyset pagination was specified.");
 
         // Windowing, aggregation and DISTINCT precede pagination. Preserve those
@@ -22,6 +22,7 @@ internal static class SeekLowering
             var where = Predicate(select.OrderBy, seek.Keys);
             return select with { Seek = null, Where = select.Where is null ? where : new JunctionNode(BooleanKind.And, select.Where, where) };
         }
+        SelectModifierWriter.RequireMovable(select, profile);
         if (select.LockClause is not null) throw ExpansionSelect.Unsupported(profile, "seek.lock-through-derived");
         var names = new ExpansionNames(select);
         var relation = RelationId.Allocate();
@@ -64,7 +65,7 @@ internal static class SeekLowering
                 SqlSemanticBuilder.RequireDuplicable(field, "seek.duplicate-key", profile);
                 SqlSemanticBuilder.RequireDuplicable(cursor, "seek.duplicate-key", profile);
                 bool after = seek.Direction == SeekDirection.After;
-                bool asc = sort[i].Direction == SortDirection.Ascending;
+                bool asc = sort[i].Direction != SortDirection.Descending;
                 bool first = sort[i].Nulls switch
                 {
                     NullOrder.First => true, NullOrder.Last => false,
@@ -81,12 +82,5 @@ internal static class SeekLowering
         }
     }
 
-    private static bool SameOrder(ImmutableArray<SortNode> actual, ImmutableArray<SortNode> expected)
-    {
-        if (actual.Length != expected.Length) return false;
-        for (int i = 0; i < actual.Length; i++)
-            if (actual[i].Direction != expected[i].Direction || actual[i].Nulls != expected[i].Nulls ||
-                !QueryExpressions.Equivalent(actual[i].Expression, expected[i].Expression)) return false;
-        return true;
-    }
+
 }

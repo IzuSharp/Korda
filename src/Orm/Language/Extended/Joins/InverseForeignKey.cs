@@ -11,10 +11,11 @@ public sealed class InverseForeignKey
     {
         var key = foreignKey.Node;
         if (key.Kind != DdlConstraintKind.ForeignKey || key.SourceRelation is null || key.ReferencedRelation is null ||
-            key.ForeignFields.IsEmpty || key.ForeignFields.Length != key.ReferencedFields.Length)
+            key.SourceFields.IsEmpty || key.SourceFields.Length != key.TargetFields.Length ||
+            key.SourceFields.Any(c => c is null) || key.TargetFields.Any(c => c is null))
             throw new KordaOrmException("KORM-QUERY-002", "InverseForeignKey", "An inverse relationship requires a completed, typed foreign key.");
         this.foreignKey = foreignKey;
-        fields = [.. key.ForeignFields.Select(column => new SqlFieldOperand(column, ParameterValues.Empty))];
+        fields = [.. key.SourceFields.Select(column => new SqlFieldOperand(column!, ParameterValues.Empty))];
     }
 
     /// <summary>Gets the forward constraint underlying this inverse relationship.</summary>

@@ -5,6 +5,12 @@
     <IsAotCompatible>true</IsAotCompatible>
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
+    <ItemGroup Condition="'$(JoinSourceCalls)' != ''">
+      <Compile Include="$(JoinSourceCalls)" />
+    </ItemGroup>
+    <PropertyGroup Condition="'$(JoinSourceCalls)' != ''">
+      <DefineConstants>$(DefineConstants);JOIN_SOURCE_CALLS</DefineConstants>
+    </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
   </ItemGroup>

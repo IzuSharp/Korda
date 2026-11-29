@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using D = Korda.Orm.Ddl;
 
 namespace Korda.Orm;
@@ -10,7 +11,7 @@ public static partial class Sql
     {
         if (column is not IFieldPayload { PhysicalColumnOwner: { } owner, Node: ColumnNode { Name.Segments: [var name] } })
             throw new KordaOrmException("KORM-SCOPE-001", "CommentOnColumn", "The field requires an unaliased physical table owner.");
-        return CommentOnColumn(new SqlName(owner.Segments.Add(name)));
+        return CommentOnColumn(new SqlName(owner.Segments.Add(name))).WithField(column);
     }
 
     /// <summary>Drops the supplied qualified type identities in order.</summary>
@@ -91,17 +92,20 @@ public static partial class DdlOperations
         IEnumerable<RoutineParameterMetadata> parameters)
     {
         ArgumentNullException.ThrowIfNull(parameters);
-        var list = parameters.Select(p => p is null ? throw Invalid("A routine argument requires its declaration.") :
+        var list = RoutineParameters(parameters);
+        var typed = b.Parameters(list.Select(p => p.Type).ToArray());
+        return With(typed, State<CommentOn>(typed.Node) with { RoutineParameters = list });
+    }
+
+    internal static ImmutableArray<DdlRoutineParameter> RoutineParameters(IEnumerable<RoutineParameterMetadata> parameters) =>
+        [.. parameters.Select(p => p is null ? throw Invalid("A routine argument requires its declaration.") :
             new DdlRoutineParameter(p.Name, p.Type, p.Mode switch
             {
                 RoutineParameterMode.Input => DdlParameterMode.Input,
                 RoutineParameterMode.Output => DdlParameterMode.Output,
                 RoutineParameterMode.InputOutput => DdlParameterMode.InputOutput,
                 _ => throw Invalid("Unknown routine parameter mode.")
-            }, p.IsDefaulted, p.IsUnnamed)).ToArray();
-        var typed = b.Parameters(list.Select(p => p.Type).ToArray());
-        return With(typed, State<CommentOn>(typed.Node) with { RoutineParameters = [.. list] });
-    }
+            }, p.IsDefaulted, p.IsUnnamed))];
 
     /// <summary>Uses a nullable Boolean field as the index predicate.</summary>
     public static DdlBuilder<D.Create, D.Index> Where(this DdlBuilder<D.Create, D.Index> b, Field<bool?> predicate) =>

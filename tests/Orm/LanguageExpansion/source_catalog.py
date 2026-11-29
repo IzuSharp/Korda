@@ -92,6 +92,7 @@ def verify(root=ROOT):
     counts = Counter()
     operations = set()
     operation_methods = {}
+    source_bindings = []
     states = Counter()
     for entry in files:
         keys(entry, "Path", "Sha256")
@@ -141,11 +142,8 @@ def verify(root=ROOT):
             file_owner = "org.jooq.impl.QOM" if owner.startswith("org.jooq.impl.QOM.") else owner
             require(row["File"] == "jOOQ/src/main/java/" + file_owner.replace(".", "/") + ".java", f"Wrong declaring file {identity}")
             require(identity not in signatures and row["Disposition"] in DISPOSITIONS, f"Invalid signature row {identity}")
-            require(row["OperationId"] is None or row["OperationId"] in local_ops, f"Unresolved operation on {identity}")
-            for method in row["CSharpMethods"]:
-                op = row["OperationId"]
-                require(op and operation_methods[op].get(public_method_key(method)) == method,
-                        f"Source method metadata differs from owning operation on {identity}")
+            if row["OperationId"] is not None or row["CSharpMethods"]:
+                source_bindings.append((identity, row["OperationId"], row["CSharpMethods"]))
             if row["Disposition"] in {"accepted", "alias"}:
                 require(row["OperationId"] and row["CSharpMethods"], f"Missing public binding on {identity}")
             if path.stem in {"X02", "X03", "X04"}:
@@ -199,6 +197,12 @@ def verify(root=ROOT):
             counts[row["Kind"]] += 1
             if row["Kind"] == "renderer-candidate":
                 renderer_files.add(row["File"])
+    # Source interfaces can expose an operation owned by a later catalogue family.
+    for identity, operation_id, methods in source_bindings:
+        require(operation_id in operation_methods, f"Unresolved operation on {identity}")
+        for method in methods:
+            require(operation_methods[operation_id].get(public_method_key(method)) == method,
+                    f"Source method metadata differs from owning operation on {identity}")
     require((counts["core"], counts["vendor"], counts["qom"], len(renderer_files), counts["no-type-file"]) ==
             (2165, 122, 433, 505, 198), "Reviewed source inventory differs from jOOQ 3.21.10")
     # Counts alone cannot detect replacing a method overload or renderer by a different one.

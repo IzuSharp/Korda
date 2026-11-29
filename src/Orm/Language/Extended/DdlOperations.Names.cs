@@ -209,8 +209,10 @@ public static partial class DdlOperations
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
-    public static DdlBuilder<D.Alter, D.Index> On(this DdlBuilder<D.Alter, D.Index> b, Table table) =>
-        b.On(DdlOperations.TableName(table));
+    public static DdlBuilder<D.Alter, D.Index> On(this DdlBuilder<D.Alter, D.Index> b, Table table) {
+        var result = b.On(DdlOperations.TableName(table));
+        return new(result.Node with { IndexOwnerTable = table.Node }, result.Captured);
+    }
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -219,8 +221,10 @@ public static partial class DdlOperations
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
-    public static DdlBuilder<D.Drop, D.Index> On(this DdlBuilder<D.Drop, D.Index> b, Table table) =>
-        b.On(DdlOperations.TableName(table));
+    public static DdlBuilder<D.Drop, D.Index> On(this DdlBuilder<D.Drop, D.Index> b, Table table) {
+        var result = b.On(DdlOperations.TableName(table));
+        return new(result.Node with { IndexOwnerTable = table.Node }, result.Captured);
+    }
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -409,7 +413,7 @@ public static partial class Sql
     /// <summary>Applies CommentOnMaterializedView to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Comment, D.CommentTarget> CommentOnMaterializedView(Table name) =>
-        CommentOnMaterializedView(DdlOperations.TableName(name));
+        CommentOnMaterializedView(DdlOperations.TableName(name)).WithTable(name);
 
     /// <summary>Applies CommentOnMaterializedView to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -419,7 +423,7 @@ public static partial class Sql
     /// <summary>Applies CommentOnTable to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Comment, D.CommentTarget> CommentOnTable(Table name) =>
-        CommentOnTable(DdlOperations.TableName(name));
+        CommentOnTable(DdlOperations.TableName(name)).WithTable(name);
 
     /// <summary>Applies CommentOnTable to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -429,7 +433,7 @@ public static partial class Sql
     /// <summary>Applies CommentOnView to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Comment, D.CommentTarget> CommentOnView(Table name) =>
-        CommentOnView(DdlOperations.TableName(name));
+        CommentOnView(DdlOperations.TableName(name)).WithTable(name);
 
     /// <summary>Applies CommentOnView to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]

@@ -38,7 +38,14 @@ public enum WindowValueOrigin
     /// <summary>Count from the end.</summary>
     Last
 }
-internal enum Quantifier { Any, All }
+/// <summary>The comparison quantifier of a SQL set.</summary>
+public enum Quantifier
+{
+    /// <summary>At least one input must match.</summary>
+    Any,
+    /// <summary>Every input must match.</summary>
+    All
+}
 internal enum GroupingKind { Empty, Rollup, Cube, GroupingSets }
 internal enum SeekDirection { Before, After }
 internal enum ComparisonSource { Query, Array }
@@ -158,6 +165,7 @@ internal sealed record JsonConstructionNode(FunctionId Operation, ImmutableArray
     ImmutableArray<SqlNode> Arguments, DocumentNullPolicy NullPolicy, SqlTypeDescriptor ResultType,
     JsonWrapper Wrapper, DocumentOutcome OnEmpty, DocumentOutcome OnError) : SqlNode(NodeKind.JsonConstruction)
 {
+    internal SqlTypeDescriptor BaseType { get; init; } = ResultType;
     internal SqlTypeDescriptor? Returning { get; init; }
     /// <summary>The logical result members in projection order.</summary>
     public ImmutableArray<DocumentMemberNode> Members { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Members);

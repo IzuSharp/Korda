@@ -2508,7 +2508,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DmlOperations",
-          "MethodName": "OnConflictConstraint",
+          "MethodName": "OnConflictUniqueConstraint",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -17199,7 +17199,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DmlOperations",
-          "MethodName": "OnConflictConstraint",
+          "MethodName": "OnConflictUniqueConstraint",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -17265,7 +17265,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DmlOperations",
-          "MethodName": "OnConflictConstraint",
+          "MethodName": "OnConflictUniqueConstraint",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -17786,7 +17786,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DmlOperations",
-          "MethodName": "OnConflictConstraint",
+          "MethodName": "OnConflictUniqueConstraint",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -17852,7 +17852,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DmlOperations",
-          "MethodName": "OnConflictConstraint",
+          "MethodName": "OnConflictUniqueConstraint",
           "GenericArity": 0,
           "Parameters": [
             {

@@ -178,8 +178,8 @@ internal static partial class SqlSemanticBuilder
         SqlNode? predicate = null;
         for (int i = 0; i < selected.Columns.Length; i++)
         {
-            var foreign = Column(foreignId, selected.Columns[i], selected.ColumnTypes[i], selected.ForeignFields.IsEmpty ? null : selected.ForeignFields[i].ConversionId);
-            var primary = Column(primaryId, selected.ReferencedColumns[i], selected.ReferencedTypes[i], selected.ReferencedFields.IsEmpty ? null : selected.ReferencedFields[i].ConversionId);
+            var foreign = Column(foreignId, selected.Columns[i], selected.ColumnTypes[i], selected.SourceFields.IsEmpty ? null : selected.SourceFields[i]?.ConversionId);
+            var primary = Column(primaryId, selected.ReferencedColumns[i], selected.ReferencedTypes[i], selected.TargetFields.IsEmpty ? null : selected.TargetFields[i]?.ConversionId);
             var comparison = Compare(ComparisonKind.Eq, foreign, primary);
             keys.Add(new(foreign, primary));
             predicate = predicate is null ? comparison : CombineTruth(BooleanKind.And, predicate, comparison);

@@ -31,7 +31,7 @@ internal static class CompoundQueryWriter
     // in this position, so a derived table preserves both grouping and local tails.
     private static void WriteOperand(QueryNode operand, ISqlWriter writer)
     {
-        bool group = operand is SetNode || operand is SelectNode s &&
+        bool group = operand.SelectOption is not null || operand is SetNode || operand is SelectNode s &&
             (!s.Ctes.IsEmpty || !s.OrderBy.IsEmpty || s.Limit is not null || s.Offset is not null || s.LockClause is not null);
         bool derived = group && writer.Profile.Family == DatabaseFamily.Sqlite;
         if (group) writer.Write(derived ? "SELECT * FROM (" : "(");
@@ -56,7 +56,7 @@ internal static class CompoundQueryWriter
                 writer.Write("(" + name + " IS NULL)" + (key.Nulls == NullOrder.First ? " DESC, " : " ASC, "));
             }
             writer.Write(name);
-            writer.Write(key.Direction == SortDirection.Descending ? " DESC" : " ASC");
+            writer.Write(key.Direction.SqlSuffix());
             if (!mysql && key.Nulls != NullOrder.Unspecified)
                 writer.Write(key.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
         }

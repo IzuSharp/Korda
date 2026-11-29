@@ -83,7 +83,7 @@ public sealed class InsertUniqueConstraint
 public static partial class DmlOperations
 {
     /// <summary>Declares the conflict target from a relation-owned named constraint.</summary>
-    public static ConflictBuilder OnConflictConstraint(this InsertBuilder command, InsertUniqueConstraint key)
+    public static ConflictBuilder OnConflictUniqueConstraint(this InsertBuilder command, InsertUniqueConstraint key)
     {
         ArgumentNullException.ThrowIfNull(key);
         if (((InsertNode)command.Node).Target.Relation != key.Table.Id)

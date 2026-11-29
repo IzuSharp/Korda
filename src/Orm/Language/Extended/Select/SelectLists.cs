@@ -100,8 +100,10 @@ public static class SelectListOperations
     public static Query<TNew> WithSelect<T, TNew>(this Query<T> query, Projection<TNew> output)
     {
         ArgumentNullException.ThrowIfNull(output);
-        var node = QueryOperations.RequireSelect(query.Node, "WithSelect") with { Projection = QueryProjection.Items(output) };
-        var captured = ParameterValues.MergeCaptured(query.Captured, output.Captured).SelectCaptured(QueryExpressions.CapturedSlots(node));
+        var select = QueryOperations.RequireSelect(query.Node, "WithSelect");
+        var retained = query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(select with { Projection = [] }));
+        var node = select with { Projection = QueryProjection.Items(output) };
+        var captured = ParameterValues.MergeCaptured(retained, output.Captured);
         return new(output, node, captured);
     }
 
@@ -125,7 +127,7 @@ public static class SelectListOperations
     public static Query<T> WithDistinct<T>(this Query<T> query, bool distinct)
     {
         var state = QueryOperations.RequireSelect(query.Node, "WithDistinct").Distinct;
-        return UpdateDistinct(query, distinct, state.Keys, ParameterValues.Empty);
+        return UpdateDistinct(query, distinct, state.Keys, query.Captured);
     }
 
     /// <summary>Gets the ordered DISTINCT ON keys in the SELECT's scope.</summary>
@@ -152,13 +154,17 @@ public static class SelectListOperations
         var captured = ParameterValues.Empty;
         foreach (var key in fields)
             captured = ParameterValues.MergeCaptured(captured, QueryProjection.Payload(key).Captured);
-        return UpdateDistinct(query, state.PlainDistinct, append ? state.Keys.AddRange(nodes) : nodes, captured);
+        var select = QueryOperations.RequireSelect(query.Node, "DistinctOn");
+        var retained = append ? query.Captured :
+            query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(select with { Distinct = new(SelectDistinctKind.All, []) }));
+        return UpdateDistinct(query, state.PlainDistinct, append ? state.Keys.AddRange(nodes) : nodes,
+            ParameterValues.MergeCaptured(retained, captured));
     }
 
     private static Query<T> UpdateDistinct<T>(Query<T> query, bool distinct, ImmutableArray<SqlNode> keys, ParameterValues captured)
     {
         var kind = !keys.IsEmpty ? SelectDistinctKind.On : distinct ? SelectDistinctKind.Distinct : SelectDistinctKind.All;
         var node = SqlSemanticBuilder.Distinct(query.Node, new(kind, keys) { PlainDistinct = distinct });
-        return new(query.Projection, node, ParameterValues.MergeCaptured(query.Captured, captured).SelectCaptured(QueryExpressions.CapturedSlots(node)));
+        return new(query.Projection, node, captured);
     }
 }

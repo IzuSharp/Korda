@@ -57,7 +57,12 @@ internal static partial class QueryValidator
         if (select.Qualify is { } qualify) Check(qualify, "Qualify", true, true, grouped);
         foreach (var key in select.Distinct.Keys) Check(key, "DistinctOn", true, true, grouped);
         foreach (var key in select.OrderBy) Check(key.Expression, "OrderBy", true, true, grouped);
-        if (select.Seek is { } seek) Check(seek, "Seek", false, false);
+        if (select.Seek is { } seek)
+        {
+            if (seek.Keys.Length != select.OrderBy.Length)
+                throw Failure("KORM-QUERY-002", path + ".Seek", "The cursor must contain one value for every sort key.");
+            Check(seek, "Seek", false, false);
+        }
         ValidateWindows(select, path);
 
         if (select.LockClause is { } clause)
