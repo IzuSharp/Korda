@@ -23,7 +23,7 @@ COMMANDS = {
 FAMILIES = {
     "A00": "operands", "A01": "atoms nested joins", "A02": "atoms", "A03": "atoms operands",
     "A04": "atoms operands", "A05": "atoms rows compounds operands", "A06": "atoms operands",
-    "A07": "atoms operands", "Q01": "compounds fetch", "Q02": "joins", "Q03": "tables joins lowering",
+    "A07": "atoms operands", "Q01": "compounds fetch", "Q02": "joins", "Q03": "tables joins nested lowering",
     "Q04": "compounds rows lowering", "Q05": "compounds", "Q06": "grouping",
     "Q07": "aggregates grouping operands", "Q08": "compounds", "Q09": "fetch operands", "Q10": "fetch",
     "E00": "aggregates operands", "E07": "aggregates", "E08": "aggregates", "E09": "aggregates documents",
@@ -31,7 +31,7 @@ FAMILIES = {
     "M05": "returning", "M06": "returning", "X01": "templates merge", "X02": "", "X03": "", "X04": "", "X05": "",
     **{f"D{i:02}": "ddl" for i in range(1, 10)}, **{f"R{i:02}": "ddl" for i in range(1, 4)},
     **{f"E{i:02}": "scalar" for i in range(1, 7)}, **{f"E{i:02}": "documents" for i in range(11, 16)},
-    **{f"N{i:02}": "nested" for i in range(1, 6)},
+    "N01": "nested rows", **{f"N{i:02}": "nested" for i in range(2, 6)},
 }
 TEST_DIRS = {key.lower(): key for key in COMMANDS}
 TEST_DIRS.update(updaterows="update", atomcompilecases="atoms", apimanifest="api")
@@ -56,7 +56,7 @@ SOURCE_PREFIXES = {
     "Insert": "insert", "Update": "update", "Delete": "update", "KeyedMerge": "merge", "Merge": "merge",
     "Sql.Merge": "merge", "Mutation": "update insert merge returning", "Join": "joins", "MembershipJoins": "joins lowering",
     "Table": "tables joins lowering", "SqlTable": "tables", "SqliteTable": "tables lowering",
-    "RecursiveSeries": "tables lowering", "RelationModifiers": "tables", "Physical": "tables update",
+    "RecursiveSeries": "tables nested lowering", "RelationModifiers": "tables", "Physical": "tables update",
     "Aggregate": "aggregates", "Sql.Aggregates": "aggregates", "OrderedMode": "aggregates", "Window": "aggregates operands",
     "BitAggregate": "aggregates", "Regression": "aggregates", "CollectionAggregate": "aggregates",
     "Row": "rows nested", "ExtendedRow": "rows nested", "SqlFragment": "templates", "Asterisk": "atoms joins",

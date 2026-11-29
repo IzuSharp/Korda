@@ -346,6 +346,17 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn(path, plan["language_action_reasons"]["orm.language.scalar"])
         self.no_legacy(plan)
 
+    def test_expansion_shared_row_and_series_consumers(self):
+        for path, required in [
+            ("src/Orm/Rendering/Expansion/RecursiveSeriesWriter.cs", {"tables", "nested", "lowering"}),
+            ("src/Orm/Language/Catalog/operations/N01.json", {"api", "nested", "rows"}),
+        ]:
+            with self.subTest(path=path):
+                plan = self.plan(path)
+                suites = {step.removeprefix("orm.language.") for step in actions(plan) if step.startswith("orm.language.")}
+                self.assertEqual(suites, required)
+                self.assertTrue(all(path in plan["language_action_reasons"]["orm.language." + name] for name in required))
+
     def test_expansion_profile_only_change_routes_the_actual_operation(self):
         path = "src/Orm/Language/Catalog/profiles/postgresql-18.json"
         file = self.repo / path
