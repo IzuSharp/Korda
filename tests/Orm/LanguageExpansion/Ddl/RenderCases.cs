@@ -425,23 +425,8 @@ internal static partial class RenderCases
         var createDb = Sql.CreateDatabase("db");
         if (createDb.WithDatabase(N("other")).WithIfNotExists(true).GetDatabase().Segments[0] != "other" ||
             createDb.GetIfNotExists()) throw new InvalidOperationException("Database identity or conditional flag mutated.");
-        var setting = Sql.Set(N("original"), Sql.Value(3L));
-        var replacement = Sql.Value(7L);
-        var changed = setting.WithName(N("new")).WithValue(replacement).WithLocal(true);
-        if (setting.GetName().Segments[0] != "original" || setting.GetLocal() || changed.GetName().Segments[0] != "new" ||
-            !changed.GetLocal() || !ReferenceEquals(changed.Captured, replacement.Captured) ||
-            changed.GetValue().AsField(SqlTypes.Int64).Node != replacement.Node)
-            throw new InvalidOperationException("A control model changed its source or retained a replaced parameter.");
-        var unbound = changed.WithValue(new Param<long>("p", SqlTypes.Int64));
-        if (!ReferenceEquals(unbound.Captured, ParameterValues.Empty) || unbound.GetValue().Type != SqlTypes.Int64.Descriptor)
-            throw new InvalidOperationException("A declared slot inherited the prior value.");
-        var rollback = Sql.Rollback().WithToSavepoint(N("old"));
-        if (rollback.GetToSavepoint()?.Segments[0] != "old" || rollback.WithToSavepoint(null).GetToSavepoint() is not null)
-            throw new InvalidOperationException("Optional rollback target lost.");
-        if (Sql.SetCatalog("a").WithCatalog(N("b")).GetCatalog().Segments[0] != "b" ||
-            Sql.SetSchema("s").WithSchema(N("z")).GetSchema().Segments[0] != "z")
-            throw new InvalidOperationException("Wrong setting target.");
-        RejectQuery(() => Sql.Commit().WithName(N("x")), "KORM-QUERY-002");
+        ControlConstructionPaths();
+        KeyConstructionPaths();
         DeclaredQueryCases();
         StatementCases.Run(new Writer(DatabaseFamily.PostgreSql).Profile, new Writer(DatabaseFamily.MySql).Profile);
         var table = Table.Define(N("Book"));

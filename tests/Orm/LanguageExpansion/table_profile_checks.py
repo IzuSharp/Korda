@@ -71,6 +71,8 @@ def preparation(key, sql, family):
 
 
 def observations(key, sql, family):
+    if key == "public.d02.schema.authorization" and family == "PostgreSql":
+        return [("SELECT pg_get_userbyid(nspowner) FROM pg_namespace WHERE nspname='matrix_ns'", "postgres")]
     if sql.startswith("DROP") and "temporary-table" in key:
         return [("SELECT a FROM matrix_t", "92")]
     if sql.startswith("TRUNCATE"):

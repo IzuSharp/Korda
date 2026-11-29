@@ -30084,6 +30084,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "public.d01.table-options.get-typed-select",
+      "AvailabilityId": "public.d01.table-options.get-typed-select",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "public.d01.table-output.get-name",
       "AvailabilityId": "public.d01.table-output.get-name",
       "State": "Native",
@@ -31248,8 +31262,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "r02.model.releasesavepoint.name.replace",
+      "AvailabilityId": "r02.model.releasesavepoint.name.replace",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "r02.model.rollback.tosavepoint",
       "AvailabilityId": "r02.model.rollback.tosavepoint",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r02.model.rollback.tosavepoint.replace",
+      "AvailabilityId": "r02.model.rollback.tosavepoint.replace",
       "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -31276,8 +31318,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "r02.model.savepoint.name.replace",
+      "AvailabilityId": "r02.model.savepoint.name.replace",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "r02.model.setcatalog.catalog",
       "AvailabilityId": "r02.model.setcatalog.catalog",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r02.model.setcatalog.catalog.replace",
+      "AvailabilityId": "r02.model.setcatalog.catalog.replace",
       "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -31304,8 +31374,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "r02.model.setcommand.local.replace",
+      "AvailabilityId": "r02.model.setcommand.local.replace",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "r02.model.setcommand.name",
       "AvailabilityId": "r02.model.setcommand.name",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r02.model.setcommand.name.replace",
+      "AvailabilityId": "r02.model.setcommand.name.replace",
       "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -31332,8 +31430,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "r02.model.setcommand.value.replace",
+      "AvailabilityId": "r02.model.setcommand.value.replace",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "r02.model.setschema.schema",
       "AvailabilityId": "r02.model.setschema.schema",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "r02.model.setschema.schema.replace",
+      "AvailabilityId": "r02.model.setschema.schema.replace",
       "State": "Native",
       "ValidatorIds": [
         "ddl.model-variant",

@@ -558,16 +558,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the savepoint name of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.GetName",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.releasesavepoint.name",
       "ValidatorIds": [
@@ -592,7 +591,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.releasesavepoint.name.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "savepoint name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement savepoint name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.releasesavepoint.name.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ReleaseSavepoint",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -618,7 +646,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -626,16 +654,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the optional savepoint name of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.GetToSavepoint",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.rollback.tosavepoint",
       "ValidatorIds": [
@@ -660,7 +687,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.rollback.tosavepoint.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "optional savepoint name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement optional savepoint name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.rollback.tosavepoint.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Rollback",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -686,7 +742,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -694,16 +750,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the savepoint name of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.WithName",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.savepoint.name",
       "ValidatorIds": [
@@ -728,7 +783,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.savepoint.name.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "savepoint name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement savepoint name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.savepoint.name.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Savepoint",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -754,7 +838,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -762,16 +846,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the catalog name of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.GetCatalog",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.setcatalog.catalog",
       "ValidatorIds": [
@@ -796,7 +879,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcatalog.catalog.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "catalog name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement catalog name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcatalog.catalog.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCatalog",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -822,7 +934,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -830,16 +942,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the transaction-local flag of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.GetLocal",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Operation",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.setcommand.local",
       "ValidatorIds": [
@@ -864,7 +975,36 @@
             }
           ],
           "ReturnType": "System.Boolean"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.local.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "transaction-local flag"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement transaction-local flag.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.local.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -890,7 +1030,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -898,16 +1038,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the setting name of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.WithName",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.setcommand.name",
       "ValidatorIds": [
@@ -932,7 +1071,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.name.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "setting name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement setting name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.name.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -958,7 +1126,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -966,16 +1134,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the setting value of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.WithValue",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand..ctor",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.setcommand.value",
       "ValidatorIds": [
@@ -1000,7 +1167,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.value.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "setting value"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement setting value.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.value.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -1049,7 +1245,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -1057,16 +1253,15 @@
       "FamilyId": "R02",
       "NodeKind": "ControlStatementNode",
       "OrderedChildRoles": [
-        "closed source declaration",
-        "selected typed operand"
+        "control statement"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the schema name of the validated control statement.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "The accessor requires its declared statement variant.",
-      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
-      "SemanticConstructor": "Korda.Orm.ControlStatementModel.WithSchema",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "r02.model.setschema.schema",
       "ValidatorIds": [
@@ -1091,7 +1286,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setschema.schema.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "schema name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement schema name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setschema.schema.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetSchema",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ControlStatementModel",
@@ -1117,7 +1341,7 @@
         }
       ],
       "Fixtures": [
-        "R02-CONTROL-MODEL"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
       ]
     },
     {
@@ -2159,7 +2383,7 @@
       "DeclaringType": "org.jooq.impl.QOM.ReleaseSavepoint",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ReleaseSavepoint $name(Name name)",
-      "OperationId": "r02.model.releasesavepoint.name",
+      "OperationId": "r02.model.releasesavepoint.name.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2220,7 +2444,7 @@
       "DeclaringType": "org.jooq.impl.QOM.Rollback",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Rollback $toSavepoint(Name toSavepoint)",
-      "OperationId": "r02.model.rollback.tosavepoint",
+      "OperationId": "r02.model.rollback.tosavepoint.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2254,7 +2478,7 @@
       "DeclaringType": "org.jooq.impl.QOM.Savepoint",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Savepoint $name(Name name)",
-      "OperationId": "r02.model.savepoint.name",
+      "OperationId": "r02.model.savepoint.name.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2342,7 +2566,7 @@
       "DeclaringType": "org.jooq.impl.QOM.SetCatalog",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SetCatalog $catalog(Catalog catalog)",
-      "OperationId": "r02.model.setcatalog.catalog",
+      "OperationId": "r02.model.setcatalog.catalog.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2403,7 +2627,7 @@
       "DeclaringType": "org.jooq.impl.QOM.SetCommand",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SetCommand $local(boolean local)",
-      "OperationId": "r02.model.setcommand.local",
+      "OperationId": "r02.model.setcommand.local.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2437,7 +2661,7 @@
       "DeclaringType": "org.jooq.impl.QOM.SetCommand",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SetCommand $name(Name name)",
-      "OperationId": "r02.model.setcommand.name",
+      "OperationId": "r02.model.setcommand.name.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2498,7 +2722,7 @@
       "DeclaringType": "org.jooq.impl.QOM.SetCommand",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SetCommand $value(Param<?> value)",
-      "OperationId": "r02.model.setcommand.value",
+      "OperationId": "r02.model.setcommand.value.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2582,7 +2806,7 @@
       "DeclaringType": "org.jooq.impl.QOM.SetSchema",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SetSchema $schema(Schema schema)",
-      "OperationId": "r02.model.setschema.schema",
+      "OperationId": "r02.model.setschema.schema.replace",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
