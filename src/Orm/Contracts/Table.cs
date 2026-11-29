@@ -91,5 +91,5 @@ public sealed class Table : TableLike
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type, string? conversionId) =>
         new(type, new ColumnNode(Id, new SqlName([name]), type.Descriptor, conversionId), Captured,
-            Node.Alias is null ? Node.Name : null);
+            Node.Alias is null ? Node.Name : null, this, Node.Alias is { } alias ? new SqlName([alias]) : Node.Name);
 }

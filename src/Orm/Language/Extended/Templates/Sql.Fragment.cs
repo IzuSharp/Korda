@@ -59,7 +59,7 @@ public sealed class SqlFragmentTable : TableLike
     internal SqlFragmentTable(SqlFragmentTableNode node, ParameterValues captured) : base(node.Relation, node, captured) { }
 
     /// <summary>Resolves a named column and validates its SQL type against the declaration.</summary>
-    public Field<T> Column<T>(string alias, SqlType<T> type) => ProjectedColumn.Create(Id, Shape, Captured, alias, type);
+    public Field<T> Column<T>(string alias, SqlType<T> type) => ProjectedColumn.Create(this, ((SqlFragmentTableNode)Node).Alias, Shape, alias, type);
 }
 
 public static partial class Sql

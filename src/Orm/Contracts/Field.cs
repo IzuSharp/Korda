@@ -24,6 +24,8 @@ internal interface IFieldPayload
     SqlNode Node { get; }
     ParameterValues Captured { get; }
     SqlName? PhysicalColumnOwner { get; }
+    SqlName? ColumnQualifier { get; }
+    TableLike? ColumnSource { get; }
     IField WithExpression(SqlNode node, ParameterValues captured);
     IField RebindProjectedColumn(RelationId relation, ResultColumn column);
     IField CaptureInput(object? input, IFieldInputFactory factory);
@@ -49,6 +51,10 @@ public sealed class Field<T> : IField, IFieldPayload, IOrderField<T>
     ParameterValues IFieldPayload.Captured => Captured;
     SqlName? IFieldPayload.PhysicalColumnOwner => PhysicalColumnOwner;
     private SqlName? PhysicalColumnOwner { get; }
+    SqlName? IFieldPayload.ColumnQualifier => ColumnQualifier;
+    TableLike? IFieldPayload.ColumnSource => ColumnSource;
+    private SqlName? ColumnQualifier { get; }
+    private TableLike? ColumnSource { get; }
 
     IField IFieldPayload.WithExpression(SqlNode expression, ParameterValues captured) => new Field<T>(Type,expression,captured);
 
@@ -78,6 +84,8 @@ public sealed class Field<T> : IField, IFieldPayload, IOrderField<T>
 
     internal Field(SqlType<T> type, SqlNode node, ParameterValues captured) : this(type, node, captured, null) { }
 
-    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured, SqlName? physicalColumnOwner) =>
-        (Type, Node, Captured, PhysicalColumnOwner) = (type, node, captured, physicalColumnOwner);
+    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured, SqlName? physicalColumnOwner,
+        TableLike? columnSource = null, SqlName? columnQualifier = null) =>
+        (Type, Node, Captured, PhysicalColumnOwner, ColumnSource, ColumnQualifier) =
+        (type, node, captured, physicalColumnOwner, columnSource, columnQualifier);
 }

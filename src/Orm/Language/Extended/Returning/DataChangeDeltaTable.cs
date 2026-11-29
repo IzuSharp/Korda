@@ -20,7 +20,7 @@ public sealed class DataChangeDeltaTable<T> : TableLike
 
     /// <summary>Binds a column of the projected image by its declared alias and SQL type.</summary>
     public Field<TField> Column<TField>(string alias, SqlType<TField> type) =>
-        ProjectedColumn.Create(Id, Shape, Captured, alias, type);
+        ProjectedColumn.Create(this, Node.Alias, Shape, alias, type);
 }
 
 public static partial class Sql
