@@ -4,10 +4,21 @@ import copy
 import io
 
 from generated_api import validate
+from generated_calls import ConstructorCalls
 from source_catalog import public_method_key
 
 
 def verify_rejections(manifest, families):
+    calls = ConstructorCalls(manifest)
+    field = next(m for m in manifest["Methods"] if m["DeclaringType"] == "Korda.Orm.ExtendedRowOperations"
+                 and m["MethodName"] == "Field1" and len(m["Parameters"]) == 1
+                 and m["Parameters"][0]["Type"] == "Korda.Orm.RowExpression`1<!!0>")
+    for constructor, should_reach in (("RowExpression.get_Fields", True), ("RowExpression`1.get_Fields", True),
+                                      ("RowExpression`2.get_Fields", False)):
+        probe = {"OperationId": "row.components", "CSharpMethods": [field], "SemanticConstructor": "Korda.Orm." + constructor}
+        if (not calls.mismatches(probe, source_ids=[])) != should_reach:
+            raise AssertionError(f"Unexpected construction path from the degree-one row to {constructor}")
+
     # Choose a structural getter so a different, existing boolean factory is detectable.
     family, operation = next((f, o) for f in families for o in f["Operations"]
                              if o["OperationId"] == "update.model-update-get-table")

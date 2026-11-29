@@ -17,13 +17,18 @@ class ConstructorCalls:
         self.callers = defaultdict(set)
         self.named = defaultdict(set)
         for caller, (symbol, children) in enumerate(zip(manifest["CallNames"], manifest["CallChildren"], strict=True)):
-            self.named[simple(symbol)].add(caller)
+            # Unqualified families cover every degree. A CLR name with an explicit
+            # arity must reach that particular declaring type.
+            self.named[symbol].add(caller)
+            family = simple(symbol)
+            if family != symbol:
+                self.named[family].add(caller)
             for child in children:
                 self.callers[child].add(caller)
 
     @lru_cache(maxsize=None)
     def owners(self, symbol):
-        pending = list(self.named[simple(symbol)])
+        pending = list(self.named[symbol])
         seen = set(pending)
         while pending:
             for caller in self.callers[pending.pop()]:
@@ -53,7 +58,7 @@ class ConstructorCalls:
             # The closed optional row is constructed by ORM-NESTED's separately
             # specified carrier. This operation has no jOOQ public source declaration.
             if (operation["OperationId"] == "nested.optional-row" and not source_ids and
-                    symbols == ["Korda.Orm.SqlSemanticBuilder.OptionalRow"] and self.named[simple(symbols[0])]):
+                    symbols == ["Korda.Orm.SqlSemanticBuilder.OptionalRow"] and self.named[symbols[0]]):
                 return []
             return ["no callable construction entry"]
         owners = [(name, self.owners(name)) for name in symbols]
