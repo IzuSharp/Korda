@@ -17220,6 +17220,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.a02.bound-slot",
+      "AvailabilityId": "model.a02.bound-slot",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.a02.getParamMode",
       "AvailabilityId": "model.a02.getParamMode",
       "State": "Native",
@@ -23434,6 +23447,32 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.e00.field-model",
+      "AvailabilityId": "model.e00.field-model",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.field-witness",
+      "AvailabilityId": "model.e00.field-witness",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.e00.filterWhere.template",
       "AvailabilityId": "model.e00.filterWhere.template",
       "State": "Native",
@@ -23478,6 +23517,45 @@
       "State": "Native",
       "ValidatorIds": [
         "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.query-witness",
+      "AvailabilityId": "model.e00.query-witness",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.scalar-query-witness",
+      "AvailabilityId": "model.e00.scalar-query-witness",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.sort-witness",
+      "AvailabilityId": "model.e00.sort-witness",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-witness"
       ],
       "LoweringRuleId": null,
       "Phase": "None",

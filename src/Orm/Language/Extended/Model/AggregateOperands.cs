@@ -91,7 +91,7 @@ public static partial class AggregateModel
         AggregateSlot.Field when id is AggregateId.AnyValue or AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct
             or AggregateId.Avg or AggregateId.Count or AggregateId.CountLarge or AggregateId.Min or AggregateId.Max or AggregateId.Product
             or AggregateId.Sum or AggregateId.Median or AggregateId.Mode or AggregateId.StddevPop or AggregateId.StddevSamp or
-            AggregateId.VarPop or AggregateId.VarSamp or AggregateId.ArrayAgg or AggregateId.ListAgg or AggregateId.BinaryListAgg => 0,
+            AggregateId.VarPop or AggregateId.VarSamp or AggregateId.ArrayAgg or AggregateId.ListAgg or AggregateId.BinaryListAgg or AggregateId.GroupConcat => 0,
         AggregateSlot.Value when id is AggregateId.MaxBy or AggregateId.MinBy or AggregateId.BitAndAgg or AggregateId.BitNandAgg
             or AggregateId.BitNorAgg or AggregateId.BitOrAgg or AggregateId.BitXNorAgg or AggregateId.BitXorAgg => 0,
         AggregateSlot.OrderKey when id is AggregateId.MaxBy or AggregateId.MinBy => 1,
@@ -99,7 +99,7 @@ public static partial class AggregateModel
             or AggregateId.RegrAvgX or AggregateId.RegrAvgY or AggregateId.RegrCount or AggregateId.RegrIntercept or AggregateId.RegrR2
             or AggregateId.RegrSlope or AggregateId.RegrSXX or AggregateId.RegrSXY or AggregateId.RegrSYY => slot == AggregateSlot.X ? 1 : 0,
         AggregateSlot.Percentile when SqlSemanticBuilder.Percentile(id) => 0,
-        AggregateSlot.Separator when id is AggregateId.ListAgg or AggregateId.BinaryListAgg => 1,
+        AggregateSlot.Separator when id is AggregateId.ListAgg or AggregateId.BinaryListAgg or AggregateId.GroupConcat => 1,
         AggregateSlot.Predicate when id is AggregateId.BoolAnd or AggregateId.BoolOr or AggregateId.Every => 0,
         _ => throw SqlSemanticBuilder.InvalidAggregate("This aggregate does not declare the requested operand.")
     };

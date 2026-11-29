@@ -419,6 +419,92 @@
       ]
     },
     {
+      "OperationId": "model.e00.field-model",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Retain the originating field, its declared type and only its referenced slots.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Retain the originating field, its declared type and only its referenced slots.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.From",
+      "Renderer": "Korda.Orm.SqlFieldOperand.From",
+      "AvailabilityId": "model.e00.field-model",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.FieldAlias.$field (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "OperandWitnesses"
+      ]
+    },
+    {
+      "OperationId": "model.e00.field-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Recover a typed field only after exact SQL descriptor agreement.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Recover a typed field only after exact SQL descriptor agreement.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.AsField",
+      "Renderer": "Korda.Orm.SqlFieldOperand.AsField",
+      "AvailabilityId": "model.e00.field-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.FieldAlias.$field (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "OperandWitnesses"
+      ]
+    },
+    {
       "OperationId": "model.e00.filterWhere.template",
       "FamilyId": "E00",
       "NodeKind": "AggregateCall",
@@ -620,6 +706,135 @@
       ],
       "Fixtures": [
         "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e00.query-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "projection"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Check projected degree, descriptor, conversion and mapped output before recovering the query.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Check projected degree, descriptor, conversion and mapped output before recovering the query.",
+      "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsQuery",
+      "Renderer": "Korda.Orm.SqlQueryOperand.AsQuery",
+      "AvailabilityId": "model.e00.query-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.Exists.$query (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueryOperand",
+          "MethodName": "AsQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "OperandWitnesses"
+      ]
+    },
+    {
+      "OperationId": "model.e00.scalar-query-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Check that this subquery has exactly one column matching the declared type.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Check that this subquery has exactly one column matching the declared type.",
+      "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsScalarQuery",
+      "Renderer": "Korda.Orm.SqlQueryOperand.AsScalarQuery",
+      "AvailabilityId": "model.e00.scalar-query-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.Exists.$query (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueryOperand",
+          "MethodName": "AsScalarQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "OperandWitnesses"
+      ]
+    },
+    {
+      "OperationId": "model.e00.sort-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Recover the typed sort field with its declared order and NULL placement.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Recover the typed sort field with its declared order and NULL placement.",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort",
+      "Renderer": "Korda.Orm.SqlSortOperand.AsSort",
+      "AvailabilityId": "model.e00.sort-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "AsSort",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SortField"
+        }
+      ],
+      "Fixtures": [
+        "OperandWitnesses"
       ]
     },
     {

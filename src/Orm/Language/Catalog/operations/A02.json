@@ -2386,6 +2386,49 @@
       ]
     },
     {
+      "OperationId": "model.a02.bound-slot",
+      "FamilyId": "A02",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Recover an indexed or named slot preserving its logical identity. A structural literal has no slot.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Recover an indexed or named slot preserving its logical identity. A structural literal has no slot.",
+      "SemanticConstructor": "Korda.Orm.ParameterOperations.GetBoundParameter",
+      "Renderer": "Korda.Orm.ParameterOperations.GetBoundParameter",
+      "AvailabilityId": "model.a02.bound-slot",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.Param.getParamType (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetBoundParameter",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Param`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "OperandWitnesses"
+      ]
+    },
+    {
       "OperationId": "model.a02.getParamMode",
       "FamilyId": "A02",
       "NodeKind": "Parameter",

@@ -93,6 +93,8 @@ internal static class ProfileCases
             Emit("aggregate.bitNorAgg", Sql.BitNorAgg(b), "0", false);
             Emit("aggregate.bitXorAgg", Sql.BitXorAgg(b), "-8", false);
             Emit("aggregate.bitXNorAgg", Sql.BitXNorAgg(b), "7", false);
+            Emit("aggregate.groupConcat.fieldSeparator", Sql.GroupConcat(title, comma).OrderBy(title.Asc()), "a,a,b", false);
+            Emit("aggregate.groupConcatDistinct.fieldSeparator", Sql.GroupConcatDistinct(title, comma).OrderBy(title.Asc()), "a,b", false);
             Emit("aggregate.groupConcat", Sql.GroupConcat(title).OrderBy(title.Asc()), "a,a,b", false);
             Emit("aggregate.groupConcatDistinct", Sql.GroupConcatDistinct(title).OrderBy(title.Asc()), "a,b", false);
             Emit("aggregate.listAgg", Sql.ListAgg(title).WithinGroupOrderBy(title.Asc()), "aab", false);

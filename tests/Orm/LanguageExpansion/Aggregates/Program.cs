@@ -8,6 +8,15 @@ string output = args.Single();
 var table = Table.Define(new(["books"]));
 var price = table.Column("price", SqlTypes.Int32);
 var title = table.Column("title", SqlTypes.Text);
+var registeredSeparator = Sql.GroupConcatDistinct(title, "|");
+var separatorOperand = registeredSeparator.GetAggregateSeparator()!.AsField(SqlTypes.Text);
+Check(separatorOperand.Captured.GetCaptured(separatorOperand.GetBoundParameter()).Value == "|",
+    "A CLR delimiter is a single frozen slot in distinct concatenation.");
+var recovered = SqlFieldOperand.From(price).AsField(SqlTypes.Int32);
+Check(recovered.Node == price.Node && ReferenceEquals(recovered.Type, price.Type), "Closed field recovery retains its originating descriptor.");
+Expect("KORM-TYPE-003", () => SqlFieldOperand.From(price).AsField(SqlTypes.Text));
+var order = Sql.GroupConcat(title).OrderBy(title.Desc(NullOrder.First)).GetWithinGroupOrderBy()[0].AsSort(SqlTypes.Text);
+Check(order.Direction == SortDirection.Descending && order.Nulls == NullOrder.First, "Recover ordering and NULL policy.");
 var allowed = price.Ge(Sql.Literal(10, SqlTypes.Int32));
 var sum = Sql.Sum(price).FilterWhere(allowed);
 var count = Sql.Count().FilterWhere(allowed);
