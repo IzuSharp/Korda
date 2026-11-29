@@ -3,6 +3,158 @@
   "FamilyId": "Q06",
   "Operations": [
     {
+      "OperationId": "grouping.append",
+      "FamilyId": "Q06",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "grouping items or DISTINCT flag"
+      ],
+      "BuilderTransition": "AddGroupBy on an immutable SELECT",
+      "TypeRule": "each grouping expression retains its SQL descriptor",
+      "NullRule": "grand totals retain the SQL NULL semantics of absent keys",
+      "ConversionRule": "preserve original key expression and conversion",
+      "ScopeRule": "keys resolve in the SELECT grouping scope",
+      "ResultShapeRule": "preserves the query projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupItems",
+      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "AvailabilityId": "grouping.append",
+      "ValidatorIds": [
+        "grouping.scope",
+        "grouping.profile"
+      ],
+      "ValuePolicy": "Copy grouping items in order and retain frozen captures on reusable group fields.",
+      "Upstream": "org.jooq.SelectQuery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "AddGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "AddGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "Korda.Orm.IGroupField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Q06-INSPECT-REPLAY",
+        "Q06-GROUP-SETS"
+      ]
+    },
+    {
+      "OperationId": "grouping.apply",
+      "FamilyId": "Q06",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "grouping items or DISTINCT flag"
+      ],
+      "BuilderTransition": "GroupBy on an immutable SELECT",
+      "TypeRule": "each grouping expression retains its SQL descriptor",
+      "NullRule": "grand totals retain the SQL NULL semantics of absent keys",
+      "ConversionRule": "preserve original key expression and conversion",
+      "ScopeRule": "keys resolve in the SELECT grouping scope",
+      "ResultShapeRule": "preserves the query projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupItems",
+      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "AvailabilityId": "grouping.apply",
+      "ValidatorIds": [
+        "grouping.scope",
+        "grouping.profile"
+      ],
+      "ValuePolicy": "Copy grouping items in order and retain frozen captures on reusable group fields.",
+      "Upstream": "org.jooq.SelectGroupByStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "Korda.Orm.IGroupField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Q06-INSPECT-REPLAY",
+        "Q06-GROUP-SETS"
+      ]
+    },
+    {
       "OperationId": "grouping.cube",
       "FamilyId": "Q06",
       "NodeKind": "Grouping",
@@ -40,10 +192,102 @@
             }
           ],
           "ReturnType": "Korda.Orm.GroupField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Cube",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IFieldOrRow[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.GroupField"
         }
       ],
       "Fixtures": [
         "Q06-GROUP-MASK",
+        "Q06-GROUP-SETS"
+      ]
+    },
+    {
+      "OperationId": "grouping.distinct",
+      "FamilyId": "Q06",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "grouping items or DISTINCT flag"
+      ],
+      "BuilderTransition": "GroupByDistinct on an immutable SELECT",
+      "TypeRule": "each grouping expression retains its SQL descriptor",
+      "NullRule": "grand totals retain the SQL NULL semantics of absent keys",
+      "ConversionRule": "preserve original key expression and conversion",
+      "ScopeRule": "keys resolve in the SELECT grouping scope",
+      "ResultShapeRule": "preserves the query projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupItems",
+      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "AvailabilityId": "grouping.distinct",
+      "ValidatorIds": [
+        "grouping.scope",
+        "grouping.profile"
+      ],
+      "ValuePolicy": "Copy grouping items in order and retain frozen captures on reusable group fields.",
+      "Upstream": "org.jooq.SelectGroupByStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "Korda.Orm.IGroupField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Q06-INSPECT-REPLAY",
         "Q06-GROUP-SETS"
       ]
     },
@@ -81,6 +325,98 @@
       ],
       "Fixtures": [
         "Q06-GROUP-MASK",
+        "Q06-GROUP-SETS"
+      ]
+    },
+    {
+      "OperationId": "grouping.inspect",
+      "FamilyId": "Q06",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "grouping items or DISTINCT flag"
+      ],
+      "BuilderTransition": "GetGroupBy on an immutable SELECT",
+      "TypeRule": "each grouping expression retains its SQL descriptor",
+      "NullRule": "grand totals retain the SQL NULL semantics of absent keys",
+      "ConversionRule": "preserve original key expression and conversion",
+      "ScopeRule": "keys resolve in the SELECT grouping scope",
+      "ResultShapeRule": "preserves the query projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupFields",
+      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "AvailabilityId": "grouping.inspect",
+      "ValidatorIds": [
+        "grouping.scope",
+        "grouping.profile"
+      ],
+      "ValuePolicy": "Copy grouping items in order and retain frozen captures on reusable group fields.",
+      "Upstream": "org.jooq.Select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GetGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IGroupField>"
+        }
+      ],
+      "Fixtures": [
+        "Q06-INSPECT-REPLAY",
+        "Q06-GROUP-SETS"
+      ]
+    },
+    {
+      "OperationId": "grouping.inspect-distinct",
+      "FamilyId": "Q06",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "grouping items or DISTINCT flag"
+      ],
+      "BuilderTransition": "GetGroupByDistinct on an immutable SELECT",
+      "TypeRule": "each grouping expression retains its SQL descriptor",
+      "NullRule": "grand totals retain the SQL NULL semantics of absent keys",
+      "ConversionRule": "preserve original key expression and conversion",
+      "ScopeRule": "keys resolve in the SELECT grouping scope",
+      "ResultShapeRule": "preserves the query projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupDistinctMode",
+      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "AvailabilityId": "grouping.inspect-distinct",
+      "ValidatorIds": [
+        "grouping.scope",
+        "grouping.profile"
+      ],
+      "ValuePolicy": "Copy grouping items in order and retain frozen captures on reusable group fields.",
+      "Upstream": "org.jooq.Select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GetGroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Q06-INSPECT-REPLAY",
         "Q06-GROUP-SETS"
       ]
     },
@@ -130,6 +466,59 @@
       ]
     },
     {
+      "OperationId": "grouping.replace",
+      "FamilyId": "Q06",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "grouping items or DISTINCT flag"
+      ],
+      "BuilderTransition": "WithGroupBy on an immutable SELECT",
+      "TypeRule": "each grouping expression retains its SQL descriptor",
+      "NullRule": "grand totals retain the SQL NULL semantics of absent keys",
+      "ConversionRule": "preserve original key expression and conversion",
+      "ScopeRule": "keys resolve in the SELECT grouping scope",
+      "ResultShapeRule": "preserves the query projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ReplaceGroupItems",
+      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "AvailabilityId": "grouping.replace",
+      "ValidatorIds": [
+        "grouping.scope",
+        "grouping.profile"
+      ],
+      "ValuePolicy": "Copy grouping items in order and retain frozen captures on reusable group fields.",
+      "Upstream": "org.jooq.Select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "WithGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Q06-INSPECT-REPLAY",
+        "Q06-GROUP-SETS"
+      ]
+    },
+    {
       "OperationId": "grouping.rollup",
       "FamilyId": "Q06",
       "NodeKind": "Grouping",
@@ -167,10 +556,79 @@
             }
           ],
           "ReturnType": "Korda.Orm.GroupField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Rollup",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IFieldOrRow[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.GroupField"
         }
       ],
       "Fixtures": [
         "Q06-GROUP-MASK",
+        "Q06-GROUP-SETS"
+      ]
+    },
+    {
+      "OperationId": "grouping.set-distinct",
+      "FamilyId": "Q06",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "query",
+        "grouping items or DISTINCT flag"
+      ],
+      "BuilderTransition": "WithGroupByDistinct on an immutable SELECT",
+      "TypeRule": "each grouping expression retains its SQL descriptor",
+      "NullRule": "grand totals retain the SQL NULL semantics of absent keys",
+      "ConversionRule": "preserve original key expression and conversion",
+      "ScopeRule": "keys resolve in the SELECT grouping scope",
+      "ResultShapeRule": "preserves the query projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupDistinct",
+      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "AvailabilityId": "grouping.set-distinct",
+      "ValidatorIds": [
+        "grouping.scope",
+        "grouping.profile"
+      ],
+      "ValuePolicy": "Copy grouping items in order and retain frozen captures on reusable group fields.",
+      "Upstream": "org.jooq.Select",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "WithGroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Q06-INSPECT-REPLAY",
         "Q06-GROUP-SETS"
       ]
     },
@@ -258,8 +716,32 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Select<R> $groupBy(Collection<? extends GroupField> newGroupBy)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "WithGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -267,8 +749,25 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "UnmodifiableList<? extends GroupField> $groupBy()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.inspect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GetGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IGroupField>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -276,8 +775,32 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Select<R> $groupByDistinct(boolean newGroupByDistinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.set-distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "WithGroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -285,8 +808,25 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "boolean $groupByDistinct()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.inspect-distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GetGroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -294,8 +834,32 @@
       "DeclaringType": "org.jooq.SelectGroupByStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
       "Signature": "SelectHavingStep<R> groupBy(GroupField... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.apply",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "Korda.Orm.IGroupField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -303,8 +867,32 @@
       "DeclaringType": "org.jooq.SelectGroupByStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
       "Signature": "SelectHavingStep<R> groupBy(Collection<? extends GroupField> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.apply",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -312,8 +900,32 @@
       "DeclaringType": "org.jooq.SelectGroupByStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
       "Signature": "SelectHavingStep<R> groupByDistinct(GroupField... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "Korda.Orm.IGroupField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -321,8 +933,32 @@
       "DeclaringType": "org.jooq.SelectGroupByStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
       "Signature": "SelectHavingStep<R> groupByDistinct(Collection<? extends GroupField> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "GroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -330,8 +966,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addGroupBy(Collection<? extends GroupField> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.append",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "AddGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.IGroupField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -339,8 +999,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addGroupBy(GroupField... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.append",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "AddGroupBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "items",
+              "Type": "Korda.Orm.IGroupField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -348,8 +1032,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void setGroupByDistinct(boolean groupByDistinct)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.set-distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.GroupingOperations",
+          "MethodName": "WithGroupByDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "distinct",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -383,8 +1091,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "GroupField cube(FieldOrRow... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.cube",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Cube",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IFieldOrRow[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.GroupField"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -540,8 +1265,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "GroupField rollup(FieldOrRow... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "grouping.rollup",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Rollup",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IFieldOrRow[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.GroupField"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

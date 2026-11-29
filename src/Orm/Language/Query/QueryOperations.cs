@@ -39,7 +39,7 @@ public static partial class QueryOperations
     public static Query<TRow> GroupBy<TRow>(this Query<TRow> query, params IField[] fields)
     {
         var (nodes, captures) = Fields(fields);
-        return Replace(query, SqlSemanticBuilder.GroupBy(query.Node, nodes), captures);
+        return Replace(query, SqlSemanticBuilder.GroupItems(query.Node, nodes, append: false, distinct: false), captures);
     }
 
     /// <summary>Replaces the post-group filter.</summary>
