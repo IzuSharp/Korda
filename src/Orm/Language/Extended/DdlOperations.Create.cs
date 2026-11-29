@@ -66,7 +66,7 @@ public static partial class DdlOperations
         if (b.ViewOutputName is { } nameOf)
         {
             var outputs = ImmutableArray.CreateBuilder<SqlName>(query.Projection.Fields.Length);
-            foreach (var field in query.Projection.Fields) outputs.Add(One(nameOf(field)));
+            foreach (var field in query.Projection.Fields) outputs.Add(One(nameOf(field, outputs.Count)));
             names = outputs.MoveToImmutable();
         }
         return With(b, view with { As = query.Node, SourceShape = query.Projection.Shape, OutputNames = names }, query.Captured);

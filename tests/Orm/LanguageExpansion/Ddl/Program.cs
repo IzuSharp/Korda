@@ -194,6 +194,29 @@ internal static class Program
             parameter.Slot == slot.Id, "Ordered control graph with original slot identity");
         Check(Sql.Begin().Node is StatementBlockNode { Statements.IsEmpty: true }, "Explicit empty anonymous block");
         Check(Sql.Begin(Sql.Statement(ctas), Sql.NullStatement()).Node is StatementBlockNode { Statements.Length: 2 }, "Completed DDL in block");
+        Check(Sql.Constraint("u_price").Unique((IEnumerable<IField>)[price]).NotEnforced().Node is
+            { Kind: DdlConstraintKind.Unique, Name: not null, Enforced: false, ColumnTypes.Length: 1 },
+            "Enumerated fields retain the named key's descriptor");
+        Check(Sql.ForeignKey("price", "id").References("parent", new[] { "p", "k" }).Node.ReferencedColumns.Length == 2,
+            "Unqualified composite foreign key and target");
+        Reject(() => Sql.ForeignKey("price", "id").References("parent", "p"));
+        Reject(() => Sql.PrimaryKey((IEnumerable<IField>)[price, Table.Define(N("other")).Column("id", SqlTypes.Int64)]));
+        Check(Sql.AlterTable("Book").RenameColumn("Price").To("Cost").ToCommand().Node.Actions is [RenameColumn],
+            "Unqualified ALTER identifiers");
+        Check(Sql.Grant((IEnumerable<SqlPrivilege>)[SqlPrivilege.Select]).On("Book").To(Sql.User("reader")).ToCommand()
+            .Node.Actions is [Privileges { PrincipalKind: DdlPrincipalKind.User }], "Enumerated grants retain the user identity");
+        var callbackOrdinals = new List<int>();
+        var replacement = Sql.CreateOrReplaceView("generated", (field, ordinal) =>
+        {
+            callbackOrdinals.Add(ordinal);
+            return "f" + ordinal;
+        });
+        var projected = Sql.SelectDynamic(id, price).From(book);
+        var completedView = replacement.As(projected);
+        Check(replacement.As(projected).ToCommand().Node.Existence == DdlExistence.OrReplace &&
+            completedView.ToCommand().Node.Actions is [DefineView { OutputNames.Length: 2 }] &&
+            completedView.ViewOutputName is null && callbackOrdinals.SequenceEqual([0, 1, 0, 1]),
+            "Indexed view naming is ordered, restarts per branch, and releases the callback at AS");
         RenderCases.Run();
         if (args.Length == 1) RenderCases.WriteDatabaseFixtures(args[0]);
         Console.WriteLine("DDL state, scope, options, control and routine metadata verified.");
