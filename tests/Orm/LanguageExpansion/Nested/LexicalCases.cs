@@ -13,6 +13,8 @@ internal static class LexicalCases
             !SqlDecfloat.ValueOf("00120.000").Equals(SqlDecfloat.ValueOf("1.2e2")) ||
             SqlDecfloat.ValueOf("0.0").Equals(SqlDecfloat.ValueOf("0")) ||
             !SqlDecfloat.ValueOf("nAn").Equals(SqlDecfloat.ValueOf("-NAN"))) throw new Exception("Decimal floating identity");
+        // Recorded from the pinned org.jooq.Decfloat class compiled with javac at 3c58109e7ab69772de75e640852935ee7e284177.
+        // Each row has the original data, display form, three special flags, IEEE binary32/binary64 bits and Java int/long values.
         foreach (var line in File.ReadLines(vectors))
         {
             var cells = line.Split('\t');

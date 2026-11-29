@@ -91,7 +91,7 @@ TypeCases.Run(output);
 RowCases.Run(output);
 OptionalCases.Run(output);
 LexicalCases.Run(args[1]);
-Console.WriteLine("Native document table shapes, scoped column access and unsupported paths passed.");
+Console.WriteLine("Native row operands, captures, collection shapes, optional presence, document tables, typed declarations and lexical reference vectors passed.");
 
 static void Check(bool value, string role) { if (!value) throw new Exception(role); }
 static void Reject(string code, Action check)

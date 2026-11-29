@@ -33,6 +33,23 @@ internal static class RowCases
         if (tabA.Eq(tabB).Node is not RowCompareNode || tabA.Ne(tabB).Node is not RowCompareNode ||
             tabA.AsMultiset("bag").Node is not AliasNode { Expression: NestedMultisetNode }) throw new Exception("Declared table rows");
         Reject("KORM-SCOPE-001", () => Sql.TableRow(table,Sql.Project<int>(other.Column("a",SqlTypes.Int32))));
+        var tableField = tabA.AsField("fixture.table");
+        if (tableField.Table != table || tableField.Field.GetRow().Types.Length != 1) throw new Exception("Table-as-field origin");
+        var captured1 = Sql.Value(41); var captured2 = Sql.Value(99);
+        var greater = Sql.Row(captured1,captured2).Gt(Sql.Row(Sql.Literal(4),Sql.Literal(4)));
+        var original = (RowCompareNode)greater.Node;
+        var inverse = (RowCompareNode)greater.Converse().Node;
+        if (inverse.Comparison != ComparisonKind.Lt || inverse.Left != original.Right || inverse.Right != original.Left)
+            throw new Exception("Row converse");
+        var item = Sql.Row(captured1,captured2).IsNotNull().GetNullTestRow().Field(0, SqlTypes.Int32);
+        var sibling = (ParameterNode)captured2.Node;
+        Reject("KORM-BIND-001", () => item.Captured.Accept(new(sibling.Slot,-1,0,"sibling",sibling.Type),new ReadCell()));
+        var bagSource = Sql.Select(captured1,captured2);
+        var model = Sql.Multiset(bagSource).GetMultisetSource();
+        if (!ReferenceEquals(model.AsQuery(bagSource.Projection).Node,bagSource.Node) || model.Fields.Types.Length != 2 ||
+            Sql.MultisetAgg(captured1,captured2).GetRow().Field(1,SqlTypes.Int32).Node != captured2.Node)
+            throw new Exception("Original row and multiset query operands");
+        Reject("KORM-QUERY-002", () => model.AsQuery(Sql.Select(captured2,captured1).Projection));
         var kt = Table.Define(Sql.Name("with_key"),[new(["b","a"],true,true,false)]);
         var ka = kt.Column("a",SqlTypes.Int32); var kb=kt.Column("b",SqlTypes.Int32);
         var kq = Sql.SelectDynamic(ka,kb);
