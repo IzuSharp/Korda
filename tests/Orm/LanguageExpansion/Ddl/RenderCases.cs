@@ -84,6 +84,21 @@ internal static class RenderCases
 
     internal static void Run()
     {
+        var schema = Sql.AlterSchemaIfExists("a").RenameTo(N("b"));
+        var copy = schema.WithSchema(new(["catalog", "c"])).WithRenameTo(N("d")).WithIfExists(false);
+        if (!schema.GetIfExists() || schema.GetRenameTo()?.Segments[0] != "b" || copy.GetIfExists()
+            || copy.GetSchema().Segments[0] != "catalog" || copy.Node.Actions is not [RenameObject { OldName.Segments: ["catalog","c"] }])
+            throw new InvalidOperationException("Schema replacement changed the source or left a stale target.");
+        Expect(DatabaseFamily.PostgreSql, copy.ToCommand().Node, "ALTER SCHEMA \"catalog\".\"c\" RENAME TO \"d\"");
+        RejectQuery(() => copy.WithRenameTo(null).ToCommand(), "KORM-QUERY-002");
+        var dropping = Sql.DropSchemaIfExists("a").Restrict();
+        var cascade = dropping.WithCascade(SqlDependencyMode.Cascade);
+        if (cascade.GetCascade() != SqlDependencyMode.Cascade || dropping.GetCascade() != SqlDependencyMode.Restrict ||
+            cascade.WithCascade(SqlDependencyMode.Default).GetCascade() != SqlDependencyMode.Default)
+            throw new InvalidOperationException("Dependency mode replacement failed.");
+        var createDb = Sql.CreateDatabase("db");
+        if (createDb.WithDatabase(N("other")).WithIfNotExists(true).GetDatabase().Segments[0] != "other" ||
+            createDb.GetIfNotExists()) throw new InvalidOperationException("Database identity or conditional flag mutated.");
         var setting = Sql.Set(N("original"), Sql.Value(3L));
         var replacement = Sql.Value(7L);
         var changed = setting.WithName(N("new")).WithValue(replacement).WithLocal(true);
