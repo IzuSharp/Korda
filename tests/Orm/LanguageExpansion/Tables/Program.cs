@@ -41,6 +41,14 @@ if (ignored.Node is not SelectNode { Joins.Length: 0 } || ignored.Captured != Pa
 QueryValidator.Validate(ignored.Node);
 var comment = Sql.NamedTable(Sql.Name("commented"), "source metadata").As("c").Comment;
 if (comment != "source metadata") throw new Exception("Table comment must survive aliasing.");
+var declared = Sql.TableRow(original, Sql.Select(id).Projection);
+var record = declared.Record(new DynamicRecord(Sql.Select(id).Projection.Shape, [DynamicCells.Create(SqlTypes.Int32, 42)]));
+var records = Sql.TableFrom(record, record);
+if (records.Shape.Columns is not [{ Alias: "v", ConversionId: "sample/read-int" }] ||
+    records.Node is not DerivedTableNode { Query: SetNode { Operation: SetOperationKind.UnionAll } } ||
+    Sql.TableFrom(Array.Empty<SqlTableRecord<int>>()).Node is not NoTableNode)
+    throw new Exception("The record schema supplies SQL names and conversions; duplicate record values survive.");
+Reject("KORM-QUERY-002", () => Sql.TableFrom(Enumerable.Empty<SqlTableRecord<int>>()));
 var shortSeries = Sql.GenerateSeries(Sql.Literal(1), Sql.Literal(1));
 var longSeries = Sql.GenerateSeries(Sql.Literal(4), Sql.Literal(6), Sql.Literal(1));
 var zipped = Sql.RowsFrom(shortSeries, longSeries).As("z", "a", "b").WithOrdinality("n");
