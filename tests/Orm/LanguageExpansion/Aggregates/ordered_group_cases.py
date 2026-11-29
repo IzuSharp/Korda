@@ -36,6 +36,9 @@ INSERT INTO ordered_sample VALUES (1,1,2,5),(1,2,NULL,5),(1,3,8,7),(1,4,2,NULL),
     invalid = query(execute(empty,"1.25"))
     assert invalid.returncode and "1242" in invalid.stderr, (family,invalid.stdout,invalid.stderr)
     if family == "MariaDb":
+        native = Path(f"{fragments}.MariaDb.native-ordered.sql").read_text()
+        expect_rows(execute(native,"0.75"),[[1,5,2,5],[2,5,2,5],[3,5,2,5],[4,5,2,5],
+                                          [5,110,100,115],[6,110,100,115],[7,None,None,None]])
         capped = query("SET SESSION group_concat_max_len=4;" + median + ";")
         assert capped.returncode and "1242" in capped.stderr, (family,capped.stdout,capped.stderr)
     print(f"{family}: grouped quantiles, arg-by ties, NULLs, filtered inputs, rebound fractions and server boundaries passed.")

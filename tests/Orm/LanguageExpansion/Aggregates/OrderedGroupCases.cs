@@ -39,7 +39,15 @@ internal static class OrderedGroupCases
             var materialized = changed.LimitLiteral(4).AsTable("d");
             var stable = materialized.Column("v",SqlTypes.Int32);
             StoredAggregateInputs.Validate(Sql.Select(Sql.Median(stable)).From(materialized).Node,w.Profile);
-            Reject(() => w.Render(Sql.Median(v).Over(Sql.Window()).Node),"ordered-set.window-frame");
+            if (f == DatabaseFamily.MariaDb)
+            {
+                var partition = Sql.Window().PartitionBy(group);
+                var native = Sql.Select(id, Sql.Median(v).FilterWhere(id.Ge(Sql.Literal(3))).Over(partition).As("md"),
+                    Sql.PercentileDisc(p).WithinGroupOrderBy(v.Desc()).Over(partition).As("ds"),
+                    Sql.PercentileCont(p).WithinGroupOrderBy(v.Asc()).Over(partition).As("ct")).From(table).OrderBy(id.Asc());
+                File.WriteAllText(target + ".MariaDb.native-ordered.sql",w.Render(native.Node));
+            }
+            Reject(() => w.Render(Sql.Median(v).Over(Sql.Window().OrderBy(id.Asc())).Node),"ordered-set.window-frame");
             Reject(() => w.Render(Sql.Mode(table.Column("floatval",SqlTypes.Float64)).Node),"ordered-set.lossless-integer-cell");
             Reject(() => w.Render(Sql.PercentileCont(id).WithinGroupOrderBy(v.Asc()).Node),"ordered-set.direct-argument");
         }

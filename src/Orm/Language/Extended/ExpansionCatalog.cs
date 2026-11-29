@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "6a1554c553703f915b8fb2f9c3b6453c27ffde08a13ea0ac43f46dc85a2582a4";
+    internal const string Hash = "7733346545a686cf73617cdaac78e1ba9705b3261138c30952ddc3fa9c9ca5b1";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -19115,6 +19115,8 @@ internal static class ExpansionCatalog
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.repeated-filter", [], CommandTransportRequirement.Any),
         new("aggregate.approxPercentileCont", "aggregate.approxPercentileCont.window", SqlCapabilityState.Unsupported,
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.window-frame", [], CommandTransportRequirement.Any),
+        new("aggregate.approxPercentileCont", "aggregate.approxPercentileCont.window-partition", SqlCapabilityState.Native,
+            ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.approxPercentileDisc", "aggregate.approxPercentileDisc", SqlCapabilityState.Emulated,
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], "aggregate.maria.checked-ordered-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("aggregate.approxPercentileDisc", "aggregate.approxPercentileDisc.coordinate-scope", SqlCapabilityState.Unsupported,
@@ -19129,6 +19131,8 @@ internal static class ExpansionCatalog
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.repeated-filter", [], CommandTransportRequirement.Any),
         new("aggregate.approxPercentileDisc", "aggregate.approxPercentileDisc.window", SqlCapabilityState.Unsupported,
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.window-frame", [], CommandTransportRequirement.Any),
+        new("aggregate.approxPercentileDisc", "aggregate.approxPercentileDisc.window-partition", SqlCapabilityState.Native,
+            ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.arrayAgg", "aggregate.arrayAgg", SqlCapabilityState.Unsupported,
             ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "aggregate.profile.grammar", [], CommandTransportRequirement.Any),
         new("aggregate.arrayAggDistinct", "aggregate.arrayAggDistinct", SqlCapabilityState.Unsupported,
@@ -19333,6 +19337,8 @@ internal static class ExpansionCatalog
             ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "ordered-set.repeated-filter", [], CommandTransportRequirement.Any),
         new("aggregate.median", "aggregate.median.window", SqlCapabilityState.Unsupported,
             ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, "ordered-set.window-frame", [], CommandTransportRequirement.Any),
+        new("aggregate.median", "aggregate.median.window-partition", SqlCapabilityState.Native,
+            ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.min", "aggregate.min", SqlCapabilityState.Native,
             ["aggregate.operand-type", "aggregate.modifier"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.minBy", "aggregate.minBy", SqlCapabilityState.Emulated,
@@ -19431,6 +19437,8 @@ internal static class ExpansionCatalog
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.repeated-filter", [], CommandTransportRequirement.Any),
         new("aggregate.percentileCont", "aggregate.percentileCont.window", SqlCapabilityState.Unsupported,
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.window-frame", [], CommandTransportRequirement.Any),
+        new("aggregate.percentileCont", "aggregate.percentileCont.window-partition", SqlCapabilityState.Native,
+            ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.percentileDisc", "aggregate.percentileDisc", SqlCapabilityState.Emulated,
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], "aggregate.maria.checked-ordered-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("aggregate.percentileDisc", "aggregate.percentileDisc.coordinate-scope", SqlCapabilityState.Unsupported,
@@ -19445,6 +19453,8 @@ internal static class ExpansionCatalog
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.repeated-filter", [], CommandTransportRequirement.Any),
         new("aggregate.percentileDisc", "aggregate.percentileDisc.window", SqlCapabilityState.Unsupported,
             ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, "ordered-set.window-frame", [], CommandTransportRequirement.Any),
+        new("aggregate.percentileDisc", "aggregate.percentileDisc.window-partition", SqlCapabilityState.Native,
+            ["aggregate.operand-type", "aggregate.modifier", "aggregate.within-group"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("aggregate.product", "aggregate.product", SqlCapabilityState.Emulated,
             ["aggregate.operand-type", "aggregate.modifier", "product.decimal.bounds", "product.sql-null-on-empty", "product.freeze-window-input", "product.mariadb.complete-json-budget", "product.mariadb.recursion-complete"], "aggregate.product.exact-group-fold", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("aggregate.product", "aggregate.product.having-before-window", SqlCapabilityState.Emulated,

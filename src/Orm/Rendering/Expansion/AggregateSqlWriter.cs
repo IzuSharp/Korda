@@ -28,7 +28,10 @@ internal static class AggregateSqlWriter
                 SqlSemanticBuilder.Concatenating(aggregate.Operation))
                 throw Unsupported(aggregate.Operation,writer,"group-concat.window");
             if (MySqlOrderedAggregateWriter.Matches(aggregate.Operation, writer.Profile))
-                throw Unsupported(aggregate.Operation,writer,"ordered-set.window-frame");
+            {
+                MySqlOrderedAggregateWriter.WriteWindow(windowed, aggregate, writer);
+                return true;
+            }
             var lowered = AggregateFilterLowering.LowerFilter(aggregate, writer.Profile);
             if (SqlSemanticBuilder.Hypothetical(lowered.Operation))
                 throw Unsupported(lowered.Operation, writer, "rank.window-ordered-set");

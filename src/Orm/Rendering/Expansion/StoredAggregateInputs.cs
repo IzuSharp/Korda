@@ -21,6 +21,14 @@ internal static class StoredAggregateInputs
         void Inspect(SqlNode node)
         {
             if (!seen.Add(node)) return;
+            if (node is OverNode { Function: AggregateCallNode native } ordered &&
+                MySqlOrderedAggregateWriter.NativePartitionWindow(ordered,profile))
+            {
+                // The native partition function visits each input only once.
+                foreach (var child in QueryExpressions.Children(native)) Inspect(child);
+                if (ordered.InlineWindow is not null) Inspect(ordered.InlineWindow);
+                return;
+            }
             switch (node)
             {
                 case TableNode t: stored.Add(t.Relation); break;

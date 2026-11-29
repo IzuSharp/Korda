@@ -15,6 +15,32 @@ internal sealed class MySqlOrderedAggregateWriter(AggregateCallNode call, ISqlWr
     internal static bool Matches(AggregateId op, SqlProfile profile) =>
         profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && SqliteOrderedAggregateWriter.Handles(op);
 
+    internal static bool NativePartitionWindow(OverNode window, SqlProfile profile) =>
+        profile.Family == DatabaseFamily.MariaDb && window.Function is AggregateCallNode a &&
+        (a.Operation == AggregateId.Median || SqlSemanticBuilder.Percentile(a.Operation)) &&
+        (window.InlineWindow ?? window.DeclaredWindow?.Definition) is
+            { Frame: null, Order.IsEmpty: true, BaseWindowName: null };
+
+    internal static void WriteWindow(OverNode window, AggregateCallNode call, ISqlWriter w)
+    {
+        var emitter = new MySqlOrderedAggregateWriter(call, w);
+        if (!NativePartitionWindow(window, w.Profile)) throw emitter.Guard("ordered-set.window-frame");
+        if (emitter.Percentile && (call.WithinGroup.Length != 1 || call.Arguments[0] is not (LiteralNode or ParameterNode)))
+            throw emitter.Guard("ordered-set.direct-argument");
+        var coordinate = emitter.Percentile ? call.WithinGroup[0].Expression : call.Arguments[0];
+        var id = SqlSemanticBuilder.RelationalFieldType(coordinate)?.Id.Value;
+        if (!SqliteStatisticsWriter.ExactInteger(coordinate) && id != "uint64" &&
+            (emitter.Discrete || id is not ("float32" or "float64" or "decimal")))
+            throw emitter.Guard("ordered-set.lossless-integer-cell");
+        w.Write(emitter.Discrete ? "CAST(PERCENTILE_DISC(CAST(" : "CAST(PERCENTILE_CONT(CAST(");
+        emitter.Fraction();
+        w.Write(" AS DOUBLE)) WITHIN GROUP (ORDER BY ");
+        emitter.Filtered(() => w.Visit(coordinate, 0));
+        w.Write(emitter.SortDirectionSql() + ")");
+        AggregateSqlWriter.Over(window.WindowName,window.InlineWindow,w);
+        w.Write(emitter.Discrete ? " AS DECIMAL(20,0))" : " AS DOUBLE)");
+    }
+
     internal static bool TryWrite(AggregateCallNode call, ISqlWriter w)
     {
         if (!Matches(call.Operation, w.Profile)) return false;

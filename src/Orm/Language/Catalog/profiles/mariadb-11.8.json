@@ -175,6 +175,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "aggregate.approxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont.window-partition",
+      "State": "Native",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "aggregate.approxPercentileDisc",
       "AvailabilityId": "aggregate.approxPercentileDisc",
       "State": "Emulated",
@@ -276,6 +291,21 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "ordered-set.window-frame",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.approxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc.window-partition",
+      "State": "Native",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1863,6 +1893,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "aggregate.median",
+      "AvailabilityId": "aggregate.median.window-partition",
+      "State": "Native",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "aggregate.min",
       "AvailabilityId": "aggregate.min",
       "State": "Native",
@@ -2629,6 +2673,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "aggregate.percentileCont",
+      "AvailabilityId": "aggregate.percentileCont.window-partition",
+      "State": "Native",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "aggregate.percentileDisc",
       "AvailabilityId": "aggregate.percentileDisc",
       "State": "Emulated",
@@ -2730,6 +2789,21 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "ordered-set.window-frame",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.percentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc.window-partition",
+      "State": "Native",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
