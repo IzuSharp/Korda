@@ -744,15 +744,16 @@ internal class ExpansionTree
 
     private KeyedMergeNode RewriteKeyedMergeNode(KeyedMergeNode n)
     {
+        var definitions = Map(n.Ctes, cte => (CteDefinitionNode)Visit(cte));
         var newTarget = (TableNode)Visit(n.Target);
         var newColumns = Map(n.Columns, item => (ColumnNode)Visit(item));
         var newKeys = Map(n.Keys, item => (ColumnNode)Visit(item));
         var newSource = Rewrite(n.Source);
-        if (ReferenceEquals(newTarget, n.Target) &&
+        if (definitions == n.Ctes && ReferenceEquals(newTarget, n.Target) &&
             newColumns == n.Columns &&
             newKeys == n.Keys &&
             ReferenceEquals(newSource, n.Source)) return n;
-        return n with { Target = newTarget, Columns = newColumns, Keys = newKeys, Source = newSource };
+        return n with { Ctes = definitions, Target = newTarget, Columns = newColumns, Keys = newKeys, Source = newSource };
     }
 
     private LikeNode RewriteLikeNode(LikeNode n)
