@@ -87,15 +87,7 @@ public sealed class MutationAssignment
 /// <summary>Reads and replaces immutable components of typed mutation statements.</summary>
 public static partial class MutationModel
 {
-    internal static ParameterValues Captures(SqlNode node, ParameterValues values) => values.SelectCaptured(Slots(node));
-
-    private static IEnumerable<SlotId> Slots(SqlNode node)
-    {
-        if (node is ParameterNode p) yield return p.Slot;
-        if (node is InNode list) yield return list.ListSlot;
-        foreach (var child in QueryExpressions.Children(node))
-            foreach (var slot in Slots(child)) yield return slot;
-    }
+    internal static ParameterValues Captures(SqlNode node, ParameterValues values) => values.SelectCaptured(QueryExpressions.CapturedSlots(node));
 
     internal static ParameterValues ReplaceInputs(SqlNode retained, ParameterValues previous, IEnumerable<ParameterValues> added)
     {
