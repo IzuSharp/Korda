@@ -285,8 +285,8 @@ public static partial class DdlOperations
         var named = Names(columns);
         var index = State<DefineIndex>(b.Node);
         Require(index.Table is null && !named.IsEmpty, "An index requires one target and nonempty keys.");
-        return With(b, index with { Table = table ?? throw new ArgumentNullException(nameof(table)),
-            TargetRelation = RelationId.Allocate(), NamedKeys = named });
+        var source = Table.Define(table);
+        return With(b, index with { Table = source.Node.Name, SourceTable = source.Node, TargetRelation = source.Id, NamedKeys = named });
     }
 
     /// <summary>Sets an index target and keys named as single identifiers.</summary>
@@ -298,7 +298,8 @@ public static partial class DdlOperations
     {
         var index = State<DefineIndex>(b.Node);
         Require(index.Table is not null, "INCLUDE requires an index target.");
-        return With(b, index with { Include = index.Include.AddRange(Names(columns)) });
+        return With(b, index with { Include = index.Include.AddRange(Names(columns)),
+            IncludeFields = index.IncludeFields.AddRange(Enumerable.Repeat<ColumnNode?>(null, columns.Length)) });
     }
 
     /// <summary>Appends ordered, mixed column and constraint elements to CREATE TABLE.</summary>

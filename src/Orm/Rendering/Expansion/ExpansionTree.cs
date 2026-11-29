@@ -542,12 +542,13 @@ internal class ExpansionTree
         var newMin = Rewrite(n.Min);
         var newMax = Rewrite(n.Max);
         var newCache = Rewrite(n.Cache);
+        var restartWith = Optional(n.RestartWith);
         if (ReferenceEquals(newStart, n.Start) &&
             ReferenceEquals(newIncrement, n.Increment) &&
             ReferenceEquals(newMin, n.Min) &&
             ReferenceEquals(newMax, n.Max) &&
-            ReferenceEquals(newCache, n.Cache)) return n;
-        return n with { Start = newStart, Increment = newIncrement, Min = newMin, Max = newMax, Cache = newCache };
+            ReferenceEquals(newCache, n.Cache) && ReferenceEquals(restartWith, n.RestartWith)) return n;
+        return n with { Start = newStart, Increment = newIncrement, Min = newMin, Max = newMax, Cache = newCache, RestartWith = restartWith };
     }
 
     private DefineTable RewriteDefineTable(DefineTable n)

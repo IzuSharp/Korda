@@ -131,8 +131,8 @@ public static partial class DdlOperations
     /// <summary>Qualifies an index rename with an owning table.</summary>
     public static DdlBuilder<D.Alter, D.Index> On(this DdlBuilder<D.Alter, D.Index> b, SqlName table)
     {
-        var rename = State<RenameObject>(b.Node);
-        return With(b, new AlterIndexOn(table ?? throw new ArgumentNullException(nameof(table)), rename.NewName));
+        _ = State<RenameObject>(b.Node);
+        return DdlModel.WithOn(b, Table.Define(table));
     }
 
     /// <summary>Qualifies a dropped index with its owning table.</summary>
@@ -140,7 +140,7 @@ public static partial class DdlOperations
     {
         var drop = State<DropObject>(b.Node);
         Require(drop.OnTable is null, "The owning table was already set.");
-        return With(b, drop with { OnTable = table ?? throw new ArgumentNullException(nameof(table)) });
+        return DdlModel.WithOn(b, Table.Define(table));
     }
 
     private static DdlBuilder<V, O> Dependency<V, O>(DdlBuilder<V, O> b, DdlDependencyMode mode)
