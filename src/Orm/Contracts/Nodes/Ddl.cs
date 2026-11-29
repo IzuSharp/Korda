@@ -38,6 +38,8 @@ internal sealed record DdlConstraint(SqlName? Name, DdlConstraintKind Kind, Immu
 {
     internal ImmutableArray<SqlTypeDescriptor> ColumnTypes { get; init => field = Frozen.Copy(value); } = [];
     internal ImmutableArray<SqlTypeDescriptor> ReferencedTypes { get; init => field = Frozen.Copy(value); } = [];
+    internal ImmutableArray<ColumnNode?> SourceFields { get; init => field = Frozen.Copy(value); } = [];
+    internal ImmutableArray<ColumnNode?> TargetFields { get; init => field = Frozen.Copy(value); } = [];
     internal RelationId? SourceRelation { get; init; }
     internal RelationId? ReferencedRelation { get; init; }
     public bool? Enforced { get; init; }
