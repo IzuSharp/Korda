@@ -22,6 +22,12 @@ internal static class MySqlJsonPacket
         return true;
     }
 
+    // JSON_LENGTH reads the native document and returns an integer. An IS NULL
+    // test inspects SQL presence without formatting the JSON. A declared scalar
+    // return type alone says nothing about an arbitrary routine's internal work.
+    private static bool SafeScalar(SqlNode node) => node is NullTestNode or
+        JsonConstructionNode { Operation: FunctionId.JsonArrayLength, Returning: null };
+
     private static bool Unary(JsonConstructionNode node) => node.Operation==FunctionId.JsonArray &&
         node.Arguments.Length==1 && node.Arguments[0] is not QueryNode && node.Returning is null &&
         node.NullPolicy!=DocumentNullPolicy.Absent;
@@ -44,7 +50,7 @@ internal static class MySqlJsonPacket
         foreach (var consumer in consumers)
         {
             if (!QueryExpressions.Children(consumer).Any(HasProtectedValue)) continue;
-            if (consumer is JsonConstructionNode node && ProvenUnary(node)) continue;
+            if (SafeScalar(consumer) || consumer is JsonConstructionNode node && ProvenUnary(node)) continue;
             throw ExpansionSelect.Unsupported(profile,"document.aggregate.mysql-enclosing-packet");
         }
 
@@ -57,12 +63,14 @@ internal static class MySqlJsonPacket
                 case RelationDecorationNode decoration: decorations[decoration.Relation]=decoration; break;
                 case CteDefinitionNode definition: definitions[definition.Id]=definition; break;
                 case CteReferenceNode reference: references.Add(reference); break;
-                case JsonConstructionNode json when json.Operation is FunctionId.JsonArray or FunctionId.JsonObject or
-                    FunctionId.JsonSet or FunctionId.JsonInsert or FunctionId.JsonReplace or FunctionId.JsonQuery or FunctionId.JsonValue: consumers.Add(json); break;
-                case AggregateCallNode aggregate when aggregate.Operation is AggregateId.JsonArrayAgg or AggregateId.JsonObjectAgg:
-                    guarded |= MariaJsonAggregateWriter.RequiresCheckedMySqlArray(aggregate);
-                    consumers.Add(aggregate); break;
             }
+            guarded |= MariaJsonAggregateWriter.RequiresCheckedMySqlArray(node);
+            // Query/alias boundaries carry a value unchanged; their projections
+            // and expressions are inspected independently. Every other consumer
+            // must prove its own output, including arbitrary routines and casts.
+            if (node is not (QueryNode or CteDefinitionNode or DerivedTableNode or CteReferenceNode or
+                RelationDecorationNode or JoinedRelationNode or JoinNode or AliasNode or NullabilityNode or ScalarSubqueryNode))
+                consumers.Add(node);
             foreach (var child in QueryExpressions.Children(node)) Inspect(child);
         }
 
@@ -82,11 +90,7 @@ internal static class MySqlJsonPacket
             if (value is ColumnNode column) return SourceColumn(column.Relation,column.Name.Segments[^1],path);
             if (value is ScalarSubqueryNode scalar) return Output(scalar.Query,0,path);
             if (value is QueryNode query) return Output(query,0,path);
-            // Extracting text or bytes can preserve almost the entire document.
-            // Only a fixed-width scalar has lost the variable-size input payload.
-            if (SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value is "boolean" or "int8" or "int16" or
-                "int32" or "int64" or "uint8" or "uint16" or "uint32" or "uint64" or "float32" or
-                "float64" or "decimal" or "date" or "time" or "timestamp" or "uuid") return false;
+            if (SafeScalar(value)) return false;
             return QueryExpressions.Children(value).Any(child=>Carries(child,path));
         }
         bool SourceColumn(RelationId relation,string name,HashSet<SqlNode> path)

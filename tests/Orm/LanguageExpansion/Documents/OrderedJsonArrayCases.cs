@@ -34,6 +34,16 @@ internal static class OrderedJsonArrayCases
                 "document.aggregate.mysql-enclosing-packet");
             var strings=Sql.JsonArrayAgg(text).OrderBy(key.Asc());
             var extracted=Sql.JsonGetElementAsText(strings,Sql.Literal(0));
+            Reject(() => StoredAggregateInputs.Validate(Sql.Select(extracted).From(table).Node,profile),
+                "document.aggregate.mysql-enclosing-packet");
+            var extractedProjection=Sql.Select(extracted.As("payload")).From(table);
+            var projectedText=extractedProjection.AsTable("texts");
+            Reject(() => StoredAggregateInputs.Validate(Sql.Select(projectedText.Column("payload",SqlTypes.NullableText)).From(projectedText).Node,profile),
+                "document.aggregate.mysql-enclosing-packet");
+            var textCte=Sql.Cte("texts",extractedProjection);
+            var textReference=textCte.As("txt");
+            Reject(() => StoredAggregateInputs.Validate(Sql.Select(textReference.Column("payload",SqlTypes.NullableText)).From(textReference).With(textCte).Node,profile),
+                "document.aggregate.mysql-enclosing-packet");
             var boxed=Sql.JsonObject(Sql.JsonEntry(Sql.Literal("payload"),extracted));
             Reject(() => StoredAggregateInputs.Validate(Sql.Select(boxed).From(table).Node,profile),
                 "document.aggregate.mysql-enclosing-packet");
