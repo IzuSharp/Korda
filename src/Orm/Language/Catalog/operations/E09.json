@@ -1,0 +1,562 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E09",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.ArrayAggOrderByStep.orderBy.3c2d44b4fa318ea07a70effb",
+      "DeclaringType": "org.jooq.ArrayAggOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/ArrayAggOrderByStep.java",
+      "Signature": "AggregateFilterStep<T> orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.ArrayAggOrderByStep.orderBy.bef6bfbc8d3dde92a0a7ca85",
+      "DeclaringType": "org.jooq.ArrayAggOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/ArrayAggOrderByStep.java",
+      "Signature": "AggregateFilterStep<T> orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GroupConcatOrderByStep.orderBy.0f4bef7035dba35e91408cdb",
+      "DeclaringType": "org.jooq.GroupConcatOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/GroupConcatOrderByStep.java",
+      "Signature": "GroupConcatSeparatorStep orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GroupConcatOrderByStep.orderBy.235d12f2c4fa5b94ee5dae70",
+      "DeclaringType": "org.jooq.GroupConcatOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/GroupConcatOrderByStep.java",
+      "Signature": "GroupConcatSeparatorStep orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GroupConcatSeparatorStep.separator.41f127dad9951b5bed0a04ed",
+      "DeclaringType": "org.jooq.GroupConcatSeparatorStep",
+      "File": "jOOQ/src/main/java/org/jooq/GroupConcatSeparatorStep.java",
+      "Signature": "AggregateFunction<String> separator(String separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GroupConcatSeparatorStep.separator.bad7b4e4ec3b763414467caa",
+      "DeclaringType": "org.jooq.GroupConcatSeparatorStep",
+      "File": "jOOQ/src/main/java/org/jooq/GroupConcatSeparatorStep.java",
+      "Signature": "AggregateFunction<String> separator(Field<String> separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAgg.05701dc84b04620fa4281757",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> ArrayAggOrderByStep<T[]> arrayAgg(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.arrayAggDistinct.582c2b05c991475818b0fdb2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> ArrayAggOrderByStep<T[]> arrayAggDistinct(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.binaryListAgg.380a2d4b92c87f60e37ade37",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<byte[]> binaryListAgg(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.binaryListAgg.6eed82a339b022c76d310f64",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<byte[]> binaryListAgg(Field<?> field, byte[] separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.binaryListAgg.80583fd2a9b1d80b1f5cbb40",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<byte[]> binaryListAgg(Field<?> field, Field<byte[]> separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.binaryListAggDistinct.2338aad3a4088b8da86dcc02",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<byte[]> binaryListAggDistinct(Field<?> field, byte[] separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.binaryListAggDistinct.3b6e4db30c4410d1c86abf0d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<byte[]> binaryListAggDistinct(Field<?> field, Field<byte[]> separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.binaryListAggDistinct.64d953bb3fee254a309f4863",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<byte[]> binaryListAggDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitAndAgg.f363c91fbab38a9cb47f2d79",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> AggregateFunction<T> bitAndAgg(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNandAgg.a1690760ccbab46cb0e1d18f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> AggregateFunction<T> bitNandAgg(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNorAgg.baf35bb2db20504bf2e133f7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> AggregateFunction<T> bitNorAgg(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitOrAgg.f42a1b07738a7dbb8c47f1b1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> AggregateFunction<T> bitOrAgg(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXNorAgg.ea171a59590fa193cc8e7207",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> AggregateFunction<T> bitXNorAgg(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXorAgg.9e99d8f8deed5f8c7829cdde",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> AggregateFunction<T> bitXorAgg(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.boolAnd.260f72137d421e71abb6b9ae",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Boolean> boolAnd(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.boolAnd.57effae5b39ada8c92055e5d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Boolean> boolAnd(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.boolOr.25817c6e6c368bf464ca2633",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Boolean> boolOr(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.boolOr.313a4ff5f2642db0cb12d20d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Boolean> boolOr(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.every.b915c8e92c55c381eecf14b6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Boolean> every(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.every.ceb195e701710a81a67970bd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<Boolean> every(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupConcat.844a87bfb1f04970313cc740",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "AggregateFunction<String> groupConcat(Field<?> field, String separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupConcat.9dba13052b1999494fde9ec8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupConcatOrderByStep groupConcat(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupConcatDistinct.b1de6da2e5151c411561410e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "GroupConcatOrderByStep groupConcatDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.listAgg.90da23e48a3ada37c4a56299",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> listAgg(Field<?> field, Field<String> separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.listAgg.d0b6a3e4e520eda3473fb31e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> listAgg(Field<?> field, String separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.listAgg.e49cd43276c77628945a524b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> listAgg(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.listAggDistinct.70d15d547cff48a4296b4cc9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> listAggDistinct(Field<?> field, Field<String> separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.listAggDistinct.b5806a2c66f3563d7d24267f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> listAggDistinct(Field<?> field, String separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.listAggDistinct.e2f7d90aef4bba58b6a826ac",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> listAggDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringAgg.673b0c12d3db04cdc5641e5e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> stringAgg(Field<?> field, String separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringAgg.ae856b4b8e6ae7facc4daff5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> stringAgg(Field<?> field, Field<String> separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringAgg.fcebda33aea8be255da542a3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> stringAgg(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringAggDistinct.7b4f868898059ca545f90e17",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> stringAggDistinct(Field<?> field, String separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringAggDistinct.e6d2744ad1b04f0058dc4367",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> stringAggDistinct(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.stringAggDistinct.fa8fe808a1d59590997c17c2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "OrderedAggregateFunction<String> stringAggDistinct(Field<?> field, Field<String> separator)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.Collect",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Collect.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ArrayAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ArrayAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BinaryListAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BinaryListAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitAndAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitAndAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitNandAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitNandAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitNorAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitNorAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitOrAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitOrAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitXNorAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitXNorAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitXorAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitXorAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BoolAnd",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BoolAnd",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BoolOr",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BoolOr",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ListAgg",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ListAgg",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ArrayAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayAgg.java",
+      "Symbol": "org.jooq.impl.ArrayAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BinaryListAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BinaryListAgg.java",
+      "Symbol": "org.jooq.impl.BinaryListAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitAndAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitAndAgg.java",
+      "Symbol": "org.jooq.impl.BitAndAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitNandAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitNandAgg.java",
+      "Symbol": "org.jooq.impl.BitNandAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitNorAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitNorAgg.java",
+      "Symbol": "org.jooq.impl.BitNorAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitOrAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitOrAgg.java",
+      "Symbol": "org.jooq.impl.BitOrAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitXNorAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitXNorAgg.java",
+      "Symbol": "org.jooq.impl.BitXNorAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitXorAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitXorAgg.java",
+      "Symbol": "org.jooq.impl.BitXorAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BoolAnd",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BoolAnd.java",
+      "Symbol": "org.jooq.impl.BoolAnd.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BoolOr",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BoolOr.java",
+      "Symbol": "org.jooq.impl.BoolOr.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ListAgg",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ListAgg.java",
+      "Symbol": "org.jooq.impl.ListAgg.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

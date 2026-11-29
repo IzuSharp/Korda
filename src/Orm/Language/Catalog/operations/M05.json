@@ -1,0 +1,934 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "M05",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DeleteQuery.setReturning.6503ccff1b2eed5f0a03b98d",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void setReturning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.setReturning.7f74534bdc58ca446afb3e0e",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void setReturning(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteQuery.setReturning.bf502267f6c68edc00bf73fb",
+      "DeclaringType": "org.jooq.DeleteQuery",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteQuery.java",
+      "Signature": "void setReturning(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returning.578638dce91d833910f7fc43",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "DeleteResultStep<R> returning(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returning.a076d3c274e7f69b64efd87b",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "DeleteResultStep<R> returning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returning.cb4eceeed6116fad1282009a",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "DeleteResultStep<R> returning(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.1183a0943f8baaf6d12afef8",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "DeleteResultStep<Record> returningResult(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.124dcd741ce12969bf03519e",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7> DeleteResultStep<Record7<T1, T2, T3, T4, T5, T6, T7>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.17765dacda37e877915ef791",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4> DeleteResultStep<Record4<T1, T2, T3, T4>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.21800abe4d336bf8af862353",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> DeleteResultStep<Record20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.21c9b0580d67d7acfd08b4c4",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> DeleteResultStep<Record16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.65dc7df5fd4d5e961c94da38",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2> DeleteResultStep<Record2<T1, T2>> returningResult(SelectField<T1> field1, SelectField<T2> field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.71116894035c95808e12aaa7",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> DeleteResultStep<Record12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.76029183748cc31bd724dafa",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> DeleteResultStep<Record10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.7cd8ab52d41961bb68c31ec5",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> DeleteResultStep<Record18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.a0c1b5790a60ffbfb23032d9",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> DeleteResultStep<Record22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20, SelectField<T21> field21, SelectField<T22> field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.bfe31bb7a6fa20f7b33391e5",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "DeleteResultStep<Record> returningResult(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.c7b4f25d063a1be7349224f3",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> DeleteResultStep<Record19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.cc2dbeeab472075fcf9215e7",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> DeleteResultStep<Record17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.cccdbd7d534af8857e96de4e",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> DeleteResultStep<Record21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20, SelectField<T21> field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.d546845999ef3e24045d6afd",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1> DeleteResultStep<Record1<T1>> returningResult(SelectField<T1> field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.daef2c94a7743d910163cc9a",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5> DeleteResultStep<Record5<T1, T2, T3, T4, T5>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.dc993dac7a43616d384f1bf0",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6> DeleteResultStep<Record6<T1, T2, T3, T4, T5, T6>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.e6b0bfd147a488e89a5f5b6d",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3> DeleteResultStep<Record3<T1, T2, T3>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.ea23b0e833f14d0fb46a0bab",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> DeleteResultStep<Record13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.f19642250f2f9113cddeff5b",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> DeleteResultStep<Record15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.f20d3074700d48649df67fa5",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> DeleteResultStep<Record14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.f5da844d1c869b90971cf24a",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> DeleteResultStep<Record11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.f783c638808022212ddc1f0b",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> DeleteResultStep<Record8<T1, T2, T3, T4, T5, T6, T7, T8>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DeleteReturningStep.returningResult.fcff66cbe5a46b27892154aa",
+      "DeclaringType": "org.jooq.DeleteReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> DeleteResultStep<Record9<T1, T2, T3, T4, T5, T6, T7, T8, T9>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertQuery.setReturning.35b5d703b0bd57617cf2e07a",
+      "DeclaringType": "org.jooq.InsertQuery",
+      "File": "jOOQ/src/main/java/org/jooq/InsertQuery.java",
+      "Signature": "void setReturning(Identity<R, ?> identity)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertQuery.setReturning.6503ccff1b2eed5f0a03b98d",
+      "DeclaringType": "org.jooq.InsertQuery",
+      "File": "jOOQ/src/main/java/org/jooq/InsertQuery.java",
+      "Signature": "void setReturning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertQuery.setReturning.7f74534bdc58ca446afb3e0e",
+      "DeclaringType": "org.jooq.InsertQuery",
+      "File": "jOOQ/src/main/java/org/jooq/InsertQuery.java",
+      "Signature": "void setReturning(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertQuery.setReturning.bf502267f6c68edc00bf73fb",
+      "DeclaringType": "org.jooq.InsertQuery",
+      "File": "jOOQ/src/main/java/org/jooq/InsertQuery.java",
+      "Signature": "void setReturning(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returning.2605494ae59e1d97c9a0d163",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "InsertResultStep<R> returning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returning.75179439378726c5af9377fe",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "InsertResultStep<R> returning(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returning.9f38550c27836b9648acef23",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "InsertResultStep<R> returning(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.072588002ab254804ced6209",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> InsertResultStep<Record12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.1e8ee9879998a6faf4e10e54",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4> InsertResultStep<Record4<T1, T2, T3, T4>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.31ff91c099b318543e5326db",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3> InsertResultStep<Record3<T1, T2, T3>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.339942d55682e26057172234",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6> InsertResultStep<Record6<T1, T2, T3, T4, T5, T6>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.490e9ed0f33c04d98dc2263b",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5> InsertResultStep<Record5<T1, T2, T3, T4, T5>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.59ed15f2b59c52946be0ff88",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> InsertResultStep<Record17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.6e667e688ab1245983b7b4bc",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2> InsertResultStep<Record2<T1, T2>> returningResult(SelectField<T1> field1, SelectField<T2> field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.75f16901101a3140a99ed287",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> InsertResultStep<Record14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.7a224b852d9fdc32befc2fd1",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> InsertResultStep<Record15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.8364514ebca3466b7ee0e597",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> InsertResultStep<Record19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.938b3e2b94ae3ebb6f7b194a",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> InsertResultStep<Record22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20, SelectField<T21> field21, SelectField<T22> field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.9398f9b94bed8778b8649c89",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> InsertResultStep<Record18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.a1bf35b41091d1ddfd754fba",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> InsertResultStep<Record16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.a870671981b4cd907f237511",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "InsertResultStep<Record> returningResult(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.a8a4e6eb585dcf0c5d15aee6",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7> InsertResultStep<Record7<T1, T2, T3, T4, T5, T6, T7>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.b1cf807b6ae86133beb9a83a",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1> InsertResultStep<Record1<T1>> returningResult(SelectField<T1> field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.b45f9a3a010f493a27b9e3b5",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> InsertResultStep<Record20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.d482a94ac803b602e08aab6c",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> InsertResultStep<Record13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.d9a16d1834486da047c3daba",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "InsertResultStep<Record> returningResult(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.e3b9eb7a9e9a978e02226754",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> InsertResultStep<Record8<T1, T2, T3, T4, T5, T6, T7, T8>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.ea8d49d86633bdde9d6dce9a",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> InsertResultStep<Record21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20, SelectField<T21> field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.f7e39326b7b970a11be213e9",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> InsertResultStep<Record10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.fd3a59e0c30b3f546a9f31a1",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> InsertResultStep<Record9<T1, T2, T3, T4, T5, T6, T7, T8, T9>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InsertReturningStep.returningResult.ffa457358081136869f6fc11",
+      "DeclaringType": "org.jooq.InsertReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> InsertResultStep<Record11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateQuery.setReturning.35b5d703b0bd57617cf2e07a",
+      "DeclaringType": "org.jooq.UpdateQuery",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
+      "Signature": "void setReturning(Identity<R, ?> identity)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateQuery.setReturning.6503ccff1b2eed5f0a03b98d",
+      "DeclaringType": "org.jooq.UpdateQuery",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
+      "Signature": "void setReturning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateQuery.setReturning.7f74534bdc58ca446afb3e0e",
+      "DeclaringType": "org.jooq.UpdateQuery",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
+      "Signature": "void setReturning(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateQuery.setReturning.bf502267f6c68edc00bf73fb",
+      "DeclaringType": "org.jooq.UpdateQuery",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
+      "Signature": "void setReturning(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returning.82ab4b2ec5325f04c5b81039",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "UpdateResultStep<R> returning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returning.b24b9b778594376ad6218063",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "UpdateResultStep<R> returning(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returning.f75c9c8bc8fb0f3c101bc056",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "UpdateResultStep<R> returning(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.0235c6a6bd507facf822a64c",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> UpdateResultStep<Record8<T1, T2, T3, T4, T5, T6, T7, T8>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.07fc119f67e750e9b4279ca6",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5> UpdateResultStep<Record5<T1, T2, T3, T4, T5>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.0ba29589bd5a562b0cbe0f10",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> UpdateResultStep<Record15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.1e00d17adf04883b9b7b868c",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> UpdateResultStep<Record11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.41e1d5a77adb9a1a006135fc",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> UpdateResultStep<Record16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.4c39c387e786d09abf7c3204",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> UpdateResultStep<Record10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.4d5b60d74833913d73d7746f",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> UpdateResultStep<Record17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.54bc8846ba6cffdb0361045a",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> UpdateResultStep<Record22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20, SelectField<T21> field21, SelectField<T22> field22)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.5dcea8233670e885e34b018f",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> UpdateResultStep<Record19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.61ff2303dc76cc708eee44d9",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> UpdateResultStep<Record18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.64e089e866011536a38dcc26",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "UpdateResultStep<Record> returningResult(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.6c545a333599f159eef4c086",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> UpdateResultStep<Record9<T1, T2, T3, T4, T5, T6, T7, T8, T9>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.6e790d8e51cd305ddfdc52af",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> UpdateResultStep<Record20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.942597ed4d57404c711ffdfc",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> UpdateResultStep<Record13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.9ba1620a290741e0a386d4f8",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4> UpdateResultStep<Record4<T1, T2, T3, T4>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.9dbc7fd92c5359f2a920b90b",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> UpdateResultStep<Record14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.a0848997c5c9a1371ac6d89c",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "UpdateResultStep<Record> returningResult(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.a14ddb673fe836d5e4e53cb3",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6> UpdateResultStep<Record6<T1, T2, T3, T4, T5, T6>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.bf9144b68d5555bf9b4f3d3a",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> UpdateResultStep<Record12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.d1a7030caf679eaefcfdac8a",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7> UpdateResultStep<Record7<T1, T2, T3, T4, T5, T6, T7>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.dcbfedd67b7ef3ba3012ae68",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> UpdateResultStep<Record21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3, SelectField<T4> field4, SelectField<T5> field5, SelectField<T6> field6, SelectField<T7> field7, SelectField<T8> field8, SelectField<T9> field9, SelectField<T10> field10, SelectField<T11> field11, SelectField<T12> field12, SelectField<T13> field13, SelectField<T14> field14, SelectField<T15> field15, SelectField<T16> field16, SelectField<T17> field17, SelectField<T18> field18, SelectField<T19> field19, SelectField<T20> field20, SelectField<T21> field21)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.e63d6a501024d9b3011cdab9",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2, T3> UpdateResultStep<Record3<T1, T2, T3>> returningResult(SelectField<T1> field1, SelectField<T2> field2, SelectField<T3> field3)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.fdf2718b4255c9c420acec4e",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1> UpdateResultStep<Record1<T1>> returningResult(SelectField<T1> field1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdateReturningStep.returningResult.ff201306c4c2a0bef8a5323e",
+      "DeclaringType": "org.jooq.UpdateReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Signature": "<T1, T2> UpdateResultStep<Record2<T1, T2>> returningResult(SelectField<T1> field1, SelectField<T2> field2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.finalTable.2f5da6b6877d5a8393f51072",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> finalTable(Insert<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.finalTable.78dce6abaca3371fd1b41e49",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> finalTable(Merge<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.finalTable.9a848af80a28e973c02f4367",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> finalTable(Update<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.newTable.0a5296ca25aee86f6e6200e3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> newTable(Update<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.newTable.a3c750f6ff0bbf8197bf1644",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> newTable(Merge<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.newTable.d65f2d25bac6495db5bcbf0a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> newTable(Insert<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.oldTable.2c957feaedab8f3067bbb6e1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> oldTable(Update<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.oldTable.5d77f893b74e9c966bc44f3f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> oldTable(Delete<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.oldTable.82115eb045d1c17a8161f924",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> oldTable(Merge<R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.DataChangeDeltaTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DataChangeDeltaTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DataChangeDeltaTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DataChangeDeltaTable.java",
+      "Symbol": "org.jooq.impl.DataChangeDeltaTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

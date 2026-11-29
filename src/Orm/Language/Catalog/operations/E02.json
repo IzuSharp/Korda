@@ -1,0 +1,750 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E02",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Field.bitAnd.6dc0c5e6aecf0c0e5d061198",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitAnd(Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitAnd.b69f2bf125bd3d0c37b4c9a7",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitAnd(T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitNand.a2b2eb055a80e8e36a376e4b",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitNand(Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitNand.b5b6df37fa3be3b54fe19d3f",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitNand(T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitNor.3139fd644af41c0af7e275df",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitNor(T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitNor.9b0754c86d1632ed041c8a0f",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitNor(Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitNot.7e98a9fcd3c62930077b0a70",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitNot()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitOr.870970cdee34f3028ef19098",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitOr(T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitOr.fe569b8bbbcd96e3230b5788",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitOr(Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitXNor.5e23b007c89de11a4df7c558",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitXNor(Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitXNor.8554023ec633eaad0562cae9",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitXNor(T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitXor.8fec2d9b9d61e6bdc2081306",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitXor(T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.bitXor.f34e12f2b5a95959f409938f",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> bitXor(Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.shl.404af7913f42c5d218413f44",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> shl(Field<? extends Number> count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.shl.93fb24016e8eed1ca1b39e68",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> shl(Number count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.shr.a7a047f6ae3fc75ab09496ce",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> shr(Number count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.shr.d1c6b43f8fa0b4aa7ee22e2d",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> shr(Field<? extends Number> count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitAnd.6c67d5eba9a4aaa859518507",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitAnd(T arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitAnd.ad3306ef6af957e9c45c9d5b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitAnd(Field<T> arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitAnd.b6c42c0baf56b8e7e68b1af3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitAnd(Field<T> arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitAnd.d1d9002c20f3357636fa075e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitAnd(T arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitCount.46ec37dbfabbdd3cc7f4ad2b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> bitCount(Field<? extends Number> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitCount.d7bec08ef828e46d99ecd6c6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Integer> bitCount(Number value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitGet.4773a06b133beb74ef89fa68",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitGet(Field<T> value, int bit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitGet.5c4f07d022163e9c7fd6ce41",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitGet(Field<T> value, Field<? extends Number> bit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNand.2920fc6d4a56eed66fe92ff8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNand(T arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNand.85e8b1302ce869bbdee1a29f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNand(T arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNand.9176080444a7edec3104dabb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNand(Field<T> arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNand.ebab9b8496ed4f1b49d87d30",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNand(Field<T> arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNor.0ccd561a66ad19cecaad9d5a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNor(T arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNor.458df3f92c032fde1b39385e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNor(Field<T> arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNor.ab0de45c4d68d3cef379ceec",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNor(Field<T> arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNor.c25280b3987ef1ba7ede2b0a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNor(T arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNot.74ab942b10083920d19b8ed2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNot(T arg1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitNot.c22672924a46f0bacb72f8b2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitNot(Field<T> arg1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitOr.4785e283d8d0beb9032b3309",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitOr(Field<T> arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitOr.63535418dd97c5de4af0a01e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitOr(Field<T> arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitOr.b1ec83e9437d5223ff3dcc47",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitOr(T arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitOr.c42bbb124b10a984a21866a1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitOr(T arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitSet.4764d549cc5035d60cdbab4f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, Field<? extends Number> bit, Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitSet.5676348c188c85d208729d4d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, Field<? extends Number> bit, T newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitSet.57e548f6525de2ae0a0b39b7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, int bit, Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitSet.5ace7852f76ca1a238e023a2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, int bit, T newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitSet.c2c666387f801252a33f7351",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, Field<? extends Number> bit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitSet.f366aad13483f9cfad41d251",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, int bit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXNor.009735bfe268b36cbb46e871",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXNor(T arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXNor.43f2a6ed0d1dee2704047ccf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXNor(Field<T> arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXNor.8842f01885f1b6a4da09670b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXNor(T arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXNor.db4ebb0c1ac2458b71c3dec0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXNor(Field<T> arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXor.268d370bd7a3cf6151ae0671",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXor(T arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXor.94cd2a5487bb3c26cd075365",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXor(Field<T> arg1, Field<T> arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXor.cf62646bf7aa820893490ee0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXor(Field<T> arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.bitXor.d6c3ff4b9e0c04489b6d2f77",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> bitXor(T arg1, T arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shl.412dc5a652e4e2beffb8e583",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shl(Field<T> value, Number count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shl.4340fe72f03628566f2783ab",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shl(T value, Number count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shl.84e0eb7a40d5748d06fb01ab",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shl(T value, Field<? extends Number> count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shl.d470d503a5ce57ed7b19e24d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shl(Field<T> value, Field<? extends Number> count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shr.3e0282888fb0d47469604db9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shr(Field<T> value, Field<? extends Number> count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shr.548c7b47989712845dbd33d4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shr(Field<T> value, Number count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shr.62d5dd489f0c6526005c264e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shr(T value, Field<? extends Number> count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.shr.6cc2500e6c50d48024a33476",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T extends Number> Field<T> shr(T value, Number count)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.BitAnd",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitAnd",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitCount",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitCount",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitGet",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitGet",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitNand",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitNand",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitNor",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitNor",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitNot",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitNot",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitOr",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitOr",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitSet",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitSet",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitXNor",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitXNor",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.BitXor",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BitXor",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Shl",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Shl",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Shr",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Shr",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitAnd",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitAnd.java",
+      "Symbol": "org.jooq.impl.BitAnd.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitCount",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitCount.java",
+      "Symbol": "org.jooq.impl.BitCount.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitGet",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitGet.java",
+      "Symbol": "org.jooq.impl.BitGet.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitNand",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitNand.java",
+      "Symbol": "org.jooq.impl.BitNand.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitNor",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitNor.java",
+      "Symbol": "org.jooq.impl.BitNor.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitNot",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitNot.java",
+      "Symbol": "org.jooq.impl.BitNot.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitOr",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitOr.java",
+      "Symbol": "org.jooq.impl.BitOr.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitSet",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitSet.java",
+      "Symbol": "org.jooq.impl.BitSet.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitXNor",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitXNor.java",
+      "Symbol": "org.jooq.impl.BitXNor.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BitXor",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BitXor.java",
+      "Symbol": "org.jooq.impl.BitXor.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Shl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Shl.java",
+      "Symbol": "org.jooq.impl.Shl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Shr",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Shr.java",
+      "Symbol": "org.jooq.impl.Shr.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

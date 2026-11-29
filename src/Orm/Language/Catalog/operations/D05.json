@@ -1,0 +1,1541 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D05",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.AlterViewStep.as.058b43e0ae90ccc99ed40e0b",
+      "DeclaringType": "org.jooq.AlterViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewStep.java",
+      "Signature": "AlterViewFinalStep as(Select<?> as)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterViewStep.comment.5b4c2817bef8074d7f5a3823",
+      "DeclaringType": "org.jooq.AlterViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewStep.java",
+      "Signature": "AlterViewFinalStep comment(Comment comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterViewStep.comment.b729e68810a3864667fb2a21",
+      "DeclaringType": "org.jooq.AlterViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewStep.java",
+      "Signature": "AlterViewFinalStep comment(String comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterViewStep.renameTo.35df6e7f2b22394b3c090c38",
+      "DeclaringType": "org.jooq.AlterViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewStep.java",
+      "Signature": "AlterViewFinalStep renameTo(Name renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterViewStep.renameTo.3a5dce2e970afbdc1e08da24",
+      "DeclaringType": "org.jooq.AlterViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewStep.java",
+      "Signature": "AlterViewFinalStep renameTo(Table<?> renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AlterViewStep.renameTo.f77a5b15bc8e8091c5f481aa",
+      "DeclaringType": "org.jooq.AlterViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewStep.java",
+      "Signature": "AlterViewFinalStep renameTo(String renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateViewAsStep.as.59841cba4316bf2edf386ae5",
+      "DeclaringType": "org.jooq.CreateViewAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
+      "Signature": "CreateViewFinalStep as(String query, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateViewAsStep.as.75f26c4b0acf89d132fbe128",
+      "DeclaringType": "org.jooq.CreateViewAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
+      "Signature": "CreateViewFinalStep as(SQL query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateViewAsStep.as.80850ac0380bed67c86caf57",
+      "DeclaringType": "org.jooq.CreateViewAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
+      "Signature": "CreateViewFinalStep as(String query, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateViewAsStep.as.a5fb7d1a3c46f7e278ee486e",
+      "DeclaringType": "org.jooq.CreateViewAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
+      "Signature": "CreateViewFinalStep as(ResultQuery<? extends R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CreateViewAsStep.as.fc4586466a18033242f8dadd",
+      "DeclaringType": "org.jooq.CreateViewAsStep",
+      "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
+      "Signature": "CreateViewFinalStep as(String query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterMaterializedView.13d85c9e1c91fa8600050668",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterMaterializedView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterMaterializedView.566b92946cc3ffb7bc124dc2",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterMaterializedView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterMaterializedView.be4f0b319090c500ac87dfcb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterMaterializedView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterMaterializedViewIfExists.3db1d45ce232e6d736ace2fe",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterMaterializedViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterMaterializedViewIfExists.5a6574b8a16e08dbd370ab06",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterMaterializedViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterMaterializedViewIfExists.9727c254be0db42e64fe45f4",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterMaterializedViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterView.8232bc5c7401080b3a9131d4",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterView.c15d96048f649ca4dbc793af",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterView.d2cfef4e5e5e452747e89739",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterView.e8b69bf9ef708a610486d055",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterView.f474c0c631a0d35dd6364f7a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterViewIfExists.6312c7a3f7dfde671de9db1a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterViewIfExists.a379811ac29e0ec51ef60649",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.alterViewIfExists.b0ed44f46aca0561b093c400",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "AlterViewStep alterViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedView.423f46d6c348893a1d909e57",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedView.617e66affe6de8548fd824d5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedView.acb55c7c58c5d42be0d9924a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedView.bcb34f7691b7d262684177c0",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedView.bea46356bf54c6205a055fe0",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedView.ca9e1cb798ffb8f154f0f5e6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedViewIfNotExists.269a63d1f369a84a22a8b931",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedViewIfNotExists(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedViewIfNotExists.5d440a7cb531721c31a567a6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedViewIfNotExists(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedViewIfNotExists.6c9c01df9e4d1bde9ccd68fd",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedViewIfNotExists(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedViewIfNotExists.77d701d30b7679b80630b5f7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedViewIfNotExists(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedViewIfNotExists.a3fe1a3039eb2dff08dfac29",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedViewIfNotExists(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createMaterializedViewIfNotExists.d1965cf2374647e28668d264",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createMaterializedViewIfNotExists(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceMaterializedView.35f293d523a8d55217f0e601",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceMaterializedView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceMaterializedView.54eddd75353337fc43af4c5e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceMaterializedView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceMaterializedView.6e3f48d97bc36e7cf3723efd",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceMaterializedView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceMaterializedView.978d178a09a6c9ffc1149139",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceMaterializedView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceMaterializedView.9d1ad6ec380bfafbec775dec",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceMaterializedView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceMaterializedView.d396ab6b6eb97f1fe37fd2db",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceMaterializedView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.2744385e03c7f9c3eea6110c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.46ac5cfda9483cd29b468c31",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Table<?> view, Function<? super Field<?>, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.8ce9dd39e03389f243f45451",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(String view, BiFunction<? super Field<?>, ? super Integer, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.9075d775ef28a831dcc3703b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Table<?> view, BiFunction<? super Field<?>, ? super Integer, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.98d2adc5c1bfa3182198a4f7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(String view, Function<? super Field<?>, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.b391e0e48e269bc3d3b08ed6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.d31e5da82d08b6bbbdcb43a3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.e4856beca4d836b54fa58a9a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Name view, BiFunction<? super Field<?>, ? super Integer, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.e7524575e3ce7b9672eed768",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Name view, Function<? super Field<?>, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.ea263ea54363fa341ec74ff5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.ed4738bfe26cee0e23c94a13",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createOrReplaceView.f60271396dd4c7eff1ab193a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.01641b9aa771270c82b4fbfa",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.193317bd2fd5ed0d4c845326",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(String view, Function<? super Field<?>, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.266f62e999ebd0105f059391",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.35f7f630fef52ee5bf6f3fec",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Name view, BiFunction<? super Field<?>, ? super Integer, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.43533092c04f0e5d2d2c9551",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.43ff106bd2734e4d4ad6e16b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Table<?> view, Function<? super Field<?>, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.573e64951da23f3e3edff9f7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(String view, BiFunction<? super Field<?>, ? super Integer, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.7164b568b9ca097b32ea42df",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.7732f20ba028d7ca655c3820",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Table<?> view, BiFunction<? super Field<?>, ? super Integer, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.a764cd60ad4151f64cf1effc",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.ca3922a078adaf10fe52aa6f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Name view, Function<? super Field<?>, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createView.f44685121dd2c44295973d9d",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.128b5446d83a8ec04423af4d",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(String view, Function<? super Field<?>, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.1e9e09bf7c0d840d775a4ac0",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.26a5e03c2a298262139c9ee5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.78153050859d95c4e0d0c32a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.a879a7768246a843d44cfe41",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.ab7a46fe52a175ed0d1eb6dc",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Name view, Function<? super Field<?>, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.b298203cf006a3af40c94390",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(String view, BiFunction<? super Field<?>, ? super Integer, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.b6181de6cfdeddad73ddb505",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.cb79786523b024af08dd372e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Table<?> view, BiFunction<? super Field<?>, ? super Integer, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.cee8e1af10c7217b4c1d1de5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Name view, BiFunction<? super Field<?>, ? super Integer, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.dccb2b77877d4ab8adc2b680",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Table<?> view, Function<? super Field<?>, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.createViewIfNotExists.ddea9355d6485f0996d1ca39",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropMaterializedView.045c65b1ad29c01caaf01f19",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropMaterializedView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropMaterializedView.b4b45cd6c9d98983e1b42fcf",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropMaterializedView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropMaterializedView.df0f47801fbe97bdeea730b7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropMaterializedView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropMaterializedViewIfExists.5109b88ac88c46a0164153ec",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropMaterializedViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropMaterializedViewIfExists.88b72c48d83fc584e1e11196",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropMaterializedViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropMaterializedViewIfExists.d5a8df001ea1cdf454160fe7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropMaterializedViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropView.438b349c1d5332e6746c1617",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropView.648680f27b8c5a0ddd65398a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropView.cbf2bcbf64009408378337b9",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropViewIfExists.b9feb8aa7e8d9e3e5b7d876a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropViewIfExists.eec0a80f700c2b52890823df",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.dropViewIfExists.faa656c985d6e148280636b5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DropViewStep dropViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropViewStep.cascade.67c5f216929eba2a01f3c65d",
+      "DeclaringType": "org.jooq.DropViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropViewStep.java",
+      "Signature": "DropViewFinalStep cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DropViewStep.restrict.72ab5bae428f640e11836959",
+      "DeclaringType": "org.jooq.DropViewStep",
+      "File": "jOOQ/src/main/java/org/jooq/DropViewStep.java",
+      "Signature": "DropViewFinalStep restrict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterMaterializedView.50938a717342ebee339322d7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterMaterializedView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterMaterializedView.6662d77561343a22c55f6415",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterMaterializedView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterMaterializedView.d400c91af23df4f9000cf43e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterMaterializedView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterMaterializedViewIfExists.3db1133ebf3a7da8ffe707fa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterMaterializedViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterMaterializedViewIfExists.8e154ce82b1b0c18554f4f56",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterMaterializedViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterMaterializedViewIfExists.f4dc13d8a5dc5401be42d3ce",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterMaterializedViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterView.03b75f4db1db7e41d4fec123",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterView.1ba4d10d99564e46e244b902",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterView.2f79ccfe8ba899a7c4bf18f0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterView.77754093faf689477df76ab3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterView.affd7c7a52cc528084f18aaf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterViewIfExists.8e09231ff351187f18c8f6a4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterViewIfExists.a2862e5c799ab9d9e8929094",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.alterViewIfExists.d6cf28d777ddf0b028160bd5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.AlterViewStep alterViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedView.1c3a5056b371ebc9c4ed5edf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedView.203bb7b8e942d1ef2da0f501",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedView.522fb82ebbe9ba0205be7013",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedView.7b2dab9a0e84769649ced647",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedView.ae17a06329faefe5c3ad2915",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedView.f01fddded166d29772c0e494",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedViewIfNotExists.19094de6d5ea0b712a6d02e3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedViewIfNotExists(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedViewIfNotExists.3d28ef9112f3e371e35f5524",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedViewIfNotExists(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedViewIfNotExists.99f664349d0135123769c4a3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedViewIfNotExists(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedViewIfNotExists.a0def23dc13b818b4c2450ea",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedViewIfNotExists(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedViewIfNotExists.a22ac7278adf8bebd2996d64",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedViewIfNotExists(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createMaterializedViewIfNotExists.d15db51dca74063da961e209",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createMaterializedViewIfNotExists(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceMaterializedView.002089befd184d9f9fc5f254",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceMaterializedView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceMaterializedView.10eef45526bed3dec5832ff0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceMaterializedView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceMaterializedView.83dd9ece2cfcbd4aed400284",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceMaterializedView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceMaterializedView.a306536ecacfbbfae09bec5a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceMaterializedView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceMaterializedView.f4233d0f7f5789c03461997e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceMaterializedView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceMaterializedView.f4e393f2a6533b85bb041208",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceMaterializedView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.46ac5cfda9483cd29b468c31",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Table<?> view, Function<? super Field<?>, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.4863bd3cb03829e2451e272a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.4bc9019529d029618d3afded",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.98d2adc5c1bfa3182198a4f7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(String view, Function<? super Field<?>, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.ab7b8bfab8a24edd002ec385",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.bf483075cd2057f6b14ad865",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.d4fea16865136224bca1cb6e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.e683d67b46fe23d992799917",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createOrReplaceView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createOrReplaceView.e7524575e3ce7b9672eed768",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createOrReplaceView(Name view, Function<? super Field<?>, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.01911a7d085d49048fcd405e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createView(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.16bcae9be0c96637009bcecd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createView(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.193317bd2fd5ed0d4c845326",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createView(String view, Function<? super Field<?>, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.34b472ce71b240ca8993a096",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createView(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.43ff106bd2734e4d4ad6e16b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createView(Table<?> view, Function<? super Field<?>, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.ca3922a078adaf10fe52aa6f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createView(Name view, Function<? super Field<?>, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.d429d93b86b99b63bdca0a69",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createView(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.ea2d38c13b242e2d59ea4ccc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createView(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createView.ee19c0176df27143bbe83c43",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createView(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.00234523a4e615622cb0b049",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createViewIfNotExists(Table<?> view, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.06dfef172e18d50fc848ef05",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createViewIfNotExists(String view, Collection<? extends String> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.128b5446d83a8ec04423af4d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(String view, Function<? super Field<?>, ? extends String> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.32e61dc77338481f472287b4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createViewIfNotExists(Name view, Collection<? extends Name> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.97fa612342a60ea18094343e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createViewIfNotExists(Table<?> view, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.ab7a46fe52a175ed0d1eb6dc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Name view, Function<? super Field<?>, ? extends Name> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.ccb28fc5974e5c8687249a6c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createViewIfNotExists(Name view, Name... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.d405c0505935f07b1090c4e1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.CreateViewAsStep<Record> createViewIfNotExists(String view, String... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.createViewIfNotExists.dccb2b77877d4ab8adc2b680",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "CreateViewAsStep<Record> createViewIfNotExists(Table<?> view, Function<? super Field<?>, ? extends Field<?>> fieldNameFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropMaterializedView.3f6a80f10bab5cff4acf1049",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropMaterializedView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropMaterializedView.4024fb7afbe232f8c9bb44a7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropMaterializedView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropMaterializedView.937303ee399b6c571a29ca81",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropMaterializedView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropMaterializedViewIfExists.292bc4939c445efd7fd91dc2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropMaterializedViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropMaterializedViewIfExists.8b57317b26486443cc767be0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropMaterializedViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropMaterializedViewIfExists.97ba933eafc309d35aeae7f0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropMaterializedViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropView.2575f6beed4592b776009fea",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropView(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropView.88343ff4200f0b134e69f9d7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropView(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropView.d1c60841d290f37855796e77",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropView(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropViewIfExists.2f3871f49e8a9ec7b4e207da",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropViewIfExists(Name view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropViewIfExists.8952fd17bf67563c5bd3e8aa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropViewIfExists(String view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dropViewIfExists.b41ecd000970f7fa8a19ffe6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.DropViewStep dropViewIfExists(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.AlterView",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AlterView",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CreateView",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CreateView",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.DropView",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DropView",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AlterViewImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AlterViewImpl.java",
+      "Symbol": "org.jooq.impl.AlterViewImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CreateViewImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateViewImpl.java",
+      "Symbol": "org.jooq.impl.CreateViewImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CreateViewImplWithFieldNameFunctionImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateViewWithFieldNameFunctionImpl.java",
+      "Symbol": "org.jooq.impl.CreateViewImplWithFieldNameFunctionImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DropViewImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropViewImpl.java",
+      "Symbol": "org.jooq.impl.DropViewImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

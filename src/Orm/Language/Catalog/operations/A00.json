@@ -1,0 +1,168 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "A00",
+  "Operations": [],
+  "Signatures": [],
+  "SourceEntries": [
+    {
+      "Id": "qom.Tuple2",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Tuple2",
+      "Disposition": "non-language",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.UnmodifiableCollection",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.UnmodifiableCollection",
+      "Disposition": "non-language",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.UnmodifiableList",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.UnmodifiableList",
+      "Disposition": "non-language",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.UnmodifiableMap",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.UnmodifiableMap",
+      "Disposition": "non-language",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractContext.AbstractScopeStackPart",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractContext.java",
+      "Symbol": "org.jooq.impl.AbstractContext.AbstractScopeStackPart.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractDelegateField",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractDelegateField.java",
+      "Symbol": "org.jooq.impl.AbstractDelegateField.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractDelegatingQuery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractDelegatingQuery.java",
+      "Symbol": "org.jooq.impl.AbstractDelegatingQuery.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractField",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractField.java",
+      "Symbol": "org.jooq.impl.AbstractField.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractFunction",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractFunction.java",
+      "Symbol": "org.jooq.impl.AbstractFunction.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractQueryPartMap",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractQueryPartMap.java",
+      "Symbol": "org.jooq.impl.AbstractQueryPartMap.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractTransformable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractTransformable.java",
+      "Symbol": "org.jooq.impl.AbstractTransformable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.FieldProxy",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FieldProxy.java",
+      "Symbol": "org.jooq.impl.FieldProxy.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.FieldsImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FieldsImpl.java",
+      "Symbol": "org.jooq.impl.FieldsImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NoAutoAlias",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NoAutoAlias.java",
+      "Symbol": "org.jooq.impl.NoAutoAlias.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ParenthesisedField",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParenthesisedField.java",
+      "Symbol": "org.jooq.impl.ParenthesisedField.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.QueryPartCollectionView",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QueryPartCollectionView.java",
+      "Symbol": "org.jooq.impl.QueryPartCollectionView.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.QueryPartMapView",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QueryPartMapView.java",
+      "Symbol": "org.jooq.impl.QueryPartMapView.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ScopeMarker.Marker",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ScopeMarker.java",
+      "Symbol": "org.jooq.impl.ScopeMarker.Marker.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.TupleImpl2",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/TupleImpl2.java",
+      "Symbol": "org.jooq.impl.TupleImpl2.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.WrappedList",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/WrappedList.java",
+      "Symbol": "org.jooq.impl.WrappedList.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}
