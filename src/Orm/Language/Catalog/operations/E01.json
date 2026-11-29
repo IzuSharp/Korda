@@ -1628,6 +1628,132 @@
       ]
     },
     {
+      "OperationId": "scalar.cubridDecr",
+      "FamilyId": "E01",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.cubridDecr",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "vendor.physical-column"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Volatile.",
+      "Upstream": "org.jooq.util.cubrid.CUBRIDDSL.decr",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridDecr",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridDecrNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E01"
+      ]
+    },
+    {
+      "OperationId": "scalar.cubridIncr",
+      "FamilyId": "E01",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "column"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.cubridIncr",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "vendor.physical-column"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Volatile.",
+      "Upstream": "org.jooq.util.cubrid.CUBRIDDSL.incr",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridIncr",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridIncrNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E01"
+      ]
+    },
+    {
       "OperationId": "scalar.deg",
       "FamilyId": "E01",
       "NodeKind": "Function",
@@ -11539,8 +11665,41 @@
       "DeclaringType": "org.jooq.util.cubrid.CUBRIDDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/cubrid/CUBRIDDSL.java",
       "Signature": "<T> Field<T> decr(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.cubridDecr",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridDecr",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridDecrNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11548,8 +11707,41 @@
       "DeclaringType": "org.jooq.util.cubrid.CUBRIDDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/cubrid/CUBRIDDSL.java",
       "Signature": "<T> Field<T> incr(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.cubridIncr",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridIncr",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CubridIncrNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

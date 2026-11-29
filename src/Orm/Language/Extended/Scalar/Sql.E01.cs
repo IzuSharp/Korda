@@ -1059,4 +1059,24 @@ public static partial class Sql
     public static Field<int?> WidthBucketNullable(Field<double?> value, Field<double?> low, Field<double?> high, Field<int?> buckets) =>
         ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
             value, low, high, buckets);
+
+    /// <summary>Constructs the SQL CubridDecr operation.</summary>
+    public static Field<int> CubridDecr(Field<int> column) =>
+        ScalarFunctions.Create(FunctionId.CubridDecr, SqlTypes.Int32,
+            column);
+
+    /// <summary>Constructs the SQL CubridDecr operation for nullable operands.</summary>
+    public static Field<int?> CubridDecrNullable(Field<int?> column) =>
+        ScalarFunctions.Create(FunctionId.CubridDecr, SqlTypes.NullableInt32,
+            column);
+
+    /// <summary>Constructs the SQL CubridIncr operation.</summary>
+    public static Field<int> CubridIncr(Field<int> column) =>
+        ScalarFunctions.Create(FunctionId.CubridIncr, SqlTypes.Int32,
+            column);
+
+    /// <summary>Constructs the SQL CubridIncr operation for nullable operands.</summary>
+    public static Field<int?> CubridIncrNullable(Field<int?> column) =>
+        ScalarFunctions.Create(FunctionId.CubridIncr, SqlTypes.NullableInt32,
+            column);
 }

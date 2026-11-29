@@ -139,6 +139,14 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => Sql.Shr(1, -1));
         Expect("KORM-DIALECT-001", () => Render(Sql.Sin(0D), DatabaseFamily.Sqlite));
         Expect("KORM-DIALECT-001", () => Render(Sql.BinaryMd5(bytes), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorAesEncrypt(bytes, bytes), DatabaseFamily.MySql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorPassword("word"), DatabaseFamily.MariaDb));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorEncode(bytes, bytes), DatabaseFamily.MySql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.PostgreSql));
+        Expect("KORM-QUERY-002", () => Sql.CubridIncr(Sql.Literal(1, SqlTypes.Int32)));
+        var vendorColumn = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+            Expect("KORM-DIALECT-001", () => Render(Sql.CubridDecr(vendorColumn), family));
         var column = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
         Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.BinaryLength,
             [column.Node], [column.TypeDescriptor], SqlTypes.Int32.Descriptor));
@@ -177,7 +185,8 @@ internal static partial class Program
         var slots = new HashSet<SlotId>();
         for (int i = 0; i < roles.Length; i++)
         {
-            if (roles[i] == 'F' && f.Arguments[i] is not LiteralNode ||
+            if (roles[i] == 'C' && f.Arguments[i] is not ColumnNode ||
+                roles[i] == 'F' && f.Arguments[i] is not LiteralNode ||
                 roles[i] == 'V' && (f.Arguments[i] is not ParameterNode p || !slots.Add(p.Slot)))
                 throw new InvalidOperationException("Incorrect argument identity at " + operation + "[" + i + "]");
         }
@@ -216,7 +225,7 @@ internal static partial class Program
         return writer;
     }
 
-    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null) : ISqlWriter
+    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null, bool vendorSettings = false) : ISqlWriter
     {
         private readonly StringBuilder output = new();
         public string Sql => output.ToString();
@@ -224,7 +233,9 @@ internal static partial class Program
         public SqlProfile Profile { get; } = new(family,
             family == DatabaseFamily.PostgreSql ? new(18, 0) : new(1, 0),
             family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
-            PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty) { Rules = rules };
+            PlaceholderStyle.Named, vendorSettings
+                ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0")
+                : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);
         public void Visit(SqlNode node, int parentPrecedence)
         {

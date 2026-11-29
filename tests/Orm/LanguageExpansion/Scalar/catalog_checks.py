@@ -17,6 +17,13 @@ def verify(root, xml):
         source = (library / "Extended/Scalar" / f"Sql.{family}.cs").read_text()
         source_methods.update(re.findall(r"public static Field<[^>]+> (\w+)\(", source))
         catalogue = json.loads((library / "Catalog/operations" / f"{family}.json").read_text())
+        if family == "E04":
+            for row in catalogue["Signatures"]:
+                if not row["DeclaringType"].startswith("org.jooq.util."):
+                    continue
+                first = row["Signature"].split("(", 1)[1].split(",")[0].split(")")[0].rsplit(" ", 1)[0]
+                if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
+                    raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
             if operation["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.ScalarFunction":
                 continue
@@ -111,8 +118,12 @@ def generate_consumer(root, target):
                 parts = [argument(p["Type"], nullable) for p in m["Parameters"]]
                 if name == "OffsetTime" and m["Parameters"][0]["Type"] == "System.String":
                     parts[0] = ('"01:02:03.123456+04:05:06"', "OffsetTime", False)
+                cubrid = name in ("CubridIncr", "CubridDecr")
+                if cubrid:
+                    descriptor = "NullableInt32" if nullable else "Int32"
+                    parts[0] = (f'Table.Define(new SqlName(["items"])).Column("n", SqlTypes.{descriptor})', descriptor, True)
                 call = f"Sql.{m['MethodName']}(" + ", ".join(x[0] for x in parts) + ")"
-                roles = "".join("F" if x[2] else "V" for x in parts)
+                roles = "C" if cubrid else "".join("F" if x[2] else "V" for x in parts)
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
