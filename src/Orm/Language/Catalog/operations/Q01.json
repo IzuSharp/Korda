@@ -1219,10 +1219,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -1323,10 +1321,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -1374,10 +1370,44 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.destination.source",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Recover the original source SELECT and its exact captures from the destination command.",
+      "TypeRule": "Recover the original source SELECT and its exact captures from the destination command.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Recover the original source SELECT and its exact captures from the destination command.",
+      "SemanticConstructor": "Korda.Orm.SelectDestination`1.get_Source",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.destination.source",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$intoTable; typed Korda inspection of the same immutable declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectDestination`1",
+          "MethodName": "get_Source",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -1422,10 +1452,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -3458,10 +3486,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -3491,54 +3517,6 @@
       "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
       "Upstream": "org.jooq.impl.SelectImpl; org.jooq.impl.SelectQueryImpl; org.jooq.impl.DSL",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SelectFilters",
-          "MethodName": "GetHaving",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SelectFilters",
-          "MethodName": "GetQualify",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SelectFilters",
-          "MethodName": "GetWhere",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SelectFilters",
@@ -3610,10 +3588,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -3907,10 +3883,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -3963,10 +3937,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -3996,22 +3968,6 @@
       "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
       "Upstream": "org.jooq.impl.SelectImpl; org.jooq.impl.SelectQueryImpl; org.jooq.impl.DSL",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SelectRelations",
-          "MethodName": "GetFrom",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFromClause"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SelectRelations",
@@ -4060,10 +4016,80 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.from-model.empty",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Report whether the inspected FROM clause has a source.",
+      "TypeRule": "Report whether the inspected FROM clause has a source.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Report whether the inspected FROM clause has a source.",
+      "SemanticConstructor": "Korda.Orm.SqlFromClause.get_IsEmpty",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.from-model.empty",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$from; typed Korda inspection of the same immutable declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFromClause",
+          "MethodName": "get_IsEmpty",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.from-model.join-count",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the number of subsequent joined sources in the inspected FROM clause.",
+      "TypeRule": "Read the number of subsequent joined sources in the inspected FROM clause.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the number of subsequent joined sources in the inspected FROM clause.",
+      "SemanticConstructor": "Korda.Orm.SqlFromClause.get_JoinCount",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.from-model.join-count",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$from; typed Korda inspection of the same immutable declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFromClause",
+          "MethodName": "get_JoinCount",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int32"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -4290,10 +4316,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -4313,7 +4337,7 @@
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
       "SemanticConstructor": "Korda.Orm.SelectListOperations.GetQuery",
-      "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "select.get",
       "ValidatorIds": [
         "select.projection-shape",
@@ -4341,10 +4365,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5330,10 +5352,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5393,11 +5413,320 @@
         }
       ],
       "Fixtures": [
-        "select-hint-option",
-        "select-native-hint",
-        "select-local-option",
-        "select-set-option",
-        "select-cleared-modifiers"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.inspect-destination",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the destination table of the frozen CTAS command.",
+      "TypeRule": "Read the destination table of the frozen CTAS command.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the destination table of the frozen CTAS command.",
+      "SemanticConstructor": "Korda.Orm.SelectDestination`1.GetIntoTable",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.inspect-destination",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$intoTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectDestination`1",
+          "MethodName": "GetIntoTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.inspect-distinct",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Read the plain DISTINCT flag independently of DISTINCT ON keys.",
+      "TypeRule": "Read the plain DISTINCT flag independently of DISTINCT ON keys.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the plain DISTINCT flag independently of DISTINCT ON keys.",
+      "SemanticConstructor": "Korda.Orm.SelectListOperations.GetDistinct",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.inspect-distinct",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$distinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectListOperations",
+          "MethodName": "GetDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.inspect-from",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Read the frozen FROM sources, joins and referenced captures.",
+      "TypeRule": "Read the frozen FROM sources, joins and referenced captures.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the frozen FROM sources, joins and referenced captures.",
+      "SemanticConstructor": "Korda.Orm.SelectRelations.GetFrom",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.inspect-from",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectRelations",
+          "MethodName": "GetFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFromClause"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.inspect-having",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Read the optional frozen HAVING predicate.",
+      "TypeRule": "Read the optional frozen HAVING predicate.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the optional frozen HAVING predicate.",
+      "SemanticConstructor": "Korda.Orm.SelectFilters.GetHaving",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.inspect-having",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$having",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectFilters",
+          "MethodName": "GetHaving",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.inspect-qualify",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Read the optional frozen QUALIFY predicate.",
+      "TypeRule": "Read the optional frozen QUALIFY predicate.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the optional frozen QUALIFY predicate.",
+      "SemanticConstructor": "Korda.Orm.SelectFilters.GetQualify",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.inspect-qualify",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectFilters",
+          "MethodName": "GetQualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.inspect-where",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Read the optional frozen WHERE predicate.",
+      "TypeRule": "Read the optional frozen WHERE predicate.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the optional frozen WHERE predicate.",
+      "SemanticConstructor": "Korda.Orm.SelectFilters.GetWhere",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.inspect-where",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectFilters",
+          "MethodName": "GetWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.inspect-with",
+      "FamilyId": "Q01",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Read the optional WITH prefix and its ordered definitions.",
+      "TypeRule": "Read the optional WITH prefix and its ordered definitions.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the optional WITH prefix and its ordered definitions.",
+      "SemanticConstructor": "Korda.Orm.SelectRelations.GetWith",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.inspect-with",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.Select.$with",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectRelations",
+          "MethodName": "GetWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5443,14 +5772,6 @@
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SelectDestination`1",
-          "MethodName": "GetIntoTable",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.Table"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SelectDestinationOperations",
           "MethodName": "Into",
           "GenericArity": 1,
@@ -5482,7 +5803,8 @@
         }
       ],
       "Fixtures": [
-        "select-into.ddl"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5499,7 +5821,7 @@
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "SelectDestination is a non-row-producing statement. Removing the destination restores its original typed query.",
       "SemanticConstructor": "Korda.Orm.SelectDestination`1.ToCommand",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "select.into-command",
       "ValidatorIds": [
         "select.projection-shape",
@@ -5519,7 +5841,8 @@
         }
       ],
       "Fixtures": [
-        "select-into.ddl"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5564,11 +5887,8 @@
         }
       ],
       "Fixtures": [
-        "null-one-match",
-        "null-two-matches",
-        "notnull-one-match",
-        "notnull-mixed",
-        "null-empty-scalar"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5613,11 +5933,8 @@
         }
       ],
       "Fixtures": [
-        "null-one-match",
-        "null-two-matches",
-        "notnull-one-match",
-        "notnull-mixed",
-        "null-empty-scalar"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5657,10 +5974,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5720,11 +6035,8 @@
         }
       ],
       "Fixtures": [
-        "select-hint-option",
-        "select-native-hint",
-        "select-local-option",
-        "select-set-option",
-        "select-cleared-modifiers"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5757,22 +6069,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SelectListOperations",
-          "MethodName": "GetDistinct",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Boolean"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SelectListOperations",
           "MethodName": "WithDistinct",
           "GenericArity": 1,
           "Parameters": [
@@ -5795,10 +6091,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -7863,10 +8157,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -7928,7 +8220,7 @@
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
       "SemanticConstructor": "Korda.Orm.SelectListOperations.GetSelect",
-      "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "select.read-fields",
       "ValidatorIds": [
         "select.projection-shape",
@@ -7956,10 +8248,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -8037,10 +8327,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -8059,7 +8347,7 @@
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.SelectProjection",
+      "SemanticConstructor": "Korda.Orm.Sql.SelectFrom",
       "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
       "AvailabilityId": "select.start",
       "ValidatorIds": [
@@ -8111,10 +8399,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -8159,10 +8445,44 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "select.start-unspecified",
+      "FamilyId": "Q01",
+      "NodeKind": "SelectQueryStart",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Begin an empty SELECT builder without freezing a projection or emitting a command.",
+      "TypeRule": "The SQL result type is determined by a subsequent SELECT or FROM declaration.",
+      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
+      "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
+      "ResultShapeRule": "The incomplete builder has no result shape until its projection is supplied.",
+      "SemanticConstructor": "Korda.Orm.Sql.SelectQuery",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "select.start-unspecified",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
+      "Upstream": "org.jooq.impl.SelectImpl; org.jooq.impl.SelectQueryImpl; org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SelectQuery",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SelectQueryStart"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -9194,10 +9514,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -9228,22 +9546,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SelectRelations",
-          "MethodName": "GetWith",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "query",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.WithClause"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SelectRelations",
           "MethodName": "WithClause",
           "GenericArity": 1,
           "Parameters": [
@@ -9266,9 +9568,8 @@
         }
       ],
       "Fixtures": [
-        "ordered-named-ctes",
-        "cte-parameters.sql",
-        "SelectCases.GetWith"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -9308,10 +9609,8 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "Compounds/SelectCases.cs#Execute",
+        "Compounds/verify.py"
       ]
     }
   ],
@@ -14181,7 +14480,7 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "SelectQuery<Record> selectQuery()",
-      "OperationId": "select.start",
+      "OperationId": "select.start-unspecified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -14250,7 +14549,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "boolean $distinct()",
-      "OperationId": "select.plain-distinct",
+      "OperationId": "select.inspect-distinct",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -14335,7 +14634,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "UnmodifiableList<? extends Table<?>> $from()",
-      "OperationId": "select.from-model",
+      "OperationId": "select.inspect-from",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -14450,7 +14749,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Condition $having()",
-      "OperationId": "select.filter-model",
+      "OperationId": "select.inspect-having",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -14510,7 +14809,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Table<?> $intoTable()",
-      "OperationId": "select.into",
+      "OperationId": "select.inspect-destination",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -14528,7 +14827,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Condition $qualify()",
-      "OperationId": "select.filter-model",
+      "OperationId": "select.inspect-qualify",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -14702,7 +15001,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "Condition $where()",
-      "OperationId": "select.filter-model",
+      "OperationId": "select.inspect-where",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -14728,7 +15027,7 @@
       "DeclaringType": "org.jooq.Select",
       "File": "jOOQ/src/main/java/org/jooq/Select.java",
       "Signature": "With $with()",
-      "OperationId": "select.with-model",
+      "OperationId": "select.inspect-with",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

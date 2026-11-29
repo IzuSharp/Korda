@@ -50,9 +50,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -143,9 +143,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -371,9 +371,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -406,9 +406,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -475,9 +475,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -790,9 +790,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -1112,9 +1112,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -1147,9 +1147,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -1293,9 +1293,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -1392,9 +1392,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -1469,7 +1469,10 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py",
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -1544,7 +1547,10 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py",
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -1650,9 +1656,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -1809,9 +1815,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -1939,9 +1945,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2098,9 +2104,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2228,9 +2234,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2336,9 +2342,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2381,9 +2387,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2434,9 +2440,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2487,9 +2493,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2540,9 +2546,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2869,9 +2875,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -2999,9 +3005,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -3158,9 +3164,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -3227,9 +3233,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -3510,9 +3516,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -3739,9 +3745,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -4161,9 +4167,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -4462,9 +4468,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -4790,9 +4796,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -4809,7 +4815,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetCaseElse",
-      "Renderer": "Korda.Orm.CaseModel.GetCaseElse",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getcaseelse",
       "ValidatorIds": [
         "model.a07.operands"
@@ -4835,7 +4841,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -4852,7 +4858,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetCaseValue",
-      "Renderer": "Korda.Orm.CaseModel.GetCaseValue",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getcasevalue",
       "ValidatorIds": [
         "model.a07.operands"
@@ -4878,7 +4884,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -4895,7 +4901,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetIfCondition",
-      "Renderer": "Korda.Orm.CaseModel.GetIfCondition",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getifcondition",
       "ValidatorIds": [
         "model.a07.operands"
@@ -4921,7 +4927,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -4938,7 +4944,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetIfFalse",
-      "Renderer": "Korda.Orm.CaseModel.GetIfFalse",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getiffalse",
       "ValidatorIds": [
         "model.a07.operands"
@@ -4964,7 +4970,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -4981,7 +4987,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetIfTrue",
-      "Renderer": "Korda.Orm.CaseModel.GetIfTrue",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getiftrue",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5007,7 +5013,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5024,7 +5030,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetNvl2Value",
-      "Renderer": "Korda.Orm.CaseModel.GetNvl2Value",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getnvl2value",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5050,7 +5056,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5067,7 +5073,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetSearchedBranches",
-      "Renderer": "Korda.Orm.CaseModel.GetSearchedBranches",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getsearchedbranches",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5093,7 +5099,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5110,7 +5116,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.GetValueBranches",
-      "Renderer": "Korda.Orm.CaseModel.GetValueBranches",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.casemodel.getvaluebranches",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5136,7 +5142,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5154,7 +5160,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithCaseElse",
-      "Renderer": "Korda.Orm.CaseModel.WithCaseElse",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withcaseelse",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5187,7 +5193,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5205,7 +5211,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithCaseValue",
-      "Renderer": "Korda.Orm.CaseModel.WithCaseValue",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withcasevalue",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5238,7 +5244,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5256,7 +5262,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithIfCondition",
-      "Renderer": "Korda.Orm.CaseModel.WithIfCondition",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withifcondition",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5289,7 +5295,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5307,7 +5313,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithIfFalse",
-      "Renderer": "Korda.Orm.CaseModel.WithIfFalse",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withiffalse",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5340,7 +5346,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5358,7 +5364,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithIfTrue",
-      "Renderer": "Korda.Orm.CaseModel.WithIfTrue",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withiftrue",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5391,7 +5397,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5409,7 +5415,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithNvl2Value",
-      "Renderer": "Korda.Orm.CaseModel.WithNvl2Value",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withnvl2value",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5442,7 +5448,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5460,7 +5466,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithSearchedBranches",
-      "Renderer": "Korda.Orm.CaseModel.WithSearchedBranches",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withsearchedbranches",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5493,7 +5499,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5511,7 +5517,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CaseModel.WithValueBranches",
-      "Renderer": "Korda.Orm.CaseModel.WithValueBranches",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.casemodel.withvaluebranches",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5544,7 +5550,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5564,7 +5570,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Decode",
-      "Renderer": "Korda.Orm.FieldOperations.Decode",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.fieldoperations.decode.fields",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5648,7 +5654,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5668,7 +5674,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Decode",
-      "Renderer": "Korda.Orm.FieldOperations.Decode",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.fieldoperations.decode.raw",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5752,7 +5758,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5769,7 +5775,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.NullFunctionModel.GetNullFunctionValue",
-      "Renderer": "Korda.Orm.NullFunctionModel.GetNullFunctionValue",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.nullfunctionmodel.getnullfunctionvalue",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5795,7 +5801,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5812,7 +5818,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.NullFunctionModel.GetNullIfOther",
-      "Renderer": "Korda.Orm.NullFunctionModel.GetNullIfOther",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.nullfunctionmodel.getnullifother",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5838,7 +5844,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5855,7 +5861,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.NullFunctionModel.GetNvlDefault",
-      "Renderer": "Korda.Orm.NullFunctionModel.GetNvlDefault",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a07.nullfunctionmodel.getnvldefault",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5881,7 +5887,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5899,7 +5905,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.NullFunctionModel.WithNullFunctionValue",
-      "Renderer": "Korda.Orm.NullFunctionModel.WithNullFunctionValue",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.nullfunctionmodel.withnullfunctionvalue",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5932,7 +5938,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -5950,7 +5956,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.NullFunctionModel.WithNullIfOther",
-      "Renderer": "Korda.Orm.NullFunctionModel.WithNullIfOther",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.nullfunctionmodel.withnullifother",
       "ValidatorIds": [
         "model.a07.operands"
@@ -5983,7 +5989,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -6001,7 +6007,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.NullFunctionModel.WithNvlDefault",
-      "Renderer": "Korda.Orm.NullFunctionModel.WithNvlDefault",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.nullfunctionmodel.withnvldefault",
       "ValidatorIds": [
         "model.a07.operands"
@@ -6034,7 +6040,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -6054,7 +6060,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.Sql.Decode",
-      "Renderer": "Korda.Orm.Sql.Decode",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.sql.decode.fields",
       "ValidatorIds": [
         "model.a07.operands"
@@ -6138,7 +6144,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -6158,7 +6164,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.Sql.Decode",
-      "Renderer": "Korda.Orm.Sql.Decode",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.sql.decode.raw",
       "ValidatorIds": [
         "model.a07.operands"
@@ -6242,7 +6248,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -6260,7 +6266,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.Sql.FirstNonNull",
-      "Renderer": "Korda.Orm.Sql.FirstNonNull",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.sql.firstnonnull.fields",
       "ValidatorIds": [
         "model.a07.operands"
@@ -6293,7 +6299,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -6311,7 +6317,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.Sql.FirstNonNull",
-      "Renderer": "Korda.Orm.Sql.FirstNonNull",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a07.sql.firstnonnull.values",
       "ValidatorIds": [
         "model.a07.operands"
@@ -6344,7 +6350,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     }
   ],

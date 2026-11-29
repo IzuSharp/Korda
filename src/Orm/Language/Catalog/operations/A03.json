@@ -175,9 +175,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A03",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -331,9 +331,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A03",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -416,9 +416,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A03",
-        "Atoms.ProfileCases",
-        "Atoms.profile_cases.verify"
+        "Atoms/Program.cs",
+        "Atoms/ProfileCases.cs",
+        "Atoms/profile_cases.py"
       ]
     },
     {
@@ -435,7 +435,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CastModel.GetCastField",
-      "Renderer": "Korda.Orm.CastModel.GetCastField",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a03.castmodel.getcastfield",
       "ValidatorIds": [
         "model.a03.operands"
@@ -461,7 +461,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -478,7 +478,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CastModel.GetCastType",
-      "Renderer": "Korda.Orm.CastModel.GetCastType",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a03.castmodel.getcasttype",
       "ValidatorIds": [
         "model.a03.operands"
@@ -504,7 +504,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -522,7 +522,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CastModel.WithCastField",
-      "Renderer": "Korda.Orm.CastModel.WithCastField",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a03.castmodel.withcastfield",
       "ValidatorIds": [
         "model.a03.operands"
@@ -555,7 +555,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -573,7 +573,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.CastModel.WithCastType",
-      "Renderer": "Korda.Orm.CastModel.WithCastType",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a03.castmodel.withcasttype",
       "ValidatorIds": [
         "model.a03.operands"
@@ -606,7 +606,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -623,7 +623,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Nullable",
-      "Renderer": "Korda.Orm.FieldOperations.Nullable",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a03.field.nullable",
       "ValidatorIds": [
         "model.a03.operands"
@@ -649,7 +649,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -666,7 +666,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.NullableReference",
-      "Renderer": "Korda.Orm.FieldOperations.NullableReference",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "model.a03.field.nullablereference",
       "ValidatorIds": [
         "model.a03.operands"
@@ -692,7 +692,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -733,7 +733,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.ResultCoercions.Coerce",
-      "Renderer": "Korda.Orm.ResultCoercions.Coerce",
+      "Renderer": "Operand renderer",
       "AvailabilityId": "model.a03.resultcoercions.coerce",
       "ValidatorIds": [
         "model.a03.operands"
@@ -2935,7 +2935,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -2953,7 +2953,7 @@
       "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
       "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
       "SemanticConstructor": "Korda.Orm.ResultCoercions.Coerce",
-      "Renderer": "Korda.Orm.ResultCoercions.Coerce",
+      "Renderer": "Operand renderer",
       "AvailabilityId": "model.a03.resultcoercions.projection",
       "ValidatorIds": [
         "model.a03.operands"
@@ -2986,7 +2986,7 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "Operands/AtomModels.cs#Run"
       ]
     }
   ],

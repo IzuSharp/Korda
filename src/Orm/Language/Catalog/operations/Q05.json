@@ -4626,10 +4626,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -5475,10 +5473,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -6301,10 +6297,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -7127,10 +7121,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -7178,10 +7170,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -7229,10 +7219,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -9449,10 +9437,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11655,10 +11641,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11707,10 +11691,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11729,7 +11711,7 @@
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
       "SemanticConstructor": "Korda.Orm.CteModel.GetQuery",
-      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-body",
       "ValidatorIds": [
         "cte.declaration-order",
@@ -11774,10 +11756,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11796,7 +11776,7 @@
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
       "SemanticConstructor": "Korda.Orm.CteModel.GetDerivedColumnList",
-      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-columns",
       "ValidatorIds": [
         "cte.declaration-order",
@@ -11825,10 +11805,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11847,7 +11825,7 @@
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
       "SemanticConstructor": "Korda.Orm.WithClause.GetCommonTableExpressions",
-      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-definitions",
       "ValidatorIds": [
         "cte.declaration-order",
@@ -11868,10 +11846,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11890,7 +11866,7 @@
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
       "SemanticConstructor": "Korda.Orm.CteModel.GetMaterialized",
-      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-materialization",
       "ValidatorIds": [
         "cte.declaration-order",
@@ -11919,10 +11895,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11941,7 +11915,7 @@
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
       "SemanticConstructor": "Korda.Orm.DerivedColumnList.GetTableName",
-      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-name",
       "ValidatorIds": [
         "cte.declaration-order",
@@ -11962,10 +11936,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -11984,7 +11956,7 @@
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
       "SemanticConstructor": "Korda.Orm.DerivedColumnList.GetColumnNames",
-      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-names",
       "ValidatorIds": [
         "cte.declaration-order",
@@ -12005,10 +11977,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -12027,7 +11997,7 @@
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
       "SemanticConstructor": "Korda.Orm.WithClause.GetRecursive",
-      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-recursive",
       "ValidatorIds": [
         "cte.declaration-order",
@@ -12048,10 +12018,119 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "cte.model.definition",
+      "FamilyId": "Q05",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the just-defined typed CTE preserving its identity and declared column list.",
+      "TypeRule": "Return the just-defined typed CTE preserving its identity and declared column list.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Return the just-defined typed CTE preserving its identity and declared column list.",
+      "SemanticConstructor": "Korda.Orm.WithClause`1.get_Definition",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "cte.model.definition",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl; typed Korda inspection of the same immutable declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause`1",
+          "MethodName": "get_Definition",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Cte`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "cte.model.returning-body",
+      "FamilyId": "Q05",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the typed returning mutation when present, or null for a SELECT.",
+      "TypeRule": "Read the typed returning mutation when present, or null for a SELECT.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the typed returning mutation when present, or null for a SELECT.",
+      "SemanticConstructor": "Korda.Orm.CteQueryBody`1.get_Returning",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "cte.model.returning-body",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl; typed Korda inspection of the same immutable declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteQueryBody`1",
+          "MethodName": "get_Returning",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "cte.model.select-body",
+      "FamilyId": "Q05",
+      "NodeKind": "Model",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the typed query body when the CTE contains a SELECT, or null for a mutation.",
+      "TypeRule": "Read the typed query body when the CTE contains a SELECT, or null for a mutation.",
+      "NullRule": "Inspect declared metadata without changing SQL NULL semantics.",
+      "ConversionRule": "Keep the effective conversion of each original operand.",
+      "ScopeRule": "Preserve the original scope and identities.",
+      "ResultShapeRule": "Read the typed query body when the CTE contains a SELECT, or null for a mutation.",
+      "SemanticConstructor": "Korda.Orm.CteQueryBody`1.get_Select",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "cte.model.select-body",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Read frozen operands. No parameter allocation or SQL execution.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl; typed Korda inspection of the same immutable declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CteQueryBody`1",
+          "MethodName": "get_Select",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -16561,10 +16640,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -16612,10 +16689,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -18664,10 +18739,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -18707,10 +18780,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -20743,10 +20814,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -20949,10 +21018,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -20992,10 +21059,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -21035,10 +21100,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -25518,10 +25581,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -25569,10 +25630,8 @@
         }
       ],
       "Fixtures": [
-        "Q05-CHAIN-ORDER",
-        "Q05-NAME-DEGREE",
-        "Q05-RECURSIVE-KEYWORD",
-        "Q05-RENAME-SNAPSHOT"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     }
   ],

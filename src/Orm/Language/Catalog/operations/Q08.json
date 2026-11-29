@@ -78,9 +78,8 @@
         }
       ],
       "Fixtures": [
-        "Q08-MULTIPLICITY",
-        "Q08-LOCAL-TAIL",
-        "Q08-BINARY-PRECEDENCE"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -136,9 +135,8 @@
         }
       ],
       "Fixtures": [
-        "Q08-MULTIPLICITY",
-        "Q08-LOCAL-TAIL",
-        "Q08-BINARY-PRECEDENCE"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -217,9 +215,8 @@
         }
       ],
       "Fixtures": [
-        "Q08-MULTIPLICITY",
-        "Q08-LOCAL-TAIL",
-        "Q08-BINARY-PRECEDENCE"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -275,9 +272,8 @@
         }
       ],
       "Fixtures": [
-        "Q08-MULTIPLICITY",
-        "Q08-LOCAL-TAIL",
-        "Q08-BINARY-PRECEDENCE"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -356,9 +352,8 @@
         }
       ],
       "Fixtures": [
-        "Q08-MULTIPLICITY",
-        "Q08-LOCAL-TAIL",
-        "Q08-BINARY-PRECEDENCE"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     },
     {
@@ -414,9 +409,8 @@
         }
       ],
       "Fixtures": [
-        "Q08-MULTIPLICITY",
-        "Q08-LOCAL-TAIL",
-        "Q08-BINARY-PRECEDENCE"
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
       ]
     }
   ],

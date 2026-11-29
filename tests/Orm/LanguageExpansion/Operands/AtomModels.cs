@@ -74,6 +74,9 @@ internal static class AtomModels
         var rows=Sql.Select(a.As("a"));
         Check(ReferenceEquals(Sql.Exists(rows).GetExistsQuery().AsQuery(rows.Projection).Node,rows.Node) &&
             ReferenceEquals(Sql.Unique(rows).GetUniqueQuery().AsScalarQuery(SqlTypes.Int32).Node,rows.Node),"Original predicate subquery");
+        var queryOperand=Sql.Exists(rows).GetExistsQuery();
+        Check(queryOperand.Columns.SequenceEqual(rows.Projection.Shape.Columns) &&
+            SqlFieldOperand.From(a).Type==a.TypeDescriptor,"Scalar and subquery metadata preserve the ordered typed output");
         var any=Sql.Any(rows);
         Check(any.WithQuantifier(Quantifier.All).GetQuantifier()==Quantifier.All && any.GetQuery()==rows,"Quantifier replacement");
         var between=a.Between(a,b).WithSymmetric(true);

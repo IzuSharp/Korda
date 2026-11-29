@@ -5599,6 +5599,54 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "cte.model.definition",
+      "AvailabilityId": "cte.model.definition",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.model.returning-body",
+      "AvailabilityId": "cte.model.returning-body",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.model.select-body",
+      "AvailabilityId": "cte.model.select-body",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "cte.recursive",
       "AvailabilityId": "cte.recursive",
       "State": "Native",
@@ -16912,8 +16960,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.a00.field-operand.type",
+      "AvailabilityId": "model.a00.field-operand.type",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.a00.field-operand.typed",
       "AvailabilityId": "model.a00.field-operand.typed",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.query-operand.columns",
+      "AvailabilityId": "model.a00.query-operand.columns",
       "State": "Native",
       "ValidatorIds": [
         "model.a00.operands"
@@ -17512,6 +17586,19 @@
     {
       "OperationId": "model.a04.conditionoperations.xor.text",
       "AvailabilityId": "model.a04.conditionoperations.xor.text",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a04.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a04.keyword.text",
+      "AvailabilityId": "model.a04.keyword.text",
       "State": "Native",
       "ValidatorIds": [
         "model.a04.operands"
@@ -33926,6 +34013,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "select.destination.source",
+      "AvailabilityId": "select.destination.source",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "select.distinct-all-fields",
       "AvailabilityId": "select.distinct-all-fields",
       "State": "Native",
@@ -34016,6 +34118,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "select.from-model.empty",
+      "AvailabilityId": "select.from-model.empty",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.from-model.join-count",
+      "AvailabilityId": "select.from-model.join-count",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "select.from-table",
       "AvailabilityId": "select.from-table",
       "State": "Native",
@@ -34076,6 +34208,111 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "select.inspect-destination",
+      "AvailabilityId": "select.inspect-destination",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.inspect-distinct",
+      "AvailabilityId": "select.inspect-distinct",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.inspect-from",
+      "AvailabilityId": "select.inspect-from",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.inspect-having",
+      "AvailabilityId": "select.inspect-having",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.inspect-qualify",
+      "AvailabilityId": "select.inspect-qualify",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.inspect-where",
+      "AvailabilityId": "select.inspect-where",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.inspect-with",
+      "AvailabilityId": "select.inspect-with",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "select.into",
       "AvailabilityId": "select.into",
       "State": "Emulated",
@@ -34093,14 +34330,14 @@
     {
       "OperationId": "select.into-command",
       "AvailabilityId": "select.into-command",
-      "State": "Emulated",
+      "State": "Native",
       "ValidatorIds": [
         "select.projection-shape",
         "select.clause-scope",
         "select.captures"
       ],
-      "LoweringRuleId": "select.into-create-table-as",
-      "Phase": "Dialect",
+      "LoweringRuleId": null,
+      "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -34280,6 +34517,21 @@
     {
       "OperationId": "select.start-typed-output",
       "AvailabilityId": "select.start-typed-output",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.start-unspecified",
+      "AvailabilityId": "select.start-unspecified",
       "State": "Native",
       "ValidatorIds": [
         "select.projection-shape",

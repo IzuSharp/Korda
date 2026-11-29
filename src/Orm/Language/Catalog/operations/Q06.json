@@ -74,8 +74,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-INSPECT-REPLAY",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -173,8 +173,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-INSPECT-REPLAY",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -234,8 +234,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-GROUP-MASK",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -310,8 +310,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-INSPECT-REPLAY",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -347,8 +347,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-GROUP-MASK",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -366,7 +366,7 @@
       "ScopeRule": "keys resolve in the SELECT grouping scope",
       "ResultShapeRule": "preserves the query projection and row shape",
       "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupFields",
-      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "grouping.inspect",
       "ValidatorIds": [
         "grouping.scope",
@@ -393,8 +393,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-INSPECT-REPLAY",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -412,7 +412,7 @@
       "ScopeRule": "keys resolve in the SELECT grouping scope",
       "ResultShapeRule": "preserves the query projection and row shape",
       "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.GroupDistinctMode",
-      "Renderer": "Korda.Orm.GroupingRenderer.WriteClause",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "grouping.inspect-distinct",
       "ValidatorIds": [
         "grouping.scope",
@@ -439,8 +439,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-INSPECT-REPLAY",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -484,8 +484,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-GROUP-MASK",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -537,8 +537,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-INSPECT-REPLAY",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -598,8 +598,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-GROUP-MASK",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -651,8 +651,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-INSPECT-REPLAY",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     },
     {
@@ -728,8 +728,8 @@
         }
       ],
       "Fixtures": [
-        "Q06-GROUP-MASK",
-        "Q06-GROUP-SETS"
+        "Grouping/Program.cs",
+        "verify_grouping.py"
       ]
     }
   ],
