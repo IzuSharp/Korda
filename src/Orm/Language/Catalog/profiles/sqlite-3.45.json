@@ -15982,6 +15982,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "metadata.a01.collation.qualified-name",
+      "AvailabilityId": "metadata.a01.collation.qualified-name",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.declared-shape",
+        "metadata.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "metadata.a01.column.autoIncrement",
       "AvailabilityId": "metadata.a01.column.autoIncrement",
       "State": "Native",

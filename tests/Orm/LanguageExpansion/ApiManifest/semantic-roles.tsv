@@ -10,6 +10,7 @@ A01	metadata.schema.sequencestream metadata.schema.tablestream metadata.schema.u
 A01	metadata.table.getindexes metadata.table.getkeys metadata.table.getoptions metadata.table.getprimarykey metadata.table.getrecordtimestamp metadata.table.getrecordversion	receiver
 A01	metadata.table.getreferences metadata.table.gettabletype metadata.table.getuniquekeys metadata.table.recordtype metadata.uniquekey.isprimary	receiver
 A01	metadata.index.*	receiver|b
+A01	metadata.a01.collation.qualified-name	collation
 A01	metadata.collation.getname	receiver|collation
 A01	metadata.qualified.*	receiver|declaration
 A01	metadata.tablefield.gettable	receiver|field

@@ -4,6 +4,9 @@ internal static class MetadataCases
 {
     internal static void Verify(string directory)
     {
+        var declaredCollation = Sql.Collation(Sql.Name("schema", "case.sensitive"));
+        Check(declaredCollation.Name.Segments.SequenceEqual(["schema", "case.sensitive"])
+            && declaredCollation.GetName() == "case.sensitive");
         var table = Table.Define(Sql.Name("s", "books")).As("b");
         var id = table.Column("id", SqlTypes.Int32);
         var title = table.Column("title", SqlTypes.Text);

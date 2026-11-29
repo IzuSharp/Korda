@@ -9584,14 +9584,14 @@
       "OrderedChildRoles": [
         "value"
       ],
-      "BuilderTransition": "Read or derive a typed SQL declaration.",
+      "BuilderTransition": "Freeze a converted logical input into the physical scalar slot, read a decoded physical value, or inspect the registered conversion.",
       "TypeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "NullRule": "Preserve declared SQL nullability and conversion policy.",
       "ConversionRule": "Check the original SQL type and conversion identity before binding or reading.",
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "SemanticConstructor": "Korda.Orm.SqlFieldBinding`2.Bind|Korda.Orm.SqlFieldBinding`2.Read|Korda.Orm.SqlFieldBinding`2.get_Conversion",
-      "Renderer": "closed-metadata",
+      "Renderer": "Operand renderer",
       "AvailabilityId": "metadata.a01.binding.transport",
       "ValidatorIds": [
         "metadata.column-generation"
@@ -9728,6 +9728,42 @@
       ],
       "Fixtures": [
         "AtomMetadata"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.collation.qualified-name",
+      "FamilyId": "A01",
+      "NodeKind": "SchemaMetadata",
+      "OrderedChildRoles": [
+        "collation"
+      ],
+      "BuilderTransition": "Read the original structural name from the immutable collation declaration.",
+      "TypeRule": "Return the qualified SQL name with every segment in declaration order.",
+      "NullRule": "Preserve nullable SQL fields, unknown optional metadata, and empty or missing lookup results independently.",
+      "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
+      "ScopeRule": "The collation identifier belongs to this declaration.",
+      "ResultShapeRule": "A closed SQL identifier with its declared segment boundaries.",
+      "SemanticConstructor": "Korda.Orm.Collation.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.a01.collation.qualified-name",
+      "ValidatorIds": [
+        "metadata.declared-shape",
+        "metadata.scope"
+      ],
+      "ValuePolicy": "Read the frozen identifier without adding a bound parameter.",
+      "Upstream": "org.jooq.impl.DSL.collation(Name) (preserved declaration operand)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Collation",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Atoms/MetadataCases.cs#Verify"
       ]
     },
     {
@@ -12961,7 +12997,7 @@
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "SemanticConstructor": "Korda.Orm.EmbeddableTypes.IsEmbeddable",
-      "Renderer": "closed-metadata",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.a01.embeddableTypes.isEmbeddable",
       "ValidatorIds": [
         "metadata.column-generation"
@@ -13020,7 +13056,7 @@
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "SemanticConstructor": "Korda.Orm.EmbeddableTypes.AsEmbeddable",
-      "Renderer": "closed-metadata",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.a01.embedding.declaration",
       "ValidatorIds": [
         "metadata.column-generation"
@@ -13054,14 +13090,14 @@
       "FamilyId": "A01",
       "NodeKind": "Column",
       "OrderedChildRoles": [],
-      "BuilderTransition": "Read or derive a typed SQL declaration.",
+      "BuilderTransition": "Recover the flat field projection or select it as an ordinary query with its original physical fields and captures.",
       "TypeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "NullRule": "Preserve declared SQL nullability and conversion policy.",
       "ConversionRule": "Check the original SQL type and conversion identity before binding or reading.",
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "SemanticConstructor": "Korda.Orm.SqlEmbeddableType`1.Select|Korda.Orm.SqlEmbeddableType`1.get_Projection",
-      "Renderer": "closed-metadata",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "metadata.a01.embedding.projection",
       "ValidatorIds": [
         "metadata.column-generation"
@@ -13563,7 +13599,7 @@
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Freeze statement-specific expressions, record SQL type and scope. Retain supported statements and distinguish declared policy from effective profile settings.",
       "SemanticConstructor": "Korda.Orm.SqlGeneratorContext`1.get_Field|Korda.Orm.SqlGeneratorContext`1.get_Profile|Korda.Orm.SqlGeneratorContext`1.get_RenderTime|Korda.Orm.SqlGeneratorContext`1.get_Statement|Korda.Orm.SqlGeneratorContext`1.get_Table",
-      "Renderer": "closed-metadata",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.a01.generator.context",
       "ValidatorIds": [
         "metadata.column-generation"
@@ -13624,14 +13660,14 @@
         "context",
         "statement"
       ],
-      "BuilderTransition": "Read or derive a typed SQL declaration.",
+      "BuilderTransition": "Test supported statement kinds or run the generator once and return its typed field and captures.",
       "TypeRule": "Freeze statement-specific expressions, record SQL type and scope. Retain supported statements and distinguish declared policy from effective profile settings.",
       "NullRule": "Preserve declared SQL nullability and conversion policy.",
       "ConversionRule": "Check the original SQL type and conversion identity before binding or reading.",
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Freeze statement-specific expressions, record SQL type and scope. Retain supported statements and distinguish declared policy from effective profile settings.",
       "SemanticConstructor": "Korda.Orm.SqlColumnGenerator`1.Generate|Korda.Orm.SqlColumnGenerator`1.Supports",
-      "Renderer": "closed-metadata",
+      "Renderer": "Operand renderer",
       "AvailabilityId": "metadata.a01.generator.evaluate",
       "ValidatorIds": [
         "metadata.column-generation"
@@ -15242,7 +15278,7 @@
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "SemanticConstructor": "Korda.Orm.TypedBindings.GetBinding",
-      "Renderer": "closed-metadata",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.a01.typedBindings.getBinding",
       "ValidatorIds": [
         "metadata.column-generation"
@@ -15309,7 +15345,7 @@
       "ScopeRule": "Freeze generator output while building and keep application delegates outside the SQL tree.",
       "ResultShapeRule": "Check exact SQL carrier, projection shape or logical conversion before recovering a typed adapter.",
       "SemanticConstructor": "Korda.Orm.TypedBindings.GetConverter",
-      "Renderer": "closed-metadata",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.a01.typedBindings.getConverter",
       "ValidatorIds": [
         "metadata.column-generation"

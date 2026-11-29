@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "4d86494da8fdc03afc60f8d443970879b471642a32f2d7fa99e864537a031853";
+    internal const string Hash = "af2f6f0539f271b54c337a5c158052da813d34659bb174cd532b3993c6769a5c";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2357,6 +2357,8 @@ internal static class ExpansionCatalog
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.collated.field", "metadata.a01.collated.field", SqlCapabilityState.Native,
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.a01.collation.qualified-name", "metadata.a01.collation.qualified-name", SqlCapabilityState.Native,
+            ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.autoIncrement", "metadata.a01.column.autoIncrement", SqlCapabilityState.Native,
             ["metadata.column-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.computed", "metadata.a01.column.computed", SqlCapabilityState.Native,
@@ -8558,6 +8560,8 @@ internal static class ExpansionCatalog
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.collated.field", "metadata.a01.collated.field", SqlCapabilityState.Native,
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.a01.collation.qualified-name", "metadata.a01.collation.qualified-name", SqlCapabilityState.Native,
+            ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.autoIncrement", "metadata.a01.column.autoIncrement", SqlCapabilityState.Native,
             ["metadata.column-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.autoIncrement", "metadata.a01.column.autoIncrement.stored-ddl", SqlCapabilityState.Unsupported,
@@ -14910,6 +14914,8 @@ internal static class ExpansionCatalog
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.collated.field", "metadata.a01.collated.field", SqlCapabilityState.Native,
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.a01.collation.qualified-name", "metadata.a01.collation.qualified-name", SqlCapabilityState.Native,
+            ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.autoIncrement", "metadata.a01.column.autoIncrement", SqlCapabilityState.Native,
             ["metadata.column-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.autoIncrement", "metadata.a01.column.autoIncrement.stored-ddl", SqlCapabilityState.Unsupported,
@@ -21161,6 +21167,8 @@ internal static class ExpansionCatalog
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.collated.field", "metadata.a01.collated.field", SqlCapabilityState.Native,
             ["atom.metadata-context"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.a01.collation.qualified-name", "metadata.a01.collation.qualified-name", SqlCapabilityState.Native,
+            ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.autoIncrement", "metadata.a01.column.autoIncrement", SqlCapabilityState.Native,
             ["metadata.column-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.a01.column.autoIncrement", "metadata.a01.column.autoIncrement.stored-ddl", SqlCapabilityState.Unsupported,

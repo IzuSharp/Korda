@@ -14,6 +14,9 @@ A01	Column	metadata.a01.alias.getalias	Korda.Orm.NamedFieldOperations.GetAlias
 A01	Column	metadata.a01.alias.getaliased	Korda.Orm.NamedFieldOperations.GetAliased
 A01	Column	metadata.a01.asterisk.except	Korda.Orm.Asterisk.Except
 A01	Column	metadata.a01.asterisk.projection	Korda.Orm.Asterisk.get_Fields
+A01	Column	metadata.a01.binding.transport metadata.a01.generator.evaluate	Operand renderer
+A01	Column	metadata.a01.embedding.projection	The reconstructed SQL node uses its registered expression or relation renderer.
+A01	Column	metadata.a01.embeddableTypes.isEmbeddable metadata.a01.embedding.declaration metadata.a01.generator.context metadata.a01.typedBindings.getBinding metadata.a01.typedBindings.getConverter	none (static metadata)
 A01	Column	metadata.a01.field.dataType	Korda.Orm.DataTypeOperations.GetDataType
 A01	Column	metadata.a01.logical.notNull	Korda.Orm.LogicalDataTypes.AsNotNull
 A01	Column	metadata.a01.logical.null	Korda.Orm.LogicalDataTypes.AsNullable
