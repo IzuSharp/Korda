@@ -551,6 +551,147 @@
       ]
     },
     {
+      "OperationId": "atom.a01.dataType.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "projection",
+        "name",
+        "ordinal"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "NullRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.DataType",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.dataType.projection",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Fields.dataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinal",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.dataTypes.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "projection"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "NullRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.DataTypes",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.dataTypes.projection",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Fields.dataTypes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataTypes",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTypeDescriptor>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
       "OperationId": "atom.a01.equalsIgnoreCase",
       "FamilyId": "A01",
       "NodeKind": "Column",
@@ -755,6 +896,262 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.field.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "projection",
+        "name",
+        "ordinal",
+        "field",
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "NullRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.Field",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.field.projection",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Fields.field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinal",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinal",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.fieldStream.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "projection"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "NullRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.FieldStream",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.fieldStream.projection",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Fields.fieldStream",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "FieldStream",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>"
         }
       ],
       "Fixtures": [
@@ -5855,6 +6252,144 @@
       ]
     },
     {
+      "OperationId": "atom.a01.fields.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "projection",
+        "selected",
+        "names",
+        "ordinals"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "NullRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.Fields",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.fields.projection",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Fields.fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "selected",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinals",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
       "OperationId": "atom.a01.fields.variable",
       "FamilyId": "A01",
       "NodeKind": "CteDefinition",
@@ -5929,6 +6464,49 @@
       ]
     },
     {
+      "OperationId": "atom.a01.fieldsRow.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "projection"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "NullRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.FieldsRow",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.fieldsRow.projection",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Fields.fieldsRow",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "FieldsRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RowExpressionN"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
       "OperationId": "atom.a01.first",
       "FamilyId": "A01",
       "NodeKind": "Column",
@@ -5965,6 +6543,1050 @@
             }
           ],
           "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.hasLength.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.HasLength",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.hasLength.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.hasLength",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "HasLength",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.hasPrecision.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.HasPrecision",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.hasPrecision.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.hasPrecision",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "HasPrecision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.hasScale.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.HasScale",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.hasScale.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.hasScale",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "HasScale",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.indexOf.projection",
+      "FamilyId": "A01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "projection",
+        "field",
+        "name"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "NullRule": "Read an ordered flat result, verifying the ordinal, alias and optional closed SQL descriptor.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.IndexOf",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.indexOf.projection",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Fields.indexOf",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "IndexOf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "IndexOf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "IndexOf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isArray.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsArray",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isArray.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isArray",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isBinary.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsBinary",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isBinary.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isBinary",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsBinary",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isBoolean.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsBoolean",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isBoolean.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isBoolean",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsBoolean",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isDate.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsDate",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isDate.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsDate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isDateTime.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsDateTime",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isDateTime.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsDateTime",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isDecimal.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsDecimal",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isDecimal.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isDecimal",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsDecimal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isFloat.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsFloat",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isFloat.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isFloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsFloat",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isInteger.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsInteger",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isInteger.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isInteger",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsInteger",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isInterval.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsInterval",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isInterval.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isInterval",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsInterval",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isJson.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsJson",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isJson.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isJSON",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsJson",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isNumeric.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsNumeric",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isNumeric.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isNumeric",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsNumeric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isString.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsString",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isString.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isString",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isTemporal.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsTemporal",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isTemporal.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isTemporal",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTemporal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isTime.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsTime",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isTime.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTime",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isTimeWithTimeZone.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsTimeWithTimeZone",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isTimeWithTimeZone.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isTimeWithTimeZone",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTimeWithTimeZone",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isTimestamp.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsTimestamp",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isTimestamp.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTimestamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isTimestampWithTimeZone.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsTimestampWithTimeZone",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isTimestampWithTimeZone.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isTimestampWithTimeZone",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTimestampWithTimeZone",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isUuid.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsUuid",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isUuid.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isUUID",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsUuid",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.isXml.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.IsXml",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.isXml.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.isXML",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsXml",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
         }
       ],
       "Fixtures": [
@@ -6015,6 +7637,116 @@
       ]
     },
     {
+      "OperationId": "atom.a01.length.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type",
+        "length"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.Length",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.length.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.length",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Length",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Length",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "length",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.lengthDefined.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.LengthDefined",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.lengthDefined.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.lengthDefined",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "LengthDefined",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
       "OperationId": "atom.a01.name",
       "FamilyId": "A01",
       "NodeKind": "Column",
@@ -6051,6 +7783,92 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.nullability.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.Nullability",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.nullability.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.nullability",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Nullability",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlNullability"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.nullable.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.Nullable",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.nullable.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.nullable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Nullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
         }
       ],
       "Fixtures": [
@@ -6137,6 +7955,147 @@
             }
           ],
           "ReturnType": "System.Int32"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.precision.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type",
+        "precision",
+        "scale"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.Precision",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.precision.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.precision",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Precision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Precision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Precision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scale",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.precisionDefined.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.PrecisionDefined",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.precisionDefined.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.precisionDefined",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "PrecisionDefined",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
         }
       ],
       "Fixtures": [
@@ -6309,6 +8268,116 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.scale.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type",
+        "scale"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.Scale",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.scale.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.scale",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Scale",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Scale",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scale",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A01"
+      ]
+    },
+    {
+      "OperationId": "atom.a01.scaleDefined.descriptor",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTypeDescriptor",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "NullRule": "Structural SQL metadata reads or refines a closed type descriptor, without SQL or value evaluation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.DataTypeOperations.ScaleDefined",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a01.scaleDefined.descriptor",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.DataType.scaleDefined",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "ScaleDefined",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
         }
       ],
       "Fixtures": [
@@ -7149,8 +9218,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean hasLength()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.hasLength.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "HasLength",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7158,8 +9244,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean hasPrecision()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.hasPrecision.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "HasPrecision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7167,8 +9270,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean hasScale()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.hasScale.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "HasScale",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7230,8 +9350,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isArray()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isArray.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7248,8 +9385,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isBinary()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isBinary.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsBinary",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7257,8 +9411,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isBoolean()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isBoolean.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsBoolean",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7266,8 +9437,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isDate()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isDate.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsDate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7275,8 +9463,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isDateTime()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isDateTime.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsDateTime",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7284,8 +9489,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isDecimal()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isDecimal.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsDecimal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7311,8 +9533,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isFloat()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isFloat.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsFloat",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7320,8 +9559,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isInteger()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isInteger.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsInteger",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7329,8 +9585,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isInterval()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isInterval.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsInterval",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7338,8 +9611,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isJSON()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isJson.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsJson",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7374,8 +9664,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isNumeric()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isNumeric.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsNumeric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7428,8 +9735,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isString()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isString.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7437,8 +9761,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isTemporal()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isTemporal.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTemporal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7446,8 +9787,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isTime()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isTime.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTime",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7455,8 +9813,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isTimeWithTimeZone()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isTimeWithTimeZone.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTimeWithTimeZone",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7464,8 +9839,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isTimestamp()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isTimestamp.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTimestamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7473,8 +9865,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isTimestampWithTimeZone()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isTimestampWithTimeZone.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsTimestampWithTimeZone",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7500,8 +9909,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isUUID()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isUuid.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsUuid",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7509,8 +9935,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean isXML()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.isXml.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "IsXml",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7518,8 +9961,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "int length()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.length.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Length",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7527,8 +9987,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> length(int length)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.length.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Length",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "length",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7536,8 +10020,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean lengthDefined()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.lengthDefined.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "LengthDefined",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7563,8 +10064,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "Nullability nullability()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.nullability.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Nullability",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlNullability"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7590,8 +10108,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean nullable()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.nullable.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Nullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7599,8 +10134,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> precision(int precision)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.precision.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Precision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7608,8 +10167,39 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> precision(int precision, int scale)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.precision.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Precision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scale",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7617,8 +10207,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "int precision()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.precision.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Precision",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7626,8 +10233,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean precisionDefined()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.precisionDefined.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "PrecisionDefined",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7689,8 +10313,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> scale(int scale)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.scale.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Scale",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scale",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7698,8 +10346,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "int scale()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.scale.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "Scale",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7707,8 +10372,25 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "boolean scaleDefined()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.scaleDefined.descriptor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DataTypeOperations",
+          "MethodName": "ScaleDefined",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8067,8 +10749,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "DataType<?> dataType(int index)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.dataType.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinal",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8076,8 +10782,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "DataType<?> dataType(String name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.dataType.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8085,8 +10815,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "DataType<?> dataType(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.dataType.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8094,8 +10848,25 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "DataType<?> @NotNull [] dataTypes()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.dataTypes.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "DataTypes",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTypeDescriptor>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8103,8 +10874,39 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "<T> Field<T> field(String name, DataType<T> dataType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.field.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8112,8 +10914,39 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "<T> Field<T> field(Name name, DataType<T> dataType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.field.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8121,8 +10954,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> field(int index)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.field.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinal",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8130,8 +10987,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> field(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.field.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8139,8 +11020,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> field(String name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.field.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8157,8 +11062,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "<T> Field<T> field(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.field.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8184,8 +11113,39 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "<T> Field<T> field(int index, DataType<T> dataType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.field.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Field",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinal",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8193,8 +11153,25 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Stream<Field<?>> fieldStream()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.fieldStream.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "FieldStream",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8202,8 +11179,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> @NotNull [] fields(int... indexes)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.fields.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "ordinals",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8211,8 +11212,25 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> @NotNull [] fields()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.fields.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8220,8 +11238,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> @NotNull [] fields(String... names)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.fields.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8229,8 +11271,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> @NotNull [] fields(Name... names)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.fields.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "names",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8238,8 +11304,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> @NotNull [] fields(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.fields.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "selected",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8256,8 +11346,25 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Row fieldsRow()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.fieldsRow.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "FieldsRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RowExpressionN"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8265,8 +11372,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "int indexOf(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.indexOf.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "IndexOf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8274,8 +11405,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "int indexOf(String name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.indexOf.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "IndexOf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8283,8 +11438,32 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "int indexOf(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a01.indexOf.projection",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "IndexOf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Int32"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
