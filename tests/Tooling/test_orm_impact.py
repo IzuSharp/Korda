@@ -388,6 +388,33 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual(set(plan["resources"]["orm.language.aggregates.mariadb"]), set(FAMILIES["mariadb"][2]))
         self.assertEqual(plan["language_action_reasons"]["orm.language.aggregates.mariadb"], [path])
 
+    def test_values_wire_routes_only_the_selected_server(self):
+        for profile, server in (("mysql-8.4", "mysql"), ("mariadb-11.8", "mariadb"),
+                                ("postgresql-18", "postgres"), ("sqlite-3.45", None)):
+            with self.subTest(profile=profile):
+                path = f"src/Orm/Language/Catalog/profiles/{profile}.json"
+                file = self.repo / path
+                data = json.loads(file.read_text())
+                row = next(r for r in data["Entries"] if r["OperationId"] == "relation.values" and r["AvailabilityId"] == "int16")
+                row["RequiredCodecIds"] = ["fixture.checked"]
+                file.write_text(json.dumps(data))
+                plan = self.plan(path)
+                suites = {key for key in actions(plan) if key.startswith("orm.language.tables.")}
+                self.assertEqual(suites, {"orm.language.tables." + server} if server else set())
+                if server:
+                    self.assertEqual(set(plan["resources"][suites.pop()]), set(FAMILIES[server][2]))
+
+    def test_q03_changes_select_only_values_wire_consumers(self):
+        path = "src/Orm/Language/Catalog/operations/Q03.json"
+        file = self.repo / path
+        family = json.loads(file.read_text())
+        for op, expected in (("relation.values", True), ("relation.rowid", False)):
+            with self.subTest(op=op):
+                next(row for row in family["Operations"] if row["OperationId"] == op)["NullRule"] += " changed"
+                file.write_text(json.dumps(family))
+                suites = {a for a in actions(self.plan(path)) if a.startswith("orm.language.tables.")}
+                self.assertEqual(suites, {"orm.language.tables." + family for family in ("mysql", "mariadb", "postgres")} if expected else set())
+
     def test_mysql_json_value_profile_routes_prepared_fixture(self):
         path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"
         target = self.repo / path
@@ -430,6 +457,13 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Nested/server_cases.py", user+"Nested/DistinctMultisetCases.cs"], {"nested.mysql", "nested.mariadb"}),
             (["src/Orm/Rendering/Expansion/Nested/MultisetDistinctLowering.cs"], {"nested", "nested.mysql", "nested.mariadb"}),
             ([user+"Nested/LexicalCases.cs"], {"nested"}),
+
+            ([user+"Tables/server_cases.py"], {"tables.postgres", "tables.mysql", "tables.mariadb"}),
+            ([user+"Tables/NarrowValuesCases.cs", user+"Tables/narrow_values.py"],
+             {"tables", "tables.postgres", "tables.mysql", "tables.mariadb"}),
+            ([user+"Tables/verify.py"], {"tables"}),
+            (["src/Orm/Rendering/Expansion/ValuesSqlWriter.cs"],
+             {"tables", "lowering", "tables.postgres", "tables.mysql", "tables.mariadb"}),
             ([user+"Aggregates/WindowStatisticCases.cs"], {"aggregates"}),
             ([user+"Aggregates/OrderedGroupCases.cs", user+"Aggregates/checked_concat.py"], {"aggregates.mysql", "aggregates.mariadb"}),
             ([user+"Aggregates/ProductCases.cs"], {"aggregates", "aggregates.postgres", "aggregates.mysql", "aggregates.mariadb"}),

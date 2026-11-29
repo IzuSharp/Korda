@@ -6,6 +6,12 @@ using System.Text.Json;
 using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required.");
+if (args is ["--checked-values", var profileFile, var output])
+{
+    Directory.CreateDirectory(output);
+    NarrowValuesCases.Run(ReadProfile(profileFile), output);
+    return;
+}
 var original = Table.Define(Sql.Name("korda_sample_cases")).As("s");
 var id = original.Column("v", SqlTypes.Int32, "sample/read-int");
 original = original.WithColumns(id);
@@ -101,13 +107,7 @@ var oid = PhysicalRowLocators.PostgresOid(oidTable);
 Reject("KORM-QUERY-002", () => PhysicalRowLocators.PostgresOid(original));
 foreach (var path in Directory.GetFiles(args[1], "*.json"))
 {
-    using var doc = JsonDocument.Parse(File.ReadAllText(path));
-    var domain = doc.RootElement.GetProperty("ProfileDomain");
-    string Get(string name) => domain.GetProperty(name).GetString()!;
-    var profile = new SqlProfile(Enum.Parse<DatabaseFamily>(Get("Family")), Version.Parse(Get("MinimumVersion")),
-        Version.Parse(Get("MaximumExclusive")), Enum.Parse<PlaceholderStyle>(Get("Placeholders")),
-        domain.GetProperty("RequiredSettings").EnumerateObject().ToImmutableDictionary(v => v.Name,
-        v => v.Value.ValueKind == JsonValueKind.Array ? v.Value[0].GetString()! : v.Value.GetString()!));
+    var profile = ReadProfile(path);
     void Save(string file, SqlNode node, DialectCapabilitySet? fixture = null)
     {
         var w = new Writer(profile, fixture);
@@ -238,6 +238,17 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
     File.WriteAllText(Path.Combine(args[0], "bernoulli.sql"), Render(implicitSample.Repeatable(seed)).ToString());
 }
 Console.WriteLine("Verified TABLESAMPLE type, captures, lexical identity, physical occurrences and all profile gates.");
+
+static SqlProfile ReadProfile(string path)
+{
+    using var doc = JsonDocument.Parse(File.ReadAllText(path));
+    var domain = doc.RootElement.GetProperty("ProfileDomain");
+    string Get(string name) => domain.GetProperty(name).GetString()!;
+    return new SqlProfile(Enum.Parse<DatabaseFamily>(Get("Family")), Version.Parse(Get("MinimumVersion")),
+        Version.Parse(Get("MaximumExclusive")), Enum.Parse<PlaceholderStyle>(Get("Placeholders")),
+        domain.GetProperty("RequiredSettings").EnumerateObject().ToImmutableDictionary(v => v.Name,
+        v => v.Value.ValueKind == JsonValueKind.Array ? v.Value[0].GetString()! : v.Value.GetString()!));
+}
 
 static void Reject(string code, Action action)
 {

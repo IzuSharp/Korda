@@ -4,7 +4,7 @@ import json
 from pathlib import PurePosixPath
 
 from catalog import git
-from modules.orm_language_servers import AGGREGATE_SERVERS, NESTED_SERVERS, SERVER_SUITES, fixture_suites, source_servers
+from modules.orm_language_servers import AGGREGATE_SERVERS, NESTED_SERVERS, TABLE_SERVERS, SERVER_SUITES, fixture_suites, source_servers
 
 MODULE = "orm-language-expansion-tests"
 TESTS = "tests/Orm/LanguageExpansion/"
@@ -60,6 +60,7 @@ SOURCE_PREFIXES = {
     "Sql.Merge": "merge", "Mutation": "update insert merge returning", "Join": "joins", "MembershipJoins": "joins lowering",
     "Table": "tables joins lowering", "SqlTable": "tables", "SqliteTable": "tables lowering",
     "RecursiveSeries": "tables nested lowering", "RelationModifiers": "tables", "Physical": "tables update",
+    "Sql.Values.cs": "tables lowering", "ValuesSqlWriter.cs": "tables lowering",
     "Aggregate": "aggregates", "Sql.Aggregates": "aggregates", "OrderedMode": "aggregates", "Window": "aggregates operands",
     "BitAggregate": "aggregates", "Regression": "aggregates", "CollectionAggregate": "aggregates",
     "CheckedGroupConcat": "aggregates", "IntegralRegression": "aggregates", "HypotheticalRank": "aggregates",
@@ -81,13 +82,9 @@ def records(document):
 
 
 def profile_suites(path, entries, old_entries):
-    mysql = path == CATALOG + "profiles/mysql-8.4.json"
-    server = {"mysql-8.4":"aggregates.mysql", "mariadb-11.8":"aggregates.mariadb",
-              "postgresql-18":"aggregates.postgres"}.get(PurePosixPath(path).stem)
-    shared = set(COMMANDS) | ({"documents.mysql"} if mysql else set()) | ({server} if server else set())
-    nested = {"mysql-8.4":"nested.mysql", "mariadb-11.8":"nested.mariadb"}.get(PurePosixPath(path).stem)
-    if nested:
-        shared.add(nested)
+    engine = {"mysql-8.4": "mysql", "mariadb-11.8": "mariadb", "postgresql-18": "postgres"}.get(PurePosixPath(path).stem)
+    mysql = engine == "mysql"
+    shared = set(COMMANDS) | {suite for suite, family in SERVER_SUITES.items() if family == engine}
     if not old_entries or path not in old_entries or path not in entries:
         return shared
     old, new = (blob(tree[path]) for tree in (old_entries, entries))
@@ -98,8 +95,11 @@ def profile_suites(path, entries, old_entries):
     suites = set()
     if mysql and any(availability.startswith("mysql.json-value.") for _, availability in changed):
         suites.add("documents.mysql")
-    if nested and any(operation == "nested.multiset-agg-distinct" for operation, _ in changed):
-        suites.add(nested)
+    if engine in {"mysql", "mariadb"} and any(operation == "nested.multiset-agg-distinct" for operation, _ in changed):
+        suites.add("nested." + engine)
+    if engine and any(op == "relation.values" and key in {"int16", "int32", "integral"}
+                             for op, key in changed):
+        suites.add("tables." + engine)
     remaining = {operation for operation, _ in changed}
     for tree in (entries, old_entries):
         for family in FAMILIES:
@@ -110,10 +110,20 @@ def profile_suites(path, entries, old_entries):
                 owned = {op["OperationId"] for op in blob(entry)["Operations"]} & remaining
                 if owned:
                     suites.update(FAMILIES[family].split())
-                    if server and family in AGGREGATE_FAMILIES:
-                        suites.add(server)
+                    if engine and family in AGGREGATE_FAMILIES:
+                        suites.add("aggregates." + engine)
                     remaining -= owned
     return shared if remaining else suites
+
+
+def values_changed(path, entries, old_entries):
+    if not old_entries or path not in old_entries or path not in entries:
+        return True
+    def values(tree):
+        family = blob(tree[path])
+        return ([r for r in family["Operations"] if r["OperationId"] == "relation.values"],
+                [r for r in family["Signatures"] if r["OperationId"] == "relation.values"])
+    return values(entries) != values(old_entries)
 
 
 def family_suites(families):
@@ -145,6 +155,8 @@ def select(paths, entries, old_entries):
                 suites = {named}
         elif path.startswith(CATALOG + "operations/"):
             suites = {"api"} | family_suites({PurePosixPath(path).stem})
+            if PurePosixPath(path).stem == "Q03" and values_changed(path, entries, old_entries):
+                suites.update(TABLE_SERVERS)
         elif path.startswith(CATALOG + "profiles/"):
             suites = profile_suites(path, entries, old_entries)
         elif path == CATALOG + "catalog.json" and old_entries and path in old_entries and path in entries:

@@ -4,17 +4,19 @@ import os
 from pathlib import Path
 import sqlite3
 import subprocess
-import tempfile
+import sys
 
 from narrow_values import verify as verify_narrow_values
 
 here = Path(__file__).resolve().parent
 root = here.parents[3]
-with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
-    out = Path(output)
-    subprocess.run(["dotnet", "publish", here / "Tables.csproj", "-c", "Release", "-r", "linux-x64",
-                    "-p:PublishAot=true", "-p:RestoreLockedMode=true", "-o", out], check=True)
-    subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out, root / "src/Orm/Language/Catalog/profiles"], check=True)
+sys.path.insert(0, str(here.parent))
+from native_fixture import published
+
+with published(here / "Tables.csproj") as (work, binary):
+    out = work / "tables"
+    out.mkdir(exist_ok=True)
+    subprocess.run([binary, out, root / "src/Orm/Language/Catalog/profiles"], check=True)
     client = os.getenv("KORDA_COMPOUND_POSTGRESQL")
     if client:
         setup = "CREATE TEMPORARY TABLE korda_sample_cases AS SELECT v FROM generate_series(1,2000) v;\n"

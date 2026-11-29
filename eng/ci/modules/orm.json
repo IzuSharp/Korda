@@ -120,6 +120,9 @@
       "orm.language.scalar.mysql",
       "orm.language.scalar.postgres",
       "orm.language.tables",
+      "orm.language.tables.mariadb",
+      "orm.language.tables.mysql",
+      "orm.language.tables.postgres",
       "orm.language.templates",
       "orm.language.update"
     ]

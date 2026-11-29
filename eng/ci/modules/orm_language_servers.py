@@ -4,7 +4,10 @@ AGGREGATE_SERVERS = ("aggregates.postgres", "aggregates.mysql", "aggregates.mari
 _AGGREGATE_MY = AGGREGATE_SERVERS[1:]
 NESTED_SERVERS = ("nested.mysql", "nested.mariadb")
 
+TABLE_SERVERS = ("tables.postgres", "tables.mysql", "tables.mariadb")
+
 SERVER_SUITES = {
+    **{suite: suite.partition(".")[2] for suite in TABLE_SERVERS},
     **{suite: suite.partition(".")[2] for suite in AGGREGATE_SERVERS},
     **{suite: suite.partition(".")[2] for suite in NESTED_SERVERS},
     "documents.mariadb": "mariadb",
@@ -18,6 +21,11 @@ _SCALAR = ("scalar.postgres", "scalar.mysql", "scalar.mariadb")
 _DOCUMENTS = ("documents.mysql", "documents.mariadb")
 
 _FIXTURES = {
+    **{"Tables/" + name: ("tables", *TABLE_SERVERS) for name in (
+        "Program.cs", "Tables.csproj", "packages.linux-x64.aot.lock.json",
+        "NarrowValuesCases.cs", "narrow_values.py",
+    )},
+    "Tables/server_cases.py": TABLE_SERVERS,
     **{"Aggregates/" + file: ("aggregates", *AGGREGATE_SERVERS) for file in (
         "Program.cs", "Aggregates.csproj", "packages.linux-x64.aot.lock.json", "packages.lock.json",
         "fixture.py", "ProductCases.cs", "product_cases.py", "ProfileCases.cs", "profile_cases.py",
@@ -31,7 +39,7 @@ _FIXTURES = {
     )},
     "Nested/DistinctMultisetCases.cs": NESTED_SERVERS,
     "Nested/server_cases.py": NESTED_SERVERS,
-    "native_fixture.py": ("aggregates", "nested", *SERVER_SUITES),
+    "native_fixture.py": ("aggregates", "nested", "tables", *SERVER_SUITES),
     "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
@@ -60,6 +68,10 @@ def fixture_suites(path):
 _RENDER = "src/Orm/Rendering/Expansion/"
 _LANG = "src/Orm/Language/Extended/"
 _SOURCES = {
+    _LANG + "Sql.Values.cs": TABLE_SERVERS,
+    _RENDER + "ValuesSqlWriter.cs": TABLE_SERVERS,
+    _RENDER + "ExpansionSqlWriter.cs": tuple(SERVER_SUITES),
+    "src/Orm/Language/Expressions/ExpressionValidator.cs": TABLE_SERVERS,
     **{_RENDER + file: AGGREGATE_SERVERS for file in (
         "AggregateFilterLowering.cs", "AggregateSqlWriter.cs", "BitAggregateSqlWriter.cs",
         "DecimalProductFold.cs", "HypotheticalRankWriter.cs", "ProductSqlWriter.cs",
