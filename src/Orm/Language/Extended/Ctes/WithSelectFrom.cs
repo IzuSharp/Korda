@@ -5,15 +5,11 @@ namespace Korda.Orm;
 public partial class WithClause
 {
     /// <summary>Selects named result columns from a qualified table name.</summary>
-    public Query<T> SelectFrom<T>(SqlName name, Projection<T> output) => SelectDeclared(Table.Define(name), output);
+    public Query<T> SelectFrom<T>(SqlName name, Projection<T> output) => Bind(Sql.SelectFrom(name, output));
 
     /// <summary>Selects from a declared SQL relation, binding the output to the new relation's lexical identity.</summary>
     public Query<T> SelectFrom<T>(SqlFragment fragment, string alias, Projection<T> output)
-    {
-        ArgumentNullException.ThrowIfNull(fragment);
-        ArgumentNullException.ThrowIfNull(output);
-        return SelectDeclared(fragment.AsTable(alias, output.Shape), output);
-    }
+        => Bind(Sql.SelectFrom(fragment, alias, output));
 
     /// <summary>Selects from a profile-specific table expression containing typed SQL parts.</summary>
     public Query<T> SelectFrom<T>(SqlProfile profile, string expression, string alias, Projection<T> output,
@@ -24,8 +20,7 @@ public partial class WithClause
         IField firstBinding, params IField[] remainingBindings) =>
         SelectFrom(Sql.Fragment(profile, expression, DeclaredSql.FieldParts(firstBinding, remainingBindings)), alias, output);
 
-    private Query<T> SelectDeclared<T>(TableLike table, Projection<T> output) =>
-        Select(SqlSemanticBuilder.RebindProjection(output, table.Id)).From(table);
+
 }
 
 internal static partial class SqlSemanticBuilder

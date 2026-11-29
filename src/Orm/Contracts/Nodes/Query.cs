@@ -58,6 +58,8 @@ internal sealed record ColumnNode(RelationId Relation, SqlName Name,
     SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column);
 internal sealed record DistinctSpecNode(SelectDistinctKind Kind, ImmutableArray<SqlNode> Keys)
 {
+    // DISTINCT ON takes precedence during rendering; clearing its keys restores the independent DISTINCT flag.
+    internal bool PlainDistinct { get; init; } = Kind == SelectDistinctKind.Distinct;
     public ImmutableArray<SqlNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
 internal sealed record LockClauseNode(LockStrength Strength,

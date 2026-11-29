@@ -82,7 +82,9 @@ public static partial class QueryOperations
     public static Query<T> DistinctOn<T>(this Query<T> query, params IField[] keys)
     {
         var (nodes, captures) = Fields(keys);
-        return Replace(query, SqlSemanticBuilder.Distinct(query.Node, new(SelectDistinctKind.On, nodes)), captures);
+        var select = RequireSelect(query.Node, "DistinctOn");
+        return Replace(query, SqlSemanticBuilder.Distinct(select, new(SelectDistinctKind.On, nodes)
+            { PlainDistinct = select.Distinct.PlainDistinct }), captures);
     }
 
     /// <summary>Replaces the parameterized row limit, freezing its value immediately.</summary>

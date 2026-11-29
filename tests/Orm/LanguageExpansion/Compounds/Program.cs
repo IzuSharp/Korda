@@ -58,6 +58,7 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
 {
     var path = Path.Combine(args[0], family.ToString());
     Directory.CreateDirectory(path);
+    SelectCases.Execute(family, path);
     void Save<T>(string name, Query<T> query)
     {
         QueryValidator.Validate(query.Node);
@@ -172,8 +173,24 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
                     Write(" AS " + Name(s.Projection[i].Alias));
                 }
                 if (s.From is not null) { Write(" FROM "); Visit(s.From, 0); }
+                foreach (var join in s.Joins)
+                {
+                    if (join.JoinKind != JoinKind.Cross) throw new InvalidOperationException("Unexpected join in fixture.");
+                    Write(" CROSS JOIN "); Visit(join.Right, 0);
+                }
+                if (s.Where is not null) { Write(" WHERE "); Visit(s.Where, 0); }
+                if (s.Having is not null) { Write(" HAVING "); Visit(s.Having, 0); }
                 if (s.Limit is not null) { Write(" LIMIT "); Visit(s.Limit, 0); }
                 break;
+            case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", null => "NULL" }); break;
+            case CompareNode compare:
+                Write("("); Visit(compare.Left, 0);
+                Write(compare.Comparison switch { ComparisonKind.Eq => " = ", ComparisonKind.Gt => " > ", _ => throw new InvalidOperationException() });
+                Visit(compare.Right, 0); Write(")"); break;
+            case NotNode not: Write("NOT ("); Visit(not.Expression, 0); Write(")"); break;
+            case JunctionNode junction:
+                Write("("); Visit(junction.Left, 0); Write(junction.Operation == BooleanKind.And ? " AND " : " OR "); Visit(junction.Right, 0); Write(")"); break;
+            case FunctionNode { Function: FunctionId.Count, Arguments.IsEmpty: true }: Write("COUNT(*)"); break;
             case SqlFragmentTableNode fragment: SqlFragmentWriter.WriteTable(fragment, this); break;
             case TableNode table:
                 Write(Quote(table.Name));

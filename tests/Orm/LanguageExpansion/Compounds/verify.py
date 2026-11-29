@@ -8,7 +8,8 @@ import subprocess
 import tempfile
 
 here = Path(__file__).resolve().parent
-expected = {"cte-fragment-source": ["23"], "cte-named-source": ["31"], "cte-star": ["8"], "ordered-named-ctes": ["8"], "named-by-callback": ["5"], "intersect-left": ["2"], "except-right": [], "local-limit": ["2"], "root-order": ["2"],
+expected = {"select-restored-from": ["8"], "select-repeat": ["2", "2"], "select-distinct": ["2"], "select-count": ["4"],
+            "select-count-empty": ["0"], "select-named-fragment": ["9"], "cte-fragment-source": ["23"], "cte-named-source": ["31"], "cte-star": ["8"], "ordered-named-ctes": ["8"], "named-by-callback": ["5"], "intersect-left": ["2"], "except-right": [], "local-limit": ["2"], "root-order": ["2"],
             "cte": ["1", "2"], "except-all": ["1"], "intersect-all": ["1", "1"], "materialized": ["1", "2"]}
 with tempfile.TemporaryDirectory(prefix="korda-compound-") as output:
     out = Path(output)
