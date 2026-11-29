@@ -55,6 +55,8 @@ internal sealed record UpdateNode(TableNode Target,
     SqlNode? Where, bool AllowAllRows, ReturningProjectionNode? Returning,
     ImmutableArray<CteDefinitionNode> Ctes) : DmlNode(NodeKind.Update)
 {
+    internal ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = [];
+    internal SqlNode? Limit { get; init; }
     public ImmutableArray<UpdateAssignment> Assignments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Assignments);
     public ImmutableArray<SqlNode> From { get; init => field = Frozen.Copy(value); } = Frozen.Copy(From);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
@@ -63,6 +65,8 @@ internal sealed record DeleteNode(TableNode Target, ImmutableArray<SqlNode> Usin
     SqlNode? Where, bool AllowAllRows, ReturningProjectionNode? Returning,
     ImmutableArray<CteDefinitionNode> Ctes) : DmlNode(NodeKind.Delete)
 {
+    internal ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = [];
+    internal SqlNode? Limit { get; init; }
     public ImmutableArray<SqlNode> Using { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Using);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }

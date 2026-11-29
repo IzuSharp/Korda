@@ -3,6 +3,84 @@
   "FamilyId": "M02",
   "Operations": [
     {
+      "OperationId": "update.add-order",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-sort-keys"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Check nonnegative Int32/Int64 limits and fixed positive ordinal positions.",
+      "NullRule": "Preserve explicit ordering of NULLs and the complete nullable row-key policy.",
+      "ConversionRule": "Preserve sort children, domain conversions and checked parameter occurrence metadata.",
+      "ScopeRule": "The order may reference visible target/source rows; a scalar row count cannot read a mutation relation.",
+      "ResultShapeRule": "Retain the existing affected-row or returning shape.",
+      "SemanticConstructor": "Korda.Orm.QueryOperations.OrderTerms",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.tail",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "ValuePolicy": "Pass each ordered sort/limit occurrence to the active writer. Require nonnegative bound values only at the limit occurrence.",
+      "Upstream": "org.jooq.impl.UpdateQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationTailCases"
+      ]
+    },
+    {
       "OperationId": "update.and",
       "FamilyId": "M02",
       "NodeKind": "Update",
@@ -670,6 +748,130 @@
       ]
     },
     {
+      "OperationId": "update.limit",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "count"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Check nonnegative Int32/Int64 limits and fixed positive ordinal positions.",
+      "NullRule": "Preserve explicit ordering of NULLs and the complete nullable row-key policy.",
+      "ConversionRule": "Preserve sort children, domain conversions and checked parameter occurrence metadata.",
+      "ScopeRule": "The order may reference visible target/source rows; a scalar row count cannot read a mutation relation.",
+      "ResultShapeRule": "Retain the existing affected-row or returning shape.",
+      "SemanticConstructor": "Korda.Orm.MutationTail.RequireLimit",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.tail",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "ValuePolicy": "Pass each ordered sort/limit occurrence to the active writer. Require nonnegative bound values only at the limit occurrence.",
+      "Upstream": "org.jooq.impl.UpdateQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationTailCases"
+      ]
+    },
+    {
       "OperationId": "update.or",
       "FamilyId": "M02",
       "NodeKind": "Update",
@@ -1121,6 +1323,139 @@
       "Fixtures": [
         "LANGX-10",
         "MutationFilters"
+      ]
+    },
+    {
+      "OperationId": "update.order",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-sort-keys"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Check nonnegative Int32/Int64 limits and fixed positive ordinal positions.",
+      "NullRule": "Preserve explicit ordering of NULLs and the complete nullable row-key policy.",
+      "ConversionRule": "Preserve sort children, domain conversions and checked parameter occurrence metadata.",
+      "ScopeRule": "The order may reference visible target/source rows; a scalar row count cannot read a mutation relation.",
+      "ResultShapeRule": "Retain the existing affected-row or returning shape.",
+      "SemanticConstructor": "Korda.Orm.QueryOperations.OrderTerms",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.tail",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "ValuePolicy": "Pass each ordered sort/limit occurrence to the active writer. Require nonnegative bound values only at the limit occurrence.",
+      "Upstream": "org.jooq.impl.UpdateQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationTailCases"
+      ]
+    },
+    {
+      "OperationId": "update.order-position",
+      "FamilyId": "M02",
+      "NodeKind": "Update",
+      "OrderedChildRoles": [
+        "ordered-sort-keys"
+      ],
+      "BuilderTransition": "UpdateBuilder -> UpdateBuilder",
+      "TypeRule": "Check nonnegative Int32/Int64 limits and fixed positive ordinal positions.",
+      "NullRule": "Preserve explicit ordering of NULLs and the complete nullable row-key policy.",
+      "ConversionRule": "Preserve sort children, domain conversions and checked parameter occurrence metadata.",
+      "ScopeRule": "The order may reference visible target/source rows; a scalar row count cannot read a mutation relation.",
+      "ResultShapeRule": "Retain the existing affected-row or returning shape.",
+      "SemanticConstructor": "Korda.Orm.QueryOperations.OrderTerms",
+      "Renderer": "Korda.Orm.MutationStatementRenderer.Write",
+      "AvailabilityId": "update.tail",
+      "ValidatorIds": [
+        "mutation.guard",
+        "mutation.tail-scope",
+        "mutation.tail-profile",
+        "mutation.limit-identity",
+        "mutation.limit-sign"
+      ],
+      "ValuePolicy": "Pass each ordered sort/limit occurrence to the active writer. Require nonnegative bound values only at the limit occurrence.",
+      "Upstream": "org.jooq.impl.UpdateQueryImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrderByOrdinal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "indexes",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-10",
+        "MutationTailCases"
       ]
     },
     {
@@ -4912,8 +5247,55 @@
       "DeclaringType": "org.jooq.UpdateLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateLimitStep.java",
       "Signature": "UpdateReturningStep<R> limit(Number numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4921,8 +5303,55 @@
       "DeclaringType": "org.jooq.UpdateLimitStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateLimitStep.java",
       "Signature": "UpdateReturningStep<R> limit(Field<? extends Number> numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4930,8 +5359,32 @@
       "DeclaringType": "org.jooq.UpdateOrderByStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateOrderByStep.java",
       "Signature": "UpdateLimitStep<R> orderBy(Collection<? extends OrderField<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.order",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4939,8 +5392,32 @@
       "DeclaringType": "org.jooq.UpdateOrderByStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateOrderByStep.java",
       "Signature": "UpdateLimitStep<R> orderBy(int... fieldIndexes)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.order-position",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrderByOrdinal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "indexes",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4948,8 +5425,32 @@
       "DeclaringType": "org.jooq.UpdateOrderByStep",
       "File": "jOOQ/src/main/java/org/jooq/UpdateOrderByStep.java",
       "Signature": "UpdateLimitStep<R> orderBy(OrderField<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.order",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5275,8 +5776,55 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addLimit(Number numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5284,8 +5832,55 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addLimit(Field<? extends Number> numberOfRows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.limit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5293,8 +5888,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addOrderBy(Collection<? extends OrderField<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.add-order",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5302,8 +5921,32 @@
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
       "Signature": "void addOrderBy(OrderField<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "update.add-order",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AddOrderBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7153,7 +7796,7 @@
       "Signature": "R getReturnedRecord()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language"
     },
     {
       "Id": "org.jooq.UpdateQuery.getReturnedRecords.a1aea544d8d74b8d9a9351ce",
@@ -7162,7 +7805,7 @@
       "Signature": "Result<R> getReturnedRecords()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "non-language"
     },
     {
       "Id": "org.jooq.UpdateSetFirstStep.set.01e4cd20fad573ed7452f170",

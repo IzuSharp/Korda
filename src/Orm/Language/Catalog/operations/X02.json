@@ -4565,8 +4565,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DefaultDSLContext.java",
       "Symbol": "org.jooq.impl.DefaultDSLContext",
       "Disposition": "non-language",
-      "RelatedFamilies": [],
-      "Evidence": "Java execution and JDBC services are outside the pure SQL graph.",
+      "RelatedFamilies": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "Evidence": "Java execution and JDBC services are outside the pure SQL graph. AbstractDMLQuery.getReturnedRecord() and getReturnedRecords() read the result of a completed mutation (Apache jOOQ 3.21.10, lines 296–319). Both accessors belong to ORM-EXECUTION.",
       "Owner": "ORM-EXECUTION",
       "RuleSets": [
         "mariadb-11.8",
