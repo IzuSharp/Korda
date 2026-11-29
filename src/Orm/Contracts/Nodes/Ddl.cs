@@ -31,7 +31,10 @@ internal enum StatementTransactionEffect { None, Transactional, MayAutoCommit }
 internal enum DdlIdentityRestart { Default, Restart, Continue }
 
 internal sealed record DdlColumn(SqlName Name, SqlTypeDescriptor Type, SqlNode? Default,
-    DdlIdentity Identity, DdlGeneration Generation, SqlNode? GeneratedExpression);
+    DdlIdentity Identity, DdlGeneration Generation, SqlNode? GeneratedExpression)
+{
+    internal ColumnNode? SourceField { get; init; }
+}
 internal sealed record DdlConstraint(SqlName? Name, DdlConstraintKind Kind, ImmutableArray<SqlName> Columns,
     SqlNode? Check, SqlName? ReferencedTable, ImmutableArray<SqlName> ReferencedColumns,
     DdlReferenceAction OnUpdate, DdlReferenceAction OnDelete)
@@ -135,6 +138,7 @@ internal sealed record DefineEnum(ImmutableArray<string> Labels) : DdlAction
 }
 internal sealed record DefineComposite(ImmutableArray<DdlColumn> Attributes) : DdlAction
 {
+    internal bool AllowEmptyAttributes { get; init; }
     public ImmutableArray<DdlColumn> Attributes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Attributes);
 }
 internal sealed record DefineSequence(SqlTypeDescriptor? Type, SequenceOption Start, SequenceOption Increment,

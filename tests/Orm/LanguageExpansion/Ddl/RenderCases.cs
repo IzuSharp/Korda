@@ -183,8 +183,145 @@ internal static class RenderCases
             : [createTable, covered.ToCommand().Node, renamed.ToCommand().Node, drop.ToCommand().Node];
     }
 
+    private static SqlNode[] DomainTypeModel()
+    {
+        var witness = Sql.Value(12L);
+        var schemaCheck = Sql.Constraint("schema_only").Check(Sql.Value(SqlTypes.Int64).Gt(witness));
+        var target = new SqlDomainDeclaration(N("model_amount"), SqlTypes.Int64.Descriptor, schemaCheck);
+        var actual = Sql.Constraint("positive").Check(Sql.Value(SqlTypes.Int64).Gt(Sql.Literal(0L)));
+        var define = Sql.CreateDomain("ignored").WithDomain(target).WithDataType(SqlTypes.Int64.Descriptor)
+            .WithConstraints([actual]).WithDefault(Sql.Literal(5L));
+        if (!ReferenceEquals(define.GetDomain(), target) || !ReferenceEquals(define.GetDomain().Checks[0], schemaCheck) ||
+            define.GetConstraints()[0].GetName()?.Segments[0] != "positive" || define.GetDefault()?.Type != SqlTypes.Int64.Descriptor ||
+            define.GetDataType() != SqlTypes.Int64.Descriptor || !ReferenceEquals(define.ToCommand().Captured, ParameterValues.Empty) ||
+            define.WithConstraints([]).GetConstraints().Length != 0)
+            throw new InvalidOperationException("Schema witness entered the domain statement or a declaration was lost.");
+        var alter = Sql.AlterDomain("ignored").WithDomain(target).WithSetDefault(witness).WithDropDefault(true)
+            .WithDropNotNull(true).WithSetNotNull(true).WithAddConstraint(actual).WithDropConstraintIfExists(true)
+            .WithDropConstraint(new SqlConstraintReference(actual)).WithCascade(SqlDependencyMode.Restrict);
+        if (alter.GetAddConstraint() != actual || alter.GetDropConstraint()?.Definition != actual || !alter.GetDropConstraintIfExists() ||
+            alter.GetCascade() != SqlDependencyMode.Restrict || !alter.GetDropDefault() || !alter.GetDropNotNull() || !alter.GetSetNotNull() ||
+            !ReferenceEquals(alter.GetSetDefault()?.Node, witness.Node) || !ReferenceEquals(alter.ToCommand().Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("ALTER DOMAIN precedence lost an independent operand.");
+        var drop = alter.WithAddConstraint(null);
+        const DatabaseFamily pg = DatabaseFamily.PostgreSql;
+        Expect(pg, drop.ToCommand().Node, "ALTER DOMAIN \"model_amount\" DROP CONSTRAINT IF EXISTS \"positive\" RESTRICT");
+        var rename = drop.WithDropConstraint(null).WithRenameConstraint(new SqlConstraintReference(actual))
+            .WithRenameConstraintTo(new SqlConstraintReference(N("renamed"))).WithRenameConstraintIfExists(false);
+        if (rename.GetRenameConstraint()?.Definition != actual || rename.GetRenameConstraintIfExists() ||
+            rename.GetRenameConstraintTo()?.Name.Segments[0] != "renamed" ||
+            ReferenceEquals(rename.WithRenameConstraint(null).ToCommand().Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("ALTER DOMAIN constraint metadata changed.");
+        var renamedTarget = Sql.AlterDomain("x").RenameConstraintIfExists(actual).To(N("y"));
+        if (renamedTarget.GetRenameConstraint()?.Definition != actual || !renamedTarget.GetRenameConstraintIfExists())
+            throw new InvalidOperationException("The ordinary rename lost its typed constraint source.");
+        RejectQuery(() => define.WithDefault(Sql.Literal(1)).ToCommand(), "KORM-QUERY-002");
+        RejectQuery(() => Sql.AlterDomain("d").WithRenameConstraintTo(new SqlConstraintReference(N("x"))).ToCommand(), "KORM-QUERY-002");
+
+        var named = new SqlNamedType(N("model_mood"), SqlTypes.Text.Descriptor);
+        var rel = Table.Define(N("shape"));
+        var x = rel.Column("x", SqlTypes.Int64, "shape.convert");
+        var composite = Sql.CreateType("origin").WithType(named).As(x);
+        var both = composite.WithValues([Sql.Literal("a"), Sql.Literal("b")]);
+        if (both.GetAttributes()[0].SourceField?.ConversionId != "shape.convert" || both.GetAttributes()[0].Name.Segments[0] != "x" ||
+            both.GetAttributes()[0].DataType != SqlTypes.Int64.Descriptor || both.GetValues().Length != 2 ||
+            !ReferenceEquals(both.GetNamedType(), named) || composite.GetValues().Length != 0)
+            throw new InvalidOperationException("CREATE TYPE lost a schema field, type or enum label.");
+        var record = both.WithValues([]).WithType(new SqlNamedType(N("model_pair")));
+        var change = Sql.AlterType("old").WithType(named).WithRenameValue(Sql.Literal("b")).WithRenameValueTo(Sql.Literal("c"))
+            .WithAddValue(Sql.Literal("unused")).WithSetSchema(N("unused"));
+        if (change.GetSetSchema()?.Segments[0] != "unused" || change.GetRenameValue() is null || change.GetAddValue() is null ||
+            change.GetRenameValueTo() is null || !ReferenceEquals(change.GetNamedType(), named))
+            throw new InvalidOperationException("ALTER TYPE model operands changed.");
+        var dropTypes = Sql.DropType("old").WithTypes([named, record.GetNamedType()]);
+        if (!ReferenceEquals(dropTypes.GetTypes()[0], named) || dropTypes.GetTypes().Length != 2)
+            throw new InvalidOperationException("DROP TYPE lost ordered metadata.");
+        return [define.ToCommand().Node, drop.ToCommand().Node, both.ToCommand().Node, record.ToCommand().Node,
+            change.WithSetSchema(null).WithAddValue(null).ToCommand().Node, dropTypes.ToCommand().Node, Sql.DropDomain("model_amount").WithDomain(target).ToCommand().Node];
+    }
+
+    private static void TableOptionDeclarations()
+    {
+        var value = Sql.Value(23L);
+        var original = Sql.Select(value.As("amount"));
+        var other = Sql.Select(Sql.Literal(2L).As("amount"));
+        int calls = 0;
+        var view = SqlTableOptions.View(original, query =>
+        {
+            calls++;
+            if (!ReferenceEquals(query, original)) throw new InvalidOperationException("Incorrect view rendering scope.");
+            return " SELECT 23 AS amount ";
+        });
+        if (calls != 1 || view.Type != SqlTableType.View || view.Source != " SELECT 23 AS amount " ||
+            !ReferenceEquals(view.GetSelect<long>(), original) || view.Select?.Columns[0].Alias != "amount" ||
+            view.OnCommit is not null || SqlTableOptions.MaterializedView(other, "select 2").GetSelect<long>() != other ||
+            SqlTableOptions.View("").Source != "" || SqlTableOptions.Function().Source is not null ||
+            SqlTableOptions.Function("body").Source != "body" || SqlTableOptions.Table().Select is not null ||
+            SqlTableOptions.Of(SqlTableType.Unknown).Type != SqlTableType.Table ||
+            SqlTableOptions.Of(SqlTableType.Temporary).Type != SqlTableType.GlobalTemporary ||
+            SqlTableOptions.TemporaryTable(SqlTableCommitAction.DeleteRows).OnCommit != SqlTableCommitAction.DeleteRows ||
+            SqlTableOptions.GlobalTemporaryTable(null).OnCommit is not null ||
+            SqlTableOptions.LocalTemporaryTable().Type != SqlTableType.LocalTemporary ||
+            SqlTableOptions.Expression().Type != SqlTableType.Expression)
+            throw new InvalidOperationException("Table kind, frozen source text, typed projection or commit metadata changed.");
+        RejectQuery(() => view.GetSelect<int>(), "KORM-QUERY-002");
+        RejectQuery(() => SqlTableOptions.Of((SqlTableType)999), "KORM-QUERY-002");
+        RejectQuery(() => SqlTableOptions.TemporaryTable((SqlTableCommitAction)999), "KORM-QUERY-002");
+        try
+        {
+            SqlTableOptions.MaterializedView(original, _ => throw new FormatException("render"));
+            throw new InvalidOperationException("A table source callback exception was deferred.");
+        }
+        catch (FormatException e) when (e.Message == "render") { }
+    }
+
+    private static void TableModel()
+    {
+        var physical = Table.Define(N("book"), [new(["a"], true, true)]);
+        var key = physical.Column("a", SqlTypes.Int64, "book.id");
+        var table = Sql.CreateTable(physical).Columns([key]).WithTableScope(SqlTableScope.LocalTemporary)
+            .WithOnCommit(SqlTableCommitAction.Drop).WithComment(Sql.Comment("label"));
+        if (!ReferenceEquals(table.GetTable(), physical) || table.GetTableScope() != SqlTableScope.LocalTemporary ||
+            !table.GetTemporary() || table.GetComment()?.Text != "label" || table.GetOnCommit() != SqlTableCommitAction.Drop ||
+            table.GetTableElements()[0] is not SqlColumnDefinition { SourceField.ConversionId: "book.id" } ||
+            table.WithTemporary(true).GetTableScope() != SqlTableScope.Temporary || table.WithComment(null).GetComment() is not null)
+            throw new InvalidOperationException("Table options or bound physical column changed.");
+        RejectQuery(() => table.WithTemporary(false).ToCommand(), "KORM-QUERY-002");
+        var pg = new Writer(DatabaseFamily.PostgreSql).Profile;
+        var cap = Sql.Value(77);
+        var data = table.WithOnCommit(null).WithTemporary(false).WithComment(null);
+        var inline = new SqlInlineIndex(Sql.CreateIndex("ix").On(physical, key));
+        var inlineTable = data.WithTableElements([table.GetTableElements()[0], Sql.PrimaryKey(key), inline]);
+        if (inlineTable.GetTableElements() is not [SqlColumnDefinition, SqlConstraint, SqlInlineIndex { Index: { } ix }] ||
+            ix.GetIndex()?.Name.Segments[0] != "ix" || !ReferenceEquals(ix.GetTable()?.Node, physical.Node))
+            throw new InvalidOperationException("Inline index declaration or table element order changed.");
+        var storage = data.WithStorage(Sql.Fragment(pg, "WITH (fillfactor = {0})", SqlTemplatePart.From(cap)));
+        if (storage.GetStorage() is null || ReferenceEquals(storage.ToCommand().Captured, ParameterValues.Empty) ||
+            !ReferenceEquals(storage.WithStorage(null).ToCommand().Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("Storage slot was lost or retained after removal.");
+        Reject(DatabaseFamily.PostgreSql, storage.ToCommand().Node);
+        var restored = data.WithStorage(storage.GetStorage());
+        if (ReferenceEquals(restored.ToCommand().Captured, ParameterValues.Empty)) throw new InvalidOperationException("Storage readback lost a capture.");
+        var query = Sql.Select(Sql.Literal(7L).As("n"));
+        var ctas = data.WithTableElements([new SqlTableOutput(N("out"))]).WithSelect(query).WithDataMode(SqlTableData.WithNoData);
+        if (ctas.GetSelect()?.Columns.Length != 1 || ctas.GetWithData() != SqlTableData.WithNoData ||
+            ctas.GetTableElements() is not [SqlTableOutput { Name.Segments: ["out"] }] || ctas.WithSelect<long>(null).GetSelect() is not null)
+            throw new InvalidOperationException("CTAS lost an independent declaration.");
+        RejectQuery(() => ctas.WithSelect<long>(null).ToCommand(), "KORM-QUERY-002");
+        var drop = Sql.DropTemporaryTable(physical).WithTableScope(SqlTableScope.GlobalTemporary).WithIfExists(true);
+        var other = Table.Define(N("archive"));
+        var truncate = Sql.TruncateTable(physical, other).WithRestartIdentity(SqlIdentityRestart.Continue).WithCascade(SqlDependencyMode.Restrict);
+        if (!ReferenceEquals(drop.GetTable(), physical) || !drop.GetTemporary() || drop.WithTemporary(false).GetTableScope() is not null ||
+            truncate.GetTable() is not [var first, var second] || !ReferenceEquals(first, physical) || !ReferenceEquals(second, other) ||
+            truncate.GetRestartIdentity() != SqlIdentityRestart.Continue || truncate.GetCascade() != SqlDependencyMode.Restrict ||
+            truncate.WithTable([other]).GetTable().Length != 1)
+            throw new InvalidOperationException("Drop or truncate operands changed.");
+    }
+
     internal static void Run()
     {
+        TableOptionDeclarations();
+        TableModel();
         SequenceModel();
         var tableA = Table.Define(N("a"));
         var tableB = Table.Define(N("b"));
@@ -326,6 +463,7 @@ internal static class RenderCases
     internal static void WriteDatabaseFixtures(string directory)
     {
         Directory.CreateDirectory(directory);
+        WriteOperations(directory, "PostgreSql.domain-type-model.sql", DomainTypeModel(), DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
         var name = N("ddl_book");
@@ -346,6 +484,12 @@ internal static class RenderCases
                      Sql.AlterSequence(sequence).WithRenameTo(N("ddl_renamed_seq")).ToCommand().Node], family);
             }
             WriteOperations(directory, family + ".index-model.sql", IndexModel(family), family);
+            var storageText = family switch { DatabaseFamily.PostgreSql => "WITH (fillfactor = 75)",
+                DatabaseFamily.Sqlite => "WITHOUT ROWID", _ => "ENGINE = InnoDB" };
+            var storeTable = Table.Define(N("ddl_model_storage"));
+            var storageCommand = Sql.CreateTable(storeTable).Column(N("n"), SqlTypes.Int64).PrimaryKey(N("n"))
+                .WithStorage(Sql.Fragment(new Writer(family).Profile, storageText)).ToCommand().Node;
+            WriteOperations(directory, family + ".table-model.sql", [storageCommand, Sql.DropTable(storeTable).ToCommand().Node], family);
             var parent = Table.Define(N("ddl_parent"));
             var child = Table.Define(N("ddl_child"));
             var fk = Sql.ForeignKey(child.Column("pid", SqlTypes.Int64)).References(parent, parent.Column("id", SqlTypes.Int64))
@@ -429,6 +573,7 @@ internal static class RenderCases
                 case SqlFragmentQueryNode query: SqlFragmentWriter.WriteQuery(query, this); break;
                 case ParameterNode parameter:
                     Write(NextParameter(parameter.Slot, -1, parameter.Type, ParameterValueConstraint.None)); break;
+                case SqlFragmentStorageNode storage: SqlFragmentWriter.WriteComplete(storage.Fragment, this); break;
                 case SqlFragmentNode fragment: SqlFragmentWriter.Write(fragment, this); break;
                 case CompareNode { Comparison: ComparisonKind.Gt or ComparisonKind.Lt } c:
                     Visit(c.Left, 0); Write(c.Comparison == ComparisonKind.Gt ? " > " : " < "); Visit(c.Right, 0); break;

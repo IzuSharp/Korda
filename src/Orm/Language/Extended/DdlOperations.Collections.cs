@@ -49,6 +49,13 @@ public static partial class Sql
     /// <summary>Revokes the grant option for the supplied privileges.</summary>
     public static DdlBuilder<D.Revoke, D.PrivilegeTarget> RevokeGrantOptionFor(IEnumerable<SqlPrivilege> privileges) =>
         RevokeGrantOptionFor(privileges.ToArray());
+    private static DdlBuilder<D.Truncate, D.Table> TruncateDeclared(IEnumerable<Table> tables)
+    {
+        ArgumentNullException.ThrowIfNull(tables);
+        var ordered = tables.ToArray();
+        return Truncate(ordered.Select(DdlOperations.TableName).ToArray()).WithTable(ordered);
+    }
+
     /// <summary>Truncates the supplied tables in their original order.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Truncate, D.Table> Truncate(params string[] tables) =>
@@ -57,11 +64,11 @@ public static partial class Sql
     /// <summary>Truncates the supplied tables in their original order.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Truncate, D.Table> Truncate(params Table[] tables) =>
-        Truncate(tables.Select(DdlOperations.TableName).ToArray());
+        TruncateDeclared(tables);
 
     /// <summary>Freezes an enumerated set of table targets once.</summary>
     public static DdlBuilder<D.Truncate, D.Table> Truncate(IEnumerable<Table> tables) =>
-        Truncate(tables.Select(DdlOperations.TableName).ToArray());
+        TruncateDeclared(tables);
 
     /// <summary>Truncates the supplied tables in their original order.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -71,11 +78,11 @@ public static partial class Sql
     /// <summary>Truncates the supplied tables in their original order.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Truncate, D.Table> TruncateTable(params Table[] tables) =>
-        Truncate(tables.Select(DdlOperations.TableName).ToArray());
+        TruncateDeclared(tables);
 
     /// <summary>Freezes an enumerated set of table targets once.</summary>
     public static DdlBuilder<D.Truncate, D.Table> TruncateTable(IEnumerable<Table> tables) =>
-        Truncate(tables.Select(DdlOperations.TableName).ToArray());
+        TruncateDeclared(tables);
 
     /// <summary>Truncates ordered qualified table names.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -196,7 +203,7 @@ public static partial class DdlOperations
     private static SqlColumnDefinition DeclaredColumn(IField field)
     {
         var column = ColumnNodeOf(field);
-        return new(new(column.Name, column.Type, null, DdlIdentity.Default, DdlGeneration.Default, null), ParameterValues.Empty);
+        return new(new(column.Name, column.Type, null, DdlIdentity.Default, DdlGeneration.Default, null) { SourceField = column }, ParameterValues.Empty);
     }
 
     /// <summary>Adds the supplied constraints in declaration order.</summary>

@@ -69,7 +69,7 @@ public static partial class Sql
         Truncate(others.Prepend(first).Select(s => new SqlName([s])).ToArray());
 
     /// <summary>Truncates a declared table.</summary>
-    public static DdlBuilder<D.Truncate, D.Table> TruncateTable(Table table) => TruncateTable(DdlOperations.TableName(table));
+    public static DdlBuilder<D.Truncate, D.Table> TruncateTable(Table table) => TruncateTable(DdlOperations.TableName(table)).WithTable([table]);
 
     /// <summary>Starts AlterTable using a declared table identity.</summary>
     public static DdlBuilder<D.Alter, D.Table> AlterTable(Table table) =>
@@ -81,67 +81,67 @@ public static partial class Sql
 
     /// <summary>Starts CreateTable using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateTable(Table table) =>
-        CreateTable(DdlOperations.TableName(table));
+        CreateTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateTableIfNotExists using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateTableIfNotExists(Table table) =>
-        CreateTableIfNotExists(DdlOperations.TableName(table));
+        CreateTableIfNotExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateTemporaryTable using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateTemporaryTable(Table table) =>
-        CreateTemporaryTable(DdlOperations.TableName(table));
+        CreateTemporaryTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateTemporaryTableIfNotExists using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateTemporaryTableIfNotExists(Table table) =>
-        CreateTemporaryTableIfNotExists(DdlOperations.TableName(table));
+        CreateTemporaryTableIfNotExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateLocalTemporaryTable using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateLocalTemporaryTable(Table table) =>
-        CreateLocalTemporaryTable(DdlOperations.TableName(table));
+        CreateLocalTemporaryTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateLocalTemporaryTableIfNotExists using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateLocalTemporaryTableIfNotExists(Table table) =>
-        CreateLocalTemporaryTableIfNotExists(DdlOperations.TableName(table));
+        CreateLocalTemporaryTableIfNotExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateGlobalTemporaryTable using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateGlobalTemporaryTable(Table table) =>
-        CreateGlobalTemporaryTable(DdlOperations.TableName(table));
+        CreateGlobalTemporaryTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateGlobalTemporaryTableIfNotExists using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.Table> CreateGlobalTemporaryTableIfNotExists(Table table) =>
-        CreateGlobalTemporaryTableIfNotExists(DdlOperations.TableName(table));
+        CreateGlobalTemporaryTableIfNotExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropTable using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropTable(Table table) =>
-        DropTable(DdlOperations.TableName(table));
+        DropTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropTableIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropTableIfExists(Table table) =>
-        DropTableIfExists(DdlOperations.TableName(table));
+        DropTableIfExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropTemporaryTable using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropTemporaryTable(Table table) =>
-        DropTemporaryTable(DdlOperations.TableName(table));
+        DropTemporaryTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropTemporaryTableIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropTemporaryTableIfExists(Table table) =>
-        DropTemporaryTableIfExists(DdlOperations.TableName(table));
+        DropTemporaryTableIfExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropLocalTemporaryTable using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropLocalTemporaryTable(Table table) =>
-        DropLocalTemporaryTable(DdlOperations.TableName(table));
+        DropLocalTemporaryTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropLocalTemporaryTableIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropLocalTemporaryTableIfExists(Table table) =>
-        DropLocalTemporaryTableIfExists(DdlOperations.TableName(table));
+        DropLocalTemporaryTableIfExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropGlobalTemporaryTable using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropGlobalTemporaryTable(Table table) =>
-        DropGlobalTemporaryTable(DdlOperations.TableName(table));
+        DropGlobalTemporaryTable(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts DropGlobalTemporaryTableIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.Table> DropGlobalTemporaryTableIfExists(Table table) =>
-        DropGlobalTemporaryTableIfExists(DdlOperations.TableName(table));
+        DropGlobalTemporaryTableIfExists(DdlOperations.TableName(table)).WithTable(table);
 
     /// <summary>Starts CreateView using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.View> CreateView(Table table, params IField[] output) =>
@@ -251,7 +251,7 @@ public static partial class DdlOperations
             nodes.Add(EnumLabel(label));
             captures = ParameterValues.MergeCaptured(captures, label.Captured);
         }
-        return new(b.Node with { Actions = [new DefineEnumExpressions(nodes.ToImmutable())] }, captures);
+        return new(b.Node with { Actions = [new DefineEnumExpressions(nodes.ToImmutable())] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     private static SqlNode EnumLabel(Field<string> label)
@@ -315,7 +315,7 @@ public static partial class DdlOperations
             rows.Add(element.Definition);
             captures = ParameterValues.MergeCaptured(captures, element.Captured);
         }
-        return new(b.Node with { Actions = [t with { Elements = rows.ToImmutable() }] }, captures);
+        return new(b.Node with { Actions = [t with { Elements = rows.ToImmutable() }] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     /// <summary>Drops a column by its identifier.</summary>

@@ -125,7 +125,7 @@ public static partial class DdlOperations
     /// <summary>Applies DropConstraint to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Domain> DropConstraint(this DdlBuilder<D.Alter, D.Domain> b, SqlConstraint name) =>
-        b.DropConstraint(DdlOperations.NamedConstraint(name));
+        b.DropConstraint(DdlOperations.NamedConstraint(name)).WithDropConstraint(new SqlConstraintReference(name));
 
     /// <summary>Applies DropConstraint to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -145,7 +145,7 @@ public static partial class DdlOperations
     /// <summary>Applies DropConstraintIfExists to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Domain> DropConstraintIfExists(this DdlBuilder<D.Alter, D.Domain> b, SqlConstraint name) =>
-        b.DropConstraintIfExists(DdlOperations.NamedConstraint(name));
+        b.DropConstraintIfExists(DdlOperations.NamedConstraint(name)).WithDropConstraint(new SqlConstraintReference(name));
 
     /// <summary>Applies DropConstraintIfExists to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -264,7 +264,7 @@ public static partial class DdlOperations
     /// <summary>Applies RenameConstraint to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Domain> RenameConstraint(this DdlBuilder<D.Alter, D.Domain> b, SqlConstraint name) =>
-        b.RenameConstraint(DdlOperations.NamedConstraint(name));
+        b.RenameConstraint(DdlOperations.NamedConstraint(name)).WithRenameConstraint(new SqlConstraintReference(name));
 
     /// <summary>Applies RenameConstraint to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -284,7 +284,7 @@ public static partial class DdlOperations
     /// <summary>Applies RenameConstraintIfExists to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Domain> RenameConstraintIfExists(this DdlBuilder<D.Alter, D.Domain> b, SqlConstraint name) =>
-        b.RenameConstraintIfExists(DdlOperations.NamedConstraint(name));
+        b.RenameConstraintIfExists(DdlOperations.NamedConstraint(name)).WithRenameConstraint(new SqlConstraintReference(name));
 
     /// <summary>Applies RenameConstraintIfExists to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -374,7 +374,7 @@ public static partial class DdlOperations
     /// <summary>Applies To to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Domain> To(this DdlBuilder<D.Alter, D.Domain> b, SqlConstraint name) =>
-        b.To(DdlOperations.NamedConstraint(name));
+        b.To(DdlOperations.NamedConstraint(name)).WithRenameConstraintTo(new SqlConstraintReference(name));
 
     /// <summary>Applies To to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]

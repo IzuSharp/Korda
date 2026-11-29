@@ -53,7 +53,7 @@ public sealed class SqlComposite<T> : SqlCompositeDeclaration
 }
 
 /// <summary>A statically named SQL sequence. Its values are obtained by database execution.</summary>
-public sealed class SqlSequence<T> : IDdlSequenceDeclaration
+public sealed class SqlSequence<T> : IDdlSourceDeclaration
 {
     /// <summary>The qualified database sequence name.</summary>
     public SqlName Name { get; }

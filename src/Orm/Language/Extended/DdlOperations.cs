@@ -31,7 +31,9 @@ public static partial class DdlOperations
 
     internal static DdlBuilder<V, O> Initial<V, O>(DdlVerb verb, DdlObject kind, SqlName? name,
         DdlExistence existence, ImmutableArray<DdlAction> actions) =>
-        new(SqlSemanticBuilder.DdlCommand(verb, kind, name, existence, actions, DdlCommandRequirement.Native), ParameterValues.Empty);
+        new(SqlSemanticBuilder.DdlCommand(verb, kind, name, existence, actions, DdlCommandRequirement.Native), ParameterValues.Empty,
+            sourceDeclaration: name is not null && kind is DdlObject.Table or DdlObject.View or DdlObject.MaterializedView
+                ? new DdlModel.RelationSource(actions is [TruncateTables t] ? [.. t.Tables.Select(n => Table.Define(n))] : [Table.Define(name)]) : null);
 
     internal static DdlBuilder<V, O> Start<V, O>(DdlVerb verb, DdlObject kind, SqlName? name, DdlExistence existence,
         DdlTableScope scope = DdlTableScope.Persistent, bool unique = false, SqlName[]? columns = null)
@@ -78,7 +80,7 @@ public static partial class DdlOperations
     private static DdlBuilder<V, O> With<V, O>(DdlBuilder<V, O> builder, DdlAction action,
         ParameterValues? captures = null, SqlName? target = null) =>
         new(builder.Node with { Actions = [action], Name = target ?? builder.Node.Name },
-            captures is null ? builder.Captured : ParameterValues.MergeCaptured(builder.Captured, captures), sequenceSource: builder.SequenceSource);
+            captures is null ? builder.Captured : ParameterValues.MergeCaptured(builder.Captured, captures), sourceDeclaration: builder.SourceDeclaration);
 
     private static DdlBuilder<D.Alter, O> AlterAction<O>(DdlBuilder<D.Alter, O> builder, DdlAction action,
         ParameterValues? captures = null)
@@ -153,6 +155,7 @@ public static partial class DdlOperations
         switch (complete)
         {
             case DefineTable t:
+                Require(t.OnCommit == DdlCommitMode.Default || t.Scope != DdlTableScope.Persistent, "ON COMMIT requires a temporary table.");
                 var names = t.Elements.Select(e => e switch { TableColumnElement c => c.Column.Name,
                     TableOutputName n => n.Name, _ => null }).OfType<SqlName>().ToArray();
                 DistinctNames(names);
@@ -198,7 +201,7 @@ public static partial class DdlOperations
                 Require(domain.Default is null || domain.BaseType == domain.DefaultType, "The domain default must match its base type.");
                 break;
             case DefineComposite composite:
-                Require(!composite.Attributes.IsEmpty, "A composite type requires attributes.");
+                Require(composite.AllowEmptyAttributes || !composite.Attributes.IsEmpty, "A composite type requires attributes.");
                 DistinctNames(composite.Attributes.Select(c => c.Name));
                 break;
             case DefineEnumExpressions expressions:

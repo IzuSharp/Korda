@@ -104,7 +104,7 @@ public static partial class DdlOperations
             result.Add(constraint.Node);
             captures = ParameterValues.MergeCaptured(captures, constraint.Captured);
         }
-        return new(b.Node with { Actions = [domain with { Constraints = result.ToImmutable() }] }, captures);
+        return new(b.Node with { Actions = [domain with { Constraints = result.ToImmutable() }] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     /// <summary>Defines a named enum representation, including an explicitly empty label list.</summary>
@@ -190,7 +190,7 @@ public static partial class DdlOperations
             elements.Add(new TableIndexElement(index.Node.Name, definition));
             captures = ParameterValues.MergeCaptured(captures, index.Captured);
         }
-        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures);
+        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     /// <summary>Appends a single inline index.</summary>

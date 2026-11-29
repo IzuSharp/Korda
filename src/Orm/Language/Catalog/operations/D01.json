@@ -7966,6 +7966,51 @@
       ]
     },
     {
+      "OperationId": "model.d01.createtable.GetComment",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetComment",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetComment",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlComment>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
       "OperationId": "model.d01.createtable.GetIfNotExists",
       "FamilyId": "D01",
       "NodeKind": "DdlCommandNode",
@@ -8008,6 +8053,470 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetOnCommit",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetOnCommit",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetOnCommit",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetOnCommit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetSelect",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetSelect",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetSelect",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSelect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetStorage",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetStorage",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetStorage",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetStorage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetTable",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetTableElements",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTableElements",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetTableElements",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTableElements",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTableElement>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetTableScope",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTableScope",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetTableScope",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableScope>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetTemporary",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTemporary",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetTemporary",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.GetWithData",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetWithData",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.GetWithData",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetWithData",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableData>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithComment",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithComment",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithComment",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.Nullable`1<Korda.Orm.SqlComment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithDataMode",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithDataMode",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithDataMode",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithDataMode",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableData>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
       ]
     },
     {
@@ -8060,6 +8569,370 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithOnCommit",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithOnCommit",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithOnCommit",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithOnCommit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithSelect",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithSelect",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithSelect",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSelect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithStorage",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithStorage",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithStorage",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithStorage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "storage",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithTable",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithTableElements",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTableElements",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithTableElements",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTableElements",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableElement>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithTableScope",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTableScope",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithTableScope",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableScope>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.createtable.WithTemporary",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTemporary",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.createtable.WithTemporary",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.CreateTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
       ]
     },
     {
@@ -8150,6 +9023,141 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.GetTable",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.GetTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.GetTableScope",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTableScope",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.GetTableScope",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableScope>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.GetTemporary",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTemporary",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.GetTemporary",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
       ]
     },
     {
@@ -8254,6 +9262,1357 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.WithTable",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.WithTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.WithTableScope",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTableScope",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.WithTableScope",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableScope>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.droptable.WithTemporary",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTemporary",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.droptable.WithTemporary",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.DropTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.Expression.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.Expression",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.Expression.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Expression",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.Function.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.Function",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.Function.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Function",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.Function.source",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.Function",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.Function.source",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Function",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.GlobalTemporaryTable.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.GlobalTemporaryTable",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.GlobalTemporaryTable.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "GlobalTemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.GlobalTemporaryTable.option",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.GlobalTemporaryTable",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.GlobalTemporaryTable.option",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "GlobalTemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.LocalTemporaryTable.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.LocalTemporaryTable",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.LocalTemporaryTable.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "LocalTemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.MaterializedView.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.MaterializedView.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.MaterializedView.query",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.MaterializedView.query",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "renderSource",
+              "Type": "System.Func`2<Korda.Orm.Query`1<!!0>,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.MaterializedView.source",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.MaterializedView.source",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.Of.option",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.Of",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.Of.option",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Of",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlTableType",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.Table.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.Table",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.Table.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.TemporaryTable.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.TemporaryTable",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.TemporaryTable.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "TemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.TemporaryTable.option",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.TemporaryTable",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.TemporaryTable.option",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "TemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.View.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.View",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.View.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.View.query",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.View",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.View.query",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "renderSource",
+              "Type": "System.Func`2<Korda.Orm.Query`1<!!0>,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.View.source",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.View",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.View.source",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.get_OnCommit.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.get_OnCommit",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.get_OnCommit.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_OnCommit",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.get_Select.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.get_Select",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.get_Select.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_Select",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.get_Source.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.get_Source",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.get_Source.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_Source",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.tableoptions.get_Type.default",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "relation kind",
+        "optional commit action",
+        "optional original SELECT",
+        "optional exact source text"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.get_Type",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d01.tableoptions.get_Type.default",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "org.jooq.TableOptions",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_Type",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableType"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-OPTIONS-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.truncate.GetCascade",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetCascade",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.truncate.GetCascade",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Truncate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDependencyMode"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.truncate.GetRestartIdentity",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetRestartIdentity",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.truncate.GetRestartIdentity",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Truncate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetRestartIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlIdentityRestart>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.truncate.GetTable",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.truncate.GetTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Truncate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.truncate.WithCascade",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithCascade",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.truncate.WithCascade",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Truncate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "Korda.Orm.SqlDependencyMode",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "DDL-IMMUTABLE-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "model.d01.truncate.WithRestartIdentity",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithRestartIdentity",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.truncate.WithRestartIdentity",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Truncate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithRestartIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "System.Nullable`1<Korda.Orm.SqlIdentityRestart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d01.truncate.WithTable",
+      "FamilyId": "D01",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "The declaration retains its statement result shape.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "model.d01.truncate.WithTable",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Truncate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>"
+        }
+      ],
+      "Fixtures": [
+        "D01-TABLE-MODEL"
       ]
     }
   ],
@@ -16048,8 +18407,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions expression()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.Expression.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Expression",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16058,8 +18426,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions function()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.Function.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Function",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16068,8 +18445,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions function(String source)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.Function.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Function",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16078,8 +18472,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions globalTemporaryTable()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.GlobalTemporaryTable.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "GlobalTemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16088,8 +18491,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions globalTemporaryTable(TableCommitAction onCommit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.GlobalTemporaryTable.option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "GlobalTemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16098,8 +18518,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions globalTemporaryTable(OnCommit onCommit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.GlobalTemporaryTable.option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "GlobalTemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16108,8 +18545,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions localTemporaryTable()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.LocalTemporaryTable.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "LocalTemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16118,8 +18564,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions materializedView(String source)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.MaterializedView.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16128,8 +18591,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions materializedView()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.MaterializedView.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16138,8 +18610,55 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions materializedView(Select<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.MaterializedView.query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "renderSource",
+              "Type": "System.Func`2<Korda.Orm.Query`1<!!0>,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "MaterializedView",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16148,8 +18667,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions of(TableType tableType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.Of.option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Of",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlTableType",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16158,8 +18694,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "OnCommit onCommit()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.get_OnCommit.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_OnCommit",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16168,8 +18713,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "Select<?> select()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.get_Select.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_Select",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16178,8 +18732,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "String source()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.get_Source.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_Source",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16188,8 +18751,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.Table.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16198,8 +18770,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions temporaryTable(TableCommitAction onCommit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.TemporaryTable.option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "TemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16208,8 +18797,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions temporaryTable(OnCommit onCommit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.TemporaryTable.option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "TemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16218,8 +18824,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions temporaryTable()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.TemporaryTable.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "TemporaryTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16228,8 +18843,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableType type()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.get_Type.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "get_Type",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableType"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16238,8 +18862,25 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions view(String source)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.View.source",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16248,8 +18889,55 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions view(Select<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.View.query",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "renderSource",
+              "Type": "System.Func`2<Korda.Orm.Query`1<!!0>,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "select",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -16258,8 +18946,17 @@
       "DeclaringType": "org.jooq.TableOptions",
       "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
       "Signature": "TableOptions view()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.tableoptions.View.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "View",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTableOptions"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
     },
@@ -18234,8 +20931,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $comment(Comment comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithComment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.Nullable`1<Korda.Orm.SqlComment>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18244,8 +20965,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Comment $comment()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetComment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetComment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlComment>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18315,8 +21053,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $onCommit(TableCommitAction onCommit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithOnCommit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithOnCommit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "action",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18325,8 +21087,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "TableCommitAction $onCommit()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetOnCommit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetOnCommit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18335,8 +21114,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $select(Select<?> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithSelect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithSelect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18345,8 +21148,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Select<?> $select()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetSelect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetSelect",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueryOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18355,8 +21175,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SQL $storage()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetStorage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetStorage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18365,8 +21202,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $storage(SQL storage)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithStorage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithStorage",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "storage",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18375,8 +21236,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $table(Table<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18385,8 +21270,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18395,8 +21297,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $tableElements(Collection<? extends TableElement> tableElements)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithTableElements",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTableElements",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableElement>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18405,8 +21331,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends TableElement> $tableElements()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetTableElements",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTableElements",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTableElement>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18415,8 +21358,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $tableScope(TableScope tableScope)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithTableScope",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableScope>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18425,8 +21392,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "TableScope $tableScope()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetTableScope",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableScope>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18435,8 +21419,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $temporary()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetTemporary",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18445,8 +21446,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $temporary(boolean temporary)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithTemporary",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18455,8 +21480,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "WithOrWithoutData $withData()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.GetWithData",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetWithData",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableData>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18465,8 +21507,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CreateTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CreateTable $withData(WithOrWithoutData withData)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.createtable.WithDataMode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithDataMode",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableData>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18597,8 +21663,25 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.GetTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18607,8 +21690,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DropTable $table(Table<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.WithTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18617,8 +21724,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DropTable $tableScope(TableScope tableScope)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.WithTableScope",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "scope",
+              "Type": "System.Nullable`1<Korda.Orm.SqlTableScope>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18627,8 +21758,25 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "TableScope $tableScope()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.GetTableScope",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTableScope",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableScope>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18637,8 +21785,25 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "boolean $temporary()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.GetTemporary",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18647,8 +21812,32 @@
       "DeclaringType": "org.jooq.impl.QOM.DropTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DropTable $temporary(boolean temporary)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.droptable.WithTemporary",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTemporary",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18657,8 +21846,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Truncate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Cascade $cascade()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.truncate.GetCascade",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDependencyMode"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18667,8 +21873,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Truncate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Truncate<R> $cascade(Cascade cascade)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.truncate.WithCascade",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithCascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "Korda.Orm.SqlDependencyMode",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18677,8 +21907,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Truncate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Truncate<R> $restartIdentity(IdentityRestartOption restartIdentity)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.truncate.WithRestartIdentity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithRestartIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "System.Nullable`1<Korda.Orm.SqlIdentityRestart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18687,8 +21941,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Truncate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "IdentityRestartOption $restartIdentity()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.truncate.GetRestartIdentity",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetRestartIdentity",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlIdentityRestart>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18697,8 +21968,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Truncate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Truncate<R> $table(Collection<? extends Table<?>> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.truncate.WithTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -18707,8 +22002,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Truncate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Table<?>> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.d01.truncate.GetTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Truncate,Korda.Orm.Ddl.Table>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Table>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

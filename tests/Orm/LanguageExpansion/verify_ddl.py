@@ -28,9 +28,12 @@ def foreign_key_sql(statements):
             "DELETE FROM ddl_parent WHERE id=1", "SELECT count(*) FROM ddl_child", drop_child, drop_parent]
 
 
-def sqlite_cases(statements, controls, raw_view, foreign, index_model):
+def sqlite_cases(statements, controls, raw_view, foreign, index_model, table_model):
     with sqlite3.connect(":memory:") as db:
         db.execute("PRAGMA foreign_keys=ON")
+        db.execute(table_model[0])
+        assert db.execute("SELECT wr FROM pragma_table_list WHERE name='ddl_model_storage'").fetchone() == (1,)
+        db.execute(table_model[1])
         create_table, create_index, drop_index = index_model
         db.execute(create_table)
         db.execute(create_index)
@@ -65,7 +68,7 @@ def sqlite_cases(statements, controls, raw_view, foreign, index_model):
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view, foreign, index_model):
+def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view, foreign, index_model, domain_types, table_model):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -119,6 +122,18 @@ def server_cases(family, client, statements, controls, domain_statements, routin
         if postgres:
             sql.append("ROLLBACK;")
         assert execute("\n".join(sql)) == ["0"]
+        describe_storage = ("SELECT array_to_string(reloptions, ',') FROM pg_class WHERE oid='ddl_model_storage'::regclass;"
+                            if postgres else "SELECT engine FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='ddl_model_storage';")
+        sql = [prefix, table_model[0] + ";", describe_storage, table_model[1] + ";"]
+        if postgres: sql.append("ROLLBACK;")
+        assert execute("\n".join(sql)) == ["fillfactor=75" if postgres else "InnoDB"]
+        if domain_types:
+            domain, drop_check, enum, composite, rename_label, drop_types, drop_domain = domain_types
+            sql = [prefix, domain + ";", "SELECT 5::model_amount;", drop_check + ";", "SELECT (-1)::model_amount;",
+                   enum + ";", composite + ";", rename_label + ";",
+                   "SELECT enumlabel FROM pg_enum WHERE enumtypid='model_mood'::regtype ORDER BY enumsortorder;",
+                   "SELECT (ROW(7)::model_pair).x;", drop_types + ";", drop_domain + ";", "ROLLBACK;"]
+            assert execute("\n".join(sql)) == ["5", "-1", "a", "c", "7"]
         if sequence_statements:
             create, restart, rename = sequence_statements
             next_value = "SELECT nextval('ddl_seq');" if postgres else "SELECT NEXT VALUE FOR ddl_seq;"
@@ -174,7 +189,8 @@ def main():
                      (directory / "Sqlite.tx.sql").read_text().splitlines(),
                      (directory / "Sqlite.raw-view.sql").read_text().splitlines(),
                      (directory / "Sqlite.foreign.sql").read_text().splitlines(),
-                     (directory / "Sqlite.index-model.sql").read_text().splitlines())
+                     (directory / "Sqlite.index-model.sql").read_text().splitlines(),
+                     (directory / "Sqlite.table-model.sql").read_text().splitlines())
         for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):
@@ -186,7 +202,9 @@ def main():
                              if family in {"PostgreSql", "MariaDb"} else [],
                              (directory / (family + ".raw-view.sql")).read_text().splitlines(),
                              (directory / (family + ".foreign.sql")).read_text().splitlines(),
-                             (directory / (family + ".index-model.sql")).read_text().splitlines())
+                             (directory / (family + ".index-model.sql")).read_text().splitlines(),
+                             (directory / "PostgreSql.domain-type-model.sql").read_text().splitlines() if family == "PostgreSql" else [],
+                             (directory / (family + ".table-model.sql")).read_text().splitlines())
 
 
 if __name__ == "__main__":
