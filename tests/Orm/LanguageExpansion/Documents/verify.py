@@ -20,6 +20,10 @@ def verify_sqlite(directory):
         assert json.loads(result[10]) == {"id": 2, "n": None, "a.b": "A", 'a"b': "B"}, result
         assert json.loads(result[11]) == [1, None], result
         assert db.execute((directory / "sqlite-aggregate.sql").read_text()).fetchone() == (None, None)
+        db.execute("CREATE TABLE json_source(doc TEXT)")
+        number = 12345678901234567890123456789
+        db.execute("INSERT INTO json_source VALUES (?)", (json.dumps({'a."b': number}),))
+        assert db.execute((directory / "sqlite-exact.sql").read_text()).fetchone() == (str(number), str(number), "2")
     print(f"SQLite {sqlite3.sqlite_version} verified JSON null, missing and quoted keys, nesting, mutation and empty aggregates.")
 
 

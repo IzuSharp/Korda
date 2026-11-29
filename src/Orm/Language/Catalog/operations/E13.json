@@ -315,6 +315,68 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlJsonKey",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlJsonKey",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlJsonKey",
+          "MethodName": "Value",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
         }
       ],
       "Fixtures": [
@@ -892,6 +954,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonEntry",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonEntry",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
         }
       ],
       "Fixtures": [
@@ -6526,8 +6648,32 @@
       "DeclaringType": "org.jooq.JSONEntryValueStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONEntryValueStep.java",
       "Signature": "<T> JSONEntry<T> value(T value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.entry-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlJsonKey",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6535,8 +6681,32 @@
       "DeclaringType": "org.jooq.JSONEntryValueStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONEntryValueStep.java",
       "Signature": "<T> JSONEntry<T> value(Select<? extends Record1<T>> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.entry-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlJsonKey",
+          "MethodName": "Value",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6544,8 +6714,25 @@
       "DeclaringType": "org.jooq.JSONEntryValueStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONEntryValueStep.java",
       "Signature": "<T> JSONEntry<T> value(Field<T> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.entry-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlJsonKey",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7206,7 +7393,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> JSONEntry<T> jsonEntry(String key, Select<? extends Record1<T>> value)",
       "OperationId": "document.json-entry",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonEntry",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7347,7 +7565,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> JSONEntry<T> jsonEntry(Field<String> key, Select<? extends Record1<T>> value)",
       "OperationId": "document.json-entry",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonEntry",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

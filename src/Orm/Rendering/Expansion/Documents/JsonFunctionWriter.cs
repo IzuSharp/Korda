@@ -50,7 +50,7 @@ internal static class JsonFunctionWriter
                 return;
             case FunctionId.JsonKeyExists: case FunctionId.JsonbKeyExists:
                 if (pg) { writer.Write("(CAST("); Arg(0); writer.Write(" AS jsonb) ? "); Arg(1); writer.Write(")"); }
-                else if (sqlite) { writer.Write("("); SqliteMember(false); writer.Write(" IS NOT NULL)"); }
+                else if (sqlite) { writer.Write("("); SqliteExtract(false, false); writer.Write(" IS NOT NULL)"); }
                 else { writer.Write("JSON_CONTAINS_PATH("); Arg(0); writer.Write(", 'one', "); Path(false); writer.Write(")"); }
                 return;
             case FunctionId.JsonQuery: case FunctionId.JsonbQuery:
@@ -101,9 +101,18 @@ internal static class JsonFunctionWriter
         {
             if (sqlite)
             {
-                writer.Write(index ? "('$[' || " : "('$.' || json_quote(");
-                Arg(1);
-                writer.Write(index ? " || ']')" : "))");
+                if (index)
+                {
+                    writer.Write("(WITH position(i) AS MATERIALIZED (SELECT "); Arg(1);
+                    writer.Write(") SELECT '$[' || CASE WHEN i < 0 THEN '#' || i ELSE i END || ']' FROM position)");
+                }
+                else
+                {
+                    // Escape quotes inside the key as JSON Unicode escapes. SQLite 3.45's
+                    // path parser rejects a backslash-quoted double quote inside a quoted label.
+                    writer.Write("(WITH encoded(k) AS MATERIALIZED (SELECT json_quote("); Arg(1);
+                    writer.Write(""" )) SELECT CASE WHEN k = 'null' THEN NULL ELSE '$."' || replace(substr(k, 2, length(k) - 2), char(92) || '"', char(92) || 'u0022') || '"' END FROM encoded)""");
+                }
             }
             else
             {
@@ -114,11 +123,11 @@ internal static class JsonFunctionWriter
         }
         void Extract(bool index, bool asText)
         {
-            if (sqlite && !index) { SqliteMember(asText); return; }
-            if (pg || sqlite)
+            if (sqlite) { SqliteExtract(index, asText); return; }
+            if (pg)
             {
                 writer.Write("("); Arg(0); writer.Write(asText ? " ->> " : " -> ");
-                if (sqlite) Path(index); else Arg(1);
+                Arg(1);
                 writer.Write(")");
             }
             else
@@ -128,17 +137,14 @@ internal static class JsonFunctionWriter
                 if (asText) writer.Write(mysql ? ", CAST('null' AS JSON)))" : " AS CHAR), 'null'))");
             }
         }
-        void SqliteMember(bool asText)
+        void SqliteExtract(bool index, bool asText)
         {
-            // json_each compares the unescaped key. SQLite's path parser cannot address every
-            // legal JSON member name (including a double quote) using a generated path.
-            writer.Write("(SELECT CASE items.type WHEN 'null' THEN ");
-            writer.Write(asText ? "NULL" : "'null'");
-            writer.Write(" WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'text' THEN ");
-            writer.Write(asText ? "items.value" : "json_quote(items.value)");
-            writer.Write(" ELSE CAST(items.value AS TEXT) END FROM (SELECT ");
-            Arg(0); writer.Write(" AS doc, "); Arg(1);
-            writer.Write(" AS member) AS inputs CROSS JOIN json_each(inputs.doc) AS items WHERE items.key = inputs.member LIMIT 1)");
+            // The JSON-valued arrow preserves the numeric lexeme even beyond SQLite's integer
+            // and double precision ranges. Unquote only JSON strings when text is requested.
+            if (asText) writer.Write("(WITH matched(v) AS MATERIALIZED (SELECT ");
+            writer.Write("("); Arg(0); writer.Write(" -> "); Path(index); writer.Write(")");
+            if (asText)
+                writer.Write(") SELECT CASE json_type(v) WHEN 'null' THEN NULL WHEN 'text' THEN json_extract(v, '$') ELSE v END FROM matched)");
         }
         void Mutation(string name)
         {

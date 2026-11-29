@@ -42,6 +42,10 @@ internal static class DocumentCases
         var memberEntry = Sql.JsonEntry("amount", 31, SqlTypes.Int32);
         Check(memberEntry.Value.Node is ParameterNode && memberEntry.Key.Node is ParameterNode &&
             Sql.JsonObjectAgg(memberEntry).Node is AggregateCallNode { Arguments: [ParameterNode, ParameterNode] }, "typed JSON member accessors");
+        var staged = Sql.Key("amount");
+        var stagedEntry = staged.Value(Sql.Select(one), SqlTypes.NullableInt32);
+        Check(stagedEntry.Key.Node is ParameterNode && stagedEntry.Value.Node is ScalarSubqueryNode &&
+            staged.Value(two).Key.Node == stagedEntry.Key.Node, "staged key snapshot reused by typed field and scalar-query paths");
         var xml = SqlTypes.Define<string>(new(new("xml"), typeof(string), SqlNullability.NonNull, new()), static v => v);
         var doc = Sql.XmlElement(new(["r"]), Sql.XmlAttributes(one.As("id")), xml, Str("<&"));
         var query = Sql.XmlQuery(Str("/r/text()"), doc, SqlTypes.NullableReference(xml));
@@ -65,6 +69,11 @@ internal static class DocumentCases
             s.Render(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Str("nested"), Sql.JsonArray(one, nil))), Str("nested")).Node));
         File.WriteAllText(Path.Combine(directory, "sqlite-aggregate.sql"), "SELECT " + s.Render(Sql.JsonArrayAgg(one).Node) +
             ", " + s.Render(Sql.JsonObjectAgg(Str("k"), one).Node) + " FROM (SELECT 1 WHERE FALSE)");
+        var stored = Table.Define(new(["json_source"])).Column("doc", Sql.JsonType);
+        File.WriteAllText(Path.Combine(directory, "sqlite-exact.sql"), "SELECT " +
+            s.Render(Sql.JsonGetAttribute(stored, Str("a.\"b")).Node) + ", " +
+            s.Render(Sql.JsonGetAttributeAsText(stored, Str("a.\"b")).Node) + ", " +
+            s.Render(Sql.JsonGetElementAsText(Sql.JsonArray(one, two), Sql.Literal(-1, SqlTypes.Int32)).Node) + " FROM json_source");
         foreach (var (family, name) in new[] { (DatabaseFamily.MySql, "mysql"), (DatabaseFamily.MariaDb, "mariadb") })
         {
             var w = new TestWriter(pg with { Family = family });
