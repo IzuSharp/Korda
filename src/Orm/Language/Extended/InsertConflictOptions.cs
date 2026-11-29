@@ -1,7 +1,7 @@
 namespace Korda.Orm;
 
 /// <summary>Immutable conflict flags, assignments and predicates for the low-level INSERT query surface.</summary>
-public sealed class InsertConflictOptions
+public sealed partial class InsertConflictOptions
 {
     private readonly ConflictBuilder arbiter;
     private readonly ConflictAction? action;
@@ -58,7 +58,7 @@ public sealed class InsertConflictOptions
     public InsertBuilder AsInsert()
     {
         if (action == ConflictAction.DoNothing) return arbiter.DoNothing();
-        if (action != ConflictAction.DoUpdate) return new(arbiter.Node, arbiter.Captured);
+        if (action != ConflictAction.DoUpdate) return new(arbiter.Node, MutationModel.Captures(arbiter.Node, arbiter.Captured));
         var command = assignments.AsInsert();
         return predicate is null ? command : command.ConflictUpdateWhere(predicate);
     }
@@ -92,7 +92,7 @@ public static partial class DmlOperations
     }
 
     /// <summary>Starts low-level conflict options with an any-unique-key intent.</summary>
-    public static InsertConflictOptions ConflictOptions(this InsertBuilder command) => new(command.OnAnyUniqueKey());
+    public static InsertConflictOptions ConflictOptions(this InsertBuilder command) => InsertConflictOptions.Inspect(command);
 
     /// <summary>Starts low-level conflict options using the explicit conflict target.</summary>
     public static InsertConflictOptions ConflictOptions(this ConflictBuilder arbiter) => new(arbiter);

@@ -68,7 +68,7 @@ public static partial class QueryOperations
             var payload = QueryProjection.Payload(field.Field);
             if (!Enum.IsDefined(field.Direction) || !Enum.IsDefined(field.Nulls))
                 throw Diagnostics.Argument("KORM-QUERY-002", nameof(fields), "Invalid ordering policy.");
-            nodes.Add(new(payload.Node, field.Direction, field.Nulls));
+            nodes.Add(new(payload.Node, field.Direction, field.Nulls) { Type = field.Field.TypeDescriptor });
             captures = ParameterValues.MergeCaptured(captures, payload.Captured);
         }
         return (nodes.MoveToImmutable(), captures);

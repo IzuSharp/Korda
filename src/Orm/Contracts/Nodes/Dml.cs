@@ -73,6 +73,7 @@ internal sealed record DeleteNode(TableNode Target, ImmutableArray<SqlNode> Usin
 internal sealed record ExcludedNode(RelationId Target, SqlName Column,
     SqlTypeDescriptor Type) : SqlNode(NodeKind.Excluded)
 {
+    internal string? ColumnConversionId { get; init; }
     // Dialect-rendering copy only. The semantic node retains the original target identity.
     internal string? InputAlias { get; init; }
 }

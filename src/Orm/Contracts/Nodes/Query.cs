@@ -53,7 +53,10 @@ public enum SetOperationKind
     ExceptAll,
 }
 
-internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls);
+internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls)
+{
+    internal SqlTypeDescriptor? Type { get; init; }
+}
 internal sealed record ColumnNode(RelationId Relation, SqlName Name,
     SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column);
 internal sealed record DistinctSpecNode(SelectDistinctKind Kind, ImmutableArray<SqlNode> Keys)
