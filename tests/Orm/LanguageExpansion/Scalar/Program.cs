@@ -17,6 +17,9 @@ internal static partial class Program
         Expect("KORM-BIND-005", () => Sql.OffsetDateTime("2024-02-29T12:34:56+01:00"));
         Expect("KORM-TYPE-001", () => Sql.Instant("2024-02-29 12:34:56"));
         Expect("KORM-TYPE-001", () => Sql.LocalDateTime("2024-02-29T12:34:56Z"));
+        Expect("KORM-QUERY-002", () => Sql.CurrentTimestamp(7));
+        Expect("KORM-QUERY-002", () => Sql.Now(Sql.Literal(-1, SqlTypes.Int32)));
+        Check(Sql.CurrentLocalDateTime(Sql.Literal(2, SqlTypes.Int32)).TypeDescriptor.Facets.Precision == 2, "Structural clock precision");
         VerifyOffsetTimes();
         VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
@@ -161,6 +164,7 @@ internal static partial class Program
         Sqlite("server-date", Sql.CurrentLocalDate());
         Sqlite("server-time", Sql.CurrentTime());
         Sqlite("server-local-time", Sql.CurrentLocalTime());
+        Sqlite("server-clock-precision", Sql.CurrentTimestamp(5));
         Sqlite("server-timestamp", Sql.CurrentTimestamp());
         Sqlite("server-local-timestamp", Sql.CurrentLocalDateTime());
         Sqlite("server-now", Sql.Now());

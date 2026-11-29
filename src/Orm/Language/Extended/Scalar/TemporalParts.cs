@@ -49,6 +49,20 @@ public enum SqlDatePart
 
 internal static class TemporalParts
 {
+    internal static Field<DateTime> Clock(FunctionId operation, int precision)
+    {
+        if (precision is < 0 or > 6) throw Diagnostics.Range("KORM-QUERY-002", nameof(precision), "Expected fractional precision zero through six.");
+        return Clock(operation, ExpressionOperand.Capture(precision, SqlTypes.Int32));
+    }
+
+    internal static Field<DateTime> Clock(FunctionId operation, Field<int> precision)
+    {
+        ArgumentNullException.ThrowIfNull(precision);
+        var node = SqlSemanticBuilder.TemporalClock(operation, precision.Node, precision.TypeDescriptor);
+        var result = node.ResultType == SqlTypes.Timestamp.Descriptor ? SqlTypes.Timestamp : SqlTypes.Define(node.ResultType, SqlTypes.Timestamp);
+        return new(result, node, precision.Captured);
+    }
+
     internal static Field<T> Identity<T>(FunctionId operation, Field<T> value)
     {
         ArgumentNullException.ThrowIfNull(value);
@@ -106,6 +120,16 @@ internal static class TemporalParts
 internal static partial class SqlSemanticBuilder
 {
     internal static T UnaryPlus<T>(T value) where T : class => value ?? throw new ArgumentNullException(nameof(value));
+
+    internal static FunctionNode TemporalClock(FunctionId operation, SqlNode precision, SqlTypeDescriptor type)
+    {
+        if (operation is not (FunctionId.CurrentTimestamp or FunctionId.CurrentLocalDateTime or FunctionId.Now) || type != SqlTypes.Int32.Descriptor)
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalClock", "Expected a server clock and a required Int32 precision.");
+        long p = precision is LiteralNode { Value: TypedLiteral.IntegerValue number } ? number.Value : 6;
+        if (p is < 0 or > 6) throw Diagnostics.Range("KORM-QUERY-002", nameof(precision), "Expected fractional precision zero through six.");
+        var result = SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: (int)p) };
+        return Function(operation, [precision], result, null, false);
+    }
 
     internal static FunctionNode TemporalDuration(FunctionId operation, SqlNode first, SqlTypeDescriptor firstType,
         SqlNode second, SqlTypeDescriptor secondType)
