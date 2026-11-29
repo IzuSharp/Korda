@@ -14,7 +14,8 @@ public static partial class Sql
     public static Condition Condition(Field<bool?> field) => new(field.Node, field.Captured);
 
     /// <summary>Projects a three-valued SQL condition as a nullable Boolean field.</summary>
-    public static Field<bool?> Field(Condition condition) => new(SqlTypes.NullableBoolean, condition.Node, condition.Captured);
+    public static Field<bool?> Field(Condition condition) => new(SqlTypes.NullableBoolean, condition.Node is NoConditionNode
+        ? new LiteralNode(new TypedLiteral.NullValue(), SqlTypes.NullableBoolean.Descriptor) : condition.Node, condition.Captured);
 
     /// <summary>Combines all conditions with SQL AND. The empty conjunction is TRUE.</summary>
     public static Condition And(params Condition[] conditions) => Fold(conditions, BooleanKind.And);
@@ -74,6 +75,8 @@ public static partial class ConditionOperations
     /// <summary>Applies SQL exclusive-or, with UNKNOWN whenever either operand is UNKNOWN.</summary>
     public static Condition Xor(this Condition left, Condition right)
     {
+        if (left.Node is NoConditionNode) return right;
+        if (right.Node is NoConditionNode) return left;
         if (left.Node is TruthNode l && right.Node is TruthNode r)
             return new(SqlSemanticBuilder.Truth(l.Value ^ r.Value), ParameterValues.Empty);
         return new(new PredicateNode(PredicateOperation.Xor, [left.Node, right.Node], PatternQuantifier.One, null),
