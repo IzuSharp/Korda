@@ -1,0 +1,1183 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "A07",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Case.value.0d15a11e9c873f5c048f5f1d",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<V> CaseValueStep<V> value(V value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Case.value.ba88346d9072adac938778c6",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<V> CaseValueStep<V> value(Field<V> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Case.when.16c5bfa0f4587244530ce51f",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Case.when.3f8833bc807242ed4b217f07",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Case.when.63680d7c731bab60d00e957b",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<T> CaseConditionStep<T> when(Condition condition, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Case.when.75a23da48a77351e7e0f9b02",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Case.when.96e323c9950c471776f1c777",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<T> CaseConditionStep<T> when(Condition condition, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Case.when.c0d871f599fced6ac05b28bc",
+      "DeclaringType": "org.jooq.Case",
+      "File": "jOOQ/src/main/java/org/jooq/Case.java",
+      "Signature": "<T> CaseConditionStep<T> when(Condition condition, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.else_.86529e323f57fb7334d0894a",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "Field<T> else_(T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.else_.bdb02dd7eedb095e8259cc8d",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "Field<T> else_(Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.else_.c5c1062177d32d6f08ece869",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "Field<T> else_(Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.otherwise.29576640adce1a318a7d055f",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "Field<T> otherwise(Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.otherwise.4760195206350da59c4f29da",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "Field<T> otherwise(Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.otherwise.b2ee60a6e76e8b17f7d7df83",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "Field<T> otherwise(T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.when.11e8df44f63efbf2d24b782b",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "CaseConditionStep<T> when(Field<Boolean> condition, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.when.23a09ca1e2d37c7102995484",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "CaseConditionStep<T> when(Field<Boolean> condition, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.when.6eddc9cce0bb8dd388ed352a",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "CaseConditionStep<T> when(Field<Boolean> condition, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.when.b124417d9f89ac6495eba208",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "CaseConditionStep<T> when(Condition condition, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.when.cb1a2f698fb9a3a4d386658c",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "CaseConditionStep<T> when(Condition condition, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseConditionStep.when.e8142f86d70d58e133d46eb7",
+      "DeclaringType": "org.jooq.CaseConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
+      "Signature": "CaseConditionStep<T> when(Condition condition, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.mapFields.c8b64ec85c02c8fdd8fbf90f",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> mapFields(Map<? extends Field<V>, ? extends Field<T>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.mapValues.eb95b693fdf39ef50d8f585b",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> mapValues(Map<V, T> values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.when.002b29456c08be3d3e5a8dc1",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> when(V compareValue, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.when.396185e5b5cc7a99bb66aca0",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> when(V compareValue, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.when.4bc8d3636aec58f56fd81f9c",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> when(Field<V> compareValue, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.when.620149577c730347b40db271",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> when(Field<V> compareValue, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.when.b983974a0e8cd8eb3e0036bc",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> when(V compareValue, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseValueStep.when.d78d63eff7d139f4ecd59a91",
+      "DeclaringType": "org.jooq.CaseValueStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
+      "Signature": "<T> CaseWhenStep<V, T> when(Field<V> compareValue, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.else_.86529e323f57fb7334d0894a",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "Field<T> else_(T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.else_.bdb02dd7eedb095e8259cc8d",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "Field<T> else_(Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.mapFields.01f1146ec15708a94f8539a2",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "CaseWhenStep<V, T> mapFields(Map<? extends Field<V>, ? extends Field<T>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.mapValues.150de8a273c49096107070ff",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "CaseWhenStep<V, T> mapValues(Map<V, T> values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.otherwise.29576640adce1a318a7d055f",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "Field<T> otherwise(Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.otherwise.b2ee60a6e76e8b17f7d7df83",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "Field<T> otherwise(T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.when.25930eb89afe5905b98145fd",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "CaseWhenStep<V, T> when(V compareValue, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.when.300209a0fa511a5d69bf2ef7",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "CaseWhenStep<V, T> when(Field<V> compareValue, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.when.8b78f0e8c79fc64fe5a1618f",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "CaseWhenStep<V, T> when(V compareValue, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.CaseWhenStep.when.f6b8003233e6fc83dc0a1004",
+      "DeclaringType": "org.jooq.CaseWhenStep",
+      "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
+      "Signature": "CaseWhenStep<V, T> when(Field<V> compareValue, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.coalesce.c7babff9554a9775769b1ebf",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> coalesce(T option, T... options)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.coalesce.e9ed91b8bf811791d6390f5a",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> coalesce(Field<T> option, Field<?>... options)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.decode.03c78c94dbfd5c73f967d8fc",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "<Z> Field<Z> decode(Field<T> search, Field<Z> result, Field<?>... more)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.decode.185690e5d8a3f7943461d774",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "<Z> Field<Z> decode(T search, Z result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.decode.73b5400cca9693a59785f521",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "<Z> Field<Z> decode(T search, Z result, Object... more)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.decode.d0b966cfdd27a4e16a756b19",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "<Z> Field<Z> decode(Field<T> search, Field<Z> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.greatest.3f5690efb54b41cba1fdc7a0",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> greatest(Field<?>... others)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.greatest.9a514d1decf3eeec5bcc003c",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> greatest(T... others)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.least.69628ce56640b894abb0884e",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> least(T... others)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.least.9b9efacefb748eaf780c5389",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> least(Field<?>... others)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.nullif.5f0b4b95756c7d85f10b6103",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> nullif(T other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.nullif.94c0e0e21131137a9e5e8d47",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> nullif(Field<T> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.nvl.7c462318a94d19d7500da065",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> nvl(Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.nvl.ef80cfbc8186e2afa70fff2a",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Field<T> nvl(T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.nvl2.512ab42850196c891295fb8f",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "<Z> Field<Z> nvl2(Field<Z> valueIfNotNull, Field<Z> valueIfNull)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.nvl2.76075b23412f7ce38d1f18c7",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "<Z> Field<Z> nvl2(Z valueIfNotNull, Z valueIfNull)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.case_.93032b6d1b4c8fd028063f1d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<V> CaseValueStep<V> case_(V value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.case_.a3666c5a3c9ca7d7003e8a1d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Case case_()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.case_.ebddbd4a35b504ceb12f3cc6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<V> CaseValueStep<V> case_(Field<V> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.choose.034b57f5acb16735460e7054",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> choose(Field<Integer> index, Field<T>... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.choose.18223589c90b2c37253ba9e4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> choose(int index, T... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.choose.1d9b5fae842c40a80d45fc96",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<V> CaseValueStep<V> choose(Field<V> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.choose.55e7e7661e39762e13f544f5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<V> CaseValueStep<V> choose(V value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.choose.6ea849f2e6cb72ec9d798171",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> choose(int index, Field<T>... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.choose.b79af4ef0ec043b88de230f7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> choose(Field<Integer> index, T... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.choose.dc491ee4dd842de0bd6deebb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Case choose()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.coalesce.483482fae685a571876e51c6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> coalesce(Field<T> field, T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.coalesce.8af93518c590059e34302f4f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> coalesce(Field<T> field, Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.coalesce.a24856ad294ea1ed27d66316",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> coalesce(T value, T... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.decode.02913cadabc6ae0b0d7693ef",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z, T> Field<Z> decode(Field<T> value, Field<T> search, Field<Z> result, Field<?>... more)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.decode.0cad9bd563c98b877dbc6a44",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Case decode()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.decode.57fa694321e57062ae7c79fa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z, T> Field<Z> decode(T value, T search, Z result, Object... more)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.decode.666ccd336790b305fed9cc22",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z, T> Field<Z> decode(Field<T> value, Field<T> search, Field<Z> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.decode.cc0aa6a2a2649e4a29bfe959",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z, T> Field<Z> decode(T value, T search, Z result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.greatest.25262155758ebe8e9fa82b07",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> greatest(T value, T... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.greatest.e15e4e829a68fdf940d30bd1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> greatest(Field<T> field, Field<?>... others)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.if_.20aa0319574e58f92a177ffc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> if_(Condition condition, Field<T> ifTrue, Field<T> ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.if_.3c65b0a95ce2ff7e0c763015",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> if_(Condition condition, Field<T> ifTrue, T ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.if_.c78be645854b6bb466ba7af1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> if_(Condition condition, T ifTrue, Field<T> ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.if_.dbc469814d4440b9bb36e210",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> if_(Condition condition, T ifTrue, T ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ifnull.09a140b5ce18b2b448c835db",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> ifnull(T value, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ifnull.29c3242fb2ac998e9c6e4869",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> ifnull(Field<T> value, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ifnull.83bdff1ed1994fd6a3934e1a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> ifnull(Field<T> value, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.ifnull.c93a605b3024b38365096551",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> ifnull(T value, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.iif.44874ea17255cebb255b7bff",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> iif(Condition condition, T ifTrue, Field<T> ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.iif.aa538b385e6c4580009db8a3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> iif(Condition condition, Field<T> ifTrue, T ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.iif.ab31de2d018281245e1b6617",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> iif(Condition condition, T ifTrue, T ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.iif.c79520c82744605026fe352a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> iif(Condition condition, Field<T> ifTrue, Field<T> ifFalse)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.isnull.3022f821a53cef047fa4e52a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> isnull(T value, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.isnull.5f5a7a48ab08ce6efbd27143",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> isnull(Field<T> value, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.isnull.a1fbff4872c443bb4a4e942b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> isnull(T value, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.isnull.b7d519a1902337e2d0cfa871",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> isnull(Field<T> value, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.least.b4574bed94f02b8c250ed716",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> least(T value, T... values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.least.e46b28f9ce9ca47d85825d25",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> least(Field<T> field, Field<?>... others)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nullif.20e5665bb4f082b7216bcc56",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nullif(T value, T other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nullif.9f8bac9a86508f15598363bc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nullif(T value, Field<T> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nullif.b6bac1e31b4f2b5fa1fc2157",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nullif(Field<T> value, Field<T> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nullif.bf0a41cc10e5a1c921e3a64e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nullif(Field<T> value, T other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl.1b7f0af822302f30651818e5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nvl(Field<T> value, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl.9499785b9e9240e2a489ffee",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nvl(T value, T defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl.a997d3f2446b0ad572f358e9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nvl(T value, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl.f816d92c335c758304e87721",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> nvl(Field<T> value, Field<T> defaultValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl2.1235e42c6ad72d5ada10b117",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z> Field<Z> nvl2(Field<?> value, Z valueIfNotNull, Z valueIfNull)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl2.52e5ad99586885bd5370d61d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z> Field<Z> nvl2(Field<?> value, Field<Z> valueIfNotNull, Field<Z> valueIfNull)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl2.6e33a52c710f60f27619e469",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z> Field<Z> nvl2(Field<?> value, Field<Z> valueIfNotNull, Z valueIfNull)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nvl2.81d9c3097f9738e43308edd9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Z> Field<Z> nvl2(Field<?> value, Z valueIfNotNull, Field<Z> valueIfNull)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.when.16c5bfa0f4587244530ce51f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.when.3f8833bc807242ed4b217f07",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.when.63680d7c731bab60d00e957b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> CaseConditionStep<T> when(Condition condition, Field<T> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.when.75a23da48a77351e7e0f9b02",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.when.96e323c9950c471776f1c777",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> CaseConditionStep<T> when(Condition condition, T result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.when.c0d871f599fced6ac05b28bc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> CaseConditionStep<T> when(Condition condition, Select<? extends Record1<T>> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.CaseSearched",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CaseSearched",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CaseSimple",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CaseSimple",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Choose",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Choose",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Coalesce",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Coalesce",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Decode",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Decode",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.FieldFunction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.FieldFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Greatest",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Greatest",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Iif",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Iif",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Least",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Least",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Nullif",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Nullif",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Nvl",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Nvl",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Nvl2",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Nvl2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractCaseSimple",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractCaseSimple.java",
+      "Symbol": "org.jooq.impl.AbstractCaseSimple.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CaseSearched",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CaseSearched.java",
+      "Symbol": "org.jooq.impl.CaseSearched.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Choose",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Choose.java",
+      "Symbol": "org.jooq.impl.Choose.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Coalesce",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Coalesce.java",
+      "Symbol": "org.jooq.impl.Coalesce.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.FieldFunction",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FieldFunction.java",
+      "Symbol": "org.jooq.impl.FieldFunction.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Greatest",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Greatest.java",
+      "Symbol": "org.jooq.impl.Greatest.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Iif",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Iif.java",
+      "Symbol": "org.jooq.impl.Iif.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Least",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Least.java",
+      "Symbol": "org.jooq.impl.Least.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Nullif",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Nullif.java",
+      "Symbol": "org.jooq.impl.Nullif.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Nvl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Nvl.java",
+      "Symbol": "org.jooq.impl.Nvl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Nvl2",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Nvl2.java",
+      "Symbol": "org.jooq.impl.Nvl2.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

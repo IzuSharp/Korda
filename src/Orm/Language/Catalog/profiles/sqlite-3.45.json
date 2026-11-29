@@ -1,0 +1,18 @@
+{
+  "FormatVersion": 1,
+  "RuleSetId": "sqlite-3.45",
+  "ProfileDomain": {
+    "Family": "Sqlite",
+    "MinimumVersion": "3.45.0",
+    "MaximumExclusive": "4.0.0",
+    "Placeholders": "Named",
+    "RequiredSettings": {
+      "double_quoted_string_literals": "disallowed",
+      "json": "required",
+      "max_parameters": "32766",
+      "returning": "required",
+      "rules_version": "0.3.0"
+    }
+  },
+  "Entries": []
+}

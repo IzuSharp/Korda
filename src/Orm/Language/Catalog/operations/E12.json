@@ -1,0 +1,44 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E12",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Lambda1.$arg1.d9f9636c9571edbe87b78139",
+      "DeclaringType": "org.jooq.Lambda1",
+      "File": "jOOQ/src/main/java/org/jooq/Lambda1.java",
+      "Signature": "Q1 $arg1()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Lambda1.$result.c8330ed04cd9f264d0bc16d1",
+      "DeclaringType": "org.jooq.Lambda1",
+      "File": "jOOQ/src/main/java/org/jooq/Lambda1.java",
+      "Signature": "QR $result()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lambda.091f1bacf5330726f534f070",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<Q1 extends QueryPart, QR extends QueryPart> Lambda1<Q1, QR> lambda(Q1 arg1, QR result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "renderer.LambdaImpl1",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LambdaImpl1.java",
+      "Symbol": "org.jooq.impl.LambdaImpl1.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

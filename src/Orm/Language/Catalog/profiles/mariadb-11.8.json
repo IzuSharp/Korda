@@ -1,0 +1,30 @@
+{
+  "FormatVersion": 1,
+  "RuleSetId": "mariadb-11.8",
+  "ProfileDomain": {
+    "Family": "MariaDb",
+    "MinimumVersion": "11.8.0",
+    "MaximumExclusive": "11.9.0",
+    "Placeholders": "Named",
+    "RequiredSettings": {
+      "EMPTY_STRING_IS_NULL": "off",
+      "HIGH_NOT_PRECEDENCE": "off",
+      "NO_BACKSLASH_ESCAPES": "on",
+      "ONLY_FULL_GROUP_BY": "on",
+      "ORACLE": "off",
+      "SIMULTANEOUS_ASSIGNMENT": "off",
+      "STRICT_TRANS_TABLES": "on",
+      "character_set_connection": "utf8mb4",
+      "command_transport": "mysqlconnector.text",
+      "lower_case_table_names": [
+        "0",
+        "1",
+        "2"
+      ],
+      "max_parameters": "65535",
+      "rules_version": "0.3.0",
+      "time_zone": "+00:00"
+    }
+  },
+  "Entries": []
+}

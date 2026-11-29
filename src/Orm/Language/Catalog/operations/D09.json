@@ -1,0 +1,389 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D09",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.grant.07dacb60a8c8fb89c001b8b5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "GrantOnStep grant(Privilege privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.grant.7d177f0cfbb9f710ad28dd12",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "GrantOnStep grant(Privilege... privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.grant.99ecba3cdb4d9830b4da4e42",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "GrantOnStep grant(Collection<? extends Privilege> privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revoke.72a18afa6c5b789ce0b784d9",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revoke(Privilege... privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revoke.967ce63bf7f6dc76ad0ca8bb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revoke(Privilege privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revoke.c2a707ca4d0c12e3a449af9e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revoke(Collection<? extends Privilege> privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revokeGrantOptionFor.265771d39f7b405692ba40f0",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revokeGrantOptionFor(Privilege privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revokeGrantOptionFor.82fc802f293a28bf863183d2",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revokeGrantOptionFor(Privilege... privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revokeGrantOptionFor.8636b07c4a22ac60b88539b8",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revokeGrantOptionFor(Collection<? extends Privilege> privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantOnStep.on.729f24d080faab68eb4121c9",
+      "DeclaringType": "org.jooq.GrantOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
+      "Signature": "GrantToStep on(Name on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantOnStep.on.b214705f835e9aede18a0053",
+      "DeclaringType": "org.jooq.GrantOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
+      "Signature": "GrantToStep on(String on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantOnStep.on.e992801745adc9001d559315",
+      "DeclaringType": "org.jooq.GrantOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
+      "Signature": "GrantToStep on(Table<?> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantToStep.to.48a104569ade0947746fad7b",
+      "DeclaringType": "org.jooq.GrantToStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantToStep.java",
+      "Signature": "GrantWithGrantOptionStep to(User to)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantToStep.to.99bcd8893e09985ce2c5f5c6",
+      "DeclaringType": "org.jooq.GrantToStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantToStep.java",
+      "Signature": "GrantWithGrantOptionStep to(Role to)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantToStep.toPublic.c403146d921c0815f7c999b8",
+      "DeclaringType": "org.jooq.GrantToStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantToStep.java",
+      "Signature": "GrantWithGrantOptionStep toPublic()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantWithGrantOptionStep.withGrantOption.44376cdd31cdb5b1fcf686c3",
+      "DeclaringType": "org.jooq.GrantWithGrantOptionStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantWithGrantOptionStep.java",
+      "Signature": "GrantFinalStep withGrantOption()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeFromStep.from.54f843c59484985cb002dfeb",
+      "DeclaringType": "org.jooq.RevokeFromStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFromStep.java",
+      "Signature": "RevokeFinalStep from(User from)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeFromStep.from.dfd351c1859562c94fbe8dc2",
+      "DeclaringType": "org.jooq.RevokeFromStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFromStep.java",
+      "Signature": "RevokeFinalStep from(Role from)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeFromStep.fromPublic.46792e2ead11277664234331",
+      "DeclaringType": "org.jooq.RevokeFromStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFromStep.java",
+      "Signature": "RevokeFinalStep fromPublic()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeOnStep.on.7f182291e85b242936ef8457",
+      "DeclaringType": "org.jooq.RevokeOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
+      "Signature": "RevokeFromStep on(Name on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeOnStep.on.8214faf5b034eb132552e4f1",
+      "DeclaringType": "org.jooq.RevokeOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
+      "Signature": "RevokeFromStep on(String on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeOnStep.on.d9963001abc1c4974f6bdb6e",
+      "DeclaringType": "org.jooq.RevokeOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
+      "Signature": "RevokeFromStep on(Table<?> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.grant.32bf2fc1f4a40d5fff4edf63",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.GrantOnStep grant(Privilege privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.grant.6862c2a92237d6384b91e5b5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.GrantOnStep grant(Collection<? extends Privilege> privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.grant.9895103bd9497d5c76ea8a01",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.GrantOnStep grant(Privilege... privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.privilege.3fcbaab1c6dec3e0e43af2bc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Privilege privilege(String privilege)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revoke.37047321fea32434d2ef3b7f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revoke(Collection<? extends Privilege> privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revoke.4fb3ecaaae751a4585917aef",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revoke(Privilege... privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revoke.f3df845824b571b8cb2c85fc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revoke(Privilege privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revokeGrantOptionFor.bd9ace581c8ada2b801aa0f9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revokeGrantOptionFor(Privilege... privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revokeGrantOptionFor.d894fa229fcbe1a0afa05ad9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revokeGrantOptionFor(Collection<? extends Privilege> privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revokeGrantOptionFor.e1bbe6de0abce77adf45ee01",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revokeGrantOptionFor(Privilege privileges)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.role.c26a5fbf9fe6f5aa3536658e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Role role(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.role.dfdb5231e23d791a247efac8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Role role(String name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.user.377a1a2431241ecad5e086e2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "User user(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.user.b71f3609321e27516c4a0caa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "User user(String name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.Grant",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Grant",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Revoke",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Revoke",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.GrantImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/GrantImpl.java",
+      "Symbol": "org.jooq.impl.GrantImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.PrivilegeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PrivilegeImpl.java",
+      "Symbol": "org.jooq.impl.PrivilegeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RevokeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RevokeImpl.java",
+      "Symbol": "org.jooq.impl.RevokeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RoleImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RoleImpl.java",
+      "Symbol": "org.jooq.impl.RoleImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UserImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UserImpl.java",
+      "Symbol": "org.jooq.impl.UserImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "M06",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.queries.7d49560d5ec4bfe6791db43b",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries queries(Collection<? extends Query> queries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.queries.c64bb28f2eb5f43cbbe01e7f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries queries(Query... queries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.$queries.924fc6a8b8e4b9c873fef5d6",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "UnmodifiableList<? extends Query> $queries()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.batch.3e1dc943bd5f6643febbc321",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "Batch batch()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.block.8129070d44007a000b1eaf04",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "Block block()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.concat.551c8c2ea34c24cf6dea0a52",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "Queries concat(Queries other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.executeBatch.d23cd86b3f9057fb7dd31f4f",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "int @NotNull [] executeBatch()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.fetchMany.7b896236b00027f56005ad30",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "Results fetchMany()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.queries.63cc9c098fe3094d6bbf1612",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "Query @NotNull [] queries()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Queries.queryStream.80cc1113f17c5324f30ea9f2",
+      "DeclaringType": "org.jooq.Queries",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Signature": "Stream<Query> queryStream()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.queries.7d49560d5ec4bfe6791db43b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Queries queries(Collection<? extends Query> queries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.queries.c64bb28f2eb5f43cbbe01e7f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Queries queries(Query... queries)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "renderer.QueriesImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QueriesImpl.java",
+      "Symbol": "org.jooq.impl.QueriesImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "Q10",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.SelectForUpdateOfStep.of.116a0d82dff5740d0d61789a",
+      "DeclaringType": "org.jooq.SelectForUpdateOfStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateOfStep.java",
+      "Signature": "SelectForUpdateWaitStep<R> of(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateOfStep.of.32636cd82680fd47fb5fc438",
+      "DeclaringType": "org.jooq.SelectForUpdateOfStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateOfStep.java",
+      "Signature": "SelectForUpdateWaitStep<R> of(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateOfStep.of.c1e905fe537234fab1413bdc",
+      "DeclaringType": "org.jooq.SelectForUpdateOfStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateOfStep.java",
+      "Signature": "SelectForUpdateWaitStep<R> of(Table<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateStep.forKeyShare.20081ecb7e625bf07a3abd97",
+      "DeclaringType": "org.jooq.SelectForUpdateStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
+      "Signature": "SelectForUpdateOfStep<R> forKeyShare()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateStep.forNoKeyUpdate.5651e677b8e3e9ef73f669ec",
+      "DeclaringType": "org.jooq.SelectForUpdateStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
+      "Signature": "SelectForUpdateOfStep<R> forNoKeyUpdate()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateStep.forShare.c32b30451078c8621b7fbb77",
+      "DeclaringType": "org.jooq.SelectForUpdateStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
+      "Signature": "SelectForUpdateOfStep<R> forShare()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateStep.forUpdate.f01bb3d8d1100a30cbbac3d8",
+      "DeclaringType": "org.jooq.SelectForUpdateStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
+      "Signature": "SelectForUpdateOfStep<R> forUpdate()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateStep.withCheckOption.64a40d435eeeec7cc26a2d13",
+      "DeclaringType": "org.jooq.SelectForUpdateStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
+      "Signature": "SelectFinalStep<R> withCheckOption()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateStep.withReadOnly.ec62764709dec413ffd4fea8",
+      "DeclaringType": "org.jooq.SelectForUpdateStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateStep.java",
+      "Signature": "SelectFinalStep<R> withReadOnly()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateWaitStep.noWait.11515e0b178685ff147a81f1",
+      "DeclaringType": "org.jooq.SelectForUpdateWaitStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateWaitStep.java",
+      "Signature": "SelectForStep<R> noWait()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateWaitStep.skipLocked.c80f34695949f9be8de7e572",
+      "DeclaringType": "org.jooq.SelectForUpdateWaitStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateWaitStep.java",
+      "Signature": "SelectForStep<R> skipLocked()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectForUpdateWaitStep.wait.ab5cb364ad8dee7eb53e4eae",
+      "DeclaringType": "org.jooq.SelectForUpdateWaitStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForUpdateWaitStep.java",
+      "Signature": "SelectForStep<R> wait(int seconds)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForKeyShare.60a2b3cd53028d2631f37eb0",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForKeyShare(boolean forKeyShare)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForLockModeNoWait.bfee739c87a02e7e557cbc8e",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForLockModeNoWait()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForLockModeOf.1b9f064f249487edf0f2d181",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForLockModeOf(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForLockModeOf.35c03b0078e6bad91857c132",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForLockModeOf(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForLockModeOf.64c1473c77e7e1e01ebd3977",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForLockModeOf(Table<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForLockModeSkipLocked.b7e8c0fba9afc2695360586a",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForLockModeSkipLocked()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForLockModeWait.0caa38f35cd54ca85260e884",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForLockModeWait(int seconds)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForNoKeyUpdate.0146524521b4dd425dfe15a7",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForNoKeyUpdate(boolean forNoKeyUpdate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForShare.e14a4f03e7e82a026677063b",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForShare(boolean forShare)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForUpdate.787ed315a324e8e24ce9a9dd",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForUpdate(boolean forUpdate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForUpdateNoWait.a5cbf4c4327cfddc0907c083",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForUpdateNoWait()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForUpdateOf.5a96290e69b41a727f973791",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForUpdateOf(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForUpdateOf.c4b6f837b4742fc7dd7646b6",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForUpdateOf(Table<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForUpdateOf.d15adcf51ac9b3ac6048eada",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForUpdateOf(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForUpdateSkipLocked.511272b151bdc37d0af3a125",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForUpdateSkipLocked()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.setForUpdateWait.870ae1cf711b603be930d181",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void setForUpdateWait(int seconds)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "renderer.ForLock",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ForLock.java",
+      "Symbol": "org.jooq.impl.ForLock.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

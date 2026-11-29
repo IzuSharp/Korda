@@ -1,0 +1,159 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E00",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.0b30eaa0a7e0355193d2f9cd",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.5dac6b5fe23776eb23264fac",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Field<Boolean> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.5dfed2329e10325af44dbd5e",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.6432f4dbfc635dc86138b09e",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.695325f8c7577ce431d6b9c1",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.79afd01e3140c96cca6775e7",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.9ca4b6d55484273567832a5a",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.f98aebfff309617dc37308c0",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFunction.$filterWhere.944fcdb0de2273e3051f8c94",
+      "DeclaringType": "org.jooq.AggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFunction.java",
+      "Signature": "Condition $filterWhere()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.orderBy.3c2d44b4fa318ea07a70effb",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.orderBy.bef6bfbc8d3dde92a0a7ca85",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.withinGroupOrderBy.0cf1da5325f0c6435d4236c6",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> withinGroupOrderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.withinGroupOrderBy.30c03e22a0c6237ca67b4781",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> withinGroupOrderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunctionOfDeferredType.withinGroupOrderBy.24c14c45e0f42f556e504644",
+      "DeclaringType": "org.jooq.OrderedAggregateFunctionOfDeferredType",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunctionOfDeferredType.java",
+      "Signature": "<T> AggregateFilterStep<T> withinGroupOrderBy(OrderField<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.AggregateFunction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.OrderedAggregateFunction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.OrderedAggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractAggregateFunction",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractAggregateFunction.java",
+      "Symbol": "org.jooq.impl.AbstractAggregateFunction.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}
