@@ -30,15 +30,17 @@ internal static class JsonArrayQueryWriter
         }
         if (binary || node.Returning != null) throw Unsupported("returning");
         bool maria = writer.Profile.Family == DatabaseFamily.MariaDb;
-        if (maria && !RelationalValidator.ProvesAtMostOne(query)) throw Unsupported("group-concat-limit");
+        if (maria && QuantifiedComparisons.OuterReferences(query).Count != 0) throw Unsupported("correlated-materialization");
+        bool single = maria && RelationalValidator.ProvesAtMostOne(query);
         bool sqlite = writer.Profile.Family == DatabaseFamily.Sqlite;
         if (!sqlite && !maria && writer.Profile.Family != DatabaseFamily.MySql) throw Unsupported("profile");
         ImmutableArray<SortNode> order = query switch { SelectNode select => select.OrderBy, SetNode set => set.OrderBy, _ => [] };
-        foreach (var sort in maria ? ImmutableArray<SortNode>.Empty : order)
+        foreach (var sort in single ? ImmutableArray<SortNode>.Empty : order)
             if (!(sort.Expression is AliasNode alias && alias.Alias == item.Alias) &&
                 !QueryExpressions.Equivalent(SqlSemanticBuilder.Unalias(sort.Expression), SqlSemanticBuilder.Unalias(item.Expression)))
                 throw Unsupported("unprojected-order");
-        var relationName = new ExpansionNames(query).Take("json_rows");
+        var names = new ExpansionNames(query);
+        var relationName = names.Take("json_rows");
         var column = writer.Quote(new([relationName, item.Alias]));
         string value = item.Type.Id.Value switch
         {
@@ -48,7 +50,13 @@ internal static class JsonArrayQueryWriter
             "int16" or "int32" or "int64" or "float32" or "float64" or "text" => column,
             _ => throw Unsupported("scalar-encoding")
         };
-        if (maria) writer.Write("COALESCE((SELECT JSON_ARRAY(" + value + ")");
+        if (single) writer.Write("COALESCE((SELECT JSON_ARRAY(" + value + ")");
+        else if (maria)
+        {
+            if (item.Type.Id.Value is "float32" or "float64") throw Unsupported("scalar-encoding");
+            writer.Write("COALESCE((SELECT ");
+            MariaJsonAggregateWriter.WriteArray(() => writer.Write(value), Order, writer);
+        }
         else if (sqlite)
         {
             writer.Write("(SELECT json_group_array(" + value);
@@ -66,7 +74,15 @@ internal static class JsonArrayQueryWriter
             }
         }
         writer.Write(" FROM (");
-        writer.Visit(query, 0);
+        if (maria)
+        {
+            // A LIMIT barrier prevents derived_merge even when the inner query is
+            // otherwise mergeable. The value and sort/NULL checks read a single cell.
+            writer.Write("SELECT * FROM (");
+            writer.Visit(query, 0);
+            writer.Write(") AS " + writer.Quote(new([names.Take("json_input")])) + " LIMIT 18446744073709551615");
+        }
+        else writer.Visit(query, 0);
         writer.Write(") AS " + writer.Quote(new([relationName])));
         if (node.NullPolicy == DocumentNullPolicy.Absent) writer.Write(" WHERE " + column + " IS NOT NULL");
         writer.Write(sqlite ? ")" : " LIMIT 1), JSON_ARRAY())");
