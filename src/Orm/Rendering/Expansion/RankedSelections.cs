@@ -66,9 +66,30 @@ internal static class RankedSelections
         if (source.Seek is not null) throw ExpansionSelect.Unsupported(profile, "select.seek-through-derived");
     }
 
-    private sealed class Layers(SelectNode source, SqlProfile profile)
+    // Keep the aggregate collection in the caller's group or frame. The scalar fold reads
+    // that projected value from outside, including for literal and volatile operands.
+    internal static SelectNode Product(SelectNode source, SqlProfile profile)
+    {
+        RequireMovable(source, profile);
+        var layers = new Layers(source, profile, product: true);
+        var outer = layers.Final(layers.InnerId);
+        var having = source.Having;
+        if (ProductSqlWriter.Contains(having))
+        {
+            if (source.Projection.Any(item => QueryExpressions.ContainsWindow(item.Expression)) ||
+                source.OrderBy.Any(sort => QueryExpressions.ContainsWindow(sort.Expression)))
+                throw ExpansionSelect.Unsupported(profile, "product.having-before-window");
+            outer = outer with { Where = layers.Translate(having!, layers.InnerId) };
+            having = null;
+        }
+        var inner = layers.Inner() with { Having = having };
+        return outer with { From = new DerivedTableNode(inner, layers.InnerId, layers.Names.Take("__korda_products")) };
+    }
+
+    private sealed class Layers(SelectNode source, SqlProfile profile, bool product = false)
     {
         internal readonly SqlProfile Profile = profile;
+        internal readonly bool Product = product;
         internal readonly ProjectionItem[] Visible = [.. source.Projection];
         internal readonly ExpansionNames Names = new(source);
         internal readonly RelationId InnerId = RelationId.Allocate();
@@ -114,6 +135,17 @@ internal static class RankedSelections
                     return new Lift(layers, into, locals.Except(ExpansionSelect.Locals(nested)), false).Children(nested);
                 if (node is SetNode set)
                     return new Lift(layers, into, locals, false).Children(set);
+                if (phase && layers.Product && ProductSqlWriter.Match(node) is { } product)
+                {
+                    var collect = new ProductCollection(product, node as OverNode);
+                    var collectionItem = layers.Add(collect, SqlTypes.Text.Descriptor, "__korda_factors");
+                    return new ProductFold(ExpansionSelect.Column(into, collectionItem), product.Distinct,
+                        SqlSemanticBuilder.RelationalFieldType(product.Arguments[0])!.Id.Value);
+                }
+                if (phase && layers.Product && (QueryExpressions.IsAggregate(node) || QueryExpressions.IsWindow(node)) && ProductSqlWriter.Contains(node))
+                    throw ExpansionSelect.Unsupported(layers.Profile, "product.nested-group-and-window");
+                if (phase && node is AliasNode productAlias && layers.Product && ProductSqlWriter.Contains(productAlias.Expression))
+                    return Visit(productAlias.Expression);
                 if (phase && node is AliasNode named)
                 {
                     var value = SqlSemanticBuilder.Unalias(named);

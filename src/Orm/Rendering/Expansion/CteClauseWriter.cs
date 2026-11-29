@@ -15,6 +15,12 @@ internal static class CteClauseWriter
     {
         if (definitions.IsEmpty) return;
         writer.Write(definitions.Any(d => d.UsesRecursiveKeyword) ? "WITH RECURSIVE " : "WITH ");
+        Definitions(definitions, writer);
+        writer.Write(" ");
+    }
+
+    internal static void Definitions(ImmutableArray<CteDefinitionNode> definitions, ISqlWriter writer)
+    {
         for (int i = 0; i < definitions.Length; i++)
         {
             if (i > 0) writer.Write(", ");
@@ -40,6 +46,5 @@ internal static class CteClauseWriter
             writer.Visit(cte.Body, 0);
             writer.Write(")");
         }
-        writer.Write(" ");
     }
 }
