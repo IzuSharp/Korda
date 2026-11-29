@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <SurfaceGenerator>$(MSBuildThisFileDirectory)fixtures.py</SurfaceGenerator>
+  </PropertyGroup>
+  <Target Name="GenerateSurfaceInputs" Inputs="$(SurfaceGenerator);$(MSBuildThisFileDirectory)expression_fixtures.py"
+          Outputs="@(SurfaceSource->'$(IntermediateOutputPath)surface/%(Identity)')">
+    <Exec Command="python3 &quot;$(SurfaceGenerator)&quot; $(SurfaceRole) &quot;$(IntermediateOutputPath)surface&quot;" />
+  </Target>
+  <Target Name="IncludeSurfaceInputs" BeforeTargets="CoreCompile" DependsOnTargets="GenerateSurfaceInputs">
+    <ItemGroup>
+      <Compile Include="@(SurfaceSource->'$(IntermediateOutputPath)surface/%(Identity)')" />
+    </ItemGroup>
+  </Target>
+</Project>

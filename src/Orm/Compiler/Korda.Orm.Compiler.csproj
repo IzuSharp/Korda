@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <OutputType Condition="Exists('$(MSBuildProjectDirectory)/Program.cs')">Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Contracts/Korda.Orm.Contracts.csproj" />
+    <ProjectReference Include="../Types/Korda.Orm.Types.csproj" />
+    <ProjectReference Include="../Language/Korda.Orm.Language.csproj" />
+    <ProjectReference Include="../Rendering/Korda.Orm.Rendering.csproj" />
+    <ProjectReference Include="../AdvancedTypes/Korda.Orm.AdvancedTypes.csproj" />
+    <ProjectReference Include="../Nested/Korda.Orm.Nested.csproj" />
+    <ProjectReference Include="../Schema/Korda.Orm.SchemaModel.csproj" />
+    <ProjectReference Include="../Dialects/PostgreSql/Korda.Orm.Dialects.PostgreSql.csproj" />
+    <ProjectReference Include="../Dialects/Sqlite/Korda.Orm.Dialects.Sqlite.csproj" />
+    <ProjectReference Include="../Dialects/MySql/Korda.Orm.Dialects.MySql.csproj" />
+    <ProjectReference Include="../Dialects/MariaDb/Korda.Orm.Dialects.MariaDb.csproj" />
+    <Compile Include="../Generation/Model/Schema*.cs" Link="Generation/Model/%(Filename)%(Extension)" />
+    <Compile Include="../Generation/Emission/Schema*.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Korda.Orm.Compiler.Model.Tests" />
+    <Compile Include="../Precompile.Build/Protocol/**/*.cs" Link="Protocol/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.dll" Private="true" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" Private="true" />
+  </ItemGroup>
+</Project>

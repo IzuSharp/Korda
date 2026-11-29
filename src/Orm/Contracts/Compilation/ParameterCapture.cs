@@ -1,0 +1,124 @@
+using System;
+using System.Buffers;
+using System.Globalization;
+using System.Text;
+
+namespace Korda.Orm;
+
+/// <summary>Captures and validates the private values used by runtime and compiled SQL.</summary>
+public static class ParameterCapture
+{
+    /// <summary>Checks the declared SQL facets and snapshots a non-null value exactly once.</summary>
+    public static CapturedParameter<T> Capture<T>(SqlType<T> type, T value)
+    {
+        ArgumentNullException.ThrowIfNull(type);
+        ValidateValue(type.Descriptor, value);
+        if (value is null)
+            return new(type, value);
+
+        var snapshot = type.Snapshot ?? throw new KordaOrmException(
+            "KORM-BIND-005", "Capture", "The parameter type has no snapshot policy.");
+        T copy;
+        try
+        {
+            copy = snapshot(value);
+        }
+        catch (Exception error)
+        {
+            throw new KordaOrmException("KORM-BIND-005", "Capture", "The parameter snapshot policy failed.", error);
+        }
+        ValidateValue(type.Descriptor, copy);
+        return new(type, copy);
+    }
+
+    /// <summary>Enforces the pagination guard at its source operation before capturing the value.</summary>
+    public static CapturedParameter<int> NonNegativeInt32(SqlType<int> type, int value, string parameterName)
+    {
+        if (value < 0)
+            throw Diagnostics.Range("KORM-QUERY-001", parameterName, "Pagination requires a nonnegative count.");
+        return Capture(type, value);
+    }
+
+    /// <summary>Checks an already frozen value against one occurrence without invoking its copy policy.</summary>
+    public static void Validate<T>(in CapturedParameter<T> value, ParameterOccurrence occurrence)
+    {
+        ArgumentNullException.ThrowIfNull(occurrence);
+        if (!value.IsInitialized)
+            throw Diagnostics.Missing();
+        if (value.Type.Descriptor != occurrence.Type)
+            throw Diagnostics.Conflict();
+        ParameterConstraintValidator.Validate(value.Type, value.Value, occurrence);
+    }
+
+    private static void ValidateValue<T>(SqlTypeDescriptor descriptor, T value)
+    {
+        if (value is null)
+        {
+            if (descriptor.Nullability == SqlNullability.NonNull)
+                throw Diagnostics.Required();
+            return;
+        }
+
+        var facets = descriptor.Facets;
+        if (value is string text)
+        {
+            var input = text.AsSpan();
+            int length = 0;
+            while (!input.IsEmpty)
+            {
+                if (Rune.DecodeFromUtf16(input, out _, out int consumed) != OperationStatus.Done)
+                    throw Diagnostics.Facet();
+                length++;
+                input = input[consumed..];
+            }
+            if (length > facets.Length)
+                throw Diagnostics.Facet();
+        }
+        else if (value is byte[] bytes && bytes.Length > facets.Length)
+            throw Diagnostics.Facet();
+        else if (value is decimal number && facets.Precision is int precision)
+            ValidateDecimal(number, precision, facets.Scale ?? 0);
+        else if (value is DateTime date && descriptor.Id.Value is "timestamp" or "timestamptz")
+        {
+            var requiredKind = descriptor.Id.Value == "timestamp" ? DateTimeKind.Unspecified : DateTimeKind.Utc;
+            if (date.Kind != requiredKind)
+                throw Diagnostics.Facet();
+            ValidateTicks(date.Ticks, facets.Precision);
+        }
+        else if (value is DateTimeOffset instant && descriptor.Id.Value == "timestamptz")
+        {
+            if (instant.Offset != TimeSpan.Zero)
+                throw Diagnostics.Facet();
+            ValidateTicks(instant.Ticks, facets.Precision);
+        }
+        else if (value is TimeOnly time && descriptor.Id.Value == "time")
+            ValidateTicks(time.Ticks, facets.Precision);
+    }
+
+    private static void ValidateTicks(long ticks, int? precision)
+    {
+        if (precision is not int places)
+            return;
+        if (places is < 0 or > 6)
+            throw Diagnostics.Facet();
+        long unit = 1;
+        for (int i = places; i < 7; i++)
+            unit *= 10;
+        if (ticks % unit != 0)
+            throw Diagnostics.Facet();
+    }
+
+    private static void ValidateDecimal(decimal number, int precision, int scale)
+    {
+        // Fixed-point formatting avoids exponent expansion and supports the full decimal range.
+        Span<char> buffer = stackalloc char[32];
+        if (!decimal.Abs(number).TryFormat(buffer, out int written, "0.############################", CultureInfo.InvariantCulture))
+            throw Diagnostics.Facet();
+        var digits = buffer[..written];
+        int point = digits.IndexOf('.');
+        int integerDigits = digits[0] == '0' ? 0 : point < 0 ? written : point;
+        int fractionalDigits = point < 0 ? 0 : written - point - 1;
+        if (integerDigits > precision - scale || fractionalDigits > scale)
+            throw Diagnostics.Facet();
+    }
+}

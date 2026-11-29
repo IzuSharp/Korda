@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../../Schema/Korda.Orm.SchemaModel.csproj" />
+    <ProjectReference Include="../../AdvancedTypes/Korda.Orm.AdvancedTypes.csproj" />
+    <ProjectReference Include="../../Dialects/PostgreSql/Korda.Orm.Dialects.PostgreSql.csproj" />
+    <PackageReference Include="Npgsql" Version="[11.0.0]" />
+  </ItemGroup>
+</Project>

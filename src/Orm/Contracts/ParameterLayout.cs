@@ -1,0 +1,211 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Threading;
+
+namespace Korda.Orm;
+
+/// <summary>The validation applied to one specific use of a parameter.</summary>
+public enum ParameterValueConstraint
+{
+    /// <summary>No additional use-site constraint.</summary>
+    None = 0,
+    /// <summary>A direct window-frame offset must be a nonnegative Int64.</summary>
+    NonNegativeInt64 = 1
+}
+
+/// <summary>One physical parameter occurrence, in final SQL order.</summary>
+public sealed record ParameterOccurrence(SlotId Slot, int ElementIndex, int Ordinal, string Name, SqlTypeDescriptor Type)
+{
+    /// <summary>Additional constraint imposed at this SQL use.</summary>
+    public ParameterValueConstraint Constraint { get; init; }
+}
+
+/// <summary>The logical list retained by the query even when it has no surviving SQL placeholders.</summary>
+public sealed record ListParameterShape(SlotId Slot, SqlTypeDescriptor ElementType, int Count);
+
+/// <summary>Declared arities used when rendering expanded lists.</summary>
+public sealed class RenderShape
+{
+    private readonly ImmutableDictionary<SlotId, ListParameterShape> lists;
+    private RenderShape(ImmutableDictionary<SlotId, ListParameterShape> lists) => this.lists = lists;
+
+    /// <summary>A rendering shape without expanded lists.</summary>
+    public static RenderShape Empty { get; } = new(ImmutableDictionary<SlotId, ListParameterShape>.Empty);
+
+    /// <summary>Returns an independent shape with a count for the specified list.</summary>
+    public RenderShape WithList<T>(ListParam<T> slot, int count)
+    {
+        ArgumentNullException.ThrowIfNull(slot);
+        return WithList(slot.Id, slot.ElementType.Descriptor, count);
+    }
+
+    internal RenderShape WithList(SlotId slot, SqlTypeDescriptor elementType, int count)
+    {
+        if (count < 0)
+            throw Diagnostics.Range("KORM-BIND-003", nameof(count), "A list count must be nonnegative.");
+        if (lists.TryGetValue(slot, out var existing) && existing.ElementType != elementType)
+            throw Diagnostics.Conflict();
+        return new(lists.SetItem(slot, new(slot, elementType, count)));
+    }
+
+    internal ListParameterShape GetList(SlotId slot) =>
+        lists.TryGetValue(slot, out var shape) ? shape : throw Diagnostics.Missing();
+}
+
+/// <summary>A reusable row-returning template carrying SQL and structural metadata only.</summary>
+public sealed class RenderedTemplate<TRow>
+{
+    private readonly TemplateLayout layout;
+    /// <summary>Stable structural template identity.</summary>
+    public TemplateId Id { get; }
+    /// <summary>Rendered SQL with provider placeholders.</summary>
+    public string Sql { get; }
+    /// <summary>The profile for which the SQL was rendered.</summary>
+    public SqlProfile Profile { get; }
+    /// <summary>Ordered physical occurrences.</summary>
+    public ImmutableArray<ParameterOccurrence> Parameters => layout.Parameters;
+    /// <summary>Logical expanded lists, including empty ones.</summary>
+    public ImmutableArray<ListParameterShape> ListParameters => layout.ListParameters;
+    /// <summary>Declared physical and logical row metadata.</summary>
+    public ResultShape Result { get; }
+
+    internal RenderedTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ResultShape result)
+        : this(id, sql, profile, parameters, [], result) { }
+
+    internal RenderedTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        ResultShape result)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sql);
+        ArgumentNullException.ThrowIfNull(profile);
+        ArgumentNullException.ThrowIfNull(result);
+        layout = new TemplateLayout(parameters, listParameters, profile);
+        Id = id;
+        Sql = sql;
+        Profile = profile with { Rules = null };
+        Result = result;
+    }
+}
+
+/// <summary>A reusable nonquery template carrying SQL and structural metadata only.</summary>
+public sealed class RenderedMutationTemplate
+{
+    private readonly TemplateLayout layout;
+    /// <inheritdoc cref="RenderedTemplate{TRow}.Id"/>
+    public TemplateId Id { get; }
+    /// <inheritdoc cref="RenderedTemplate{TRow}.Sql"/>
+    public string Sql { get; }
+    /// <inheritdoc cref="RenderedTemplate{TRow}.Profile"/>
+    public SqlProfile Profile { get; }
+    /// <inheritdoc cref="RenderedTemplate{TRow}.Parameters"/>
+    public ImmutableArray<ParameterOccurrence> Parameters => layout.Parameters;
+    /// <inheritdoc cref="RenderedTemplate{TRow}.ListParameters"/>
+    public ImmutableArray<ListParameterShape> ListParameters => layout.ListParameters;
+
+    internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile, ImmutableArray<ParameterOccurrence> parameters)
+        : this(id, sql, profile, parameters, []) { }
+
+    internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sql);
+        ArgumentNullException.ThrowIfNull(profile);
+        layout = new TemplateLayout(parameters, listParameters, profile);
+        Id = id;
+        Sql = sql;
+        Profile = profile with { Rules = null };
+    }
+
+    /// <summary>Validates the frozen arguments and creates a fresh invocation.</summary>
+    public BoundMutation Bind(ParameterValues values) => new(this, values);
+}
+
+internal sealed class TemplateLayout
+{
+    internal ImmutableArray<ParameterOccurrence> Parameters { get; }
+    internal ImmutableArray<ListParameterShape> ListParameters { get; }
+
+    internal TemplateLayout(ImmutableArray<ParameterOccurrence> parameters,
+        ImmutableArray<ListParameterShape> listParameters, SqlProfile profile)
+    {
+        if (parameters.IsDefault || listParameters.IsDefault)
+            throw Diagnostics.Conflict();
+        Parameters = ImmutableArray.Create(parameters.AsSpan());
+        ListParameters = ImmutableArray.Create(listParameters.AsSpan());
+        var lists = new Dictionary<SlotId, ListParameterShape>();
+        foreach (var shape in ListParameters)
+        {
+            if (shape is null || shape.ElementType is null || shape.Count < 0 || !lists.TryAdd(shape.Slot, shape))
+                throw Diagnostics.Conflict();
+        }
+
+        var scalarTypes = new Dictionary<SlotId, SqlTypeDescriptor>();
+        for (int i = 0; i < Parameters.Length; i++)
+        {
+            var occurrence = Parameters[i];
+            string expectedName = profile.Placeholders == PlaceholderStyle.Numbered
+                ? string.Empty : "p" + i.ToString(CultureInfo.InvariantCulture);
+            if (occurrence is null || occurrence.Type is null || occurrence.Ordinal != i || occurrence.Name != expectedName)
+                throw Diagnostics.Conflict();
+            ParameterConstraintValidator.ValidateMetadata(occurrence);
+            if (lists.TryGetValue(occurrence.Slot, out var list))
+            {
+                if (occurrence.Type != list.ElementType || occurrence.ElementIndex < 0 || occurrence.ElementIndex >= list.Count)
+                    throw Diagnostics.Conflict();
+            }
+            else
+            {
+                if (occurrence.ElementIndex != -1 || scalarTypes.TryGetValue(occurrence.Slot, out var type) && type != occurrence.Type)
+                    throw Diagnostics.Conflict();
+                scalarTypes[occurrence.Slot] = occurrence.Type;
+            }
+        }
+    }
+}
+
+/// <summary>A validated row-returning invocation with single-consumption ownership.</summary>
+public sealed class BoundCommand<TRow>
+{
+    private readonly InvocationState admission = new();
+    /// <summary>The reusable SQL and result metadata.</summary>
+    public RenderedTemplate<TRow> Template { get; }
+    /// <summary>The frozen invocation arguments.</summary>
+    public ParameterValues Values { get; }
+    internal BoundCommand(RenderedTemplate<TRow> template, ParameterValues values)
+    {
+        ArgumentNullException.ThrowIfNull(template);
+        ArgumentNullException.ThrowIfNull(values);
+        values.ValidateBinding(template.ListParameters, template.Parameters);
+        Template = template;
+        Values = values;
+    }
+    internal bool TryConsume() => admission.TryConsume();
+}
+
+/// <summary>A validated mutation invocation with single-consumption ownership.</summary>
+public sealed class BoundMutation
+{
+    private readonly InvocationState admission = new();
+    /// <summary>The reusable SQL and parameter metadata.</summary>
+    public RenderedMutationTemplate Template { get; }
+    /// <summary>The frozen invocation arguments.</summary>
+    public ParameterValues Values { get; }
+    internal BoundMutation(RenderedMutationTemplate template, ParameterValues values)
+    {
+        ArgumentNullException.ThrowIfNull(template);
+        ArgumentNullException.ThrowIfNull(values);
+        values.ValidateBinding(template.ListParameters, template.Parameters);
+        Template = template;
+        Values = values;
+    }
+    internal bool TryConsume() => admission.TryConsume();
+}
+
+internal sealed class InvocationState
+{
+    private int consumed;
+    internal bool TryConsume() => Interlocked.CompareExchange(ref consumed, 1, 0) == 0;
+}

@@ -1,0 +1,13 @@
+namespace Korda.Orm;
+
+internal enum NodeKind
+{
+    AggregateCall, Alias, Arithmetic, ArrayContains, ArrayElement, Between, Case, Cast, Column, Compare,
+    CteDefinition, CteReference, DdlCommand, Delete, DerivedTable, Excluded, Exists, Function, Grouping, In,
+    InSubquery, Insert, Join, JsonConstruction, JsonExists, JsonPath, JsonTable, JsonText, JsonValue,
+    Junction, Like, Literal, Merge, NamedFunction, NamedWindow, NestedMultiset, NestedOptionalRow, NestedRow,
+    Not, NullTest, Nullability, Over, Parameter, Predicate, QuantifiedComparison, RangeContains,
+    RelationDecoration, ReturningProjection, RowCompare, RowIn, RowNullTest, RowValue, SQLLambda,
+    ScalarSubquery, Seek, Select, SequenceValue, Set, SqlVariable, StatementSequence, Table, TableFunction,
+    Truth, UdtConstructor, UdtMember, Update, Window, WindowCall, XmlConstruction, XmlTable
+}

@@ -1,0 +1,100 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+/// <summary>Duplicate elimination policy for a SELECT.</summary>
+public enum SelectDistinctKind
+{
+    /// <summary>Preserve all rows.</summary>
+    All,
+    /// <summary>The distinct option.</summary>
+    Distinct,
+    /// <summary>Keep one row per DISTINCT ON key.</summary>
+    On,
+}
+/// <summary>The row lock strength requested by a SELECT.</summary>
+public enum LockStrength
+{
+    /// <summary>The update option.</summary>
+    Update,
+    /// <summary>The share option.</summary>
+    Share,
+    /// <summary>Lock non-key updates.</summary>
+    NoKeyUpdate,
+    /// <summary>Request a key-share row lock.</summary>
+    KeyShare,
+}
+/// <summary>How the statement handles rows locked by another transaction.</summary>
+public enum LockWait
+{
+    /// <summary>Use ordinary server waiting.</summary>
+    Wait,
+    /// <summary>Fail immediately on a locked row.</summary>
+    NoWait,
+    /// <summary>Skip locked rows.</summary>
+    SkipLocked,
+    /// <summary>Wait for the specified number of seconds.</summary>
+    WaitFor,
+}
+/// <summary>The SQL set operator joining two query results.</summary>
+public enum SetOperationKind
+{
+    /// <summary>The union option.</summary>
+    Union,
+    /// <summary>The union all option.</summary>
+    UnionAll,
+    /// <summary>The intersect option.</summary>
+    Intersect,
+    /// <summary>The intersect all option.</summary>
+    IntersectAll,
+    /// <summary>The except option.</summary>
+    Except,
+    /// <summary>The except all option.</summary>
+    ExceptAll,
+}
+
+internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls);
+internal sealed record ColumnNode(RelationId Relation, SqlName Name,
+    SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column);
+internal sealed record DistinctSpecNode(SelectDistinctKind Kind, ImmutableArray<SqlNode> Keys)
+{
+    public ImmutableArray<SqlNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
+}
+internal sealed record LockClauseNode(LockStrength Strength,
+    ImmutableArray<RelationId> Of, LockWait Wait, int? WaitSeconds = null)
+{
+    public ImmutableArray<RelationId> Of { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Of);
+}
+internal sealed record SelectNode(
+    ImmutableArray<ProjectionItem> Projection,
+    SqlNode? From, ImmutableArray<JoinNode> Joins, SqlNode? Where,
+    ImmutableArray<SqlNode> GroupBy, SqlNode? Having,
+    ImmutableArray<NamedWindowNode> Windows, SqlNode? Qualify,
+    ImmutableArray<SortNode> OrderBy, SqlNode? Limit, SqlNode? Offset,
+    DistinctSpecNode Distinct, ImmutableArray<CteDefinitionNode> Ctes,
+    LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
+{
+    internal SeekNode? Seek { get; init; }
+
+    /// <summary>The fields and shape produced by this operation.</summary>
+    public ImmutableArray<ProjectionItem> Projection { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Projection);
+    public ImmutableArray<JoinNode> Joins { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Joins);
+    public ImmutableArray<SqlNode> GroupBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(GroupBy);
+    public ImmutableArray<NamedWindowNode> Windows { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Windows);
+    public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
+    public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
+}
+internal sealed record JoinNode(JoinKind JoinKind, SqlNode Right, SqlNode? On)
+    : SqlNode(NodeKind.Join)
+{
+    // USING and declared key joins carry column mappings instead of an ON expression.
+    internal JoinConstraintNode? Constraint { get; init; }
+}
+internal sealed record SetNode(SetOperationKind Operation, QueryNode Left,
+    QueryNode Right, ImmutableArray<SortNode> OrderBy, SqlNode? Limit,
+    SqlNode? Offset, ImmutableArray<CteDefinitionNode> Ctes)
+    : QueryNode(NodeKind.Set)
+{
+    public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
+    public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
+}

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="PublishAot;PublishTrimmed;RuntimeIdentifier;RuntimeIdentifiers;SelfContained">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <PublishAot>false</PublishAot>
+    <PublishTrimmed>false</PublishTrimmed>
+    <SelfContained>false</SelfContained>
+    <RuntimeIdentifier />
+    <RuntimeIdentifiers />
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="[4.14.0]" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="[4.14.0]" PrivateAssets="all" />
+    <PackageReference Include="System.Text.Json" Version="[11.0.0]" PrivateAssets="all" />
+    <Compile Include="../Schema/Model/**/*.cs" Link="Input/Model/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Schema/Format/**/*.cs" Link="Input/Format/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Schema/Generation/**/*.cs" Link="Input/Generation/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Schema/Diagnostics/**/*.cs" Link="Input/Diagnostics/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

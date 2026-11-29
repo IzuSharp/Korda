@@ -21,11 +21,10 @@ def main():
     run(sys.executable, HERE / "project_checks.py")
     run(sys.executable, HERE / "Surface.Reference" / "verify.py")
 
-    # Compile the private implementation seams too. The CLI entry point belongs to
-    # the compiler host packet; the Foundation gate type-checks its declaration assembly.
-    run("dotnet", "build", "src/Orm/Compiler/Korda.Orm.Compiler.csproj",
-        "-c", "Release", "-p:OutputType=Library")
-    run("dotnet", "build", "src/Orm/Precompile.Build/Korda.Orm.Precompile.Build.csproj",
+    for project in ("Compiler/Korda.Orm.Compiler", "Precompile.Build/Korda.Orm.Precompile.Build",
+                    "SchemaTool/Korda.Orm.SchemaTool"):
+        run("dotnet", "build", f"src/Orm/{project}.csproj", "-c", "Release")
+    run("dotnet", "run", "--project", HERE / "CompilerModelHost" / "CompilerModelHost.csproj",
         "-c", "Release")
 
     output = ROOT / "artifacts" / "orm" / "contracts"

@@ -1,0 +1,52 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm.Compiler.Model;
+
+internal sealed record SelectorDecision(int EvaluationStepOrdinal, int SelectedArm);
+internal sealed record ProfileCandidate(string Name, SqlProfile Profile, string Provenance);
+internal sealed record RenderedPlan(TemplateId TemplateId, string Sql, SqlProfile Profile,
+    ImmutableArray<ParameterOccurrence> Parameters, ImmutableArray<ListParameterShape> ListParameters,
+    ResultShape? Result)
+{
+    public ImmutableArray<ParameterOccurrence> Parameters { get; } = [.. Parameters];
+    public ImmutableArray<ListParameterShape> ListParameters { get; } = [.. ListParameters];
+}
+
+internal sealed record VariantPlan(ImmutableArray<SelectorDecision> SelectorPath, int VariantIndex,
+    SqlNode Root, ImmutableArray<int> UsedCaptureOrdinals, ImmutableDictionary<string, RenderedPlan> Templates)
+{
+    public ImmutableArray<SelectorDecision> SelectorPath { get; } = [.. SelectorPath];
+    public ImmutableArray<int> UsedCaptureOrdinals { get; } = [.. UsedCaptureOrdinals];
+}
+
+internal sealed record ReplayBinding(int LogicalSlot, int SourceId, int? ElementIndex, int? ExpectedCount);
+internal sealed record CaptureReplayPlan(string MethodIdentity, ImmutableArray<string> ReplayRecipeIds,
+    ImmutableArray<ReplayBinding> FrozenCaptures, ImmutableArray<ReplayBinding> ExplicitInputs,
+    ImmutableArray<ReplayBinding> ListShapes, ImmutableArray<BindingBoundaryPlan> BindingBoundaries,
+    ImmutableArray<int> RetainedEvaluationSteps, ImmutableArray<int> RetainedGuardSteps, string ResultMappingId)
+{
+    public ImmutableArray<string> ReplayRecipeIds { get; } = [.. ReplayRecipeIds];
+    public ImmutableArray<ReplayBinding> FrozenCaptures { get; } = [.. FrozenCaptures];
+    public ImmutableArray<ReplayBinding> ExplicitInputs { get; } = [.. ExplicitInputs];
+    public ImmutableArray<ReplayBinding> ListShapes { get; } = [.. ListShapes];
+    public ImmutableArray<BindingBoundaryPlan> BindingBoundaries { get; } = [.. BindingBoundaries];
+    public ImmutableArray<int> RetainedEvaluationSteps { get; } = [.. RetainedEvaluationSteps];
+    public ImmutableArray<int> RetainedGuardSteps { get; } = [.. RetainedGuardSteps];
+}
+
+internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSlot> Captures,
+    ImmutableArray<EvaluationStep> EvaluationSteps, ImmutableArray<EvaluationGroup> EvaluationGroups,
+    ImmutableArray<ExplicitParameterInput> ExplicitInputs, ImmutableArray<BindingBoundaryPlan> BindingBoundaries,
+    ImmutableArray<VariantPlan> Variants, string GeneratedArgumentType, ResultShape? ResultShape,
+    string ResultMappingId, ImmutableArray<string> RuntimeValidations, ImmutableArray<ProfileCandidate> ProfileCandidates,
+    CaptureReplayPlan? CaptureReplayPlan, string GeneratedEntrypoint)
+{
+    public ImmutableArray<CaptureSlot> Captures { get; } = [.. Captures];
+    public ImmutableArray<EvaluationStep> EvaluationSteps { get; } = [.. EvaluationSteps];
+    public ImmutableArray<EvaluationGroup> EvaluationGroups { get; } = [.. EvaluationGroups];
+    public ImmutableArray<ExplicitParameterInput> ExplicitInputs { get; } = [.. ExplicitInputs];
+    public ImmutableArray<BindingBoundaryPlan> BindingBoundaries { get; } = [.. BindingBoundaries];
+    public ImmutableArray<VariantPlan> Variants { get; } = [.. Variants];
+    public ImmutableArray<string> RuntimeValidations { get; } = [.. RuntimeValidations];
+    public ImmutableArray<ProfileCandidate> ProfileCandidates { get; } = [.. ProfileCandidates];
+}

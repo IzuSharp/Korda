@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Execution/Execution.Reference.csproj" />
+    <ProjectReference Include="../Types/Types.Reference.csproj" />
+  </ItemGroup>
+</Project>
