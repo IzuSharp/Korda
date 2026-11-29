@@ -5,7 +5,7 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 /// <summary>A structural GROUP BY item containing ordered grouping sets.</summary>
-public sealed class GroupField
+public sealed class GroupField : IGroupField
 {
     internal GroupingNode Node { get; }
     internal ParameterValues Captured { get; }
@@ -21,8 +21,14 @@ public static partial class Sql
     /// <summary>Declares successive subtotal levels in field order.</summary>
     public static GroupField Rollup(params IField[] fields) => GroupingOperations.SingleKeys(GroupingKind.Rollup, fields);
 
+    /// <summary>Groups each scalar or composite row key as one ROLLUP dimension.</summary>
+    public static GroupField Rollup(params IFieldOrRow[] fields) => GroupingOperations.CompositeKeys(GroupingKind.Rollup, fields);
+
     /// <summary>Declares the power set of the specified grouping keys.</summary>
     public static GroupField Cube(params IField[] fields) => GroupingOperations.SingleKeys(GroupingKind.Cube, fields);
+
+    /// <summary>Groups each scalar or composite row key as one CUBE dimension.</summary>
+    public static GroupField Cube(params IFieldOrRow[] fields) => GroupingOperations.CompositeKeys(GroupingKind.Cube, fields);
 
     /// <summary>Declares one independent grouping set for each field.</summary>
     public static GroupField GroupingSets(params IField[] fields) => GroupingOperations.SingleKeys(GroupingKind.GroupingSets, fields);
@@ -44,21 +50,74 @@ public static partial class Sql
 /// <summary>Applies structural grouping items to an immutable SELECT.</summary>
 public static class GroupingOperations
 {
-    /// <summary>Replaces the query's grouping clause with the given grouping items.</summary>
-    public static Query<T> GroupBy<T>(this Query<T> query, GroupField first, params GroupField[] rest)
+    /// <summary>Replaces the grouping clause and preserves duplicate grouping sets.</summary>
+    public static Query<T> GroupBy<T>(this Query<T> query, params IGroupField[] items) =>
+        WithGroups(query, items, append: false, distinct: false);
+
+    /// <summary>Replaces the grouping clause with the supplied sequence of fields and grouping items.</summary>
+    public static Query<T> GroupBy<T>(this Query<T> query, IReadOnlyCollection<IGroupField> items) =>
+        WithGroups(query, items, append: false, distinct: false);
+
+    /// <summary>Replaces the grouping clause and removes duplicate grouping sets, before grouping the input.</summary>
+    public static Query<T> GroupByDistinct<T>(this Query<T> query, params IGroupField[] items) =>
+        WithGroups(query, items, append: false, distinct: true);
+
+    /// <summary>Groups by the distinct grouping sets in this ordered collection.</summary>
+    public static Query<T> GroupByDistinct<T>(this Query<T> query, IReadOnlyCollection<IGroupField> items) =>
+        WithGroups(query, items, append: false, distinct: true);
+
+    /// <summary>Returns a query with additional grouping items in declaration order.</summary>
+    public static Query<T> AddGroupBy<T>(this Query<T> query, params IGroupField[] items) =>
+        WithGroups(query, items, append: true, distinct: false);
+
+    /// <summary>Appends a collection of grouping items to this query.</summary>
+    public static Query<T> AddGroupBy<T>(this Query<T> query, IReadOnlyCollection<IGroupField> items) =>
+        WithGroups(query, items, append: true, distinct: false);
+
+    /// <summary>Changes whether duplicate grouping sets are eliminated.</summary>
+    public static Query<T> WithGroupByDistinct<T>(this Query<T> query, bool distinct) =>
+        QueryOperations.Replace(query, QueryOperations.RequireSelect(query.Node, "GroupByDistinct") with { GroupByDistinct = distinct });
+
+    private static Query<T> WithGroups<T>(Query<T> query, IEnumerable<IGroupField> items, bool append, bool distinct)
     {
-        ArgumentNullException.ThrowIfNull(first);
-        ArgumentNullException.ThrowIfNull(rest);
-        var groups = ImmutableArray.CreateBuilder<SqlNode>(1 + rest.Length);
-        groups.Add(first.Node);
-        var captures = first.Captured;
-        foreach (var group in rest)
+        ArgumentNullException.ThrowIfNull(items);
+        var keys = ImmutableArray.CreateBuilder<SqlNode>();
+        var captures = ParameterValues.Empty;
+        foreach (var item in items)
         {
-            ArgumentNullException.ThrowIfNull(group);
-            groups.Add(group.Node);
-            captures = ParameterValues.MergeCaptured(captures, group.Captured);
+            var (node, values) = item switch
+            {
+                GroupField g => ((SqlNode)g.Node, g.Captured),
+                IFieldPayload f => (f.Node, f.Captured),
+                _ => throw Diagnostics.Argument("KORM-QUERY-002", nameof(items), "Expected a SQL grouping item.")
+            };
+            keys.Add(node);
+            captures = ParameterValues.MergeCaptured(captures, values);
         }
-        return QueryOperations.Replace(query, SqlSemanticBuilder.GroupBy(query.Node, groups.MoveToImmutable()), captures);
+        return QueryOperations.Replace(query, SqlSemanticBuilder.GroupItems(query.Node, keys.ToImmutable(), append, distinct), captures);
+    }
+
+    internal static GroupField CompositeKeys(GroupingKind kind, IFieldOrRow[] fields)
+    {
+        ArgumentNullException.ThrowIfNull(fields);
+        var groups = ImmutableArray.CreateBuilder<ImmutableArray<SqlNode>>(fields.Length);
+        var captures = ParameterValues.Empty;
+        foreach (var item in fields)
+        {
+            switch (item)
+            {
+                case IFieldPayload field:
+                    groups.Add([field.Node]);
+                    captures = ParameterValues.MergeCaptured(captures, field.Captured);
+                    break;
+                case IRowPayload row:
+                    groups.Add(row.Node.Items);
+                    captures = ParameterValues.MergeCaptured(captures, row.Captured);
+                    break;
+                default: throw Diagnostics.Argument("KORM-QUERY-002", nameof(fields), "Expected a SQL field or row.");
+            }
+        }
+        return new(SqlSemanticBuilder.Grouping(kind, groups.MoveToImmutable()), captures);
     }
 
     internal static GroupField SingleKeys(GroupingKind kind, IField[] fields)
@@ -90,6 +149,15 @@ public static class GroupingOperations
 
 internal static partial class SqlSemanticBuilder
 {
+    internal static SelectNode GroupItems(QueryNode query, ImmutableArray<SqlNode> items, bool append, bool distinct)
+    {
+        var select = QueryOperations.RequireSelect(query, "GroupBy");
+        var keys = append ? select.GroupBy.AddRange(items) : items;
+        // An explicit empty group produces one grand total, including on empty input.
+        if (keys.IsEmpty) keys = [Grouping(GroupingKind.Empty, [[]])];
+        return GroupBy(select, keys) with { GroupByDistinct = append ? select.GroupByDistinct : distinct };
+    }
+
     internal static GroupingNode Grouping(GroupingKind kind, ImmutableArray<ImmutableArray<SqlNode>> sets)
     {
         if (sets.IsDefaultOrEmpty || sets.Any(set => set.IsDefault || set.Any(item => item is null))

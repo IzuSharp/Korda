@@ -24,6 +24,18 @@ Reject("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(Sql.Grouping(t
 Reject("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(Sql.Grouping(author)).From(books).Node));
 Reject("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(author).From(books).GroupBy(Sql.Cube(title)).Node));
 
+var composite = Sql.Rollup(Sql.Row(author, title), author);
+Check(Render([composite.Node], new(DatabaseFamily.PostgreSql)) == "GROUP BY ROLLUP((\"author\", \"title\"), \"author\")",
+    "A composite grouping key was flattened into independent subtotal dimensions.");
+Reject("KORM-DIALECT-001", () => Render([composite.Node], new(DatabaseFamily.MySql)));
+var distinctGroups = rows.GroupByDistinct(Sql.EmptyGroupingSet(), author).AddGroupBy(Sql.EmptyGroupingSet());
+var distinctNode = (SelectNode)distinctGroups.Node;
+Check(distinctNode.GroupBy.Length == 3 && distinctNode.GroupByDistinct && !((SelectNode)rows.Node).GroupByDistinct,
+    "Appending a group mutated the source or dropped the DISTINCT grouping mode.");
+Check(!((SelectNode)distinctGroups.GroupBy(title).Node).GroupByDistinct, "Replacement retained stale grouping mode.");
+var distinctWriter = new GroupWriter(DatabaseFamily.PostgreSql);
+GroupingRenderer.WriteClause(distinctNode.GroupBy, distinctWriter, distinctNode.GroupByDistinct);
+Check(distinctWriter.ToString() == "GROUP BY DISTINCT (), \"author\", ()", "Lost explicit grouping-set deduplication.");
 var a = new IField[][] { [author, title], [], [author], [author] };
 var explicitSets = Sql.GroupingSets(a);
 a[0][0] = title;
@@ -46,7 +58,17 @@ Reject("KORM-DIALECT-001", () => GroupingRenderer.WriteIndicator(indicator, new 
 if (args is [var output])
 {
     // The SELECT/FROM harness supplies three fixture rows; both grouping fragments come from the product.
-    File.WriteAllText(output, $"SELECT author, count(*), {mask} FROM (VALUES (1), (1), (2)) AS books(author) {clause} ORDER BY author NULLS LAST;\n");
+    var repeated = Sql.GroupingSets(new IField[][] { [author], [], [] });
+    var keep = new GroupWriter(DatabaseFamily.PostgreSql);
+    var dedup = new GroupWriter(DatabaseFamily.PostgreSql);
+    GroupingRenderer.WriteClause([repeated.Node], keep);
+    GroupingRenderer.WriteClause([repeated.Node], dedup, distinct: true);
+    var source = "(VALUES (1), (1), (2)) AS books(author)";
+    File.WriteAllLines(output, [
+        $"SELECT author, count(*), {mask} FROM {source} {clause} ORDER BY author NULLS LAST;",
+        $"SELECT count(*) FROM (SELECT count(*) FROM {source} {keep}) grouped;",
+        $"SELECT count(*) FROM (SELECT count(*) FROM {source} {dedup}) grouped;"
+    ]);
 }
 Console.WriteLine("Grouping validation, SQL emission and SQL-profile rejection checks passed.");
 
