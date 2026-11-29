@@ -5,7 +5,45 @@
     {
       "OperationId": "join.membership",
       "Upstream": "impl.JoinTable.accept (left semi/anti)",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Join",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "ArgumentBindings": [
         "left",
         "right",
@@ -724,8 +762,46 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectOnStep<R> leftAntiJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Join",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -859,8 +935,46 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectOnStep<R> leftSemiJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Join",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2164,8 +2278,46 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableOnStep<R> leftAntiJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Join",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2308,8 +2460,46 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableOnStep<R> leftSemiJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.membership",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Join",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

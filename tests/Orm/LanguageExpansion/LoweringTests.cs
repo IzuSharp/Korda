@@ -49,6 +49,7 @@ static class LoweringTests
         Expect(!RuntimeFeature.IsDynamicCodeSupported, "Native AOT is required.");
         WindowAndDistinct();
         JoinsAndLocks();
+        StarAndPaging();
         Quantifiers();
         ProfileAndStages();
         Console.WriteLine("Native SQL expansion checks passed.");
@@ -127,6 +128,36 @@ static class LoweringTests
         Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)wait.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
         var left = Sql.Select(AuthorId).From(AuthorTable).Join(Book, filter, JoinKind.Left).ForUpdate(Book);
         Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)left.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
+    }
+
+    static void StarAndPaging()
+    {
+        IField[] columns = [Id, Author, Price];
+        var all = Book.Asterisk(columns);
+        columns[0] = Price;
+        var reduced = Sql.Select(all.Except(Author)).From(Book);
+        Expect(reduced.Projection.Shape.Columns.Select(c => c.Alias).SequenceEqual(["Id", "Price"]),
+            "Star exclusion must preserve declaration order and snapshot identity.");
+        Reject(() => all.Except(AuthorId), "KORM-SCOPE-001");
+        Reject(() => Sql.Select(Sql.Asterisk()), "KORM-QUERY-002");
+        var sorted = Sql.Select(Id).From(Book).OrderBy(Price.Desc(), Id.Asc());
+        var cursor = sorted.SeekAfter(Sql.Value(10, SqlTypes.Int32), Sql.Value(11, SqlTypes.Int32));
+        var range = (SelectNode)Before(cursor.Node, Sqlite);
+        Expect(range.Where is JunctionNode && range.Seek == null && range.OrderBy.Length == 2,
+            "The seek cursor must lower to a lexicographic comparison without changing the sort.");
+        QueryValidator.Validate(range);
+        Reject(() => Before(cursor.OrderBy(Id.Asc()).Node, Sqlite), "KORM-QUERY-002");
+        Reject(() => sorted.SeekBefore(Price), "KORM-QUERY-002");
+        var grouped = Sql.Select(Id).From(Book).Distinct().OrderBy(Id.Asc()).SeekBefore(Sql.Value(3, SqlTypes.Int32)).Limit(2);
+        var groupedRange = (SelectNode)Before(grouped.Node, Pg);
+        Expect(groupedRange.From is DerivedTableNode { Query: SelectNode { Distinct.Kind: SelectDistinctKind.Distinct } }
+            && groupedRange.Where is not null && groupedRange.Limit is not null,
+            "A seek cannot move below duplicate elimination.");
+        QueryValidator.Validate(groupedRange);
+        var set = Sql.Select(Id).From(Book).Union(Sql.Select(AuthorId).From(AuthorTable)).OrderBy(Id.Asc());
+        var setRange = (SelectNode)Before(set.SeekAfter(Sql.Value(1, SqlTypes.Int32)).Node, Pg);
+        Expect(setRange.From is DerivedTableNode { Query: SetNode }, "A compound cursor must page the set result.");
+        QueryValidator.Validate(setRange);
     }
 
     static void Quantifiers()

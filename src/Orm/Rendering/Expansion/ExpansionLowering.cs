@@ -8,7 +8,8 @@ internal static class ExpansionLowering
     internal static SqlNode BeforeDialect(SqlNode root, SqlProfile profile, DialectCapabilitySet capabilities)
     {
         Validate(profile, capabilities);
-        var selected = new Before(profile, capabilities).Visit(root);
+        var paged = new SeekPass(profile, capabilities).Visit(root);
+        var selected = new Before(profile, capabilities).Visit(paged);
         var joined = new JoinPass(profile, capabilities).Visit(selected);
         return new AggregatePass(profile, capabilities, ExpansionPhase.BeforeDialect).Visit(joined);
     }
@@ -55,13 +56,27 @@ internal static class ExpansionLowering
         throw ExpansionSelect.Unsupported(capabilities.ProfileMetadata, operation + ".unimplemented-or-invalid-rule");
     }
 
+    // Place the seek predicate above grouped, windowed or duplicate-eliminating queries;
+    // the original inner query then proceeds through its ordinary phase ordering.
+    private sealed class SeekPass(SqlProfile profile, DialectCapabilitySet capabilities) : ExpansionTree
+    {
+        protected override SqlNode RewriteNode(SqlNode node)
+        {
+            var current = Children(node);
+            if (current is SelectNode { Seek: not null } select &&
+                Emulated(capabilities, "query.seek", "default", "seek.lexicographic", ExpansionPhase.BeforeDialect))
+                return SeekLowering.Lower(select, profile);
+            return current;
+        }
+    }
+
     private sealed class Before(SqlProfile profile, DialectCapabilitySet capabilities) : ExpansionTree
     {
         protected override SqlNode RewriteNode(SqlNode node)
         {
             var result = Children(node);
             if (result is QuantifiedComparisonNode quantifier &&
-                Emulated(capabilities, "comparison.quantified", "subquery", "quantifier.indicators", ExpansionPhase.BeforeDialect))
+                Emulated(capabilities, quantifier.Left is RowValueNode ? "row.quantified" : "comparison.quantified", "subquery", "quantifier.indicators", ExpansionPhase.BeforeDialect))
                 return QuantifiedComparisons.Lower(quantifier, profile);
             if (result is not SelectNode select) return result;
 

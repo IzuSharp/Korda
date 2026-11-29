@@ -11,7 +11,7 @@ internal static partial class SqlSemanticBuilder
     internal static SelectNode Where(QueryNode query, SqlNode condition) =>
         QueryOperations.RequireSelect(query, "Where") with { Where = condition };
     internal static SelectNode GroupBy(QueryNode query, ImmutableArray<SqlNode> fields) =>
-        QueryOperations.RequireSelect(query, "GroupBy") with { GroupBy = fields };
+        QueryOperations.RequireSelect(query, "GroupBy") with { GroupBy = fields, GroupByDistinct = false };
     internal static SelectNode Having(QueryNode query, SqlNode condition) =>
         QueryOperations.RequireSelect(query, "Having") with { Having = condition };
     internal static SelectNode Qualify(QueryNode query, SqlNode condition) =>

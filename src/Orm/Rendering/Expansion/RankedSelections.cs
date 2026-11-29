@@ -27,7 +27,7 @@ internal static class RankedSelections
         foreach (var key in keys.Concat(source.OrderBy.Select(key => key.Expression)))
             SqlSemanticBuilder.RequireDuplicable(key, "distinct-on.unsafe-ordering", profile);
 
-        var layers = new Layers(source);
+        var layers = new Layers(source, profile);
         var window = new WindowNode(keys, source.OrderBy, null);
         var rank = new OverNode(new FunctionNode(FunctionId.RowNumber, [], ExpansionSelect.Long, null, false),
             window, null, ExpansionSelect.Long, null);
@@ -42,7 +42,7 @@ internal static class RankedSelections
     internal static SelectNode Qualify(SelectNode source, SqlProfile profile)
     {
         RequireMovable(source, profile);
-        var layers = new Layers(source);
+        var layers = new Layers(source, profile);
         var test = layers.Translate(source.Qualify!, layers.InnerId);
         var predicateRelation = RelationId.Allocate();
         var outer = layers.Final(predicateRelation);
@@ -64,8 +64,10 @@ internal static class RankedSelections
         if (source.Seek is not null) throw ExpansionSelect.Unsupported(profile, "select.seek-through-derived");
     }
 
-    private sealed class Layers(SelectNode source)
+    private sealed class Layers(SelectNode source, SqlProfile profile)
     {
+        internal readonly SqlProfile Profile = profile;
+        internal readonly ProjectionItem[] Visible = [.. source.Projection];
         internal readonly ExpansionNames Names = new(source);
         internal readonly RelationId InnerId = RelationId.Allocate();
         internal readonly List<ProjectionItem> Items = [];
@@ -109,6 +111,21 @@ internal static class RankedSelections
                     return new Lift(layers, into, locals.Except(ExpansionSelect.Locals(nested)), false).Children(nested);
                 if (node is SetNode set)
                     return new Lift(layers, into, locals, false).Children(set);
+                if (phase && node is AliasNode named)
+                {
+                    var value = SqlSemanticBuilder.Unalias(named);
+                    var visible = Array.Find(layers.Visible, item => item.Alias == named.Alias &&
+                        ReferenceEquals(item.Expression, value));
+                    if (visible is not null)
+                    {
+                        if (!QueryExpressions.IsAggregate(value) && !QueryExpressions.IsWindow(value))
+                            SqlSemanticBuilder.RequireDuplicable(value, "qualify.unsafe-alias", layers.Profile);
+                        return ExpansionSelect.Column(into, layers.Add(value, visible.Type, "__korda_alias"));
+                    }
+                    return Visit(value);
+                }
+                if (phase && layers.byOccurrence.TryGetValue(node, out var projected))
+                    return ExpansionSelect.Column(into, projected);
                 if (node is ColumnNode column && locals.Contains(column.Relation))
                     return ExpansionSelect.Column(into, layers.Add(column, column.Type, "__korda_column"));
                 if (phase && (QueryExpressions.IsAggregate(node) || QueryExpressions.IsWindow(node)))

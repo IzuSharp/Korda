@@ -1,7 +1,13 @@
 namespace Korda.Orm;
 
+/// <summary>A SQL field or row expression accepted as a grouping element.</summary>
+public interface IFieldOrRow { }
+
+/// <summary>A field or structural grouping item in a GROUP BY clause.</summary>
+public interface IGroupField { }
+
 /// <summary>A SQL field whose type remains available in a variable-degree projection.</summary>
-public interface IField
+public interface IField : IFieldOrRow, IGroupField
 {
     /// <summary>The SQL descriptor of the expression.</summary>
     SqlTypeDescriptor TypeDescriptor { get; }
