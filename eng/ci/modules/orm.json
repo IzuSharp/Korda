@@ -34,7 +34,9 @@
   "orm-expressions": {
     "sources": ["src/Orm/Language/Expressions/"],
     "tests": ["tests/Orm/Expressions/"],
-    "depends": ["orm-contracts", "orm-types"]
+    "depends": ["orm-contracts", "orm-types"],
+    "run": ["python3", "tests/Orm/Expressions/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-dml": {
     "sources": ["src/Orm/Language/Dml/"],
