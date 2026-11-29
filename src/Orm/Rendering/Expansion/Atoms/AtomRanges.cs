@@ -16,14 +16,21 @@ internal static partial class AtomSqlWriter
         }
         if (node is QuantifiedComparisonNode { Source: ComparisonSource.Array } q)
         {
-            if (w.Profile.Family != DatabaseFamily.PostgreSql) throw Unsupported(w, "comparison.quantified-array");
-            w.Write("("); w.Visit(q.Left, 0);
-            w.Write(q.Comparison switch
+            if (w.Profile.Family != DatabaseFamily.PostgreSql)
             {
-                ComparisonKind.Eq => " = ", ComparisonKind.Ne => " <> ", ComparisonKind.Lt => " < ",
-                ComparisonKind.Le => " <= ", ComparisonKind.Gt => " > ", ComparisonKind.Ge => " >= ",
-                _ => throw Unsupported(w, "comparison.quantified-array")
-            });
+                if (q.Right is not FunctionNode { Function: FunctionId.Array } array)
+                    throw Unsupported(w, "comparison.quantified-array.storage");
+                if (array.Arguments is [QueryNode query])
+                {
+                    w.Visit(QuantifiedComparisons.Lower(q with { Source = ComparisonSource.Query, Right = query }, w.Profile), 0);
+                    return true;
+                }
+                WriteFixedQuantifier(q.Left, array, q.Quantifier == Quantifier.Any,
+                    element => new CompareNode(q.Comparison, q.Left, element), w);
+                return true;
+            }
+            w.Write("("); w.Visit(q.Left, 0);
+            w.Write(ScalarPredicateWriter.ComparisonToken(q.Comparison));
             w.Write(q.Quantifier == Quantifier.Any ? "ANY (" : "ALL ("); w.Visit(q.Right, 0); w.Write("))");
             return true;
         }
@@ -71,4 +78,23 @@ internal static partial class AtomSqlWriter
         }
         return true;
     }
+    private static void WriteFixedQuantifier(SqlNode left, FunctionNode array, bool any,
+        Func<SqlNode, SqlNode> compare, ISqlWriter writer)
+    {
+        if (array.Arguments.Length != 1)
+        {
+            SqlSemanticBuilder.RequireDuplicable(left, "comparison.quantified-array.repeat", writer.Profile);
+            foreach (var element in array.Arguments)
+                SqlSemanticBuilder.RequireDuplicable(element, "comparison.quantified-array.short-circuit", writer.Profile);
+        }
+        if (array.Arguments.IsEmpty) { writer.Write(any ? "(1 = 0)" : "(1 = 1)"); return; }
+        writer.Write("(");
+        for (int i = 0; i < array.Arguments.Length; ++i)
+        {
+            if (i != 0) writer.Write(any ? " OR " : " AND ");
+            writer.Visit(compare(array.Arguments[i]), 0);
+        }
+        writer.Write(")");
+    }
+
 }

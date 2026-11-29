@@ -10,6 +10,7 @@ import tempfile
 
 from Atoms.carrier_cases import verify as verify_carriers
 from parameter_modes import verify_negative_cases
+from Atoms.comparison_cases import verify as verify_comparisons
 from Atoms.profile_cases import verify as verify_profiles
 
 
@@ -36,6 +37,7 @@ def main():
                         "-r", "linux-x64", "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out], check=True)
 
+        verify_comparisons(out, args.postgres_container, args.mysql_container, args.mariadb_container)
         verify_carriers(out, args.postgres_container, args.mysql_container, args.mariadb_container)
 
         verify_profiles(out, args.postgres_container, args.mysql_container, args.mariadb_container, server_query)

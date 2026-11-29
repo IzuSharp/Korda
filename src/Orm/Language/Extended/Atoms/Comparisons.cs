@@ -150,7 +150,7 @@ public static partial class ExtendedRowOperations
 
 public static partial class ExtendedRowOperations
 {
-    private static Condition ArrayComparison<T>(Field<T> left, QuantifiedArray<T> right, ComparisonKind op)
+    internal static Condition ArrayComparison<T>(Field<T> left, QuantifiedArray<T> right, ComparisonKind op)
     {
         SqlSemanticBuilder.RequireMatch(left.TypeDescriptor, right.Element.Descriptor, "Quantified.Element", allowNullablePair: true);
         if (SqlSemanticBuilder.EffectiveConversion(left.Node) is not null) throw SqlSemanticBuilder.TypeMismatch("Quantified.Element.ConversionId");

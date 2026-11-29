@@ -8,6 +8,7 @@ if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Run this fixture
 var directory = args.Single();
 ValueCarrierCases.Verify(directory);
 ParameterModeCases.Verify();
+ComparisonCases.Verify(directory);
 ProfileCases.Write(directory);
 Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
 Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);

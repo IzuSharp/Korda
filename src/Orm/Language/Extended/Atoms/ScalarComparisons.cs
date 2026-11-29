@@ -74,6 +74,10 @@ public static partial class FieldOperations
         if (!valueType) return source with { Nullability = SqlNullability.Nullable };
         var nullable = source.Id.Value switch
         {
+            "int8" => SqlTypes.NullableInt8.Descriptor, "uint8" => SqlTypes.NullableUInt8.Descriptor,
+            "uint16" => SqlTypes.NullableUInt16.Descriptor, "uint32" => SqlTypes.NullableUInt32.Descriptor,
+            "decimal-integer" => SqlTypes.NullableDecimalInteger.Descriptor, "timetz" => SqlTypes.NullableOffsetTime.Descriptor,
+            "interval-day-second" => SqlTypes.NullableDayToSecond.Descriptor,
             "int16" => SqlTypes.NullableInt16.Descriptor, "int32" => SqlTypes.NullableInt32.Descriptor,
             "int64" => SqlTypes.NullableInt64.Descriptor, "uint64" => SqlTypes.NullableUInt64.Descriptor,
             "float32" => SqlTypes.NullableFloat32.Descriptor, "float64" => SqlTypes.NullableFloat64.Descriptor,

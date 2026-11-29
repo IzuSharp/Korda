@@ -232,7 +232,7 @@ public static class PatternPredicates
         return new(node is NotNode ? SqlSemanticBuilder.Not(escaped) : escaped, condition.Captured);
     }
 
-    private static Condition Pattern<T>(Field<T> left, Field<T> right, PredicateOperation op)
+    internal static Condition Pattern<T>(Field<T> left, Field<T> right, PredicateOperation op)
     {
         SqlSemanticBuilder.RequireMatch(left.TypeDescriptor, right.TypeDescriptor, "Pattern.Right", allowNullablePair: true);
         AtomSemantics.RequirePatternType(left.TypeDescriptor, op);
@@ -240,7 +240,7 @@ public static class PatternPredicates
             ParameterValues.MergeCaptured(left.Captured, right.Captured));
     }
 
-    private static Condition Quantified<T>(Field<T> left, QuantifiedQuery<T> right, PredicateOperation op)
+    internal static Condition Quantified<T>(Field<T> left, QuantifiedQuery<T> right, PredicateOperation op)
     {
         AtomSemantics.RequirePatternType(left.TypeDescriptor, op);
         SqlSemanticBuilder.RequireFlat(right.Query.Projection.Shape, 1);
