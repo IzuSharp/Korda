@@ -14,6 +14,7 @@ internal static class Program
     {
         Require(!RuntimeFeature.IsDynamicCodeSupported, "Expected native execution");
         Descriptors();
+        OffsetTimes();
         Snapshots();
         Conversions();
         Literals();
@@ -63,6 +64,66 @@ internal static class Program
         Fails("KORM-BIND-005", () => ParameterCapture.Capture(SqlTypes.Timestamp, DateTime.UnixEpoch));
         Fails("KORM-BIND-005", () => ParameterCapture.Capture(SqlTypes.TimestampTz, DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(2))));
         Fails("KORM-BIND-005", () => ParameterCapture.Capture(SqlTypes.Time, new TimeOnly(1L)));
+    }
+
+    private static void OffsetTimes()
+    {
+        var type = SqlTypes.OffsetTime;
+        var descriptor = type.Descriptor;
+        Require(descriptor.Id.Value == "timetz" && descriptor.Facets.Precision == 6 &&
+            descriptor.ClrType == typeof(SqlOffsetTime) && SqlTypes.NullableOffsetTime.Descriptor.ClrType == typeof(SqlOffsetTime?),
+            "Offset-time SQL and CLR identities");
+        Require(default(SqlOffsetTime) == new SqlOffsetTime(0, 0), "Midnight UTC");
+        Require(new SqlOffsetTime(86_400_000_000_000L, 0) != default, "24:00:00 remains distinct from midnight");
+        Require(new SqlOffsetTime(0, 1) != new SqlOffsetTime(0, -1), "Offset seconds participate in equality");
+        foreach (int offset in new[] { -64_800, -1, 0, 1, 64_800 })
+        {
+            var end = new SqlOffsetTime(86_400_000_000_000L, offset);
+            Require(ParameterCapture.Capture(type, end).Value == end &&
+                ParameterCapture.Capture(SqlTypes.NullableOffsetTime, end).Value == end,
+                "End-of-day and signed second offsets survive capture");
+        }
+        Fails("KORM-TYPE-001", () => new SqlOffsetTime(-1, 0));
+        Fails("KORM-TYPE-001", () => new SqlOffsetTime(86_400_000_000_001L, 0));
+        Fails("KORM-TYPE-001", () => new SqlOffsetTime(0, -64_801));
+        Fails("KORM-TYPE-001", () => new SqlOffsetTime(0, 64_801));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<TimeOnly>(SqlTypes.Time.Descriptor with { Id = new("timetz") }));
+        foreach (var invalid in new[] { new TypeFacets(Precision: 10), new TypeFacets(Length: 3), new TypeFacets(Precision: 2, Scale: 1) })
+            Fails("KORM-TYPE-001", () => SqlTypes.Define(descriptor with { Facets = invalid }, type));
+
+        long quantum = 1_000_000_000;
+        for (int p = 0; p <= 9; p++, quantum /= 10)
+        {
+            var declared = SqlTypes.Define(descriptor with { Facets = new(Precision: p) }, type);
+            var exact = new SqlOffsetTime(quantum, -1);
+            Require(ParameterCapture.Capture(declared, exact).Value == exact, "Precision-aligned capture");
+            Require(LiteralValue.Create(exact, declared) == new TypedLiteral.OffsetTimeValue(exact), "Precision-aligned literal");
+            if (p < 9)
+            {
+                var invalid = new SqlOffsetTime(quantum - 1, 0);
+                Fails("KORM-BIND-005", () => ParameterCapture.Capture(declared, invalid));
+                Fails("KORM-BIND-005", () => LiteralValue.Create(invalid, declared));
+            }
+        }
+        int calls = 0;
+        var changed = SqlTypes.Define<SqlOffsetTime>(descriptor with { Facets = new() }, value =>
+        {
+            calls++;
+            return new(value.NanosecondsOfDay + 1, value.OffsetSeconds);
+        });
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(changed, new SqlOffsetTime(1, 0)));
+        Require(calls == 0, "Default precision 6 rejects an invalid input before snapshot");
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(changed, default));
+        Require(calls == 1, "Snapshot output is validated at the same precision");
+        Require(ParameterCapture.Capture(SqlTypes.NullableOffsetTime, null).Value is null, "Nullable offset time");
+        string Bytes<T>(T value, SqlType<T> declared) => Convert.ToHexStringLower(LiteralValue.CanonicalBytes(LiteralValue.Create(value, declared)));
+        Require(Bytes(default, type) == "0f000000000000000000000000" &&
+            Bytes(new SqlOffsetTime(0, -1), type) == "0f0000000000000000ffffffff" &&
+            Bytes(null, SqlTypes.NullableOffsetTime) == "00",
+            "Structural literal tag and signed offset are canonical; NULL keeps its own tag");
+        var nanoType = SqlTypes.Define(descriptor with { Facets = new(Precision: 9) }, type);
+        Require(Bytes(new SqlOffsetTime(0x010203040506L, 0x0102), nanoType) == "0f060504030201000002010000",
+            "Little-endian nanoseconds and offset");
     }
 
     private static void Snapshots()
