@@ -8,6 +8,9 @@ internal static class RowCases
         var b = Sql.Literal<int?>(2, SqlTypes.NullableInt32);
         var missing = Sql.Literal<int?>(null, SqlTypes.NullableInt32);
         var left = Sql.Row(a, missing);
+        var mapped = left.Mapping(new SqlRowMapping<Row<int?,int?>,string>("fixture.constructor"));
+        if (mapped.Node is not NestedRowNode { Shape: {MappingId:"fixture.constructor", JsonMembers.Length:2} })
+            throw new Exception("Generated mapping identity and typed cell order");
         var sql = Sql.Select(a, missing);
         if (!ReferenceEquals(left.Field1(), a) || !ReferenceEquals(left.Field2(), missing) ||
             !left.Fields().SequenceEqual([a, missing]) || left.Size() != 2) throw new Exception("Fixed field positions");
@@ -17,6 +20,12 @@ internal static class RowCases
         if (typed.Node.Types[0] != SqlTypes.Binary.Descriptor || typed.Node.Items is not [ParameterNode, ParameterNode])
             throw new Exception("Value construction must retain each declared type and separate slots");
         var table = Table.Define(Sql.Name("fixture"));
+        var other = table.As("other");
+        var tabA = Sql.TableRow(table, Sql.Project<int>(table.Column("a",SqlTypes.Int32)));
+        var tabB = Sql.TableRow(other, Sql.Project<int>(other.Column("a",SqlTypes.Int32)));
+        if (tabA.Eq(tabB).Node is not RowCompareNode || tabA.Ne(tabB).Node is not RowCompareNode ||
+            tabA.AsMultiset("bag").Node is not AliasNode { Expression: NestedMultisetNode }) throw new Exception("Declared table rows");
+        Reject("KORM-SCOPE-001", () => Sql.TableRow(table,Sql.Project<int>(other.Column("a",SqlTypes.Int32))));
         var snapshots = 0;
         var declared = SqlTypes.Define<byte[]>(SqlTypes.Binary.Descriptor, original => { snapshots++; return (byte[])original.Clone(); });
         var blob = table.Column("blob", declared);

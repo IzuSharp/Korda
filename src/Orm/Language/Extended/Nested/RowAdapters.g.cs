@@ -155,6 +155,11 @@ public static partial class ExtendedRowOperations
             RowExpression<T1> left, Row<T1> value) =>
         Sql.Row(ExpressionOperand.Capture(value.Value1, ((Field<T1>)left.Fields[0]).Type));
 
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, TResult>(
+        this RowExpression<T1> left, SqlRowMapping<Row<T1>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
+
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
         Field1<T1>(
@@ -569,6 +574,11 @@ public static partial class ExtendedRowOperations
             RowExpression<T1, T2> left, Row<T1, T2> value) =>
         Sql.Row(ExpressionOperand.Capture(value.Value1, ((Field<T1>)left.Fields[0]).Type),
             ExpressionOperand.Capture(value.Value2, ((Field<T2>)left.Fields[1]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, TResult>(
+        this RowExpression<T1, T2> left, SqlRowMapping<Row<T1, T2>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -1004,6 +1014,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value2, ((Field<T2>)left.Fields[1]).Type),
             ExpressionOperand.Capture(value.Value3, ((Field<T3>)left.Fields[2]).Type));
 
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, TResult>(
+        this RowExpression<T1, T2, T3> left, SqlRowMapping<Row<T1, T2, T3>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
+
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
         Field1<T1, T2, T3>(
@@ -1432,6 +1447,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value2, ((Field<T2>)left.Fields[1]).Type),
             ExpressionOperand.Capture(value.Value3, ((Field<T3>)left.Fields[2]).Type),
             ExpressionOperand.Capture(value.Value4, ((Field<T4>)left.Fields[3]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, TResult>(
+        this RowExpression<T1, T2, T3, T4> left, SqlRowMapping<Row<T1, T2, T3, T4>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -1871,6 +1891,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value3, ((Field<T3>)left.Fields[2]).Type),
             ExpressionOperand.Capture(value.Value4, ((Field<T4>)left.Fields[3]).Type),
             ExpressionOperand.Capture(value.Value5, ((Field<T5>)left.Fields[4]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5> left, SqlRowMapping<Row<T1, T2, T3, T4, T5>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -2330,6 +2355,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value4, ((Field<T4>)left.Fields[3]).Type),
             ExpressionOperand.Capture(value.Value5, ((Field<T5>)left.Fields[4]).Type),
             ExpressionOperand.Capture(value.Value6, ((Field<T6>)left.Fields[5]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -2803,6 +2833,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value5, ((Field<T5>)left.Fields[4]).Type),
             ExpressionOperand.Capture(value.Value6, ((Field<T6>)left.Fields[5]).Type),
             ExpressionOperand.Capture(value.Value7, ((Field<T7>)left.Fields[6]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -3286,6 +3321,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value6, ((Field<T6>)left.Fields[5]).Type),
             ExpressionOperand.Capture(value.Value7, ((Field<T7>)left.Fields[6]).Type),
             ExpressionOperand.Capture(value.Value8, ((Field<T8>)left.Fields[7]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -3791,6 +3831,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value7, ((Field<T7>)left.Fields[6]).Type),
             ExpressionOperand.Capture(value.Value8, ((Field<T8>)left.Fields[7]).Type),
             ExpressionOperand.Capture(value.Value9, ((Field<T9>)left.Fields[8]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -4321,6 +4366,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value8, ((Field<T8>)left.Fields[7]).Type),
             ExpressionOperand.Capture(value.Value9, ((Field<T9>)left.Fields[8]).Type),
             ExpressionOperand.Capture(value.Value10, ((Field<T10>)left.Fields[9]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -4865,6 +4915,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value9, ((Field<T9>)left.Fields[8]).Type),
             ExpressionOperand.Capture(value.Value10, ((Field<T10>)left.Fields[9]).Type),
             ExpressionOperand.Capture(value.Value11, ((Field<T11>)left.Fields[10]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -5428,6 +5483,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value10, ((Field<T10>)left.Fields[9]).Type),
             ExpressionOperand.Capture(value.Value11, ((Field<T11>)left.Fields[10]).Type),
             ExpressionOperand.Capture(value.Value12, ((Field<T12>)left.Fields[11]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -5998,6 +6058,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value11, ((Field<T11>)left.Fields[10]).Type),
             ExpressionOperand.Capture(value.Value12, ((Field<T12>)left.Fields[11]).Type),
             ExpressionOperand.Capture(value.Value13, ((Field<T13>)left.Fields[12]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -6575,6 +6640,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value12, ((Field<T12>)left.Fields[11]).Type),
             ExpressionOperand.Capture(value.Value13, ((Field<T13>)left.Fields[12]).Type),
             ExpressionOperand.Capture(value.Value14, ((Field<T14>)left.Fields[13]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -7165,6 +7235,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value13, ((Field<T13>)left.Fields[12]).Type),
             ExpressionOperand.Capture(value.Value14, ((Field<T14>)left.Fields[13]).Type),
             ExpressionOperand.Capture(value.Value15, ((Field<T15>)left.Fields[14]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -7764,6 +7839,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value14, ((Field<T14>)left.Fields[13]).Type),
             ExpressionOperand.Capture(value.Value15, ((Field<T15>)left.Fields[14]).Type),
             ExpressionOperand.Capture(value.Value16, ((Field<T16>)left.Fields[15]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -8397,6 +8477,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value15, ((Field<T15>)left.Fields[14]).Type),
             ExpressionOperand.Capture(value.Value16, ((Field<T16>)left.Fields[15]).Type),
             ExpressionOperand.Capture(value.Value17, ((Field<T17>)left.Fields[16]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -9038,6 +9123,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value16, ((Field<T16>)left.Fields[15]).Type),
             ExpressionOperand.Capture(value.Value17, ((Field<T17>)left.Fields[16]).Type),
             ExpressionOperand.Capture(value.Value18, ((Field<T18>)left.Fields[17]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -9688,6 +9778,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value17, ((Field<T17>)left.Fields[16]).Type),
             ExpressionOperand.Capture(value.Value18, ((Field<T18>)left.Fields[17]).Type),
             ExpressionOperand.Capture(value.Value19, ((Field<T19>)left.Fields[18]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -10380,6 +10475,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value18, ((Field<T18>)left.Fields[17]).Type),
             ExpressionOperand.Capture(value.Value19, ((Field<T19>)left.Fields[18]).Type),
             ExpressionOperand.Capture(value.Value20, ((Field<T20>)left.Fields[19]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -11096,6 +11196,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value19, ((Field<T19>)left.Fields[18]).Type),
             ExpressionOperand.Capture(value.Value20, ((Field<T20>)left.Fields[19]).Type),
             ExpressionOperand.Capture(value.Value21, ((Field<T21>)left.Fields[20]).Type));
+
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
 
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
@@ -11837,6 +11942,11 @@ public static partial class ExtendedRowOperations
             ExpressionOperand.Capture(value.Value21, ((Field<T21>)left.Fields[20]).Type),
             ExpressionOperand.Capture(value.Value22, ((Field<T22>)left.Fields[21]).Type));
 
+    /// <summary>Uses a statically declared constructor mapping for this row.</summary>
+    public static Field<TResult> Mapping<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, TResult>(
+        this RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> left, SqlRowMapping<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>, TResult> mapping) =>
+        mapping.Apply(left.Fields);
+
     /// <summary>Returns the original typed field at position 1.</summary>
     public static Field<T1>
         Field1<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(
@@ -12555,6 +12665,10 @@ public static partial class ExtendedRowOperations
             T20, T21, T22> left, IEnumerable<Row<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16,
             T17, T18, T19, T20, T21, T22>> values) =>
         left.NotIn(values.Select(r => BoundRow(left, r)).ToArray());
+
+    /// <summary>Uses a declared constructor mapping for the runtime-degree row.</summary>
+    public static Field<TResult> Mapping<TResult>(this RowExpressionN left, SqlRowMapping<DynamicRecord,TResult> mapping) =>
+        mapping.Apply(Fields(left));
 
     /// <summary>Compares variable-degree rows using their actual SQL descriptors.</summary>
     public static Condition Compare(

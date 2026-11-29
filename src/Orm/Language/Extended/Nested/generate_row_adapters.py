@@ -39,6 +39,10 @@ def main():
              "Captures a row using the declared built-in type of each CLR component.",factory)
         emit("BoundRow",expr,[f"{expr} left",f"{row} value"],
              "Sql.Row("+",\n            ".join(f"ExpressionOperand.Capture(value.Value{i}, ((Field<T{i}>)left.Fields[{i-1}]).Type)" for i in ix)+")","",public=False)
+        methods.extend(["    /// <summary>Uses a statically declared constructor mapping for this row.</summary>",
+                        f"    public static Field<TResult> Mapping<{types}, TResult>(",
+                        f"        this {expr} left, SqlRowMapping<{row}, TResult> mapping) =>",
+                        "        mapping.Apply(left.Fields);",""])
         for i in ix:
             ext(f"Field{i}",f"Field<T{i}>",[],f"(Field<T{i}>)left.Fields[{i-1}]",f"Returns the original typed field at position {i}.")
         ext("Fields","ImmutableArray<IField>",[],"left.Fields","Returns the immutable field list in SQL order.")
@@ -81,6 +85,9 @@ def main():
                         line(params, "        ")+") =>", "        "+body+";", ""])
     def extn(name,result,params,body,doc):
         variable(name,result,["this RowExpressionN left",*params],body,doc)
+    methods.extend(["    /// <summary>Uses a declared constructor mapping for the runtime-degree row.</summary>",
+                    "    public static Field<TResult> Mapping<TResult>(this RowExpressionN left, SqlRowMapping<DynamicRecord,TResult> mapping) =>",
+                    "        mapping.Apply(Fields(left));",""])
     for form,convert in [("RowExpressionN right","right"),("params IField[] right","Sql.Row(right)"),
                           ("params object?[] right","BindVariable(left, right)"),("DynamicRecord right","BindVariable(left, right)")]:
         body = "RowCompare(left.Node, left.Captured, op, right.Node, right.Captured)" if form=="RowExpressionN right" else f"left.Compare(op, {convert})"
