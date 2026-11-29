@@ -582,6 +582,98 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Coalesce",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Coalesce",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CoalesceReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CoalesceReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -951,6 +1043,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -1027,12 +1142,185 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
       "Fixtures": [
         "ATOM-A07",
         "Atoms.ProfileCases",
         "Atoms.profile_cases.verify"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.end.searched",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "c"
+      ],
+      "BuilderTransition": "Finalize at least one WHEN with no ELSE and a nullable result; preserve the distinction from an explicit SQL NULL.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
+      "SemanticConstructor": "Korda.Orm.CaseOperations.End",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
+      "AvailabilityId": "atom.a07.end.searched",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.CaseConditionStep extends Field<T>; using the step as a field omits ELSE.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "End",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "End",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "EndReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.end.simple",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "c"
+      ],
+      "BuilderTransition": "Finalize at least one WHEN with no ELSE and a nullable result; preserve the distinction from an explicit SQL NULL.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
+      "SemanticConstructor": "Korda.Orm.CaseOperations.End",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
+      "AvailabilityId": "atom.a07.end.simple",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.CaseWhenStep extends Field<T>; using the step as a field omits ELSE.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "End",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "End",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "EndReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
       ]
     },
     {
@@ -2279,6 +2567,75 @@
             {
               "Name": "other",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NullIf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NullIf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Param`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NullIfReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Param`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -3547,6 +3904,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -3692,6 +4079,156 @@
             {
               "Name": "result",
               "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -4467,6 +5004,210 @@
             },
             {
               "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withifcondition",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "condition"
+      ],
+      "BuilderTransition": "Rebuild the specified CASE operand and preserve surviving branches, result descriptor and captures.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithIfCondition",
+      "Renderer": "Korda.Orm.CaseModel.WithIfCondition",
+      "AvailabilityId": "model.a07.casemodel.withifcondition",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Iif.$arg1 inherited UOperator3 operand replacement",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithIfCondition",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withiffalse",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "whenFalse"
+      ],
+      "BuilderTransition": "Rebuild the specified CASE operand and preserve surviving branches, result descriptor and captures.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithIfFalse",
+      "Renderer": "Korda.Orm.CaseModel.WithIfFalse",
+      "AvailabilityId": "model.a07.casemodel.withiffalse",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Iif.$arg3 / Nvl2.$arg3 inherited UOperator3 operand replacement",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithIfFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "whenFalse",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withiftrue",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "whenTrue"
+      ],
+      "BuilderTransition": "Rebuild the specified CASE operand and preserve surviving branches, result descriptor and captures.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithIfTrue",
+      "Renderer": "Korda.Orm.CaseModel.WithIfTrue",
+      "AvailabilityId": "model.a07.casemodel.withiftrue",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Iif.$arg2 / Nvl2.$arg2 inherited UOperator3 operand replacement",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithIfTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "whenTrue",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withnvl2value",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "input"
+      ],
+      "BuilderTransition": "Rebuild the specified CASE operand and preserve surviving branches, result descriptor and captures.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithNvl2Value",
+      "Renderer": "Korda.Orm.CaseModel.WithNvl2Value",
+      "AvailabilityId": "model.a07.casemodel.withnvl2value",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nvl2.$arg1 inherited UOperator3 operand replacement",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithNvl2Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "input",
               "Type": "Korda.Orm.IField",
               "RefKind": "none",
               "Params": false,
@@ -5862,6 +6603,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Disposition": "required-planned"
@@ -5945,6 +6709,29 @@
             {
               "Name": "result",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -6460,6 +7247,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
         }
       ],
       "Disposition": "required-planned"
@@ -6843,6 +7660,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
       "Disposition": "required-planned"
@@ -6942,6 +7782,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
       "Disposition": "required-planned"
@@ -7015,6 +7878,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
         }
       ],
       "Disposition": "required-planned"
@@ -7049,6 +7942,96 @@
             {
               "Name": "result",
               "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Param`1<!!1>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -7122,6 +8105,36 @@
             {
               "Name": "match",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "c",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Param`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -7241,6 +8254,98 @@
               "Type": "Korda.Orm.Field`1<!!0>[]",
               "RefKind": "none",
               "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Coalesce",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Coalesce",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CoalesceReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CoalesceReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
               "Optional": false
             }
           ],
@@ -7837,6 +8942,75 @@
             {
               "Name": "other",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NullIf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NullIf",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Param`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NullIfReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Param`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false

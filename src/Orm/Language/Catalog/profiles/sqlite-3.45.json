@@ -4373,6 +4373,32 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a07.end.searched",
+      "AvailabilityId": "atom.a07.end.searched",
+      "State": "Native",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "atom.a07.end.simple",
+      "AvailabilityId": "atom.a07.end.simple",
+      "State": "Native",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a07.greatest",
       "AvailabilityId": "atom.a07.greatest",
       "State": "Emulated",
@@ -15666,8 +15692,47 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.a03.field.nullable",
+      "AvailabilityId": "model.a03.field.nullable",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a03.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a03.field.nullablereference",
+      "AvailabilityId": "model.a03.field.nullablereference",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a03.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.a03.resultcoercions.coerce",
       "AvailabilityId": "model.a03.resultcoercions.coerce",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a03.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a03.resultcoercions.projection",
+      "AvailabilityId": "model.a03.resultcoercions.projection",
       "State": "Native",
       "ValidatorIds": [
         "model.a03.operands"
@@ -16539,6 +16604,58 @@
     {
       "OperationId": "model.a07.casemodel.withcasevalue",
       "AvailabilityId": "model.a07.casemodel.withcasevalue",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a07.casemodel.withifcondition",
+      "AvailabilityId": "model.a07.casemodel.withifcondition",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a07.casemodel.withiffalse",
+      "AvailabilityId": "model.a07.casemodel.withiffalse",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a07.casemodel.withiftrue",
+      "AvailabilityId": "model.a07.casemodel.withiftrue",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a07.casemodel.withnvl2value",
+      "AvailabilityId": "model.a07.casemodel.withnvl2value",
       "State": "Native",
       "ValidatorIds": [
         "model.a07.operands"

@@ -610,6 +610,92 @@
       ]
     },
     {
+      "OperationId": "model.a03.field.nullable",
+      "FamilyId": "A03",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Lift the non-null field descriptor to nullable and retain its SQL node, captured values and effective read conversion.",
+      "TypeRule": "Preserve the original expression or complete query. Validate its replacement type, physical degree and conversions before returning the typed result.",
+      "NullRule": "Preserve the original expression or complete query. Validate its replacement type, physical degree and conversions before returning the typed result.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Nullable",
+      "Renderer": "Korda.Orm.FieldOperations.Nullable",
+      "AvailabilityId": "model.a03.field.nullable",
+      "ValidatorIds": [
+        "model.a03.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Field.coerce; Korda checked nullability-only specialization.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Nullable",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a03.field.nullablereference",
+      "FamilyId": "A03",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Lift the non-null field descriptor to nullable and retain its SQL node, captured values and effective read conversion.",
+      "TypeRule": "Preserve the original expression or complete query. Validate its replacement type, physical degree and conversions before returning the typed result.",
+      "NullRule": "Preserve the original expression or complete query. Validate its replacement type, physical degree and conversions before returning the typed result.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.NullableReference",
+      "Renderer": "Korda.Orm.FieldOperations.NullableReference",
+      "AvailabilityId": "model.a03.field.nullablereference",
+      "ValidatorIds": [
+        "model.a03.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Field.coerce; Korda checked nullability-only specialization.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "NullableReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
       "OperationId": "model.a03.resultcoercions.coerce",
       "FamilyId": "A03",
       "NodeKind": "Projection",
@@ -2846,6 +2932,57 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.Row`22<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21,!!22>>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a03.resultcoercions.projection",
+      "FamilyId": "A03",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "query",
+        "target"
+      ],
+      "BuilderTransition": "Check ordered physical types, degree and conversion before replacing logical result members; preserve the original SQL and captures.",
+      "TypeRule": "Preserve the original expression or complete query. Validate its replacement type, physical degree and conversions before returning the typed result.",
+      "NullRule": "Preserve the original expression or complete query. Validate its replacement type, physical degree and conversions before returning the typed result.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.ResultCoercions.Coerce",
+      "Renderer": "Korda.Orm.ResultCoercions.Coerce",
+      "AvailabilityId": "model.a03.resultcoercions.projection",
+      "ValidatorIds": [
+        "model.a03.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.ResultQuery.coerce; Korda typed projection witness over the existing result columns.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ResultCoercions",
+          "MethodName": "Coerce",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Projection`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!1>"
         }
       ],
       "Fixtures": [
