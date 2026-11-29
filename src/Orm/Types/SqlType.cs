@@ -1,3 +1,4 @@
+using System.Numerics;
 namespace Korda.Orm;
 
 internal static class SqlTypeRules
@@ -20,6 +21,18 @@ internal static class SqlTypeRules
         var facets = descriptor.Facets;
         if (facets.Length is <= 0 || facets.Scale is not null && facets.Precision is null)
             throw Invalid(nameof(descriptor));
+        var integerCarrier = descriptor.Id.Value switch
+        {
+            "int8" => typeof(sbyte), "uint8" => typeof(byte), "uint16" => typeof(ushort),
+            "uint32" => typeof(uint), "decimal-integer" => typeof(BigInteger), _ => null
+        };
+        if (integerCarrier is not null)
+        {
+            var carrier = System.Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            if (carrier != integerCarrier || facets != new TypeFacets())
+                throw Invalid(nameof(descriptor));
+            return descriptor;
+        }
         switch (descriptor.Id.Value)
         {
             case "array" when facets.ElementType is null:

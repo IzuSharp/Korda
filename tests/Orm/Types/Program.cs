@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Runtime.CompilerServices;
@@ -16,6 +17,7 @@ internal static class Program
         Descriptors();
         OffsetTimes();
         DayToSecondIntervals();
+        IntegerCarriers();
         Snapshots();
         Conversions();
         Literals();
@@ -175,6 +177,52 @@ internal static class Program
         Require(Bytes(TimeSpan.Zero, type) == "0c0000000000000000" &&
             Bytes(TimeSpan.FromTicks(-1), ticksType) == "0cffffffffffffffff" && Bytes(null, nullable) == "00",
             "Little-endian tag 12 distinguishes signed ticks, zero and NULL");
+    }
+
+    private static void IntegerCarriers()
+    {
+        static void Check<T>(string id, SqlType<T> required, SqlType<T?> nullable, T min, T max) where T : struct, IEquatable<T>
+        {
+            Require(required.Descriptor.Id.Value == id && required.Descriptor.ClrType == typeof(T) &&
+                required.Descriptor.Nullability == SqlNullability.NonNull && required.Descriptor.Facets == new TypeFacets() &&
+                nullable.Descriptor.Id == required.Descriptor.Id && nullable.Descriptor.ClrType == typeof(T?) &&
+                nullable.Descriptor.Nullability == SqlNullability.Nullable, "Exact integer descriptor and nullable lift: " + id);
+            var slot = new Param<T>("value", required);
+            var first = ParameterValues.Empty.With(slot, min);
+            var next = first.With(slot, max);
+            Require(first.GetCaptured(slot).Value.Equals(min) && next.GetCaptured(slot).Value.Equals(max) &&
+                ParameterCapture.Capture(nullable, max).Value.Equals(max) &&
+                ParameterCapture.Capture(nullable, null).Value is null, "Frozen exact integer endpoints and SQL NULL: " + id);
+            Require(LiteralValue.Create<T?>(null, nullable) is TypedLiteral.NullValue, "Nullable literal: " + id);
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<T>(required.Descriptor with { Facets = new(Precision: 3) }));
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<T>(required.Descriptor with { Facets = new(Length: 16) }));
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<T>(required.Descriptor with { Facets = new(Domain: "other") }));
+        }
+
+        Check("int8", SqlTypes.Int8, SqlTypes.NullableInt8, sbyte.MinValue, sbyte.MaxValue);
+        Check("uint8", SqlTypes.UInt8, SqlTypes.NullableUInt8, byte.MinValue, byte.MaxValue);
+        Check("uint16", SqlTypes.UInt16, SqlTypes.NullableUInt16, ushort.MinValue, ushort.MaxValue);
+        Check("uint32", SqlTypes.UInt32, SqlTypes.NullableUInt32, uint.MinValue, uint.MaxValue);
+        var wide = BigInteger.One << 128;
+        Check("decimal-integer", SqlTypes.DecimalInteger, SqlTypes.NullableDecimalInteger, -wide, wide);
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<byte>(SqlTypes.UInt8.Descriptor with { Id = SqlTypes.Int8.Descriptor.Id }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<decimal>(SqlTypes.Decimal.Descriptor with { Id = SqlTypes.DecimalInteger.Descriptor.Id }));
+        Require(LiteralValue.Create(sbyte.MinValue, SqlTypes.Int8) == new TypedLiteral.IntegerValue(-128) &&
+            LiteralValue.Create(byte.MaxValue, SqlTypes.UInt8) == new TypedLiteral.UnsignedValue(255) &&
+            LiteralValue.Create(ushort.MaxValue, SqlTypes.UInt16) == new TypedLiteral.UnsignedValue(65535) &&
+            LiteralValue.Create(uint.MaxValue, SqlTypes.UInt32) == new TypedLiteral.UnsignedValue(4294967295),
+            "Small integer structural payloads preserve width in the containing descriptor and sign in their tag.");
+        static string Bytes(BigInteger value) => Convert.ToHexStringLower(
+            LiteralValue.CanonicalBytes(LiteralValue.Create(value, SqlTypes.DecimalInteger)));
+        Require(Bytes(0) == "100100000000" && Bytes(-1) == "1001000000ff" && Bytes(127) == "10010000007f" &&
+            Bytes(128) == "10020000008000" && Bytes(-128) == "100100000080" && Bytes(-129) == "10020000007fff" &&
+            Bytes(255) == "1002000000ff00" && Bytes(256) == "10020000000001", "Shortest signed binary integer encodings.");
+        Require(Bytes(wide) == "1011000000" + new string('0', 32) + "01" &&
+            Bytes(-wide) == "1011000000" + new string('0', 32) + "ff" &&
+            Bytes(BigInteger.Parse("000128", System.Globalization.CultureInfo.InvariantCulture)) == Bytes(128),
+            "Canonical signed integers beyond 96 bits.");
+        var nominal = SqlTypes.Define<BigInteger>(SqlTypes.DecimalInteger.Descriptor with { Id = new("custom-integer") });
+        Fails("KORM-TYPE-005", () => LiteralValue.Create(wide, nominal));
     }
 
     private static void Snapshots()

@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Collections.Immutable;
 
 namespace Korda.Orm;
@@ -22,6 +23,7 @@ internal abstract record TypedLiteral
     internal sealed record BooleanValue(bool Value) : TypedLiteral;
     internal sealed record IntegerValue(long Value) : TypedLiteral;
     internal sealed record UnsignedValue(ulong Value) : TypedLiteral;
+    internal sealed record BigIntegerValue(BigInteger Value) : TypedLiteral;
     internal sealed record FloatValue(float Value) : TypedLiteral;
     internal sealed record DoubleValue(double Value) : TypedLiteral;
     internal sealed record DecimalValue(decimal Value) : TypedLiteral;
