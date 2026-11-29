@@ -659,6 +659,65 @@
       ]
     },
     {
+      "OperationId": "aggregate.count.asterisk",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "fieldOrAsterisk"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "An unqualified star counts rows, and a qualified star counts present composite records including all-NULL records. Unqualified DISTINCT star and exclusions are rejected.",
+      "NullRule": "Return zero for empty input and count only participating rows.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.count.asterisk",
+      "ValidatorIds": [
+        "aggregate.asterisk-scope"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.count",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Count",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Count",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-E07"
+      ]
+    },
+    {
       "OperationId": "aggregate.count.table",
       "FamilyId": "E07",
       "NodeKind": "AggregateCall",
@@ -744,6 +803,65 @@
       ],
       "Fixtures": [
         "AGG-E07"
+      ]
+    },
+    {
+      "OperationId": "aggregate.countDistinct.asterisk",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "fieldOrAsterisk"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "An unqualified star counts rows, and a qualified star counts present composite records including all-NULL records. Unqualified DISTINCT star and exclusions are rejected.",
+      "NullRule": "Return zero for empty input and count only participating rows.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.countDistinct.asterisk",
+      "ValidatorIds": [
+        "aggregate.asterisk-scope"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.countDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountDistinct",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-E07"
       ]
     },
     {
@@ -1239,6 +1357,65 @@
       ]
     },
     {
+      "OperationId": "aggregate.countLarge.asterisk",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "fieldOrAsterisk"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "An unqualified star counts rows, and a qualified star counts present composite records including all-NULL records. Unqualified DISTINCT star and exclusions are rejected.",
+      "NullRule": "Return zero for empty input and count only participating rows.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.countLarge.asterisk",
+      "ValidatorIds": [
+        "aggregate.asterisk-scope"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.countLarge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLarge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-E07"
+      ]
+    },
+    {
       "OperationId": "aggregate.countLarge.table",
       "FamilyId": "E07",
       "NodeKind": "AggregateCall",
@@ -1324,6 +1501,65 @@
       ],
       "Fixtures": [
         "AGG-E07"
+      ]
+    },
+    {
+      "OperationId": "aggregate.countLargeDistinct.asterisk",
+      "FamilyId": "E07",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "fieldOrAsterisk"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "An unqualified star counts rows, and a qualified star counts present composite records including all-NULL records. Unqualified DISTINCT star and exclusions are rejected.",
+      "NullRule": "Return zero for empty input and count only participating rows.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.countLargeDistinct.asterisk",
+      "ValidatorIds": [
+        "aggregate.asterisk-scope"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.countLargeDistinct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLargeDistinct",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLargeDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-E07"
       ]
     },
     {
@@ -3723,8 +3959,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<Integer> count(SelectFieldOrAsterisk field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.count.asterisk",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Count",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Count",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4232,8 +4501,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<Integer> countDistinct(SelectFieldOrAsterisk field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.countDistinct.asterisk",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountDistinct",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4619,8 +4921,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<Long> countLarge(SelectFieldOrAsterisk field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.countLarge.asterisk",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLarge",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLarge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5128,8 +5463,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<Long> countLargeDistinct(SelectFieldOrAsterisk field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.countLargeDistinct.asterisk",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLargeDistinct",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "star",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CountLargeDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
