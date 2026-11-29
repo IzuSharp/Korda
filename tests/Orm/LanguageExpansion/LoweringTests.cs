@@ -290,6 +290,32 @@ static class LoweringTests
                 " ORDER BY position; EXECUTE seq(3,-1,-2); EXECUTE seq(9,1,1); EXECUTE seq(2,2,1);");
         Reject(() => TableFunctionWriter.TryWrite(series.Node, new SeriesWriter(Sqlite)), "KORM-DIALECT-001");
 
+        var repeated = Sql.Value(1, SqlTypes.Int32);
+        var sequence = Sql.GenerateSeries(repeated, repeated).WithOrdinality().As("sequence", "item", "position");
+        var sqlite = new SeriesWriter(Sqlite);
+        TableFunctionWriter.TryWrite(sequence.Node, sqlite);
+        Expect(sqlite.Slots.Count == 2 && sqlite.Slots[0] == sqlite.Slots[1], "SQLite bounds must retain both occurrences of the same logical parameter.");
+        var document = Sql.Value("[]", SqlTypes.Text);
+        var rootPath = Sql.Value("$", SqlTypes.Text);
+        var tree = Sql.JsonTree(document, rootPath).As("tree");
+        Expect(tree.Shape.Columns.Length == 5 && tree.Column("parent", SqlTypes.NullableInt64).Type == SqlTypes.NullableInt64,
+            "The JSON tree must preserve the nullable parent and statically typed metadata.");
+        var scalar = new SeriesWriter(Sqlite);
+        TableFunctionWriter.TryWrite(tree.Node, scalar);
+        Reject(() => TableFunctionWriter.TryWrite(tree.WithOrdinality().Node, new SeriesWriter(Sqlite)), "KORM-DIALECT-001");
+        Reject(() => TableFunctionWriter.TryWrite(tree.Node, new SeriesWriter(Pg)), "KORM-DIALECT-001");
+        var jsonColumn = Book.Column("document", SqlTypes.Text);
+        var each = Sql.JsonEach(jsonColumn).As("entry");
+        QueryValidator.Validate(Sql.Select(each.Column("type", SqlTypes.Text)).From(Book).CrossJoin(each).Node);
+        var sibling = new SeriesWriter(Sqlite);
+        TableFunctionWriter.TryWrite(each.Node, sibling);
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SQLITE_TABLES") is { } directory)
+        {
+            File.WriteAllText(Path.Combine(directory, "series.sql"), "SELECT item, position FROM " + sqlite.Text + " ORDER BY position");
+            File.WriteAllText(Path.Combine(directory, "tree.sql"), "SELECT type, fullkey FROM " + scalar.Text + " ORDER BY id");
+            File.WriteAllText(Path.Combine(directory, "each.sql"), "SELECT Book.Id, entry.type FROM Book CROSS JOIN " + sibling.Text + " ORDER BY Book.Id, entry.id");
+        }
+
         var integers = Sql.ArrayType(SqlTypes.Int32);
         var input = Sql.Array(integers, Sql.Value(2, SqlTypes.Int32));
         var table = Sql.Unnest(integers, input).WithOrdinality();
@@ -312,6 +338,7 @@ static class LoweringTests
         public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
         public void Visit(SqlNode node, int precedence)
         {
+            if (node is ColumnNode c) { Write(Quote(c.Name)); return; }
             var p = (ParameterNode)node;
             Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
         }
