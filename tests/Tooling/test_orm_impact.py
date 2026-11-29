@@ -52,6 +52,7 @@ class OrmImpactTests(unittest.TestCase):
             "worker.py",
             "modules/orm.py",
             "modules/orm_language.py",
+            "modules/orm_language_servers.py",
             "modules/orm.json",
         ):
             shutil.copyfile(ROOT / "eng/ci" / name, cls.repo / "eng/ci" / name)
@@ -380,9 +381,29 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn(target, plan["language_action_reasons"]["orm.language.rows"])
         self.no_legacy(plan)
 
+    def test_dedicated_language_fixtures_start_only_their_servers(self):
+        user = "tests/Orm/LanguageExpansion/"
+        for paths, jobs in [
+            ([user+"Documents/maria_json.py"], {"documents.mariadb"}),
+            ([user+"Scalar/ServerCases.cs", user+"Scalar/server_checks.py"],
+             {"scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            ([user+"Scalar/SqliteMathCases.cs"], {"scalar"}),
+            ([user+"server_fixture.py"], {"documents.mariadb", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+        ]:
+            with self.subTest(paths=paths):
+                plan = self.plan(*paths)
+                self.assertEqual(actions(plan), {"orm.language." + job for job in jobs})
+                for job in jobs:
+                    key = "orm.language." + job
+                    expected = FAMILIES[job.split(".")[1]][2] if "." in job else NATIVE
+                    self.assertEqual(set(plan["resources"][key]), set(expected))
+                    self.assertEqual(sorted(plan["language_action_reasons"][key]), sorted(paths))
+                self.no_legacy(plan)
+
     def test_expansion_shared_verifier_runs_every_registered_suite(self):
         plan = self.plan("tests/Orm/LanguageExpansion/verify.py")
-        self.assertEqual(actions(plan), set(self.spec["orm-language-expansion-tests"]["checks"]))
+        self.assertEqual(actions(plan), {action for action in self.spec["orm-language-expansion-tests"]["checks"]
+                                         if action.count(".") == 2})
         self.assertFalse(plan["module_packages"] or plan["packages"])
 
     def test_execution_leaves_and_host_only_fixtures(self):

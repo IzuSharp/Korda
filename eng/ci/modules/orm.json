@@ -88,7 +88,7 @@
   },
   "orm-language-expansion-tests": {
     "tests": ["tests/Orm/LanguageExpansion/"],
-    "shared_tests": ["eng/ci/modules/orm_language.py"],
+    "shared_tests": ["eng/ci/modules/orm_language.py", "eng/ci/modules/orm_language_servers.py"],
     "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"],
     "run": ["python3", "tests/Orm/LanguageExpansion/verify.py", "--catalog-only"],
     "checks": [
@@ -98,6 +98,7 @@
       "orm.language.compounds",
       "orm.language.ddl",
       "orm.language.documents",
+      "orm.language.documents.mariadb",
       "orm.language.fetch",
       "orm.language.grouping",
       "orm.language.insert",
@@ -109,6 +110,9 @@
       "orm.language.returning",
       "orm.language.rows",
       "orm.language.scalar",
+      "orm.language.scalar.mariadb",
+      "orm.language.scalar.mysql",
+      "orm.language.scalar.postgres",
       "orm.language.tables",
       "orm.language.templates",
       "orm.language.update"

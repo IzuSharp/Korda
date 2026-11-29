@@ -4,6 +4,7 @@ import json
 from pathlib import PurePosixPath
 
 from catalog import git
+from modules.orm_language_servers import SERVER_SUITES, server_suites
 
 MODULE = "orm-language-expansion-tests"
 TESTS = "tests/Orm/LanguageExpansion/"
@@ -106,7 +107,12 @@ def select(paths, entries, old_entries):
     paths = set(paths)
     for path in sorted(paths):
         suites = set(COMMANDS)
-        if path.startswith(TESTS):
+        physical = server_suites(path)
+        if physical:
+            suites = set(physical)
+        elif path == "eng/ci/modules/orm_language_servers.py":
+            suites = set(SERVER_SUITES)
+        elif path.startswith(TESTS):
             relative = path[len(TESTS):]
             named = TEST_DIRS.get(relative.split("/")[0].lower()) or TEST_FILES.get(relative)
             if named:
