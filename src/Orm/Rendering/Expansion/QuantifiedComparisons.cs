@@ -24,17 +24,7 @@ internal static class QuantifiedComparisons
         {
             if (OuterReferences(rhs).Count != 0)
             {
-                if (rhs is not SelectNode { Distinct.Kind: SelectDistinctKind.All, GroupBy.IsEmpty: true,
-                    Windows.IsEmpty: true, Ctes.IsEmpty: true, Having: null, Qualify: null,
-                    LockClause: null, Seek: null, Limit: null, Offset: null } simple)
-                    throw ExpansionSelect.Unsupported(profile, "quantifier.correlated-derived");
-                foreach (var sort in simple.OrderBy)
-                    SqlSemanticBuilder.RequireDuplicable(sort.Expression, "quantifier.correlated-derived", profile);
-                if (simple.Projection.Any(p => QueryExpressions.ContainsAggregate(p.Expression) || QueryExpressions.ContainsWindow(p.Expression)))
-                    throw ExpansionSelect.Unsupported(profile, "quantifier.correlated-derived");
-                var local = ExpansionSelect.Locals(simple);
-                if (!simple.Projection.Any(p => RefersTo(p.Expression, local)))
-                    throw ExpansionSelect.Unsupported(profile, "quantifier.correlated-derived");
+                var simple = CorrelatedSource(rhs, profile);
                 compare = Compare([.. simple.Projection.Select(p => p.Expression)]);
                 aggregateSource = simple with { OrderBy = [] };
             }
@@ -81,6 +71,21 @@ internal static class QuantifiedComparisons
     private static ImmutableArray<ProjectionItem> Projection(QueryNode query)
     {
         return SqlSemanticBuilder.QueryOutputs(query);
+    }
+
+    internal static SelectNode CorrelatedSource(QueryNode rhs, SqlProfile profile)
+    {
+        if (rhs is not SelectNode { Distinct.Kind: SelectDistinctKind.All, GroupBy.IsEmpty: true,
+            Windows.IsEmpty: true, Ctes.IsEmpty: true, Having: null, Qualify: null, LockClause: null,
+            Seek: null, Limit: null, Offset: null } simple ||
+            simple.Projection.Any(p => QueryExpressions.ContainsAggregate(p.Expression) || QueryExpressions.ContainsWindow(p.Expression)))
+            throw ExpansionSelect.Unsupported(profile, "quantifier.correlated-derived");
+        foreach (var sort in simple.OrderBy)
+            SqlSemanticBuilder.RequireDuplicable(sort.Expression, "quantifier.correlated-derived", profile);
+        var local = ExpansionSelect.Locals(simple);
+        if (!simple.Projection.Any(p => RefersTo(p.Expression, local)))
+            throw ExpansionSelect.Unsupported(profile, "quantifier.correlated-derived");
+        return simple;
     }
 
     private static bool RefersTo(SqlNode expression, ImmutableHashSet<RelationId> relations) =>

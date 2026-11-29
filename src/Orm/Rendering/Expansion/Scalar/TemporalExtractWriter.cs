@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace Korda.Orm;
 
 internal static class TemporalExtractWriter
@@ -25,7 +23,7 @@ internal static class TemporalExtractWriter
         if (input.Id.Value == "timestamptz" && (!pg || !writer.Profile.Settings.TryGetValue("TimeZone", out var zone) || zone != "UTC"))
             throw Unsupported();
         bool integer = node.ResultType.Id.Value is "int16" or "int32" or "int64" or "uint64";
-        string sqlType = NumberType(node.ResultType, family);
+        string sqlType = NumericCastType.Name(node.ResultType, family) ?? throw Unsupported();
         string expression = pg ? PostgreSql(part) : sqlite ? Sqlite(part, input.Id.Value) : MySql(part, input.Id.Value);
         string rounded = integer ? pg ? $"TRUNC({expression})" : sqlite ? expression : $"TRUNCATE({expression}, 0)" : expression;
         string cast = $"CAST({rounded} AS {sqlType})";
@@ -108,22 +106,6 @@ internal static class TemporalExtractWriter
         SqlDatePart.Decade => "(YEAR(v) DIV 10)", SqlDatePart.Epoch when type != "time" => "UNIX_TIMESTAMP(v)",
         _ => throw Unsupported()
     };
-
-    private static string NumberType(SqlTypeDescriptor type, DatabaseFamily family)
-    {
-        bool pg = family == DatabaseFamily.PostgreSql, sqlite = family == DatabaseFamily.Sqlite;
-        string precision = (type.Facets.Precision ?? 38).ToString(CultureInfo.InvariantCulture);
-        string scale = (type.Facets.Scale ?? (type.Facets.Precision.HasValue ? 0 : 6)).ToString(CultureInfo.InvariantCulture);
-        return type.Id.Value switch
-        {
-            "int16" => pg ? "SMALLINT" : sqlite ? "INTEGER" : "SIGNED",
-            "int32" => pg || sqlite ? "INTEGER" : "SIGNED", "int64" => pg ? "BIGINT" : sqlite ? "INTEGER" : "SIGNED",
-            "uint64" when !pg && !sqlite => "UNSIGNED",
-            "float32" => pg || sqlite ? "REAL" : "FLOAT", "float64" => pg ? "DOUBLE PRECISION" : sqlite ? "REAL" : "DOUBLE",
-            "decimal" when !sqlite => pg && type.Facets.Precision is null ? "NUMERIC" : $"DECIMAL({precision},{scale})",
-            _ => throw Unsupported()
-        };
-    }
 
     private static KordaOrmException Unsupported() =>
         new("KORM-DIALECT-001", "Extract", "This date part, operand, numeric result or required codec is unavailable on the selected profile.");
