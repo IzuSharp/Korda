@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-N05",
+  "family": "N05",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "IntegerRange",
+    "path": "jOOQ-postgres-extensions/src/main/java/org/jooq/postgres/extensions/types/IntegerRange.java"
+  },
+  "construction": "family-n05",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "boolean",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT int4range(1, 5, '[)') @> 4 AS \"Value\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "boolean",
+        "value": true
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

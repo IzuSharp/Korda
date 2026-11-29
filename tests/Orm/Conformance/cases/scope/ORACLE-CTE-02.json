@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-CTE-02",
+  "family": "scope",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "CommonTableExpressionImpl.accept",
+    "path": "jOOQ/src/main/java/org/jooq/impl/CommonTableExpressionImpl.java"
+  },
+  "construction": "cte-02",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": null,
+    "sqlite-3.45": null,
+    "mysql-8.4": null,
+    "mariadb-11.8": null
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-SCOPE-001",
+  "difference": {
+    "reason": "An ordinary numbers CTE references itself.",
+    "ruleId": "KORM-SCOPE-001",
+    "expectedKorda": "Reject before rendering or dispatch.",
+    "upstreamBehavior": "A SQL name can be rendered independently of its declaration."
+  }
+}

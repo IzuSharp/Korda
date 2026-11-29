@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-N03",
+  "family": "N03",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "XMLTable",
+    "path": "jOOQ/src/main/java/org/jooq/impl/XMLTable.java"
+  },
+  "construction": "family-n03",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int32",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT \"t\".\"id\" AS \"Id\" FROM XMLTABLE('/r/i' PASSING XMLPARSE(DOCUMENT '<r><i>1</i><i>2</i></r>') COLUMNS \"id\" INTEGER PATH '.') AS \"t\" ORDER BY \"t\".\"id\" ASC"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "1"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "2"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null,
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      0
+    ]
+  }
+}

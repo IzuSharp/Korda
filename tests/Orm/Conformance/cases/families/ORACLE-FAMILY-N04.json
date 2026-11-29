@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-N04",
+  "family": "N04",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "SequenceImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/SequenceImpl.java"
+  },
+  "construction": "family-n04",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT nextval('oracle_seq') AS \"Value\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "5"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

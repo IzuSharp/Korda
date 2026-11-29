@@ -1,0 +1,571 @@
+{
+  "repository": "jOOQ/jOOQ",
+  "release": "3.21.10",
+  "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+  "files": [
+    {
+      "path": "jOOQ-postgres-extensions/src/main/java/org/jooq/postgres/extensions/types/IntegerRange.java",
+      "blob": "19d82e35a6b556bff6931486f8d250144cc115ef",
+      "symbols": [
+        "IntegerRange"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "blob": "110356a1bbda4732756826971313c56072991309",
+      "symbols": [
+        "DSLContext.fetch"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "blob": "ac5c781ba18465341b7db2fcfd1e731e0a4ec86e",
+      "symbols": [
+        "Meta"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/QuantifiedSelect.java",
+      "blob": "60c45d388e7f1ae5ea7cfdbb04a66bf4920327c1",
+      "symbols": [
+        "QuantifiedSelect"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Abs.java",
+      "blob": "e70faea96d19b11f460da3a4c2259891d3ee54c4",
+      "symbols": [
+        "Abs"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/AbstractAggregateFunction.java",
+      "blob": "73a9003e3206fd32876ca4cef3237c5062328de6",
+      "symbols": [
+        "AbstractAggregateFunction"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/AbstractResultQuery.java",
+      "blob": "d3009c255a0646ba8abf9289e874f3a2ea4b6680",
+      "symbols": [
+        "AbstractResultQuery"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/And.java",
+      "blob": "4fe242c72508cba0b56903a39350a197a9f3b8a1",
+      "symbols": [
+        "And.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Array.java",
+      "blob": "46fa95aaaf883044dbb0798a2140f88f3380896e",
+      "symbols": [
+        "Array"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/ArrayMap.java",
+      "blob": "21889c39b4fc446faa385739a12e78ac34726274",
+      "symbols": [
+        "ArrayMap"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Avg.java",
+      "blob": "e5874303ef962e1f6f9d18a3263d1d1203559ffb",
+      "symbols": [
+        "Avg"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/BinaryLength.java",
+      "blob": "2dd2bb0aa4af530c4fa97eceba133497b47a1e26",
+      "symbols": [
+        "BinaryLength"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/BitAnd.java",
+      "blob": "ee648ebcf23a933799452ad7757309b15a6719f1",
+      "symbols": [
+        "BitAnd"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/BlockImpl.java",
+      "blob": "29523db0e10f30a3e3af96f2b8d49b15ed5ce027",
+      "symbols": [
+        "BlockImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/BoolAnd.java",
+      "blob": "91c6614133ddac65a055e1ab2c49a74a007d4c82",
+      "symbols": [
+        "BoolAnd"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Cardinality.java",
+      "blob": "b3af6009b2ac9c840a96facce6fdc98c5c4e6940",
+      "symbols": [
+        "Cardinality"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CaseSearched.java",
+      "blob": "c4cde146ccaa39b626ca2fd2f908ee1454e127b0",
+      "symbols": [
+        "CaseSearched.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Cast.java",
+      "blob": "4e3c1543726035d377788be71889af1498d8f7ba",
+      "symbols": [
+        "Cast.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CheckConstraintImpl.java",
+      "blob": "2da797fa743493273f2d1a47721c6a01a13f9c99",
+      "symbols": [
+        "CheckConstraintImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Coalesce.java",
+      "blob": "93114c9d4be0a34e51dc30772e2f057c97e197da",
+      "symbols": [
+        "Coalesce"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CommentOnImpl.java",
+      "blob": "1f9f99bcafee536def6b52ac160f24a02bcc1677",
+      "symbols": [
+        "CommentOnImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CommonTableExpressionImpl.java",
+      "blob": "55f678ad573bee80c0d4c1cdf4b2a86463c94f6f",
+      "symbols": [
+        "CommonTableExpressionImpl.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Count.java",
+      "blob": "7cf2ed8a15c0bf6f95094b55af54c42da2411596",
+      "symbols": [
+        "Count"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CreateDomainImpl.java",
+      "blob": "48a22de684a2a9ba3b6831707e6a264e9acc22bc",
+      "symbols": [
+        "CreateDomainImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CreateIndexImpl.java",
+      "blob": "0a65e734c5e349ad5bd85aa8934afede57340187",
+      "symbols": [
+        "CreateIndexImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CreateSchemaImpl.java",
+      "blob": "39ebb38bc1a9920518fbd5eda80d5e990527aa02",
+      "symbols": [
+        "CreateSchemaImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CreateSequenceImpl.java",
+      "blob": "72404f05580ba3ab62a9cf9ae91020bd8d297c48",
+      "symbols": [
+        "CreateSequenceImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CreateTableImpl.java",
+      "blob": "293a23a8fae52b4ac047469f65cadcdfb37e4e10",
+      "symbols": [
+        "CreateTableImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CreateViewImpl.java",
+      "blob": "e0e007394ff6dd57110d92169b943c118b4722fc",
+      "symbols": [
+        "CreateViewImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/CurrentUser.java",
+      "blob": "f79341675aa2533fbb12d3c8b9079a24c165deee",
+      "symbols": [
+        "CurrentUser"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/DefaultBinding.java",
+      "blob": "85b658e804915eca68d5ab0dbd628a20ce552820",
+      "symbols": [
+        "DefaultBinding"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/DeleteQueryImpl.java",
+      "blob": "e08bc2d9d2db465d2c8f435b1f6f29e30a393aed",
+      "symbols": [
+        "DeleteQueryImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/DerivedTable.java",
+      "blob": "a805644c35f582a8bc7dd1b108f80fd13bc2a8a4",
+      "symbols": [
+        "DerivedTable"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Eq.java",
+      "blob": "067cf1a6901647be2bb1d109802380b378f8b879",
+      "symbols": [
+        "Eq.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Exists.java",
+      "blob": "ccc4fd4141e5e6c1c2cb6680c4d5b3f20fb2500b",
+      "symbols": [
+        "Exists.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Extract.java",
+      "blob": "5ab8bf87ce9a562abf1930f8c144aa2fe022c18e",
+      "symbols": [
+        "Extract"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/FieldAlias.java",
+      "blob": "18e2a236c3ebf8d0cb77fb74652edbb012c6404e",
+      "symbols": [
+        "FieldAlias"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/FieldMapForUpdate.java",
+      "blob": "ba44510975159c3e9c44d595cb3217f013222d3a",
+      "symbols": [
+        "FieldMapForUpdate"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/ForLock.java",
+      "blob": "ee572c593b2c209e523bf7a93565bf4de4049188",
+      "symbols": [
+        "ForLock"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Function.java",
+      "blob": "9a4d0f6a1d533971f15b9a33830dfbacf7905460",
+      "symbols": [
+        "Function"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/GenerateSeries.java",
+      "blob": "2d0bb8c26b3cad228f63230eff72c4c759ec0ea0",
+      "symbols": [
+        "GenerateSeries"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/GrantImpl.java",
+      "blob": "bdc34337d9886f6243fad985e28a15973773d3ab",
+      "symbols": [
+        "GrantImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/InList.java",
+      "blob": "a55ca0d1d1495a84643d665a652ba29d4d574b82",
+      "symbols": [
+        "InList"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/InsertQueryImpl.java",
+      "blob": "f4b53393a1348b235cf9dc21b5e7c45292d3b700",
+      "symbols": [
+        "InsertQueryImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/IsNull.java",
+      "blob": "146668f1a23faa79fde9088cbd29e47d12b2c36e",
+      "symbols": [
+        "IsNull.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/JSONBGetAttribute.java",
+      "blob": "748fc3a8f28420f1396317f28fb422e5af885637",
+      "symbols": [
+        "JSONBGetAttribute"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/JSONTable.java",
+      "blob": "e4e8a71993a943c14c2f2ce29324516309dab52c",
+      "symbols": [
+        "JSONTable"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/LeftAntiJoin.java",
+      "blob": "5af86695ffd24be9aae0a240cba4892897b62a95",
+      "symbols": [
+        "LeftAntiJoin"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/LeftSemiJoin.java",
+      "blob": "79a7ab5a710ad16693606f52ce8fbb093d3e9f2c",
+      "symbols": [
+        "LeftSemiJoin"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Like.java",
+      "blob": "f4826e9444a3472a6497e84ff1f9d18738dbf811",
+      "symbols": [
+        "Like"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/MergeImpl.java",
+      "blob": "45d92d614ce7cf73e1758821f3627bbfbf599e8e",
+      "symbols": [
+        "MergeImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Multiset.java",
+      "blob": "cf952910eefa6063b73e59c756136f5e34921b0e",
+      "symbols": [
+        "Multiset"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Not.java",
+      "blob": "bc8c3bf101ed3b6d0567bc3e91b5c7b3cfc2dce7",
+      "symbols": [
+        "Not.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/NotInList.java",
+      "blob": "38a57b66bc59704cdc6b206fe5638c6dffb24ae5",
+      "symbols": [
+        "NotInList"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Or.java",
+      "blob": "456d3bc1ab14e6157c16baa46b9c9a187a8200a8",
+      "symbols": [
+        "Or.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/ParameterImpl.java",
+      "blob": "6c22ed37eebee753d2fba82a09496d8021fbf5f9",
+      "symbols": [
+        "ParameterImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "blob": "5f884068d0903ed38e5e264a567224e3049437d8",
+      "symbols": [
+        "ParserImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/PercentileDisc.java",
+      "blob": "9c72029f9c8236901499e5b709bbd476a813ae12",
+      "symbols": [
+        "PercentileDisc"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "blob": "24b649c5dcd14ba0f38157fda80abcf3a021c4bf",
+      "symbols": [
+        "QOM.Tuple2"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/QueriesImpl.java",
+      "blob": "9549bad93a30721e0f9c0a84a3e159e91e11ff21",
+      "symbols": [
+        "QueriesImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Rollback.java",
+      "blob": "a31663df0a0d0c158ff12829229dd3d7ef103cf3",
+      "symbols": [
+        "Rollback.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Rollup.java",
+      "blob": "0885d3e47a18d9b63a06291532da40a51f104e0e",
+      "symbols": [
+        "Rollup"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/RowAsField.java",
+      "blob": "3cf417228ef882332ce8e86b1d0c047ef3da1236",
+      "symbols": [
+        "RowAsField"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/RowEq.java",
+      "blob": "2825f8c72dd7912cafcf139e00516ea7acd59ab7",
+      "symbols": [
+        "RowEq"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/RowIsNotNull.java",
+      "blob": "4512f9a57287a6e7a836136abe937355f33f83df",
+      "symbols": [
+        "RowIsNotNull"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/RowIsNull.java",
+      "blob": "b3134df90c2cdfc11e7b4ad13f659dab74ad9a93",
+      "symbols": [
+        "RowIsNull"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/RowNumber.java",
+      "blob": "4c23bbc9bd82e3559226386fea43e13db20afec8",
+      "symbols": [
+        "RowNumber.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/SQLImpl.java",
+      "blob": "5d641ab02fdaf5ad414e8c5c5327e4a4a9d42004",
+      "symbols": [
+        "SQLImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/SelectQueryImpl.java",
+      "blob": "e6c27c969fdbd59c774b046ea55bcdc0fbfc6417",
+      "symbols": [
+        "SelectQueryImpl",
+        "SelectQueryImpl.addLimit",
+        "SelectQueryImpl.getSeekCondition",
+        "SelectQueryImpl.union",
+        "SelectQueryImpl.unionAll"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/SequenceImpl.java",
+      "blob": "aca0943dd7222de23ae16e33aa1afb883f5a52de",
+      "symbols": [
+        "SequenceImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Sum.java",
+      "blob": "ad9084ca243131d1c7f22c4006450dee0ee68ee0",
+      "symbols": [
+        "Sum"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/TableAlias.java",
+      "blob": "337ac3e78c2ab23e98fd7437fe20c63a148f8f92",
+      "symbols": [
+        "TableAlias.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/TableFieldImpl.java",
+      "blob": "8f5c5e75ad85f88b605065bdc67629f594e19eb7",
+      "symbols": [
+        "TableFieldImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/UpdateQueryImpl.java",
+      "blob": "24f32d2965dce5c4f93413483ef39efce50c28cb",
+      "symbols": [
+        "UpdateQueryImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Upper.java",
+      "blob": "d12f4f14966810b0023e6124c4512d7732e3b927",
+      "symbols": [
+        "Upper"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/Val.java",
+      "blob": "a7106781b1cba2fb5e892a5bb0649d81192299f2",
+      "symbols": [
+        "Val.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/WindowSpecificationImpl.java",
+      "blob": "44fafecf126ec808fab93ff82f3da43df4e419b1",
+      "symbols": [
+        "WindowSpecificationImpl.accept"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/WithImpl.java",
+      "blob": "1ab04daaf04ef805f4cc8b598514509057ebdcb4",
+      "symbols": [
+        "WithImpl"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/XMLElement.java",
+      "blob": "d04d72d376fb3312ea8bec04ba382531e5579b04",
+      "symbols": [
+        "XMLElement"
+      ]
+    },
+    {
+      "path": "jOOQ/src/main/java/org/jooq/impl/XMLTable.java",
+      "blob": "e0b9836bf411390d17a78327953fd9d2ea588d2b",
+      "symbols": [
+        "XMLTable"
+      ]
+    }
+  ]
+}

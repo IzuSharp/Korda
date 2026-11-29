@@ -145,6 +145,10 @@ def make_plan(
     languages = set(changed_languages) & {"python", "csharp"}
     if full or ".github/workflows/security.yml" in paths:
         languages.update(("python", "csharp"))
+    if ("java" in changed_languages or full or ".github/workflows/security.yml" in paths) and any(
+        path.endswith(".java") for path in entries
+    ):
+        languages.add("java-kotlin")
     releases = [{"module": p, "database": p in db} for p in sorted(pending)]
     validate_packages = set(catalog.packages) if full else package_checks | (direct & catalog.packages.keys())
     module_packages = sorted(validate_packages - db)

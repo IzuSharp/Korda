@@ -126,6 +126,11 @@ jobs:
           for module in $(jq -r --arg id "$SCOPE" '.compose_from[$id][]' artifacts/plan.json); do
             gh run download "$GITHUB_RUN_ID" -n "module-$module-$GITHUB_RUN_ID" -D "artifacts/modules/$module"
           done
+      - name: Provision locked Native AOT packs for offline Oracle verification
+        if: inputs.mode == 'module-check' && inputs.scope == 'orm-oracle'
+        run: >-
+          dotnet restore tests/Orm/Conformance/NativeConsumer/Korda.Orm.Conformance.csproj
+          -p:RuntimeIdentifier=linux-x64 -p:PublishAot=true --locked-mode
       - name: Execute the selected module actions
         env:
           SCOPE: ${{ inputs.scope }}

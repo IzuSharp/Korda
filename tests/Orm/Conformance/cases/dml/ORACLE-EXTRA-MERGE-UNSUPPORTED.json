@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-EXTRA-MERGE-UNSUPPORTED",
+  "family": "dml",
+  "profiles": [
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "MergeImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/MergeImpl.java"
+  },
+  "construction": "extra-merge-unsupported",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "sqlite-3.45": null,
+    "mysql-8.4": null,
+    "mariadb-11.8": null
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-DIALECT-001",
+  "difference": {
+    "reason": "The selected profile has no accepted equivalent for the ordered matched-update and unmatched-insert MERGE.",
+    "ruleId": "unsupported-profile-grammar",
+    "expectedKorda": "Fail before database dispatch.",
+    "upstreamBehavior": "The DSL construction is independent from target profile support."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-TYPES-02",
+  "family": "types",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "JSONBGetAttribute",
+    "path": "jOOQ/src/main/java/org/jooq/impl/JSONBGetAttribute.java"
+  },
+  "construction": "types-02",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "JsonIsSqlNull",
+      "sqlType": "boolean",
+      "nullable": false,
+      "nested": null
+    },
+    {
+      "ordinal": 1,
+      "alias": "SqlIsNull",
+      "sqlType": "boolean",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT CAST('null' AS jsonb) IS NULL AS \"JsonIsSqlNull\", CAST(NULL AS jsonb) IS NULL AS \"SqlIsNull\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "boolean",
+        "value": false
+      },
+      {
+        "kind": "boolean",
+        "value": true
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

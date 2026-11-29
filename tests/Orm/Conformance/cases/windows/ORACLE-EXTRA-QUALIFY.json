@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-EXTRA-QUALIFY",
+  "family": "windows",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "SelectQueryImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/SelectQueryImpl.java"
+  },
+  "construction": "extra-qualify",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    },
+    {
+      "ordinal": 1,
+      "alias": "AuthorId",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT DISTINCT \"p\".\"Id\" AS \"Id\", \"p\".\"AuthorId\" AS \"AuthorId\" FROM (SELECT \"w\".\"Id\", \"w\".\"AuthorId\", (\"w\".\"rn\" = 1) AS \"q\" FROM (SELECT \"id\" AS \"Id\", \"author_id\" AS \"AuthorId\", ROW_NUMBER() OVER (PARTITION BY \"author_id\" ORDER BY \"price\" DESC, \"id\" ASC) AS \"rn\" FROM \"book\") AS \"w\") AS \"p\" WHERE \"p\".\"q\" IS TRUE ORDER BY \"AuthorId\" ASC, \"Id\" ASC LIMIT 2",
+    "sqlite-3.45": "SELECT DISTINCT \"p\".\"Id\" AS \"Id\", \"p\".\"AuthorId\" AS \"AuthorId\" FROM (SELECT \"w\".\"Id\", \"w\".\"AuthorId\", (\"w\".\"rn\" = 1) AS \"q\" FROM (SELECT \"id\" AS \"Id\", \"author_id\" AS \"AuthorId\", ROW_NUMBER() OVER (PARTITION BY \"author_id\" ORDER BY \"price\" DESC, \"id\" ASC) AS \"rn\" FROM \"book\") AS \"w\") AS \"p\" WHERE \"p\".\"q\" IS TRUE ORDER BY \"AuthorId\" ASC, \"Id\" ASC LIMIT 2",
+    "mysql-8.4": "SELECT DISTINCT `p`.`Id` AS `Id`, `p`.`AuthorId` AS `AuthorId` FROM (SELECT `w`.`Id`, `w`.`AuthorId`, (`w`.`rn` = 1) AS `q` FROM (SELECT `id` AS `Id`, `author_id` AS `AuthorId`, ROW_NUMBER() OVER (PARTITION BY `author_id` ORDER BY `price` DESC, `id` ASC) AS `rn` FROM `book`) AS `w`) AS `p` WHERE `p`.`q` IS TRUE ORDER BY `AuthorId` ASC, `Id` ASC LIMIT 2",
+    "mariadb-11.8": "SELECT DISTINCT `p`.`Id` AS `Id`, `p`.`AuthorId` AS `AuthorId` FROM (SELECT `w`.`Id`, `w`.`AuthorId`, (`w`.`rn` = 1) AS `q` FROM (SELECT `id` AS `Id`, `author_id` AS `AuthorId`, ROW_NUMBER() OVER (PARTITION BY `author_id` ORDER BY `price` DESC, `id` ASC) AS `rn` FROM `book`) AS `w`) AS `p` WHERE `p`.`q` IS TRUE ORDER BY `AuthorId` ASC, `Id` ASC LIMIT 2"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "12"
+      },
+      {
+        "kind": "int64",
+        "value": "1"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "13"
+      },
+      {
+        "kind": "int64",
+        "value": "2"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": {
+    "reason": "The selected immutable window expression can be evaluated before the final filter, DISTINCT and LIMIT.",
+    "ruleId": "qualify-independent-lowering",
+    "expectedKorda": "A window-producing relation and a separate Boolean predicate layer implement QUALIFY without changing visible degree.",
+    "upstreamBehavior": "The pinned OSS build rejects transformQualify and identifies the commercial feature."
+  },
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      1,
+      0
+    ]
+  }
+}

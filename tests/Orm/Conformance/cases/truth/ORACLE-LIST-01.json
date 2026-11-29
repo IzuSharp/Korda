@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-LIST-01",
+  "family": "truth",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "InList",
+    "path": "jOOQ/src/main/java/org/jooq/impl/InList.java"
+  },
+  "construction": "list-01",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" WHERE FALSE ORDER BY \"u\".\"id\" ASC",
+    "sqlite-3.45": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" WHERE FALSE ORDER BY \"u\".\"id\" ASC",
+    "mysql-8.4": "SELECT `u`.`id` AS `Id` FROM `users` AS `u` WHERE FALSE ORDER BY `u`.`id` ASC",
+    "mariadb-11.8": "SELECT `u`.`id` AS `Id` FROM `users` AS `u` WHERE FALSE ORDER BY `u`.`id` ASC"
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": null,
+  "difference": {
+    "reason": "An empty input has zero physical parameter occurrences.",
+    "ruleId": "empty-list-constant",
+    "expectedKorda": "The shared model emits FALSE.",
+    "upstreamBehavior": "The SQLite renderer permits native IN (), while profiles without empty IN syntax can emit a false condition."
+  },
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      0
+    ]
+  }
+}

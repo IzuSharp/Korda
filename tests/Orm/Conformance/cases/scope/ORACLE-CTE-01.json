@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-CTE-01",
+  "family": "scope",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "CommonTableExpressionImpl.accept",
+    "path": "jOOQ/src/main/java/org/jooq/impl/CommonTableExpressionImpl.java"
+  },
+  "construction": "cte-01",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "int32",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "WITH RECURSIVE \"numbers\" (\"n\") AS (SELECT 1 UNION ALL SELECT (\"n\" + 1) FROM \"numbers\" WHERE \"n\" < 3) SELECT \"n\" AS \"Value\" FROM \"numbers\" ORDER BY \"n\" ASC",
+    "sqlite-3.45": "WITH RECURSIVE \"numbers\" (\"n\") AS (SELECT 1 UNION ALL SELECT (\"n\" + 1) FROM \"numbers\" WHERE \"n\" < 3) SELECT \"n\" AS \"Value\" FROM \"numbers\" ORDER BY \"n\" ASC",
+    "mysql-8.4": "WITH RECURSIVE `numbers` (`n`) AS (SELECT 1 UNION ALL SELECT (`n` + 1) FROM `numbers` WHERE `n` < 3) SELECT `n` AS `Value` FROM `numbers` ORDER BY `n` ASC",
+    "mariadb-11.8": "WITH RECURSIVE `numbers` (`n`) AS (SELECT 1 UNION ALL SELECT (`n` + 1) FROM `numbers` WHERE `n` < 3) SELECT `n` AS `Value` FROM `numbers` ORDER BY `n` ASC"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "1"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "2"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "3"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null,
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      0
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-LIST-02",
+  "family": "truth",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "InList",
+    "path": "jOOQ/src/main/java/org/jooq/impl/InList.java"
+  },
+  "construction": "list-02",
+  "parameters": [
+    {
+      "logicalId": "ids",
+      "ordinal": 0,
+      "elementIndex": 0,
+      "sqlType": "int64",
+      "nullable": false
+    }
+  ],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" WHERE \"u\".\"id\" IN ($1) ORDER BY \"u\".\"id\" ASC",
+    "sqlite-3.45": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" WHERE \"u\".\"id\" IN (@p0) ORDER BY \"u\".\"id\" ASC",
+    "mysql-8.4": "SELECT `u`.`id` AS `Id` FROM `users` AS `u` WHERE `u`.`id` IN (@p0) ORDER BY `u`.`id` ASC",
+    "mariadb-11.8": "SELECT `u`.`id` AS `Id` FROM `users` AS `u` WHERE `u`.`id` IN (@p0) ORDER BY `u`.`id` ASC"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "2"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null,
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      0
+    ]
+  }
+}
