@@ -51,6 +51,7 @@ public static partial class RelationalOperations
         {
             SelectNode select => select.Ctes,
             SetNode set => set.Ctes,
+            SqlFragmentQueryNode => throw new KordaOrmException("KORM-QUERY-001", "With", "Apply CTEs to an outer SELECT."),
             _ => throw new KordaOrmException("KORM-MODEL-001", "With", "Unknown query node.")
         };
         var (nodes, captures) = SqlSemanticBuilder.AppendCtes(existing, query.Captured, definitions);

@@ -80,8 +80,7 @@ internal static class QuantifiedComparisons
 
     private static ImmutableArray<ProjectionItem> Projection(QueryNode query)
     {
-        while (query is SetNode set) query = set.Left;
-        return ((SelectNode)query).Projection;
+        return SqlSemanticBuilder.QueryOutputs(query);
     }
 
     private static bool RefersTo(SqlNode expression, ImmutableHashSet<RelationId> relations) =>

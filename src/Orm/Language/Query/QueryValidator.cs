@@ -12,6 +12,11 @@ internal static partial class QueryValidator
     internal static void Validate(QueryNode node, ImmutableHashSet<RelationId> outer,
         ImmutableHashSet<CteId> visibleCtes, string path)
     {
+        if (node is SqlFragmentQueryNode declared)
+        {
+            ValidateExpression(declared.Fragment, outer, visibleCtes, path + ".DeclaredQuery");
+            return;
+        }
         if (node is SetNode set)
         {
             var ctes = ValidateCtes(set.Ctes, visibleCtes, path);
