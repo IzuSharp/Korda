@@ -28,6 +28,29 @@ public sealed class SqlFromClause
 /// <summary>Composes ordered FROM relations without changing other SELECT clauses.</summary>
 public static class SelectRelations
 {
+    /// <summary>Gets the ordered WITH clause and the values owned by its definitions.</summary>
+    public static WithClause? GetWith<T>(this Query<T> query) =>
+        Korda.Orm.WithClause.FromDefinitions(query.Node switch
+        {
+            SelectNode select => select.Ctes,
+            SetNode set => set.Ctes,
+            _ => throw new KordaOrmException("KORM-QUERY-001", "With", "A SELECT or set operation is required.")
+        }, query.Captured);
+
+    /// <summary>Replaces or clears the complete WITH clause while keeping the query's own frozen values.</summary>
+    public static Query<T> WithClause<T>(this Query<T> query, WithClause? clause)
+    {
+        var definitions = clause?.Definitions ?? [];
+        QueryNode node = query.Node switch
+        {
+            SelectNode select => select with { Ctes = definitions },
+            SetNode set => set with { Ctes = definitions },
+            _ => throw new KordaOrmException("KORM-QUERY-001", "With", "A SELECT or set operation is required.")
+        };
+        var captured = ParameterValues.MergeCaptured(query.Captured, clause?.Captured ?? ParameterValues.Empty);
+        return new(query.Projection, node, captured.SelectCaptured(QueryExpressions.CapturedSlots(node)));
+    }
+
     /// <summary>Gets the exact FROM and joined relation group of this SELECT.</summary>
     public static SqlFromClause GetFrom<T>(this Query<T> query) =>
         new(QueryOperations.RequireSelect(query.Node, "From"), query.Captured);

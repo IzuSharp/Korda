@@ -32,3 +32,8 @@ internal sealed record ExistsNode(QueryNode Query) : SqlNode(NodeKind.Exists);
 internal sealed record ScalarSubqueryNode(QueryNode Query,
     SqlTypeDescriptor ResultType, string? ConversionId)
     : SqlNode(NodeKind.ScalarSubquery);
+
+internal sealed record SelectNullTestNode(QueryNode Query, ImmutableArray<string> Columns, bool Negated) : SqlNode(NodeKind.SelectNullTest)
+{
+    public ImmutableArray<string> Columns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Columns);
+}

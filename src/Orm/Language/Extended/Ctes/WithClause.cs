@@ -16,6 +16,22 @@ public partial class WithClause
 
     internal WithClause(WithClause source) : this(source.recursiveKeyword, source.declarations, source.Definitions, source.Captured) { }
 
+    internal static WithClause? FromDefinitions(ImmutableArray<CteDefinitionNode> nodes, ParameterValues captured)
+    {
+        if (nodes.IsEmpty) return null;
+        var handles = ImmutableArray.CreateBuilder<Cte>(nodes.Length);
+        var values = ParameterValues.Empty;
+        foreach (var node in nodes)
+        {
+            var inputs = captured.SelectCaptured(QueryExpressions.CapturedSlots(node));
+            handles.Add(new ModelDefinition(node, inputs));
+            values = ParameterValues.MergeCaptured(values, inputs);
+        }
+        return new(nodes[0].ExplicitRecursiveKeyword, handles.MoveToImmutable(), nodes, values);
+    }
+
+    private sealed class ModelDefinition(CteDefinitionNode node, ParameterValues captured) : Cte(node, captured);
+
     /// <summary>Gets the common table handles in declaration order.</summary>
     public ImmutableArray<Cte> GetCommonTableExpressions() => declarations;
 

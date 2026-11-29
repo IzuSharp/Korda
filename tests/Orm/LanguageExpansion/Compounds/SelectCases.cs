@@ -44,6 +44,41 @@ internal static class SelectCases
             ((SelectNode)cleared.Node).Distinct.Kind != SelectDistinctKind.Distinct)
             throw new InvalidOperationException("DISTINCT and DISTINCT ON must remain independently editable.");
 
+        var rawCte = Sql.WithRecursive("prefix", "v").As(Sql.Select(Sql.Literal(10)));
+        var prefix = rawCte.SelectOne().GetWith();
+        var replay = Sql.SelectZero().WithClause(prefix);
+        if (prefix is null || !prefix.GetRecursive() || replay.GetWith()!.GetCommonTableExpressions().Length != 1 ||
+            replay.WithClause(null).GetWith() is not null || replay.Projection.Shape.Columns.Length != 1)
+            throw new InvalidOperationException("Replacing the WITH prefix changed its scope or the query output.");
+
+        var into = Sql.Select(Sql.Literal(41).As("quantity")).Into(Table.Define(Sql.Name("initial_name")));
+        var replaced = into.WithIntoTable(Table.Define(Sql.Name("selected_quantity")));
+        if (replaced.GetIntoTable().Node.Name.Last() != "selected_quantity" || into.GetIntoTable().Node.Name.Last() != "initial_name" ||
+            ((IStatementPart)replaced).DeclaredResult is not null || !ReferenceEquals(into.Source, replaced.WithoutIntoTable()))
+            throw new InvalidOperationException("The CTAS command changed its source or kept its row-returning execution protocol.");
+        var ctas = new FixtureWriter(family);
+        if (!DdlStatementRenderer.TryWrite(replaced.ToCommand().Node, ctas)) throw new InvalidOperationException("Expected CTAS.");
+        File.WriteAllText(Path.Combine(directory, "select-into.ddl"), ctas.ToString());
+        var nullValue = Sql.Literal((int?)null, SqlTypes.NullableInt32);
+        var value = Sql.Literal((int?)7, SqlTypes.NullableInt32);
+        var allNull = Sql.Select(nullValue.As("a"), nullValue.As("b"));
+        var allValue = Sql.Select(value.As("a"), value.As("b"));
+        var mixed = Sql.Select(nullValue.As("a"), value.As("b"));
+        Emit("null-one-match", Sql.SelectOne().Where(allNull.UnionAll(mixed).IsNull()));
+        Emit("null-two-matches", Sql.SelectOne().Where(allNull.UnionAll(allNull).IsNull()));
+        Emit("notnull-one-match", Sql.SelectOne().Where(allValue.UnionAll(mixed).IsNotNull()));
+        Emit("notnull-mixed", Sql.SelectOne().Where(mixed.IsNotNull()));
+        Emit("null-empty-scalar", Sql.SelectOne().Where(Sql.Select(value).Where(Sql.False()).IsNull()));
+        if (family == DatabaseFamily.Sqlite)
+        {
+            try
+            {
+                var writer = new FixtureWriter(family);
+                writer.Visit(Sql.Select(key).From(table).IsNull().Node, 0);
+                throw new InvalidOperationException("SQLite accepted an unbounded scalar query.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-006") { }
+        }
         var keep = Sql.Value(5, SqlTypes.Int32);
         var remove = Sql.Value(7, SqlTypes.Int32);
         var changed = Sql.Select(remove).Where(keep.Gt(Sql.Literal(0))).WithSelect(Sql.Project<int>(Sql.Literal(11)));

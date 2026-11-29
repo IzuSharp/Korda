@@ -15445,6 +15445,51 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "select.into",
+      "AvailabilityId": "select.into",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.not-null-test",
+      "AvailabilityId": "select.not-null-test",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.null-test",
+      "AvailabilityId": "select.null-test",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "select.one",
       "AvailabilityId": "select.one",
       "State": "Native",
@@ -15537,6 +15582,21 @@
     {
       "OperationId": "select.where",
       "AvailabilityId": "select.where",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.with-model",
+      "AvailabilityId": "select.with-model",
       "State": "Native",
       "ValidatorIds": [
         "select.projection-shape",

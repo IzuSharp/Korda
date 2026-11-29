@@ -34,6 +34,9 @@ internal static class ExpansionSqlWriter
             case SelectNode { Ctes.IsEmpty: false } select:
                 CteClauseWriter.WriteSelect(select, writer, parentPrecedence);
                 return true;
+            case SelectNullTestNode test:
+                SelectNullTestWriter.Write(test, writer);
+                return true;
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
                 return true;
