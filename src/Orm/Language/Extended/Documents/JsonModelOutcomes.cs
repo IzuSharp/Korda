@@ -34,7 +34,9 @@ public static partial class JsonModelOperations
             option == JsonPathOutcome.Value && (query || before.DefaultValue == null))
             throw Invalid();
         var after = before with { Policy = (DocumentOnOutcome)option };
-        return new(model.Type, empty ? call with { OnEmpty = after } : call with { OnError = after }, model.Captured);
+        var updated = empty ? call with { OnEmpty = after } : call with { OnError = after };
+        DocumentArguments.RequireFallbacks(updated, model.TypeDescriptor);
+        return new(model.Type, updated, model.Captured);
     }
 
     private static Field<T> SetDefault<T>(Field<T> model, bool empty, Field<T>? value)

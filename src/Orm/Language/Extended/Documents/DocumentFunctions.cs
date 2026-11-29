@@ -74,6 +74,7 @@ public static partial class Sql
     /// <summary>Sets the explicit SQL/JSON RETURNING type.</summary>
     public static Field<TResult> Returning<T,TResult>(this Field<T> source, SqlType<TResult> type)
     {
+        if (source.Node is JsonConstructionNode json) DocumentArguments.RequireFallbacks(json, type.Descriptor);
         SqlNode node = source.Node switch
         {
             JsonConstructionNode { Operation: FunctionId.JsonObject or FunctionId.JsonbObject or FunctionId.JsonArray or FunctionId.JsonbArray

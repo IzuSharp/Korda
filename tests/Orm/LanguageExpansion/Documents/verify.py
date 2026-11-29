@@ -18,6 +18,33 @@ def json_model_sql(directory, profile):
             (directory / (profile + "-json-model.sql")).read_text())
 
 
+def document_profiles(family, row):
+    expected = [[], {}, ["a"], [], True, False, "2", [1, 2], 1, [1, 2]]
+    if family == "postgres":
+        expected += [["a"], [], 2, True, False, 2, "kept", "k", [1, 2], 1, {}, "[null]", "<r>text</r><r>text</r>",
+                     "free<r/>", "<t>2</t>", False, True, "text"]
+    else:
+        expected += [{"a": [1, 2]}, {"a": [1, 2], "b": 2}, {"a": 2}, {"a": [1, 2]}, {"a": [1]}, {}]
+    values = list(row)
+    for i, e in enumerate(expected):
+        if isinstance(e, list) or isinstance(e, dict) or type(e) is int:
+            values[i] = json.loads(str(values[i])) if isinstance(values[i], str) else values[i]
+        elif type(e) is bool:
+            assert values[i] in (True, False, "0", "1", "t", "f")
+            values[i] = values[i] in (True, "1", "t")
+    assert values == expected, (family, values, expected)
+
+
+def aggregate_profiles(family, row):
+    expected = [[1, 1], {"k": 2}]
+    if family in ("postgres", "sqlite"):
+        expected += [[1]]
+    if family == "postgres":
+        expected += [[1, 1], [1], {"k": 2}, [], "<r>text</r><r>text</r>"]
+    values = [json.loads(v) if isinstance(e, (list, dict)) else v for v, e in zip(row, expected, strict=True)]
+    assert values == expected, (family, values, expected)
+
+
 def verify_sqlite(directory):
     with sqlite3.connect(":memory:") as db:
         result = db.execute((directory / "sqlite.sql").read_text()).fetchone()
@@ -29,6 +56,10 @@ def verify_sqlite(directory):
         number = 12345678901234567890123456789
         db.execute("INSERT INTO json_source VALUES (?)", (json.dumps({'a."b': number}),))
         assert db.execute((directory / "sqlite-exact.sql").read_text()).fetchone() == (str(number), str(number), "2")
+        assert db.execute("WITH matrix_rows(n) AS (VALUES (1), (2)) " + (directory / "sqlite-routines.sql").read_text()).fetchone() == (2, 2, 1)
+        document_profiles("sqlite", db.execute((directory / "sqlite-document-profiles.sql").read_text()).fetchone())
+        aggregate_profiles("sqlite", db.execute("WITH matrix_rows(n) AS (VALUES (1), (2)) " +
+                                               (directory / "sqlite-aggregate-profiles.sql").read_text()).fetchone())
         model = [json.loads(v) for v in db.execute(json_model_sql(directory, "sqlite")).fetchone()]
         assert model == [[3, 3, 2, None], [3, 3, 2], []], model
     print(f"SQLite {sqlite3.sqlite_version} verified JSON null, missing and quoted keys, nesting, mutation and empty aggregates.")
@@ -50,8 +81,15 @@ def verify_postgres(psql, directory):
     assert xml == ['<r id="12">12</r>', '<?target 12?>', True, True, '12', '<text>new</text>'], xml
     arrays = json.loads(run((directory / "postgres-array-model.sql").read_text()))
     assert arrays == ['[-1:0]', 1, ['x', None, 'y'], [2, 1, 2], False], arrays
+    assert run("WITH matrix_rows(n) AS (VALUES (1), (2)) " + (directory / "postgres-routines.sql").read_text()) == "2|2|1"
+    document_profiles("postgres", run((directory / "postgres-document-profiles.sql").read_text()).split("|"))
+    aggregate_profiles("postgres", run("WITH matrix_rows(n) AS (VALUES (1), (2)) " +
+                                       (directory / "postgres-aggregate-profiles.sql").read_text()).split("|"))
+    array_ops = json.loads(run((directory / "postgres-array-profiles.sql").read_text()))
+    assert array_ops == [[2, 1, 2, 2], [1, 2, 1, 2], [2, 1, 2], [1], [1, 1, 1], [2, 1], None, 0,
+                         False, True, "2|1|2", [2, 1, 2], [2, 2], False, True, False], array_ops
     model = [json.loads(v) for v in run(json_model_sql(directory, "postgres")).split("|")]
-    assert model == [[None, 3, 3, 2], [3, 3, 2], [], [3, 3, 2], 2, {}], model
+    assert model == [[None, 3, 3, 2], [3, 3, 2], [], [3, 3, 2], 2, {}, []], model
     print("PostgreSQL 18 verified document null policies, wrapping, XML escaping/passing, ordered aggregates and arrays.")
 
 
@@ -65,7 +103,26 @@ def verify_mysql(client, family, version, directory):
     assert row[:10] == ["null", "NULL", "NULL", "A", "B", "1", "3", "null", "0", "NULL"], row
     assert json.loads(row[10]) == {"id": 2, "n": None, "a.b": "A", 'a"b': "B"}, row
     assert json.loads(row[11]) == [1, None], row
+    declaration = ("CREATE DATABASE IF NOT EXISTS korda_e15_fixture; " +
+                   "CREATE FUNCTION IF NOT EXISTS korda_e15_fixture.add_one(n INT) RETURNS INT DETERMINISTIC NO SQL RETURN n+1; ")
+    assert run(declaration + "WITH matrix_rows(n) AS (SELECT 1) " +
+               (directory / (family + "-routines.sql")).read_text()) == "3"
+    document_profiles(family, run((directory / (family + "-document-profiles.sql")).read_text()).split("\t"))
+    if family == "mariadb":
+        safe = run("SET SESSION group_concat_max_len=4; WITH matrix_text(k,v) AS " +
+                   "(SELECT 'k1', REPEAT('a',4000) UNION ALL SELECT 'k2', REPEAT('b',4000)) " +
+                   (directory / "mariadb-safe-json.sql").read_text())
+        assert [json.loads(x) for x in safe.split("\t")] == [
+            {"k1": "a"*4000, "k2": "b"*4000}, {"k1": [1, None], "k2": [1, None]},
+            ["a"*4000], [], [None], []]
+        raw = ("WITH inputs(x) AS (SELECT REPEAT('a',18) UNION ALL SELECT REPEAT('b',18)) " +
+               "SELECT JSON_ARRAYAGG(x), SUM(OCTET_LENGTH(JSON_ARRAY(x))-2)+COUNT(*)-1 FROM inputs;")
+        for limit, final_size in [(32, 9), (40, 17), (41, 18)]:
+            result, budget = run(f"SET SESSION group_concat_max_len={limit}; " + raw).split("\t")
+            assert budget == "41" and json.loads(result) == ["a"*18, "b"*final_size], (limit, result)
     if family == "mysql":
+        aggregate_profiles(family, run("WITH matrix_rows(n) AS (SELECT 1 UNION ALL SELECT 2) " +
+                                       (directory / "mysql-aggregate-profiles.sql").read_text()).split("\t"))
         model = [json.loads(v) for v in run(json_model_sql(directory, "mysql")).split("\t")]
         assert model == [[3, 3, 2, None], [3, 3, 2], []], model
     print(f"{family} {version} verified JSON null, missing and quoted keys, nesting, mutation and predicates.")

@@ -12,25 +12,29 @@ internal static class JsonArrayQueryWriter
         bool binary = node.Operation == FunctionId.JsonbArray;
         if (writer.Profile.Family == DatabaseFamily.PostgreSql)
         {
+            var type = node.Returning ?? node.ResultType;
+            if (type.Id.Value is not ("json" or "pg.jsonb" or "text")) throw Unsupported("returning");
+            string target = JsonFunctionWriter.ReturningType(type);
             if (node.NullPolicy != DocumentNullPolicy.Null)
             {
-                writer.Write("JSON_ARRAY(");
+                writer.Write("COALESCE(JSON_ARRAY(");
                 writer.Visit(query, 0);
-                writer.Write(" RETURNING " + JsonFunctionWriter.ReturningType(node.Returning ?? node.ResultType) + ")");
+                writer.Write(" RETURNING " + target + "), CAST('[]' AS " + target + "))");
                 return;
             }
             if (item.Type.Id.Value == "array") throw Unsupported("nullable-array-input");
             writer.Write("CAST(" + (binary ? "to_jsonb" : "to_json") + "(ARRAY(");
             writer.Visit(query, 0);
-            writer.Write(")) AS " + JsonFunctionWriter.ReturningType(node.Returning ?? node.ResultType) + ")");
+            writer.Write(")) AS " + target + ")");
             return;
         }
         if (binary || node.Returning != null) throw Unsupported("returning");
-        if (writer.Profile.Family == DatabaseFamily.MariaDb) throw Unsupported("group-concat-limit");
+        bool maria = writer.Profile.Family == DatabaseFamily.MariaDb;
+        if (maria && !RelationalValidator.ProvesAtMostOne(query)) throw Unsupported("group-concat-limit");
         bool sqlite = writer.Profile.Family == DatabaseFamily.Sqlite;
-        if (!sqlite && writer.Profile.Family != DatabaseFamily.MySql) throw Unsupported("profile");
+        if (!sqlite && !maria && writer.Profile.Family != DatabaseFamily.MySql) throw Unsupported("profile");
         ImmutableArray<SortNode> order = query switch { SelectNode select => select.OrderBy, SetNode set => set.OrderBy, _ => [] };
-        foreach (var sort in order)
+        foreach (var sort in maria ? ImmutableArray<SortNode>.Empty : order)
             if (!(sort.Expression is AliasNode alias && alias.Alias == item.Alias) &&
                 !QueryExpressions.Equivalent(SqlSemanticBuilder.Unalias(sort.Expression), SqlSemanticBuilder.Unalias(item.Expression)))
                 throw Unsupported("unprojected-order");
@@ -38,13 +42,14 @@ internal static class JsonArrayQueryWriter
         var column = writer.Quote(new([relationName, item.Alias]));
         string value = item.Type.Id.Value switch
         {
-            "json" => sqlite ? "json(" + column + ")" : "CAST(" + column + " AS JSON)",
-            "boolean" => (sqlite ? "json(" : "CAST(") + "CASE WHEN " + column + " IS NULL THEN 'null' WHEN " +
-                column + " THEN 'true' ELSE 'false' END" + (sqlite ? ")" : " AS JSON)"),
+            "json" => sqlite ? "json(" + column + ")" : maria ? "JSON_EXTRACT(" + column + ", '$')" : "CAST(" + column + " AS JSON)",
+            "boolean" => (sqlite ? "json(" : maria ? "JSON_EXTRACT(" : "CAST(") + "CASE WHEN " + column + " IS NULL THEN 'null' WHEN " +
+                column + " THEN 'true' ELSE 'false' END" + (sqlite ? ")" : maria ? ", '$')" : " AS JSON)"),
             "int16" or "int32" or "int64" or "float32" or "float64" or "text" => column,
             _ => throw Unsupported("scalar-encoding")
         };
-        if (sqlite)
+        if (maria) writer.Write("COALESCE((SELECT JSON_ARRAY(" + value + ")");
+        else if (sqlite)
         {
             writer.Write("(SELECT json_group_array(" + value);
             Order();

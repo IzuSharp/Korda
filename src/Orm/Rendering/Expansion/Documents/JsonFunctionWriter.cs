@@ -58,7 +58,15 @@ internal static class JsonFunctionWriter
             case FunctionId.JsonQuery: case FunctionId.JsonbQuery:
             case FunctionId.JsonValue: case FunctionId.JsonbValue:
                 bool query = op is FunctionId.JsonQuery or FunctionId.JsonbQuery;
-                if (pg)
+                if (pg && !query && !options)
+                {
+                    // The pinned PostgreSQL JSON_VALUE default returns the first JSON item,
+                    // including arrays or objects. Explicit outcomes use standard SQL/JSON.
+                    writer.Write("CAST(jsonb_path_query_first(CAST("); Arg(0);
+                    writer.Write(" AS jsonb), CAST("); Arg(1);
+                    writer.Write(" AS jsonpath)) AS " + ReturningType(node.ResultType) + ")");
+                }
+                else if (pg)
                 {
                     writer.Write(query ? "JSON_QUERY(" : "JSON_VALUE(");
                     Arg(0); writer.Write(", "); Arg(1);

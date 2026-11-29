@@ -65,6 +65,7 @@ DocumentCases.Run(args[0], pg, sqlite);
 XmlModelCases.Run(args[0], pg);
 ArrayModelCases.Run(args[0], pg);
 JsonModelCases.Run(args[0], pg, sqlite);
+DocumentProfileCases.Run(args[0], pg);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
 static IEnumerable<SqlNode> Descendants(SqlNode node)
@@ -119,6 +120,18 @@ internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
                 }
                 if (select.Limit != null) { Write(" LIMIT "); Visit(select.Limit, 0); }
                 break;
+            case ScalarSubqueryNode scalar: Write("("); Visit(scalar.Query, 0); Write(")"); break;
+            case DerivedTableNode derived: Write("("); Visit(derived.Query, 0); Write(") AS " + Quote(new([derived.Alias]))); break;
+            case TableFunctionNode function when TableFunctionWriter.TryWrite(function, this): break;
+            case NullTestNode test: Write("("); Visit(test.Expression, 0); Write(test.Negated ? " IS NOT NULL)" : " IS NULL)"); break;
+            case ExistsNode exists: Write("EXISTS ("); Visit(exists.Query, 0); Write(")"); break;
+            case CompareNode { Comparison: ComparisonKind.Gt } comparison:
+                Write("("); Visit(comparison.Left, 0); Write(" > "); Visit(comparison.Right, 0); Write(")"); break;
+            case CaseNode choice:
+                Write("CASE");
+                foreach (var branch in choice.Branches) { Write(" WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); }
+                if (choice.Else != null) { Write(" ELSE "); Visit(choice.Else, 0); }
+                Write(" END"); break;
             case AliasNode alias: Visit(alias.Expression, 0); break;
             case TableNode table: Write(Quote(table.Name)); break;
             case ColumnNode column: Write(Quote(column.Name)); break;

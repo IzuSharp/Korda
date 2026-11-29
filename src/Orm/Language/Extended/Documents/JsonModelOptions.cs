@@ -117,10 +117,12 @@ public static partial class JsonModelOperations
     {
         var node = Options(model.Node);
         if (type.Descriptor.Id != node.BaseType.Id || type.Descriptor.ClrIdentity != node.BaseType.ClrIdentity ||
-            type.Descriptor.Nullability != node.BaseType.Nullability ||
-            (node.Returning == null && type.Descriptor != model.TypeDescriptor))
+            type.Descriptor.Nullability != node.BaseType.Nullability)
             throw SqlSemanticBuilder.TypeMismatch("Json.Model.BaseType");
-        return new(model.Type, node with { BaseType = type.Descriptor }, model.Captured);
+        if (node.Returning != null) return new(model.Type, node with { BaseType = type.Descriptor }, model.Captured);
+        if (type is not SqlType<T> closed) throw SqlSemanticBuilder.TypeMismatch("Json.Model.BaseType");
+        DocumentArguments.RequireFallbacks(node, closed.Descriptor);
+        return new(closed, node with { BaseType = closed.Descriptor, ResultType = closed.Descriptor }, model.Captured);
     }
     /// <summary>Reads the optional explicit RETURNING descriptor.</summary>
     public static SqlTypeDescriptor? GetJsonReturning<T>(this Field<T> model) => model.Node is AggregateCallNode agg && IsJsonAggregate(agg.Operation)
@@ -139,6 +141,7 @@ public static partial class JsonModelOperations
         {
             var call = Options(model.Node);
             SqlSemanticBuilder.RequireMatch(call.BaseType, type.Descriptor, "Json.Model.BaseType");
+            DocumentArguments.RequireFallbacks(call, call.BaseType);
             node = call with { Returning = null, ResultType = call.BaseType };
         }
         return new(type, node, model.Captured);
