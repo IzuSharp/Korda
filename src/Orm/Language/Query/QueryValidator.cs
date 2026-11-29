@@ -185,19 +185,37 @@ internal static partial class QueryValidator
     internal static void ValidateExpression(SqlNode expression, ImmutableHashSet<RelationId> visibleRelations,
         ImmutableHashSet<CteId> visibleCtes, string path, RelationId? excludedTarget = null)
     {
-        switch (expression)
+        Visit(expression, path, ImmutableDictionary<SqlVariableId, SqlTypeDescriptor>.Empty);
+
+        void Visit(SqlNode node, string location, ImmutableDictionary<SqlVariableId, SqlTypeDescriptor> variables)
         {
-            case ColumnNode column when !visibleRelations.Contains(column.Relation):
-                throw Failure("KORM-SCOPE-001", path, "A column refers to an unbound relation.");
-            case ExcludedNode excluded when excluded.Target != excludedTarget:
-                throw Failure("KORM-SCOPE-001", path, "The excluded row is outside its conflict action.");
-            case QueryNode query:
-                Validate(query, visibleRelations, visibleCtes, path + ".Query");
-                return;
+            switch (node)
+            {
+                case ColumnNode column when !visibleRelations.Contains(column.Relation):
+                    throw Failure("KORM-SCOPE-001", location, "A column refers to an unbound relation.");
+                case ExcludedNode excluded when excluded.Target != excludedTarget:
+                    throw Failure("KORM-SCOPE-001", location, "The excluded row is outside its conflict action.");
+                case SqlVariableNode variable:
+                    if (!variables.TryGetValue(variable.Id, out var declaration) || declaration != variable.Type)
+                        throw Failure("KORM-SCOPE-001", location, "A SQL variable is outside its declaring lambda.");
+                    return;
+                case SQLLambdaNode lambda:
+                    foreach (var parameter in lambda.Parameters)
+                    {
+                        if (variables.ContainsKey(parameter.Id))
+                            throw Failure("KORM-SCOPE-002", location, "A SQL variable identity is already in use.");
+                        variables = variables.Add(parameter.Id, parameter.Type);
+                    }
+                    Visit(lambda.Body, location + ".Body", variables);
+                    return;
+                case QueryNode query:
+                    Validate(query, visibleRelations, visibleCtes, location + ".Query");
+                    return;
+            }
+            int index = 0;
+            foreach (var child in QueryExpressions.Children(node))
+                Visit(child, $"{location}[{index++}]", variables);
         }
-        int index = 0;
-        foreach (var child in QueryExpressions.Children(expression))
-            ValidateExpression(child, visibleRelations, visibleCtes, $"{path}[{index++}]", excludedTarget);
     }
 
     private static void CheckContext(SqlNode expression, string path, bool aggregate, bool window)
