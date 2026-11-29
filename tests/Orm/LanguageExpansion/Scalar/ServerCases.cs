@@ -14,6 +14,32 @@ internal static partial class Program
         var guid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
+            if (family == DatabaseFamily.PostgreSql)
+            {
+                Add("portable-index-positive", Sql.SubstringIndex("a::b::::c", "::", 2), "a::b");
+                Add("portable-index-negative", Sql.SubstringIndex("a::b::::c", "::", -2), "::c");
+                Add("portable-index-outside", Sql.SubstringIndex("ab", ":", int.MinValue), "ab");
+                Add("portable-index-empty", Sql.SubstringIndex("ab", "", 2), "");
+            }
+            else
+            {
+                Add("portable-acosh", Sql.Acosh(1D), "0");
+                Add("portable-asinh", Sql.Asinh(0D), "0");
+                Add("portable-atanh", Sql.Atanh(0D), "0");
+                Add("portable-acoth", Sql.Acoth(2D), "0.5493061443340548");
+                Add("portable-cosh", Sql.Cosh(0D), "1");
+                Add("portable-coth", Sql.Coth(1D), "1.3130352854993313");
+                Add("portable-sinh", Sql.Sinh(0D), "0");
+                Add("portable-tanh", Sql.Tanh(0D), "0");
+                Add("portable-cbrt", Sql.Cbrt(8D), "2");
+                Add("portable-bucket", Sql.WidthBucket(5D,0D,10D,5), "3");
+                Add("portable-bucket-outer", Sql.WidthBucket(-2D,0D,10D,5), "0");
+                Add("portable-bit-set", Sql.BitSet(0,31), "-2147483648");
+                Add("portable-bit-clear", Sql.BitSet(-1,31,0), "2147483647");
+                Add("portable-hex", Sql.ToHex(-1), "FFFFFFFFFFFFFFFF");
+                if (family == DatabaseFamily.MariaDb)
+                    Add("portable-uuid", Sql.BinToUuid(Convert.FromHexString("00112233445566778899AABBCCDDEEFF")), guid.ToString());
+            }
             var integer = ExpressionOperand.Capture(-7, SqlTypes.Int32);
             Add("arithmetic-divide", integer.IntegerDivide(2), "-3");
             Add("arithmetic-zero", integer.IntegerDivide(0), family == DatabaseFamily.PostgreSql ? "error-22012" : null);

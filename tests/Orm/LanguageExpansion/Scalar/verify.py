@@ -33,6 +33,11 @@ def main():
         native = [str(work / "publish/Korda.Orm.LanguageExpansion.Tests"), str(cases)]
         subprocess.run([*native, str(server)] if use_servers else native, cwd=ROOT, check=True)
         expected = {
+            "portable-pi": 3.141592653589793, "portable-e": 2.718281828459045, "portable-tau": 6.283185307179586,
+            "portable-deg": 0.0, "portable-rad": 3.141592653589793, "portable-sign": -1, "portable-ceil": -1.0,
+            "portable-floor": -2.0, "portable-huge": 1e150, "portable-left": "😀a", "portable-right": "😀",
+            "portable-repeat": "😀a😀a", "portable-space": "   ", "portable-lpad": "λ😀λx", "portable-rpad": "xλ😀λ",
+            "portable-hex": "FFFFFFFFFFFFFFFF", "portable-bucket": 3,
             "date-diff": -1, "local-date-diff-null": None, "local-date-add": "2000-03-01", "local-date-sub": "2000-02-28",
             "sunday": 1, "iso-sunday": 7, "leap-day-number": 60, "iso-week-previous-year": 53, "iso-week-next-year": 1,
             "quarter": 4, "century-boundary": 20, "millennium-boundary": 2, "decade": 202,
@@ -104,6 +109,9 @@ def main():
                     results[name] = True
                     continue
                 results[name] = connection.execute("SELECT " + case["sql"], values).fetchone()[0]
+            random_value = results.pop("portable-rand")
+            if type(random_value) is not float or not -(2**63) <= random_value <= 2**63:
+                raise AssertionError("SQLite RAND must retain the native random numeric domain")
             new_uuid = results.pop("new-uuid")
             if str(UUID(new_uuid)) != new_uuid or results != expected:
                 mismatch = {k: (results.get(k), expected.get(k)) for k in results.keys() | expected.keys()
