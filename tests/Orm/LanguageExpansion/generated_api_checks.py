@@ -5,6 +5,7 @@ import io
 
 from generated_api import validate
 from generated_calls import ConstructorCalls
+from generated_api_fixtures import covers_family
 from source_catalog import public_method_key
 
 
@@ -62,7 +63,8 @@ def verify_rejections(manifest, families):
     exercise({**reference, "OrderedChildRoles": [""]}, "missing ordered semantic operand roles")
     exercise({**reference, "Fixtures": []}, "missing acceptance fixture")
     exercise({**reference, "Fixtures": ["NoSuchSuite/InventedCases.cs#Run"]}, "unknown executable fixture")
-    label = reference["Fixtures"][0]
+    exercise({**reference, "Fixtures": ["Ddl/StatementCases.cs#Run"]}, "no executable fixture selected")
+    label = next(label for label in reference["Fixtures"] if covers_family(family["FamilyId"], label))
     grouped = {k: v for k, v in reference.items() if k != "Fixtures"}
     exercise({**grouped, "Acceptance": {"Positive": [label], "Negative": [label]}})
     for evidence in ({}, {"Positive": [label]}, {"positive": [label], "negative": [label]},

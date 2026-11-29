@@ -22,23 +22,23 @@ COMMANDS = {
     "api": ("verify.py", "--generated-api", "--all-families"),
 }
 FAMILIES = {
-    "A00": "operands", "A01": "atoms nested joins", "A02": "atoms", "A03": "atoms operands",
-    "A04": "atoms operands", "A05": "atoms rows compounds operands", "A06": "atoms operands",
-    "A07": "atoms operands", "Q01": "compounds fetch", "Q02": "joins", "Q03": "tables joins nested lowering",
+    "A00": "operands", "A01": "atoms nested joins lowering", "A02": "atoms ddl", "A03": "atoms operands",
+    "A04": "atoms operands", "A05": "atoms rows compounds operands lowering", "A06": "atoms operands",
+    "A07": "atoms operands", "Q01": "compounds fetch lowering operands", "Q02": "joins lowering", "Q03": "tables joins nested lowering",
     "Q04": "compounds rows lowering", "Q05": "compounds", "Q06": "grouping",
-    "Q07": "aggregates grouping operands", "Q08": "compounds", "Q09": "fetch operands", "Q10": "fetch",
-    "E00": "aggregates operands", "E07": "aggregates", "E08": "aggregates", "E09": "aggregates documents",
-    "E10": "aggregates", "M01": "insert", "M02": "update", "M03": "update", "M04": "merge",
+    "Q07": "aggregates grouping operands lowering", "Q08": "compounds", "Q09": "fetch operands lowering", "Q10": "fetch lowering",
+    "E00": "aggregates operands", "E07": "aggregates atoms operands", "E08": "aggregates operands", "E09": "aggregates documents operands",
+    "E10": "aggregates operands", "M01": "insert", "M02": "update insert", "M03": "update insert", "M04": "merge insert",
     "M05": "returning", "M06": "returning", "X01": "templates merge", "X02": "", "X03": "", "X04": "", "X05": "",
-    **{f"D{i:02}": "ddl" for i in range(1, 10)}, **{f"R{i:02}": "ddl" for i in range(1, 4)},
+    **{f"D{i:02}": "ddl" for i in range(1, 10)}, "D07": "ddl documents", **{f"R{i:02}": "ddl" for i in range(1, 4)},
     **{f"E{i:02}": "scalar" for i in range(1, 7)}, **{f"E{i:02}": "documents" for i in range(11, 16)},
-    "N01": "nested rows", **{f"N{i:02}": "nested" for i in range(2, 6)},
+    "N01": "nested rows lowering", **{f"N{i:02}": "nested" for i in range(2, 6)},
 }
 TEST_DIRS = {key.lower(): key for key in COMMANDS}
 TEST_DIRS.update(updaterows="update", atomcompilecases="atoms", apimanifest="api")
 TEST_FILES = {PurePosixPath(argv[0]).name: name for name, argv in COMMANDS.items() if "/" not in argv[0] and argv[0] != "verify.py"}
 TEST_FILES.update({
-    "parameter_modes.py": "atoms", "control_profiles.py": "ddl", "LoweringTests.cs": "lowering",
+    "table_profile_checks.py": "ddl", "parameter_modes.py": "atoms", "control_profiles.py": "ddl", "LoweringTests.cs": "lowering",
     "SourceInventory.java": "api", "upstream_audit.py": "api", "generated_api.py": "api",
     "generated_api_checks.py": "api", "generate_capabilities.py": "api", "source_catalog.py": "api",
 })

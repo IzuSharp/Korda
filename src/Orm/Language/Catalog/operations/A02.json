@@ -2382,7 +2382,8 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/Expressions/Program.cs"
+        "tests/Orm/Expressions/Program.cs",
+        "Atoms/ComparisonCases.cs#Verify"
       ]
     },
     {

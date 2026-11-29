@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 from source_catalog import FAMILIES, ROOT, public_method_key
-from generated_api_fixtures import fixture
+from generated_api_fixtures import covers_family, fixture
 from generated_calls import ConstructorCalls
 from renderer_routes import matches as renderer_matches
 from operation_roles import ordered_roles_match, verify_role_rejections
@@ -129,6 +129,8 @@ def validate(manifest, families, *, complete, host=()):
                 unresolved.append("missing acceptance fixture: " + op)
             else:
                 for group in groups:
+                    if not any(isinstance(label, str) and covers_family(family["FamilyId"], label) for label in group):
+                        unresolved.append(f"{op}: no executable fixture selected for {family['FamilyId']}")
                     for label in group:
                         if not isinstance(label, str) or not fixture(label):
                             unresolved.append(f"{op}: unknown executable fixture {label}")

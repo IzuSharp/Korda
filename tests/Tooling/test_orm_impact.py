@@ -353,7 +353,9 @@ class OrmImpactTests(unittest.TestCase):
     def test_expansion_shared_row_and_series_consumers(self):
         for path, required in [
             ("src/Orm/Rendering/Expansion/RecursiveSeriesWriter.cs", {"tables", "nested", "lowering"}),
-            ("src/Orm/Language/Catalog/operations/N01.json", {"api", "nested", "rows"}),
+            ("src/Orm/Language/Catalog/operations/N01.json", {"api", "nested", "rows", "lowering"}),
+            ("src/Orm/Language/Catalog/operations/M02.json", {"api", "update", "insert"}),
+            ("src/Orm/Language/Catalog/operations/E07.json", {"api", "aggregates", "atoms", "operands"}),
         ]:
             with self.subTest(path=path):
                 plan = self.plan(path)

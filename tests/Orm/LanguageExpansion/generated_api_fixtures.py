@@ -4,10 +4,13 @@ from functools import lru_cache
 import json
 from pathlib import Path
 import re
+import sys
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / "eng/ci"))
+from modules.orm_language import TEST_DIRS, TEST_FILES, family_suites
 # Fixed fixture groups whose original ids predate file references. A new label has
 # to name a real case or be registered here with its tested source.
 GROUPS = {
@@ -121,8 +124,19 @@ def fixture(label):
         # Named real data/SQL cases in these drivers are string literals or filenames.
         for source in (file, file.parent / "Program.cs", file.parent / "SelectCases.cs"):
             if source.is_file() and re.search(r'["\']' + re.escape(name) + r'(?:\.sql)?["\']', source.read_text()):
-                return reference(source, None)
+                return source if reference(source, None) else None
         return False
     file, _, case = label.partition("#")
     path = REPO / file if file.startswith("tests/") else HERE / file
-    return reference(path.resolve(), case or None)
+    return path.resolve() if reference(path.resolve(), case or None) else None
+
+
+@lru_cache(maxsize=None)
+def covers_family(family, label):
+    """A family must name at least one case actually selected by its product test route."""
+    path = fixture(label)
+    if not path or not path.is_relative_to(HERE):
+        return False
+    relative = path.relative_to(HERE)
+    suite = TEST_DIRS.get(relative.parts[0].lower()) or TEST_FILES.get(relative.as_posix())
+    return suite in family_suites({family})
