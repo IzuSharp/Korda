@@ -1004,7 +1004,7 @@
       "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
       "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
       "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
-      "SemanticConstructor": "Korda.Orm.SqlOperatorPositions",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel`2.get_Operands",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "model.operator-get",
       "ValidatorIds": [
@@ -1497,7 +1497,7 @@
       "ConversionRule": "Reconstruct through the registered scalar, table-sampling, document or predicate builder.",
       "ScopeRule": "Existing SQL field and relation handles retain their lexical identities.",
       "ResultShapeRule": "The reconstruction yields the original operation and its typed result.",
-      "SemanticConstructor": "Korda.Orm.SqlOperatorPositions",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel`2.GetConstructor",
       "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "model.operator-replace",
       "ValidatorIds": [

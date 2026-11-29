@@ -9450,13 +9450,13 @@
         "declared columns",
         "body statement"
       ],
-      "BuilderTransition": "Begin a keyed command under a WITH clause. PostgreSQL 18 uses INSERT for VALUES and native MERGE for query sources; the latter rejects WITH RECURSIVE.",
+      "BuilderTransition": "Freeze the WITH prefix and target on the MERGE start step. Completing the later branch creates the statement node.",
       "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
       "NullRule": "A CTE column carries the SQL nullability of its source expression.",
       "ConversionRule": "Renaming a projected column keeps its conversion identity.",
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.KeyedMerge",
+      "SemanticConstructor": "Korda.Orm.WithClause.MergeInto",
       "Renderer": "Korda.Orm.KeyedMergeRenderer.Write",
       "AvailabilityId": "cte.keyed-merge",
       "ValidatorIds": [
@@ -11654,13 +11654,13 @@
         "declared columns",
         "body statement"
       ],
-      "BuilderTransition": "Begin a MERGE statement under the CTE definitions.",
+      "BuilderTransition": "Freeze the WITH prefix and target on the MERGE start step. Completing the later branch creates the statement node.",
       "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
       "NullRule": "A CTE column carries the SQL nullability of its source expression.",
       "ConversionRule": "Renaming a projected column keeps its conversion identity.",
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Merge",
+      "SemanticConstructor": "Korda.Orm.WithClause.MergeInto",
       "Renderer": "Korda.Orm.MergeRenderer.Write",
       "AvailabilityId": "cte.merge",
       "ValidatorIds": [
