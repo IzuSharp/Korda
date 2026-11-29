@@ -23,9 +23,31 @@ if (RelationalValidator.ProvesAtMostOne(query.LimitLiteral(1).WithTies().Node) |
     !RelationalValidator.ProvesAtMostOne(query.LimitLiteral(0).WithTies().Node)) throw new Exception("Scalar cardinality proof.");
 
 var declaredOrder = value.NullsLast().WithField(value.As("ordered"));
-if (declaredOrder.GetSortOrder() != SortDirection.Default || declaredOrder.GetNullOrdering() != NullOrder.Last ||
+if (declaredOrder.GetName() != "ordered" || declaredOrder.GetSortOrder() != SortDirection.Default || declaredOrder.GetNullOrdering() != NullOrder.Last ||
     declaredOrder.GetField() is not Field<int> || SortDirection.Default.ToSql() != "" || SortDirection.Descending.ToKeyword().Text != "desc")
     throw new Exception("Default direction and sort metadata.");
+if (query.OrderBy().GetOrderBy().Length != 0 || query.AddOrderBy().GetOrderBy().Length != 1 ||
+    query.OrderBy(value, value.Desc()).GetOrderBy() is not [{ Direction: SortDirection.Default }, { Direction: SortDirection.Descending }])
+    throw new Exception("Mixed explicit and implicit directions.");
+var degree22 = OrderFields.OrderBy(query, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value, value.Order(SortDirection.Descending), value);
+if (degree22.GetOrderBy().Length != 22 || degree22.GetOrderBy()[0].Direction != SortDirection.Descending)
+    throw new Exception("Fixed-degree typed order field closure.");
+var prefixCursor = query.OrderBy(value, value.Desc()).AddSeekAfter(Sql.Literal(2));
+Reject("KORM-QUERY-002", () => QueryValidator.Validate(prefixCursor.Node));
+var completedCursor = prefixCursor.AddSeekBefore(new List<IField> { Sql.Literal(1) });
+QueryValidator.Validate(completedCursor.Node);
+if (completedCursor.Node is not SelectNode { Seek.Direction: SeekDirection.Before, Seek.Keys.Length: 2 })
+    throw new Exception("Appending a cursor must preserve its prefix and update its direction.");
+Reject("KORM-QUERY-002", () => completedCursor.AddSeekBefore(Sql.Literal(0)));
+Reject("KORM-QUERY-002", () => query.OrderBy(2));
+var preferences = new[] { 2, 4, 2, 1 };
+var preferred = query.OrderBy(value.SortAsc(preferences).NullsLast());
+var reversed = query.OrderBy(value.SortDesc(preferences).NullsLast());
+preferences[0] = 99;
+if (query.OrderBy(value.SortAsc()).GetOrderBy().Length != 0 || query.AddOrderBy(value.SortDesc()).GetOrderBy().Length != 1 ||
+    Sql.Window().OrderBy(value.SortAsc()).Node.Order.Length != 0) throw new Exception("Empty preference must omit its order key.");
+if (preferred.Node is not SelectNode { OrderBy: [{ Expression: CaseNode { CaseKind: CaseKind.Simple, Branches.Length: 3, Else: null } }] })
+    throw new Exception("Preference ordering must evaluate its operand once per simple CASE.");
 var old = Sql.Value(91, SqlTypes.Int32);
 var previous = query.OrderBy(old.Asc()).Limit(old).Offset(old);
 var pageModel = previous.WithOrderBy([value.SortDefault()]).WithLimit(null).WithOffset(Sql.Literal(2));
@@ -70,6 +92,18 @@ foreach (string path in Directory.GetFiles(args[1], "*.json"))
     View("readonly_distinct", query.Distinct().WithReadOnly());
     var omitted = Render(query.OrderBy(value.SortDefault())).ToString();
     if (omitted.Contains(" ASC") || omitted.Contains(" DESC")) throw new Exception("Explicit default direction emitted a keyword.");
+    Bound("preferred", preferred);
+    Bound("reversed", reversed);
+    void Bound(string name, Query<int> q)
+    {
+        var w = Render(q);
+        File.WriteAllText(Path.Combine(folder, name + ".sql"), w.ToString());
+        var visitor = new IntegerVisitor();
+        foreach (var occurrence in w.Occurrences) q.Captured.Accept(occurrence, visitor);
+        File.WriteAllText(Path.Combine(folder, name + ".args"), string.Join(",", visitor.Values));
+    }
+    Save("ordinal-page", query.OrderBy(1).LimitLiteral(34).Percent());
+    Save("ordinal-compound", query.UnionAll(Sql.Select(Sql.Literal(8).As("v"))).OrderBy(1).LimitLiteral(3));
     Save("model-order", query.WithOrderBy([value.NullsLast().WithSortOrder(SortDirection.Descending)]).Limit(Sql.Literal(1), Sql.Literal(3)));
     Save("model-compound", query.UnionAll(Sql.Select(Sql.Literal(8).As("v"))).OrderBy(value.SortDefault()).Limit(Sql.Literal(0), Sql.Literal(2)));
     Save("ties", query.LimitLiteral(2).WithTies());
@@ -133,7 +167,7 @@ sealed class Writer(SqlProfile profile) : ISqlWriter
     public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
     {
         Occurrences.Add(new(slot, index, Occurrences.Count, "p" + Occurrences.Count, type) { Constraint = constraint });
-        return "?";
+        return profile.Family == DatabaseFamily.PostgreSql ? "$" + Occurrences.Count.ToString(CultureInfo.InvariantCulture) : "?";
     }
     public void Visit(SqlNode node, int precedence)
     {
@@ -175,8 +209,11 @@ sealed class Writer(SqlProfile profile) : ISqlWriter
                 Write(c.Comparison switch { ComparisonKind.Gt => " > ", ComparisonKind.Lt => " < ", ComparisonKind.Le => " <= ", _ => throw new Exception() });
                 Visit(c.Right, 0); Write(")"); break;
             case CaseNode c:
-                Write("CASE WHEN "); Visit(c.Branches[0].Test, 0); Write(" THEN "); Visit(c.Branches[0].Result, 0);
-                Write(" ELSE "); Visit(c.Else!, 0); Write(" END"); break;
+                Write("CASE");
+                if (c.Operand is not null) { Write(" "); Visit(c.Operand, 0); }
+                foreach (var arm in c.Branches) { Write(" WHEN "); Visit(arm.Test, 0); Write(" THEN "); Visit(arm.Result, 0); }
+                if (c.Else is not null) { Write(" ELSE "); Visit(c.Else, 0); }
+                Write(" END"); break;
             case OverNode o: Visit(o.Function, 0); Write(" OVER ("); Visit(o.InlineWindow!, 0); Write(")"); break;
             case FunctionNode f when f.Function is FunctionId.RowNumber or FunctionId.Rank:
                 Write(f.Function == FunctionId.RowNumber ? "ROW_NUMBER()" : "RANK()"); break;
@@ -184,4 +221,11 @@ sealed class Writer(SqlProfile profile) : ISqlWriter
         }
     }
     public override string ToString() => sql.ToString();
+}
+
+sealed class IntegerVisitor : IParameterValueVisitor
+{
+    internal List<int> Values { get; } = [];
+    public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence) =>
+        Values.Add(value is int number ? number : throw new Exception("Expected a fixture integer."));
 }

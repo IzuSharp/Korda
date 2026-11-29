@@ -209,8 +209,10 @@ public static partial class DdlOperations
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
-    public static DdlBuilder<D.Alter, D.Index> On(this DdlBuilder<D.Alter, D.Index> b, Table table) =>
-        b.On(DdlOperations.TableName(table));
+    public static DdlBuilder<D.Alter, D.Index> On(this DdlBuilder<D.Alter, D.Index> b, Table table) {
+        var result = b.On(DdlOperations.TableName(table));
+        return new(result.Node with { IndexOwnerTable = table.Node }, result.Captured);
+    }
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -219,8 +221,10 @@ public static partial class DdlOperations
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
-    public static DdlBuilder<D.Drop, D.Index> On(this DdlBuilder<D.Drop, D.Index> b, Table table) =>
-        b.On(DdlOperations.TableName(table));
+    public static DdlBuilder<D.Drop, D.Index> On(this DdlBuilder<D.Drop, D.Index> b, Table table) {
+        var result = b.On(DdlOperations.TableName(table));
+        return new(result.Node with { IndexOwnerTable = table.Node }, result.Captured);
+    }
 
     /// <summary>Applies On to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]

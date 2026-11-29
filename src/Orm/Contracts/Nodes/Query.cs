@@ -55,6 +55,7 @@ public enum SetOperationKind
 
 internal enum ViewAccess { Default, CheckOption, ReadOnly }
 
+internal sealed record FixedSelectText(SqlProfile Profile, string Text);
 internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls)
 {
     internal SqlTypeDescriptor? Type { get; init; }
@@ -81,6 +82,7 @@ internal sealed record SelectNode(
     DistinctSpecNode Distinct, ImmutableArray<CteDefinitionNode> Ctes,
     LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
 {
+    internal FixedSelectText? Hint { get; init; }
     internal ViewAccess ViewAccess { get; init; }
     internal bool LimitPercent { get; init; }
     internal bool LimitWithTies { get; init; }
@@ -95,9 +97,15 @@ internal sealed record SelectNode(
     public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
+// A parenthesized table expression exports the names of its unaliased constituents.
+internal sealed record JoinedRelationNode(SqlNode Left, JoinNode Join) : SqlNode(NodeKind.JoinedRelation);
+
 internal sealed record JoinNode(JoinKind JoinKind, SqlNode Right, SqlNode? On)
     : SqlNode(NodeKind.Join)
 {
+    internal JoinHint? Hint { get; init; }
+    internal ImmutableArray<SqlNode> LeftPartition { get; init => field = Frozen.Copy(value); } = [];
+    internal ImmutableArray<SqlNode> RightPartition { get; init => field = Frozen.Copy(value); } = [];
     // USING and declared key joins carry column mappings instead of an ON expression.
     internal JoinConstraintNode? Constraint { get; init; }
 }

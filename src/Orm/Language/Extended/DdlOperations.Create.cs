@@ -126,6 +126,7 @@ public static partial class DdlOperations
     public static DdlBuilder<D.Create, D.Index> On(this DdlBuilder<D.Create, D.Index> b, Table table, params SortField[] keys)
     {
         var index = State<DefineIndex>(b.Node);
+        keys = PreferenceSort.Present(keys);
         Require(index.Table is null && keys.Length > 0 && table.Node.Alias is null, "An unnamed or aliased index target or missing keys are invalid.");
         var result = ImmutableArray.CreateBuilder<SortNode>(keys.Length);
         var captures = b.Captured;
@@ -137,7 +138,7 @@ public static partial class DdlOperations
             result.Add(new(field.Node, key.Direction, key.Nulls));
             captures = ParameterValues.MergeCaptured(captures, field.Captured);
         }
-        return new(b.Node with { Actions = [index with { Table = table.Node.Name, TargetRelation = table.Id, Keys = result.MoveToImmutable() }] }, captures);
+        return new(b.Node with { Actions = [index with { Table = table.Node.Name, TargetRelation = table.Id, SourceTable = table.Node, Keys = result.MoveToImmutable() }] }, captures);
     }
 
     /// <summary>Sets an index target with ascending expression keys.</summary>
@@ -149,13 +150,14 @@ public static partial class DdlOperations
     {
         var index = State<DefineIndex>(b.Node);
         var names = index.Include.ToBuilder();
+        var fields = index.IncludeFields.ToBuilder();
         foreach (var field in columns)
         {
             if (field is not IFieldPayload { Node: ColumnNode column } || index.TargetRelation != column.Relation)
                 throw Invalid("An INCLUDE column must belong to the index target.");
-            names.Add(column.Name);
+            names.Add(column.Name); fields.Add(column);
         }
-        return With(b, index with { Include = names.ToImmutable() });
+        return With(b, index with { Include = names.ToImmutable(), IncludeFields = fields.ToImmutable() });
     }
 
     /// <summary>Sets the predicate of a partial index.</summary>

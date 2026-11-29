@@ -136,7 +136,7 @@ public static partial class DdlOperations
                 break;
             case DefineSequence s:
                 Outside(s.Start.Value); Outside(s.Increment.Value); Outside(s.Min.Value);
-                Outside(s.Max.Value); Outside(s.Cache.Value);
+                Outside(s.Max.Value); Outside(s.Cache.Value); Outside(s.RestartWith);
                 break;
             case RestartSequence s: Outside(s.WithValue); break;
             case DefineEnumExpressions e:

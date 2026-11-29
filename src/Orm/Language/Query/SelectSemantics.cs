@@ -62,10 +62,10 @@ internal static partial class SqlSemanticBuilder
         foreach (var field in fields)
         {
             var key = field.Expression;
-            ProjectionItem? match = null;
+            ProjectionItem? match = OrderPosition(key, output);
             foreach (var item in output)
-                if (key is AliasNode alias && alias.Alias == item.Alias ||
-                    QueryExpressions.Equivalent(Unalias(key), item.Expression))
+                if (match is null && (key is AliasNode alias && alias.Alias == item.Alias ||
+                    QueryExpressions.Equivalent(Unalias(key), item.Expression)))
                 {
                     match = item;
                     break;

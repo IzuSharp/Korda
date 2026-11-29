@@ -3,7 +3,10 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 internal abstract record SqlNode(NodeKind Kind);
-internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind);
+internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind)
+{
+    internal FixedSelectText? SelectOption { get; init; }
+}
 internal abstract record DmlNode(NodeKind Kind) : SqlNode(Kind);
 
 internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter)
@@ -16,6 +19,8 @@ internal sealed record TableNode(RelationId Relation, SqlName Name, string? Alia
     ImmutableArray<TableKeyDefinition> Keys) : SqlNode(NodeKind.Table)
 {
     internal ImmutableArray<ColumnNode> DeclaredColumns { get; init => field = Frozen.Copy(value); } = [];
+    internal RelationId? DeclarationRelation { get; init; }
+    internal ImmutableArray<TableIndexHint> IndexHints { get; init => field = Frozen.Copy(value); } = [];
     internal bool InsertImageIsFinal { get; init; }
     internal bool UpdateImageIsFinal { get; init; }
     public ImmutableArray<TableKeyDefinition> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);

@@ -41,14 +41,15 @@ public static class SelectRelations
     public static Query<T> WithClause<T>(this Query<T> query, WithClause? clause)
     {
         var definitions = clause?.Definitions ?? [];
-        QueryNode node = query.Node switch
+        QueryNode Replace(ImmutableArray<CteDefinitionNode> prefix) => query.Node switch
         {
-            SelectNode select => select with { Ctes = definitions },
-            SetNode set => set with { Ctes = definitions },
+            SelectNode select => select with { Ctes = prefix },
+            SetNode set => set with { Ctes = prefix },
             _ => throw new KordaOrmException("KORM-QUERY-001", "With", "A SELECT or set operation is required.")
         };
-        var captured = ParameterValues.MergeCaptured(query.Captured, clause?.Captured ?? ParameterValues.Empty);
-        return new(query.Projection, node, captured.SelectCaptured(QueryExpressions.CapturedSlots(node)));
+        var retained = query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(Replace([])));
+        return new(query.Projection, Replace(definitions),
+            ParameterValues.MergeCaptured(retained, clause?.Captured ?? ParameterValues.Empty));
     }
 
     /// <summary>Gets the exact FROM and joined relation group of this SELECT.</summary>
@@ -61,8 +62,8 @@ public static class SelectRelations
         ArgumentNullException.ThrowIfNull(group);
         var original = QueryOperations.RequireSelect(query.Node, "WithFrom");
         var node = original with { From = group.Source, Joins = group.Joins };
-        return new(query.Projection, node,
-            ParameterValues.MergeCaptured(query.Captured, group.Captured).SelectCaptured(QueryExpressions.CapturedSlots(node)));
+        var retained = query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(original with { From = null, Joins = [] }));
+        return new(query.Projection, node, ParameterValues.MergeCaptured(retained, group.Captured));
     }
 
     /// <summary>Replaces the whole FROM list, starting an unqualified cross join for each subsequent table.</summary>
@@ -105,7 +106,7 @@ public static class SelectRelations
         ArgumentNullException.ThrowIfNull(tables);
         var select = QueryOperations.RequireSelect(query.Node, "From");
         var updated = append ? select : select with { From = null, Joins = [] };
-        var captured = query.Captured;
+        var captured = append ? query.Captured : query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(updated));
         foreach (var table in tables)
         {
             ArgumentNullException.ThrowIfNull(table);

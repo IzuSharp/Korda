@@ -6,7 +6,7 @@ namespace Korda.Orm;
 public static partial class Sql
 {
     private static DdlBuilder<V, D.Sequence> SequenceTarget<V, T>(DdlBuilder<V, D.Sequence> command, SqlSequence<T> target) =>
-        new(command.Node with { DeclaredSequenceType = target.Type.Descriptor }, command.Captured);
+        new(command.Node with { DeclaredSequenceType = target.Type.Descriptor }, command.Captured, sequenceSource: target);
 
     /// <summary>Targets the declared sequence and retains the type of its numeric options.</summary>
     public static DdlBuilder<D.Create, D.Sequence> CreateSequence<T>(SqlSequence<T> sequence) =>
@@ -23,6 +23,15 @@ public static partial class Sql
     /// <summary>Targets the declared sequence and retains the type of its numeric options.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> AlterSequenceIfExists<T>(SqlSequence<T> sequence) =>
         SequenceTarget(AlterSequenceIfExists(sequence?.Name ?? throw new ArgumentNullException(nameof(sequence))), sequence);
+
+    /// <summary>Drops a sequence identified by its typed schema declaration.</summary>
+    public static DdlBuilder<D.Drop, D.Sequence> DropSequence<T>(SqlSequence<T> sequence) =>
+        SequenceTarget(DropSequence(sequence?.Name ?? throw new ArgumentNullException(nameof(sequence))), sequence);
+
+    /// <summary>Drops a declared sequence if it exists.</summary>
+    public static DdlBuilder<D.Drop, D.Sequence> DropSequenceIfExists<T>(SqlSequence<T> sequence) =>
+        SequenceTarget(DropSequenceIfExists(sequence?.Name ?? throw new ArgumentNullException(nameof(sequence))), sequence);
+
 }
 
 public static partial class DdlOperations
@@ -31,7 +40,7 @@ public static partial class DdlOperations
     public static DdlBuilder<D.Create, D.Sequence> As<T>(this DdlBuilder<D.Create, D.Sequence> b) where T : struct, IBinaryInteger<T> =>
         b.As(Sql.StandardSqlType<T>());
 
-    private static SqlNode SequenceOperand(DdlCommandNode command, SqlTypeDescriptor type, SqlNode expression)
+    internal static SqlNode SequenceOperand(DdlCommandNode command, SqlTypeDescriptor type, SqlNode expression)
     {
         if (type != SqlTypes.Int16.Descriptor && type != SqlTypes.Int32.Descriptor && type != SqlTypes.Int64.Descriptor)
             throw Invalid("A sequence option requires an integral SQL operand.");

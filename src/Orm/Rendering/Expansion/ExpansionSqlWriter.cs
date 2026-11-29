@@ -8,6 +8,9 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case QueryNode { SelectOption: not null } query:
+                SelectModifierWriter.WriteOption(query, writer, parentPrecedence);
+                return true;
             case SelectNode { ViewAccess: ViewAccess.CheckOption }:
                 throw ExpansionSelect.Unsupported(writer.Profile, "view.check-option-context");
             case SelectNode { ViewAccess: ViewAccess.ReadOnly } view:
@@ -61,6 +64,9 @@ internal static class ExpansionSqlWriter
             case SelectNullTestNode test:
                 SelectNullTestWriter.Write(test, writer);
                 return true;
+            case SelectNode { Hint: not null } hinted:
+                SelectModifierWriter.WriteHintedBlock(hinted, writer);
+                return true;
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
                 return true;
@@ -72,6 +78,12 @@ internal static class ExpansionSqlWriter
                 return true;
             case UpdateNode or DeleteNode:
                 MutationStatementRenderer.Write((DmlNode)node, writer);
+                return true;
+            case TableNode { IndexHints.IsEmpty: false } hinted:
+                TableIndexWriter.Write(hinted, writer);
+                return true;
+            case JoinedRelationNode group:
+                JoinClauseWriter.WriteGroup(group, writer);
                 return true;
             case JsonTableNode jsonTable:
                 DocumentTableWriter.Write(jsonTable, writer);

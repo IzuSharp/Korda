@@ -101,8 +101,91 @@ internal static class RenderCases
         ];
     }
 
+    private static void SequenceModel()
+    {
+        var witness = Sql.Value((short)22, SqlTypes.Int16);
+        var declaration = Sql.Sequence(N("qom_seq"), SqlTypes.Int16).WithOptions(start: witness, cycle: true);
+        var original = Sql.CreateSequence(declaration).StartWith(3).WithIfNotExists(true);
+        if (!ReferenceEquals(original.GetSequence(SqlTypes.Int16), declaration) ||
+            !ReferenceEquals(original.GetSequence(SqlTypes.Int16).StartWith, witness) ||
+            !ReferenceEquals(original.ToCommand().Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("A sequence declaration leaked a witness or lost its schema metadata.");
+        var two = Sql.Literal((short)2);
+        var create = original.WithNoMinValue(true).WithMinValue(two).WithNoCache(true).WithCache(two).WithCycle(false);
+        if (!create.GetNoMinValue() || !create.GetNoCache() || !ReferenceEquals(create.GetMinValue()!.Node, two.Node) ||
+            !ReferenceEquals(create.GetCache()!.Node, two.Node) || create.WithMinValue(null).GetMinValue() is not null ||
+            create.WithMinValue(null).GetNoMinValue() != true || original.GetMinValue() is not null ||
+            create.GetCycle() != false || create.WithCycle(null).GetCycle() is not null)
+            throw new InvalidOperationException("Independent sequence flags changed.");
+        var asInt = create.WithDataType(SqlTypes.Int32.Descriptor);
+        if (asInt.GetDataType() != SqlTypes.Int32.Descriptor || asInt.WithDataType(null).GetDataType() is not null)
+            throw new InvalidOperationException("Sequence AS type was not independently replaceable.");
+        RejectQuery(() => create.WithDataType(SqlTypes.Text.Descriptor), "KORM-QUERY-002");
+        RejectQuery(() => create.GetSequence(SqlTypes.Int32), "KORM-QUERY-002");
+        var capt = Sql.Value((short)17, SqlTypes.Int16);
+        var alter = Sql.AlterSequence(declaration).WithRestartWith(capt).WithRestart(true).WithNoCache(true);
+        if (alter.GetRestartWith()?.AsField(SqlTypes.Int16).Node != capt.Node || !alter.GetRestart() ||
+            !ReferenceEquals(alter.ToCommand().Captured, ParameterValues.Empty) ||
+            ReferenceEquals(alter.WithRestart(false).ToCommand().Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("A suppressed restart value leaked into the command or disappeared from the declaration.");
+        Expect(DatabaseFamily.PostgreSql, alter.ToCommand().Node, "ALTER SEQUENCE \"qom_seq\" RESTART CACHE 1");
+        Expect(DatabaseFamily.MariaDb, alter.ToCommand().Node, "ALTER SEQUENCE `qom_seq` RESTART NOCACHE");
+        var renamed = alter.WithRenameTo(new(["other", "new_name"]));
+        if (renamed.GetRenameTo()?.Segments[^1] != "new_name" || !renamed.GetNoCache() ||
+            !ReferenceEquals(renamed.ToCommand().Captured, ParameterValues.Empty) || renamed.WithRenameTo(null).GetRenameTo() is not null)
+            throw new InvalidOperationException("A sequence rename discarded a distinct operand.");
+        Expect(DatabaseFamily.PostgreSql, renamed.ToCommand().Node, "ALTER SEQUENCE \"qom_seq\" RENAME TO \"new_name\"");
+        Expect(DatabaseFamily.MariaDb, renamed.ToCommand().Node, "ALTER TABLE `qom_seq` RENAME TO `new_name`");
+        var replacement = Sql.Sequence(N("other_seq"), SqlTypes.Int16).WithOptions(increment: two);
+        if (!ReferenceEquals(Sql.DropSequence(declaration).WithIfExists(true).WithSequence(replacement).GetSequence(SqlTypes.Int16), replacement) ||
+            !ReferenceEquals(renamed.WithSequence(replacement).GetSequence(SqlTypes.Int16), replacement))
+            throw new InvalidOperationException("A replacement sequence lost its declaration.");
+        RejectQuery(() => alter.WithSequence(Sql.Sequence(N("long_seq"), SqlTypes.Int64)), "KORM-QUERY-002");
+        RejectQuery(() => Sql.AlterSequence(declaration).WithRestart(false).ToCommand(), "KORM-QUERY-002");
+    }
+
+    private static SqlNode[] IndexModel(DatabaseFamily family)
+    {
+        var table = Table.Define(N("ddl_index_model"));
+        var a = table.Column("a", SqlTypes.Int64, "index-column");
+        var c = table.Column("c", SqlTypes.Int64, "include-column");
+        var basis = Sql.CreateIndex("old").WithIndex(Sql.Index(N("ddl_mixed"))).WithTable(table);
+        var model = basis.WithOn([SqlIndexKey.From(new SortField(a, SortDirection.Descending, NullOrder.Unspecified)),
+            SqlIndexKey.From(N("b"))]).WithInclude([SqlKeyColumn.From(c)]);
+        var withPredicate = model.WithWhere(a.Gt(Sql.Value(7L)));
+        var covered = withPredicate.WithWhere(null).WithExcludeNullKeys(family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite);
+        if (withPredicate.GetWhere() is null || covered.GetWhere() is not null || covered.GetOn() is not
+            [{ Sort.Field.ConversionId: "index-column", Sort.Direction: SortDirection.Descending }, { Name.Segments: ["b"] }] ||
+            covered.GetInclude()[0].Field?.ConversionId != "include-column" || !ReferenceEquals(covered.GetTable()?.Node, table.Node) ||
+            covered.GetIndex()?.Name.Segments[0] != "ddl_mixed" || covered.WithIndex(null).GetIndex() is not null ||
+            !ReferenceEquals(covered.ToCommand().Captured, ParameterValues.Empty) ||
+            !model.WithUnique(true).GetUnique() || model.GetUnique() || basis.GetOn().Length != 0)
+            throw new InvalidOperationException("Index key order, identity, or capture changed.");
+        var foreignTable = Table.Define(N("ddl_index_model"));
+        RejectQuery(() => covered.WithTable(foreignTable).ToCommand(), "KORM-QUERY-002");
+        RejectQuery(() => basis.ToCommand(), "KORM-QUERY-002");
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            Reject(family, covered.WithExcludeNullKeys(true).ToCommand().Node);
+        var owner = Sql.AlterIndex("ddl_mixed").WithOn(table);
+        RejectQuery(() => owner.ToCommand(), "KORM-QUERY-002");
+        var renamed = owner.WithRenameTo(Sql.Index(N("ddl_renamed")));
+        if (!ReferenceEquals(renamed.GetOn()?.Node, table.Node) ||
+            renamed.GetRenameTo()?.Name.Segments[0] != "ddl_renamed" || owner.GetRenameTo() is not null ||
+            renamed.WithOn(null).GetRenameTo()?.Name.Segments[0] != "ddl_renamed")
+            throw new InvalidOperationException("Replacing the index owner discarded the destination.");
+        var drop = Sql.DropIndex("old").WithIndex(Sql.Index(N(family == DatabaseFamily.Sqlite ? "ddl_mixed" : "ddl_renamed"))).WithOn(table);
+        if (!ReferenceEquals(drop.GetOn()?.Node, table.Node) || drop.WithOn(null).GetOn() is not null)
+            throw new InvalidOperationException("The dropped index lost its declared owner.");
+        var createTable = Sql.CreateTable(table).Column(N("a"), SqlTypes.Int64).Column(N("b"), SqlTypes.NullableInt64)
+            .Column(N("c"), SqlTypes.Int64).ToCommand().Node;
+        return family == DatabaseFamily.Sqlite
+            ? [createTable, covered.ToCommand().Node, drop.ToCommand().Node]
+            : [createTable, covered.ToCommand().Node, renamed.ToCommand().Node, drop.ToCommand().Node];
+    }
+
     internal static void Run()
     {
+        SequenceModel();
         var tableA = Table.Define(N("a"));
         var tableB = Table.Define(N("b"));
         var source = tableA.Column("id", SqlTypes.Int32, "source.i32");
@@ -257,9 +340,12 @@ internal static class RenderCases
             {
                 var sequence = Sql.Sequence(N("ddl_seq"), SqlTypes.Int16);
                 WriteOperations(directory, family + ".sequence.sql",
-                    [Sql.CreateSequence(sequence).StartWith(3).IncrementBy(Sql.Literal((short)2)).ToCommand().Node,
-                     Sql.AlterSequence(sequence).RestartWith(Sql.Literal((short)9)).ToCommand().Node], family);
+                    [Sql.CreateSequence(sequence).WithStartWith(Sql.Literal((short)3)).WithIncrementBy(Sql.Literal((short)2))
+                        .WithNoMinValue(true).WithMinValue(Sql.Literal((short)1)).WithNoCache(true).ToCommand().Node,
+                     Sql.AlterSequenceIfExists(sequence).WithRestartWith(Sql.Literal((short)9)).WithNoCache(true).WithCycle(false).ToCommand().Node,
+                     Sql.AlterSequence(sequence).WithRenameTo(N("ddl_renamed_seq")).ToCommand().Node], family);
             }
+            WriteOperations(directory, family + ".index-model.sql", IndexModel(family), family);
             var parent = Table.Define(N("ddl_parent"));
             var child = Table.Define(N("ddl_child"));
             var fk = Sql.ForeignKey(child.Column("pid", SqlTypes.Int64)).References(parent, parent.Column("id", SqlTypes.Int64))

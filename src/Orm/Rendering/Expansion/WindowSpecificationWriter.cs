@@ -100,7 +100,7 @@ internal static class WindowSpecificationWriter
         });
     }
 
-    private static void Sort(SortNode sort, bool boundedRange, ISqlWriter writer)
+    internal static void Sort(SortNode sort, bool boundedRange, ISqlWriter writer)
     {
         bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         bool ascending = sort.Direction != SortDirection.Descending;

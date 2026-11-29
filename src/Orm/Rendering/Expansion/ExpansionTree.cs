@@ -143,6 +143,7 @@ internal class ExpansionTree
         InNode n => RewriteInNode(n),
         InSubqueryNode n => RewriteInSubqueryNode(n),
         InsertNode n => RewriteInsertNode(n),
+        JoinedRelationNode n => RewriteJoinedRelation(n),
         JoinNode n => RewriteJoinNode(n),
         JsonConstructionNode n => RewriteJsonConstructionNode(n),
         JsonExistsNode n => RewriteJsonExistsNode(n),
@@ -541,12 +542,13 @@ internal class ExpansionTree
         var newMin = Rewrite(n.Min);
         var newMax = Rewrite(n.Max);
         var newCache = Rewrite(n.Cache);
+        var restartWith = Optional(n.RestartWith);
         if (ReferenceEquals(newStart, n.Start) &&
             ReferenceEquals(newIncrement, n.Increment) &&
             ReferenceEquals(newMin, n.Min) &&
             ReferenceEquals(newMax, n.Max) &&
-            ReferenceEquals(newCache, n.Cache)) return n;
-        return n with { Start = newStart, Increment = newIncrement, Min = newMin, Max = newMax, Cache = newCache };
+            ReferenceEquals(newCache, n.Cache) && ReferenceEquals(restartWith, n.RestartWith)) return n;
+        return n with { Start = newStart, Increment = newIncrement, Min = newMin, Max = newMax, Cache = newCache, RestartWith = restartWith };
     }
 
     private DefineTable RewriteDefineTable(DefineTable n)
@@ -709,15 +711,25 @@ internal class ExpansionTree
         return n with { Predicate = newPredicate, Using = newUsing, Keys = newKeys };
     }
 
+    private JoinedRelationNode RewriteJoinedRelation(JoinedRelationNode node)
+    {
+        var left = Visit(node.Left);
+        var join = (JoinNode)Visit(node.Join);
+        return ReferenceEquals(left, node.Left) && ReferenceEquals(join, node.Join)
+            ? node : node with { Left = left, Join = join };
+    }
+
     private JoinNode RewriteJoinNode(JoinNode n)
     {
         var newRight = Visit(n.Right);
         var newOn = Optional(n.On);
         var newConstraint = n.Constraint is null ? null : Rewrite(n.Constraint);
-        if (ReferenceEquals(newRight, n.Right) &&
-            ReferenceEquals(newOn, n.On) &&
-            ReferenceEquals(newConstraint, n.Constraint)) return n;
-        return n with { Right = newRight, On = newOn, Constraint = newConstraint };
+        var leftPartition = Map(n.LeftPartition, Visit);
+        var rightPartition = Map(n.RightPartition, Visit);
+        if (ReferenceEquals(newRight, n.Right) && ReferenceEquals(newOn, n.On) &&
+            ReferenceEquals(newConstraint, n.Constraint) && leftPartition == n.LeftPartition && rightPartition == n.RightPartition) return n;
+        return n with { Right = newRight, On = newOn, Constraint = newConstraint,
+            LeftPartition = leftPartition, RightPartition = rightPartition };
     }
 
     private JsonConstructionNode RewriteJsonConstructionNode(JsonConstructionNode n)

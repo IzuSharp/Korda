@@ -26910,7 +26910,7 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "source-unavailable",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "The public QOM accessor is present, but its ConvertDateTime renderer has no type body in the pin. The unrelated Java Convert utility cannot establish SQL semantics for this accessor."
     },
     {
       "Id": "org.jooq.impl.QOM.Convert.$style.ad393157b5d8302130c20fa7",
@@ -26920,7 +26920,7 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "source-unavailable",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "The public QOM accessor is present, but its ConvertDateTime renderer has no type body in the pin. The unrelated Java Convert utility cannot establish SQL semantics for this accessor."
     },
     {
       "Id": "org.jooq.impl.QOM.DateAdd.$date.5698cb37271f23adcaa1a513",

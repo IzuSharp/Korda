@@ -19,6 +19,13 @@ public static class SortFieldModel
     /// <summary>Preserves the direction and orders NULL values last.</summary>
     public static SortField NullsLast(this SortField sort) => sort.WithNullOrdering(NullOrder.Last);
 
+    /// <summary>Reads the explicit alias or physical name of a named ordering field.</summary>
+    public static string GetName(this SortField sort) => QueryProjection.Payload(sort.Field).Node switch
+    {
+        AliasNode named => named.Alias, ColumnNode column => column.Name.Segments[^1],
+        _ => throw new KordaOrmException("KORM-QUERY-002", "Sort.Name", "An unnamed expression requires an explicit alias.")
+    };
+
     /// <summary>Gets the exact field of the ordering expression.</summary>
     public static IField GetField(this SortField sort) => sort.Field;
     /// <summary>Changes the scalar field while retaining its direction and NULL ordering.</summary>

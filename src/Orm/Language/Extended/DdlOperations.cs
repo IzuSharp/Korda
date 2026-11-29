@@ -78,7 +78,7 @@ public static partial class DdlOperations
     private static DdlBuilder<V, O> With<V, O>(DdlBuilder<V, O> builder, DdlAction action,
         ParameterValues? captures = null, SqlName? target = null) =>
         new(builder.Node with { Actions = [action], Name = target ?? builder.Node.Name },
-            captures is null ? builder.Captured : ParameterValues.MergeCaptured(builder.Captured, captures));
+            captures is null ? builder.Captured : ParameterValues.MergeCaptured(builder.Captured, captures), sequenceSource: builder.SequenceSource);
 
     private static DdlBuilder<D.Alter, O> AlterAction<O>(DdlBuilder<D.Alter, O> builder, DdlAction action,
         ParameterValues? captures = null)
@@ -94,6 +94,8 @@ public static partial class DdlOperations
         ArgumentNullException.ThrowIfNull(builder);
         if (!PairMatches<TVerb, TObject>(builder.Node))
             throw Invalid("The DDL node does not match its closed builder type.");
+        if (builder.Node.Actions is [DefineSequence sequence] && builder.Node.Verb == DdlVerb.Alter)
+            return DdlModel.CompleteAlterSequence(builder.Node, sequence, builder.Captured);
         SqlSemanticBuilder.CompleteDdl(builder.Node);
         return new(builder.Node, builder.Captured);
     }
@@ -133,7 +135,7 @@ public static partial class DdlOperations
             (DdlVerb.Create, DdlObject.Sequence) => complete is DefineSequence,
             (DdlVerb.Create, DdlObject.Schema or DdlObject.Database) => complete is DefineNamespace,
             (DdlVerb.Alter, DdlObject.Table) => complete is AlterTableActions or RenameObject || CompleteAlterTableAction(complete),
-            (DdlVerb.Alter, DdlObject.Index) => complete is RenameObject or AlterIndexOn,
+            (DdlVerb.Alter, DdlObject.Index) => complete is RenameObject or AlterIndexOn { NewName: not null },
             (DdlVerb.Alter, DdlObject.View or DdlObject.MaterializedView) => complete is RenameObject or DefineView or ChangeTableComment,
             (DdlVerb.Alter, DdlObject.Schema or DdlObject.Database) => complete is RenameObject,
             (DdlVerb.Alter, DdlObject.Type) => complete is RenameObject or ChangeNamespace or ChangeEnumLabel or RenameEnumLabel or AddEnumExpression or RenameEnumExpression,
@@ -176,7 +178,10 @@ public static partial class DdlOperations
                         Require(names.Any(n => n.Segments.SequenceEqual(column.Segments)), "A constraint column is absent from the table.");
                 break;
             case DefineIndex index:
-                Require(index.Table is not null && index.TargetRelation is not null && index.Keys.IsEmpty != index.NamedKeys.IsEmpty, "An index needs a target and keys.");
+                Require(index.Table is not null && index.TargetRelation is not null && (!index.Keys.IsEmpty || !index.NamedKeys.IsEmpty), "An index needs a target and keys.");
+                Require(index.KeyIsNamed.IsEmpty || index.KeyIsNamed.Count(named => named) == index.NamedKeys.Length &&
+                    index.KeyIsNamed.Count(named => !named) == index.Keys.Length, "The index key order is incomplete.");
+                Require(index.IncludeFields.All(f => f is null || f.Relation == index.TargetRelation), "An included field belongs to another table.");
                 DistinctNames(index.Include);
                 DistinctNames(index.NamedKeys);
                 foreach (var key in index.Keys)

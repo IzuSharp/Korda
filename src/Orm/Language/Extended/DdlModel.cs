@@ -17,7 +17,7 @@ public enum SqlDependencyMode
 public static partial class DdlModel
 {
     private static DdlBuilder<V, O> Copy<V, O>(DdlBuilder<V, O> b, DdlCommandNode node) =>
-        new(node, b.Captured, b.ViewOutputName);
+        new(node, b.Captured, b.ViewOutputName, b.SequenceSource);
 
     private static DdlBuilder<V, O> Target<V, O>(DdlBuilder<V, O> b, SqlName name)
     {
@@ -140,11 +140,11 @@ public static partial class DdlModel
         RenameTarget(b, name);
 
     /// <summary>Gets the optional destination of this sequence rename.</summary>
-    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.Sequence> b) => RenameTarget(b);
+    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.Sequence> b) => SequenceState(b).RenameTo;
 
     /// <summary>Replaces or clears the destination of this sequence rename.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> WithRenameTo(this DdlBuilder<D.Alter, D.Sequence> b, SqlName? name) =>
-        RenameTarget(b, name);
+        SequenceCopy(b, SequenceState(b) with { RenameTo = name });
 
     /// <summary>Gets the dependency behavior of the table drop.</summary>
     public static SqlDependencyMode GetCascade(this DdlBuilder<D.Drop, D.Table> b) => DropMode(b);
