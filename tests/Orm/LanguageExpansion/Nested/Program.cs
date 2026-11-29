@@ -1,0 +1,96 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Korda.Orm;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+var output = args[0];
+Directory.CreateDirectory(output);
+var one = Sql.Literal(1, SqlTypes.Int32);
+var two = Sql.Literal(2, SqlTypes.Int32);
+var input = Sql.JsonArray(Sql.JsonObject(Sql.Literal("id", SqlTypes.Text), one), Sql.JsonObject(Sql.Literal("id", SqlTypes.Text), two),
+    Sql.JsonObject(Sql.Literal("unused", SqlTypes.Text), two));
+var key = Sql.DocumentColumn("id", SqlTypes.NullableInt32).Path("$.id").DefaultOnEmpty(Sql.Literal<int?>(-1, SqlTypes.NullableInt32));
+var ord = Sql.ForOrdinality("n");
+var fields = new SqlDocumentColumn[] { key, ord };
+var source = Sql.JsonTable(input, "$[*]");
+var jt = source.As("entries", fields);
+fields[0] = Sql.ForOrdinality("other");
+Check(jt.Shape.Columns.Select(c => c.Alias).SequenceEqual(["id","n"]), "static ordered column snapshot");
+Check(source.As("entries", key, ord).Id != jt.Id, "distinct relation identity");
+QueryValidator.Validate(Sql.Select(jt.Column("id", SqlTypes.NullableInt32)).From(jt).Node);
+Reject("KORM-SCOPE-002", () => source.As("bad", key, key));
+Reject("KORM-QUERY-004", () => source.As("bad", Sql.DocumentColumn("id", SqlTypes.Int32)));
+Reject("KORM-QUERY-002", () => jt.Column("id", SqlTypes.Text));
+Reject("KORM-QUERY-004", () => Sql.JsonTable(input, ExpressionOperand.Capture("dynamic", SqlTypes.Text)));
+Reject("KORM-DIALECT-001", () => new Leaf(DatabaseFamily.Sqlite).Render(jt.Node));
+var xt = Sql.XmlTable("/root/r").PassingByRef(Sql.XmlParseDocument(Sql.Literal("<root><r id='1'/><r id='2'/></root>", SqlTypes.Text),
+    SqlTypes.Define<string>(new(new("xml"), typeof(string), SqlNullability.NonNull, new()), static s => s)))
+    .As("entries", Sql.DocumentColumn("id", SqlTypes.Int32).Path("@id").ErrorOnEmpty(), ord);
+QueryValidator.Validate(Sql.Select(xt.Column("n", SqlTypes.Int64)).From(xt).Node);
+Reject("KORM-DIALECT-001", () => new Leaf(DatabaseFamily.MySql).Render(xt.Node));
+foreach (var family in new [] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+{
+    var writer = new Leaf(family);
+    File.WriteAllText(Path.Combine(output, family + ".sql"), "SELECT id,n FROM " + writer.Render(jt.Node) + " ORDER BY n;");
+}
+File.WriteAllText(Path.Combine(output, "xml.sql"), "SELECT id,n FROM " + new Leaf(DatabaseFamily.PostgreSql).Render(xt.Node) + " ORDER BY n;");
+var idMember = Sql.CompositeAttribute("id", SqlTypes.Int32);
+var labelMember = Sql.CompositeAttribute("label", SqlTypes.Text, "fixture.label");
+var pair = Sql.Composite<(int,string)>(Sql.Name("pg_temp", "pair's type"), static p => p, idMember, labelMember);
+var composite = pair.Construct(one, Sql.Literal("kept", SqlTypes.Text));
+var label = pair.Member(composite, labelMember);
+Check(label.Node is UdtMemberNode { ConversionId: "fixture.label" } && pair.Type.Descriptor.Id.Value == "pg.composite|7:pg_temp|11:pair's type",
+    "typed UDT and mapped attribute identity");
+Reject("KORM-TYPE-003", () => pair.Construct(Sql.Literal("bad", SqlTypes.Text), one));
+Reject("KORM-TYPE-003", () => pair.Member(composite, Sql.CompositeAttribute("another", SqlTypes.Text)));
+Reject("KORM-DIALECT-001", () => new Leaf(DatabaseFamily.MySql).Render(label.Node));
+var sequence = Sql.Sequence(Sql.Name("pg_temp", "Book' sequence"), SqlTypes.Int32);
+Check(sequence.NextVal().Node is SequenceValueNode { Volatility: SqlVolatility.Volatile }, "sequence stays runtime volatile");
+var pgWriter = new Leaf(DatabaseFamily.PostgreSql);
+File.WriteAllText(Path.Combine(output, "udt-sequence.sql"), "CREATE TEMP TABLE \"pair's type\"(id integer,label text); " +
+    "CREATE TEMP SEQUENCE \"Book' sequence\" START 11; SELECT " + pgWriter.Render(label.Node) + "; SELECT " +
+    pgWriter.Render(sequence.NextVal().Node) + "; SELECT " + pgWriter.Render(sequence.CurrVal().Node) + "; SELECT " +
+    pgWriter.Render(sequence.NextVal().Node) + ";");
+Console.WriteLine("Native document table shapes, scoped column access and unsupported paths passed.");
+
+static void Check(bool value, string role) { if (!value) throw new Exception(role); }
+static void Reject(string code, Action check)
+{
+    try { check(); }
+    catch (KordaOrmException error) when (error.Code == code) { return; }
+    catch (ArgumentException error) when (Equals(error.Data["KordaCode"],code)) { return; }
+    throw new Exception("Expected " + code);
+}
+
+internal sealed class Leaf(DatabaseFamily family) : ISqlWriter
+{
+    private readonly StringBuilder sql = new();
+    public SqlProfile Profile { get; } = new(family, new(1,0), new(2,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
+    public string Render(SqlNode node) { sql.Clear(); Visit(node, 0); return sql.ToString(); }
+    public void Write(string text) => sql.Append(text);
+    public string Quote(SqlName name)
+    {
+        var q = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "`" : "\"";
+        return string.Join(".", name.Segments.Select(s => q + s.Replace(q, q + q) + q));
+    }
+    public void Visit(SqlNode node, int precedence)
+    {
+        switch (node)
+        {
+            case LiteralNode { Value: TypedLiteral.IntegerValue n }: Write(n.Value.ToString(CultureInfo.InvariantCulture)); break;
+            case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''") + "'"); break;
+            case JsonConstructionNode json: JsonFunctionWriter.Write(json, this); break;
+            case XmlConstructionNode xml: XmlFunctionWriter.Write(xml, this); break;
+            case UdtConstructorNode c: CompositeWriter.Write(c, this); break;
+            case UdtMemberNode m: CompositeWriter.Write(m, this); break;
+            case SequenceValueNode sequence: CompositeWriter.Write(sequence, this); break;
+            case JsonTableNode jt: DocumentTableWriter.Write(jt, this); break;
+            case XmlTableNode xt: DocumentTableWriter.Write(xt, this); break;
+            default: throw new InvalidOperationException("Unexpected fixture leaf " + node.Kind);
+        }
+    }
+    public void VisitCore(SqlNode n, int precedence) => Visit(n, precedence);
+    public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) => throw new InvalidOperationException();
+}
