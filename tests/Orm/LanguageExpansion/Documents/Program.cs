@@ -63,6 +63,7 @@ foreach (var operation in new[] { Sql.ArrayAnyMatch(array, source, Sql.Lambda(ot
 }
 DocumentCases.Run(args[0], pg, sqlite);
 XmlModelCases.Run(args[0], pg);
+ArrayModelCases.Run(args[0], pg);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
 static IEnumerable<SqlNode> Descendants(SqlNode node)
