@@ -57,8 +57,6 @@ internal enum PredicateOperation
     ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields
 }
 internal enum RelationJoinConstraint { On, Using, Key }
-internal enum RelationSampleMethod { Bernoulli, System }
-internal enum RelationSampleUnit { Rows, Percent }
 internal enum TableFunctionKind { Named, GenerateSeries, Unnest, JsonEach, JsonTree }
 internal enum DocumentNullPolicy { Default, Null, Absent }
 internal enum DocumentOnOutcome { Default, Null, Error, EmptyArray, EmptyObject, Value }
@@ -139,7 +137,7 @@ internal sealed record JoinConstraintNode(RelationJoinConstraint Constraint, Sql
     public ImmutableArray<ColumnNode> Using { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Using);
     public ImmutableArray<AssignmentNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
-internal sealed record SampleNode(RelationSampleMethod Method, SqlNode Size, RelationSampleUnit Unit, SqlNode? Seed);
+internal sealed record SampleNode(SampleMethod? Method, SqlNode Size, SampleSizeType? Unit, SqlNode? Seed);
 internal sealed record RelationDecorationNode(SqlNode Source, ResultShape Shape,
     bool Lateral, SampleNode? Sample, bool WithOrdinality, string? OrdinalityColumn,
     RelationId Relation, string Alias, ImmutableArray<SqlName> Hints) : SqlNode(NodeKind.RelationDecoration)

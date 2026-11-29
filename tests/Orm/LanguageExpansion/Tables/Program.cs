@@ -1,0 +1,93 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.Json;
+using Korda.Orm;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required.");
+var original = Table.Define(Sql.Name("korda_sample_cases")).As("s");
+var id = original.Column("v", SqlTypes.Int32, "sample/read-int");
+original = original.WithColumns(id);
+var size = Sql.Value(100m, SqlTypes.Decimal);
+var firstSeed = Sql.Value(91, SqlTypes.Int32);
+var seed = Sql.Value(37L, SqlTypes.Int64);
+var implicitSample = original.TableSample(size);
+var sample = implicitSample.WithMethod(SampleMethod.System).Percent().Repeatable(firstSeed).WithSeed(seed);
+if (implicitSample.GetMethod() is not null || implicitSample.GetSizeType() is not null || implicitSample.GetSeed() is not null ||
+    sample.Id != original.Id || sample.GetTable() != original || sample.GetMethod() != SampleMethod.System ||
+    sample.GetSizeType() != SampleSizeType.Percent || sample.GetSeed()?.AsField(SqlTypes.Int64).Node != seed.Node ||
+    sample.Column("v", SqlTypes.Int32).Node is not ColumnNode { ConversionId: "sample/read-int" } ||
+    !ReferenceEquals(sample.Captured.SelectCaptured(QueryExpressions.CapturedSlots(firstSeed.Node)), ParameterValues.Empty))
+    throw new Exception("TABLESAMPLE qualifiers, type, immutable options or capture pruning.");
+if (sample.WithMethod(null).WithSizeType(null).WithSeed(null).GetSeed() is not null) throw new Exception("Clearing sample operands.");
+var other = Table.Define(Sql.Name("other"));
+if (sample.WithTable(other).Id != other.Id || sample.GetTable() != original) throw new Exception("Replacing the table identity.");
+QueryValidator.Validate(Sql.Select(id).From(sample).Node);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(id).From(sample.WithTable(other)).Node));
+Reject("KORM-TYPE-003", () => original.TableSample(Sql.Literal("bad")));
+foreach (var path in Directory.GetFiles(args[1], "*.json"))
+{
+    using var doc = JsonDocument.Parse(File.ReadAllText(path));
+    var domain = doc.RootElement.GetProperty("ProfileDomain");
+    string Get(string name) => domain.GetProperty(name).GetString()!;
+    var profile = new SqlProfile(Enum.Parse<DatabaseFamily>(Get("Family")), Version.Parse(Get("MinimumVersion")),
+        Version.Parse(Get("MaximumExclusive")), Enum.Parse<PlaceholderStyle>(Get("Placeholders")),
+        domain.GetProperty("RequiredSettings").EnumerateObject().ToImmutableDictionary(v => v.Name,
+        v => v.Value.ValueKind == JsonValueKind.Array ? v.Value[0].GetString()! : v.Value.GetString()!));
+    Writer Render(SampleTable s)
+    {
+        var writer = new Writer(profile);
+        writer.Visit(s.Node, 0);
+        return writer;
+    }
+    if (profile.Family != DatabaseFamily.PostgreSql)
+    {
+        Reject("KORM-DIALECT-001", () => Render(sample));
+        continue;
+    }
+    Reject("KORM-DIALECT-001", () => Render(sample.Rows()));
+    var derived = Sql.Select(id).From(original).AsTable("d");
+    Reject("KORM-DIALECT-001", () => Render(derived.TableSample(10)));
+    var writer = Render(sample);
+    if (writer.Slots.Count != 2 || writer.Slots[0] != ((ParameterNode)size.Node).Slot || writer.Slots[1] != ((ParameterNode)seed.Node).Slot)
+        throw new Exception("TABLESAMPLE then REPEATABLE operand occurrence order.");
+    File.WriteAllText(Path.Combine(args[0], "system.sql"), writer.ToString());
+    File.WriteAllText(Path.Combine(args[0], "bernoulli.sql"), Render(implicitSample.Repeatable(seed)).ToString());
+}
+Console.WriteLine("Verified TABLESAMPLE type, captures, lexical identity, physical occurrences and all profile gates.");
+
+static void Reject(string code, Action action)
+{
+    try { action(); }
+    catch (KordaOrmException e) when (e.Code == code) { return; }
+    throw new Exception("Expected " + code);
+}
+
+sealed class Writer(SqlProfile profile) : ISqlWriter
+{
+    private readonly StringBuilder sql = new();
+    internal List<SlotId> Slots { get; } = [];
+    public SqlProfile Profile => profile;
+    public void Write(string text) => sql.Append(text);
+    public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+    public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+    {
+        Slots.Add(slot);
+        return "$" + Slots.Count.ToString(CultureInfo.InvariantCulture);
+    }
+    public void Visit(SqlNode node, int precedence)
+    {
+        if (!ExpansionSqlWriter.TryWrite(node, this, precedence, ExpansionCatalog.Describe(profile))) VisitCore(node, precedence);
+    }
+    public void VisitCore(SqlNode node, int precedence)
+    {
+        switch (node)
+        {
+            case TableNode t: Write(Quote(t.Name)); if (t.Alias is { } alias) Write(" AS " + Quote(new([alias]))); break;
+            case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, p.Constraint)); break;
+            default: throw new InvalidOperationException(node.Kind.ToString());
+        }
+    }
+    public override string ToString() => sql.ToString();
+}

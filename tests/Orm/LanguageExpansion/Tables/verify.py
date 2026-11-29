@@ -1,0 +1,28 @@
+"""Publish the table-expression fixture and check the emitted sampling SQL on PostgreSQL."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+here = Path(__file__).resolve().parent
+root = here.parents[3]
+with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
+    out = Path(output)
+    subprocess.run(["dotnet", "publish", here / "Tables.csproj", "-c", "Release", "-r", "linux-x64",
+                    "-p:PublishAot=true", "-p:RestoreLockedMode=true", "-o", out], check=True)
+    subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out, root / "src/Orm/Language/Catalog/profiles"], check=True)
+    client = os.getenv("KORDA_COMPOUND_POSTGRESQL")
+    if client:
+        setup = "CREATE TEMPORARY TABLE korda_sample_cases AS SELECT v FROM generate_series(1,2000) v;\n"
+        for method in ("system", "bernoulli"):
+            sample = (out / (method + ".sql")).read_text()
+            sql = setup + f"PREPARE read_sample(numeric,bigint) AS SELECT count(*) FROM {sample};\n"
+            sql += "EXECUTE read_sample(100,37); EXECUTE read_sample(0,37);\n"
+            sql += f"PREPARE replay(numeric,bigint) AS SELECT coalesce(array_agg(s.v ORDER BY s.v)::text,'empty') FROM {sample};\n"
+            sql += "EXECUTE replay(50,37); EXECUTE replay(50,37);\n"
+            result = subprocess.run(json.loads(client), input=sql, text=True, capture_output=True, check=True)
+            rows = result.stdout.splitlines()
+            if len(rows) != 4 or rows[:2] != ["2000", "0"] or rows[2] != rows[3]:
+                raise RuntimeError((method, rows))
+        print("PostgreSQL verified both sampling methods, 0/100 percent and repeatable frozen seeds.")

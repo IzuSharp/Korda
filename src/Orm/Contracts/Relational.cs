@@ -17,9 +17,12 @@ public sealed class Cte<T> : Cte
         : base(node, captured) => (Projection, BodyProjection) = (projection, bodyProjection ?? projection);
 }
 
+internal interface ICteReferenceShape { ResultShape DeclaredShape { get; } }
+
 /// <summary>A named reference to a common table expression in the enclosing query.</summary>
-public sealed class CteReference<T> : TableLike
+public sealed class CteReference<T> : TableLike, ICteReferenceShape
 {
+    ResultShape ICteReferenceShape.DeclaredShape => Shape;
     internal new CteReferenceNode Node => (CteReferenceNode)base.Node;
     internal ResultShape Shape { get; }
 
