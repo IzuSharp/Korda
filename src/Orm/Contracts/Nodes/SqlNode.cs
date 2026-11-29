@@ -14,6 +14,13 @@ internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlN
 {
     internal string? DeclaredName { get; init; }
     internal ParameterValueConstraint Constraint { get; init; }
+
+    // The declared name is diagnostic metadata. Runtime and precompiled references
+    // compare by logical slot, SQL descriptor and binding constraint.
+    public bool Equals(ParameterNode? other) =>
+        other is not null && Slot == other.Slot && Type == other.Type && Constraint == other.Constraint;
+
+    public override int GetHashCode() => HashCode.Combine(Slot, Type, Constraint);
 }
 internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal);
 internal sealed record AliasNode(SqlNode Expression, string Alias) : SqlNode(NodeKind.Alias);
