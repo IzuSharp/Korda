@@ -62,6 +62,7 @@ foreach (var operation in new[] { Sql.ArrayAnyMatch(array, source, Sql.Lambda(ot
     Check(Descendants(result).OfType<ExistsNode>().Count() == 1, "matching uses one quantified input");
 }
 DocumentCases.Run(args[0], pg, sqlite);
+XmlModelCases.Run(args[0], pg);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
 static IEnumerable<SqlNode> Descendants(SqlNode node)
