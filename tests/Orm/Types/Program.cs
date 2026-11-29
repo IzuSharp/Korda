@@ -1,0 +1,233 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using Korda.Orm.Contracts.Tests;
+
+namespace Korda.Orm.Types.Tests;
+
+internal static class Program
+{
+    private sealed record Account(List<int> Codes);
+    private readonly record struct MutableValue(List<int> Items);
+
+    private static void Main()
+    {
+        Require(!RuntimeFeature.IsDynamicCodeSupported, "Expected native execution");
+        Descriptors();
+        Snapshots();
+        Conversions();
+        Literals();
+        Rows();
+
+        // The Foundation vectors are shared verbatim for TYP-17..19,21,23..26.
+        IdentityChecks.Run();
+        ValueChecks.Run();
+        Console.WriteLine("SQL type, capture, conversion, portable identity and literal checks passed.");
+    }
+
+    private static void Descriptors()
+    {
+        var invoice = SqlTypes.Define<string>(SqlTypes.Text.Descriptor with { Id = new("invoice") });
+        var customer = SqlTypes.Define<string>(invoice.Descriptor with { Id = new("customer") }, invoice);
+        Require(invoice.Descriptor != customer.Descriptor, "Distinct same-carrier SQL domains");
+        var slot = new Param<string>("same", invoice);
+        var other = new Param<string>(slot.Id, "same", customer);
+        var values = ParameterValues.Empty.With(slot, "id");
+        Fails("KORM-BIND-002", () => values.GetCaptured(other));
+
+        var amount = SqlTypes.Define<decimal>(SqlTypes.Decimal.Descriptor with { Facets = new(Precision: 12, Scale: 2) });
+        _ = ParameterCapture.Capture(amount, 9999999999.9900m);
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(amount, 10000000000m));
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(amount, 0.001m));
+
+        foreach (var (precision, scale) in new (int?, int?)[] { (2, 12), (0, 0), (39, 1), (null, 1) })
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<decimal>(amount.Descriptor with { Facets = new(Precision: precision, Scale: scale) }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<string>(invoice.Descriptor with { Facets = new(Length: -1) }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<string>(invoice.Descriptor with { Facets = new(Length: 0) }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<string>(invoice.Descriptor with { Id = new("array") }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<int>(SqlTypes.Int64.Descriptor));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Length: 4) }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<string>(SqlTypes.Text.Descriptor with { Facets = new(Scale: 1, Precision: 4) }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Nullability = SqlNullability.Nullable }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<long?>(SqlTypes.NullableInt64.Descriptor with { Nullability = SqlNullability.NonNull }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<TimeOnly>(SqlTypes.Time.Descriptor with { Facets = new(Precision: 7) }));
+
+        var optional = ParameterCapture.Capture(SqlTypes.NullableInt64, null);
+        Require(optional.Value is null && optional.Type.Descriptor.Id == SqlTypes.Int64.Descriptor.Id &&
+            optional.Type.Descriptor.ClrType == typeof(long?) && optional.Type.Descriptor.Nullability == SqlNullability.Nullable,
+            "Nullable long retains its declared identity and NULL");
+        Fails("KORM-BIND-004", () => ParameterCapture.Capture(SqlTypes.Text, null!));
+        var unknown = SqlTypes.Define<string>(SqlTypes.Text.Descriptor with { Nullability = SqlNullability.Unknown });
+        Require(unknown.Descriptor.Nullability == SqlNullability.Unknown, "Unknown SQL nullability must survive Define");
+
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(SqlTypes.Timestamp, DateTime.UnixEpoch));
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(SqlTypes.TimestampTz, DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(2))));
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(SqlTypes.Time, new TimeOnly(1L)));
+    }
+
+    private static void Snapshots()
+    {
+        var binary = new byte[] { 1, 2 };
+        var bytes = ParameterCapture.Capture(SqlTypes.Binary, binary);
+        binary[0] = 9;
+        Require(bytes.Value.SequenceEqual(new byte[] { 1, 2 }), "Default binary copy");
+
+        var mutable = SqlTypes.Define<MutableValue>(new(new("codes"), typeof(MutableValue), SqlNullability.NonNull, new()));
+        var input = new MutableValue([2, 5]);
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(mutable, input));
+        var optional = SqlTypes.Nullable(mutable);
+        Require(ParameterCapture.Capture(optional, null).Value is null, "Null bypass for result-only type");
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(optional, input));
+        var derived = SqlTypes.Define<MutableValue>(mutable.Descriptor with { Id = new("other") }, mutable);
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(derived, input));
+
+        int copies = 0;
+        var type = SqlTypes.Define<Account>(new(new("account"), typeof(Account), SqlNullability.NonNull, new()), value =>
+        {
+            copies++;
+            return new Account([.. value.Codes]);
+        });
+        var nullable = SqlTypes.NullableReference(type);
+        Require(ParameterCapture.Capture(nullable, null).Value is null && copies == 0, "No callback for NULL");
+        var slot = new Param<Account>("account", type);
+        var source = new Account([1, 2]);
+        var values = ParameterValues.Empty.With(slot, source);
+        source.Codes[0] = 7;
+        var frozen = values.GetCaptured(slot);
+        var replay = ParameterValues.FromCaptured(new Param<Account>("replay", type), frozen);
+        var merged = ParameterValues.MergeCaptured(values, replay);
+        var occurrence = new ParameterOccurrence(slot.Id, -1, 0, "p0", type.Descriptor);
+        merged.ValidateBinding([], [occurrence, occurrence]);
+        Require(ReferenceEquals(merged.GetCaptured(slot).Value, frozen.Value) && frozen.Value.Codes[0] == 1 && copies == 1,
+            "Merged/reused capture retained one private DTO");
+
+        var arrayCopy = ValueSnapshots.Array(type);
+        Account[] original = [source, new([3])];
+        var copy = arrayCopy(original);
+        source.Codes[0] = 11;
+        original[1].Codes[0] = 13;
+        Require(copy[0].Codes[0] == 7 && copy[1].Codes[0] == 3 && copies == 3, "Ordered element snapshots");
+        Fails("KORM-BIND-004", () => arrayCopy([null!]));
+        Fails("KORM-BIND-005", () => ValueSnapshots.Array(mutable)([input]));
+
+        var text = SqlTypes.Define<string>(SqlTypes.Text.Descriptor, value => { copies++; return value; });
+        var one = SqlTypes.Define<string>(text.Descriptor with { Facets = new(Length: 1) }, text);
+        Require(ParameterCapture.Capture(one, "😀").Value == "😀", "Unicode scalar length");
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(one, "😀a"));
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(one, "\uD800"));
+        Require(copies == 4, "Only valid inputs reached the copied policy");
+
+        var items = new ListParam<Account>("items", type);
+        int enumerations = 0;
+        IEnumerable<Account> Once()
+        {
+            if (++enumerations != 1) throw new InvalidOperationException("Repeated enumeration");
+            yield return source;
+            source.Codes[0] = 17;
+            yield return source;
+        }
+        var list = ParameterValues.Empty.WithList(items, Once());
+        Require(enumerations == 1 && copies == 6 && list.GetCapturedElement(items, 2, 0).Value.Codes[0] == 11 &&
+            list.GetCapturedElement(items, 2, 1).Value.Codes[0] == 17, "WithList captured each yielded value once");
+
+        var cause = new ArithmeticException();
+        var throwing = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, _ => throw cause);
+        bool evaluatedLater = false;
+        void Later(CapturedParameter<int> first, bool next) => throw new InvalidOperationException("Unexpected later call");
+        var error = Fails("KORM-BIND-005", () => Later(ParameterCapture.Capture(throwing, 3), evaluatedLater = true));
+        Require(ReferenceEquals(error.InnerException, cause) && !evaluatedLater, "Preserve capture cause and evaluation order");
+    }
+
+    private static void Conversions()
+    {
+        var order = new List<string>();
+        var storage = StaticConversion<long?, int?>.Create("storage", SqlTypes.NullableInt64, SqlTypes.NullableInt32,
+            n => { order.Add("write storage"); return n; }, n => { order.Add("read storage"); return checked((int?)n); },
+            NullConversionPolicy.Propagate);
+        var application = StaticConversion<int?, string?>.Create("app", SqlTypes.NullableInt32, SqlTypes.NullableText,
+            s => { order.Add("write app"); return int.Parse(s!, CultureInfo.InvariantCulture); },
+            n => { order.Add("read app"); return n!.Value.ToString(CultureInfo.InvariantCulture); }, NullConversionPolicy.Propagate);
+        var composed = SqlConversions.Compose("account-number", storage, application);
+        Require(composed.Id == "account-number" && composed.ConvertToStore("42") == 42 && composed.ConvertFromStore(42) == "42",
+            "Composed endpoints");
+        Require(composed.ConvertToStore(null) is null && composed.ConvertFromStore(null) is null &&
+            order.SequenceEqual(["write app", "write storage", "read storage", "read app"]), "Composition order and NULL bypass");
+        var overflow = Fails("KORM-TYPE-005", () => storage.ConvertFromStore(long.MaxValue));
+        Require(overflow.InnerException is OverflowException && ((KordaOrmException)overflow).Operation == "storage", "Checked conversion cause");
+
+        var limited = SqlTypes.Define<string>(SqlTypes.Text.Descriptor with { Facets = new(Length: 1) });
+        var convert = StaticConversion<string, int>.Create("digit", limited, SqlTypes.Int32, _ => "12", _ => 0);
+        Fails("KORM-TYPE-005", () => convert.ConvertToStore(1));
+        Fails("KORM-TYPE-005", () => convert.ConvertFromStore("12"));
+        var reject = StaticConversion<string?, string?>.Create("reject", SqlTypes.NullableText, SqlTypes.NullableText,
+            _ => throw new InvalidOperationException(), s => s);
+        var nullRejected = Fails("KORM-TYPE-005", () => reject.ConvertToStore(null));
+        Require(nullRejected.InnerException is KordaOrmException { Code: "KORM-BIND-004" }, "Reject happens before callback");
+        var invoke = StaticConversion<string?, string?>.Create("default", SqlTypes.NullableText, SqlTypes.NullableText,
+            s => s ?? "empty", _ => null, NullConversionPolicy.Invoke);
+        Require(invoke.ConvertToStore(null) == "empty" && invoke.ConvertFromStore("x") is null, "Invoke accepts both null endpoints");
+        Fails("KORM-TYPE-001", () => StaticConversion<string, int>.Create("invalid", limited, SqlTypes.Int32, _ => "", _ => 0, NullConversionPolicy.Invoke));
+        Fails("KORM-TYPE-001", () => SqlConversions.Compose("mixed", invoke, reject));
+        var differentFacets = SqlTypes.NullableReference(limited);
+        var middle = StaticConversion<string?, string?>.Create("m", differentFacets, SqlTypes.NullableText, s => s, s => s,
+            NullConversionPolicy.Invoke);
+        Fails("KORM-TYPE-001", () => SqlConversions.Compose("facets", invoke, middle));
+    }
+
+    private static void Literals()
+    {
+        static string Hex<T>(T value, SqlType<T> type) => Convert.ToHexString(LiteralValue.CanonicalBytes(LiteralValue.Create(value, type)));
+        var original = CultureInfo.CurrentCulture;
+        try
+        {
+            foreach (var culture in new[] { CultureInfo.InvariantCulture, new CultureInfo("tr-TR"), new CultureInfo("fr-FR") })
+            {
+                CultureInfo.CurrentCulture = culture;
+                Require(Hex("I😀", SqlTypes.Text) == "070500000049F09F9880", "UTF-8 byte length and invariant text");
+                Require(Hex(1, SqlTypes.Int32) == "020100000000000000" && Hex(2, SqlTypes.Int32) == "020200000000000000",
+                    "Structural literal values");
+                Require(Hex(-0d, SqlTypes.Float64) == "050000000000000080", "Negative IEEE zero");
+                Require(Hex(1.20m, SqlTypes.Decimal) == "0678000000000000000000000000000200", "Exact decimal bits");
+            }
+        }
+        finally { CultureInfo.CurrentCulture = original; }
+        byte[] source = [5, 6];
+        var literal = LiteralValue.Create(source, SqlTypes.Binary);
+        source[0] = 0;
+        Require(Convert.ToHexString(LiteralValue.CanonicalBytes(literal)) == "0E020000000506", "Owned literal bytes");
+        var unknown = SqlTypes.Define<object>(new(new("other"), typeof(object), SqlNullability.NonNull, new()));
+        Fails("KORM-TYPE-005", () => LiteralValue.Create<object>(3, unknown));
+    }
+
+    private static void Rows()
+    {
+        var domain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Id = new("invoice") });
+        for (int degree = 9; degree <= 23; degree++)
+        {
+            var fields = Enumerable.Range(0, degree).Select(i =>
+            {
+                var type = i % 2 == 0 ? domain : SqlTypes.Int32;
+                return new Field<int>(type, new LiteralNode(LiteralValue.Create(i, type), type.Descriptor), ParameterValues.Empty);
+            }).ToImmutableArray();
+            var conversions = Enumerable.Range(0, degree).Select(i => i % 2 == 0 ? "invoice.read" : null).ToImmutableArray();
+            var node = new RowValueNode(fields.Select(f => f.Node).ToImmutableArray(),
+                fields.Select(f => f.TypeDescriptor).ToImmutableArray(), conversions).RequireDegree(degree);
+            var row = new RowExpressionN(node, ParameterValues.Empty);
+            Require(row.Degree == degree && row.Types.SequenceEqual(fields.Select(f => f.TypeDescriptor)) &&
+                row.Node.ConversionIds.SequenceEqual(conversions), "High-degree descriptor/conversion vector");
+        }
+    }
+
+    private static Exception Fails(string code, Action action)
+    {
+        try { action(); }
+        catch (KordaOrmException e) when (e.Code == code) { return e; }
+        catch (ArgumentException e) when (Equals(e.Data["KordaCode"], code)) { return e; }
+        throw new InvalidOperationException($"Expected {code}");
+    }
+
+    private static void Require(bool condition, string reason)
+    {
+        if (!condition) throw new InvalidOperationException(reason);
+    }
+}

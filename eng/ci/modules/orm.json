@@ -18,7 +18,9 @@
   },
   "orm-types": {
     "sources": ["src/Orm/Types/"],
-    "tests": ["tests/Orm/Types/"]
+    "tests": ["tests/Orm/Types/"],
+    "run": ["python3", "tests/Orm/Types/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-language": {
     "sources": ["src/Orm/Language/Korda.Orm.Language.csproj", "src/Orm/Language/Semantics/", "src/Orm/Language/packages.lock.json", "src/Orm/Language/packages.*.aot.lock.json"],
@@ -27,12 +29,16 @@
   "orm-query": {
     "sources": ["src/Orm/Language/Query/"],
     "tests": ["tests/Orm/Query/"],
-    "depends": ["orm-contracts", "orm-types"]
+    "depends": ["orm-contracts", "orm-types"],
+    "run": ["python3", "tests/Orm/Query/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-expressions": {
     "sources": ["src/Orm/Language/Expressions/"],
     "tests": ["tests/Orm/Expressions/"],
-    "depends": ["orm-contracts", "orm-types"]
+    "depends": ["orm-contracts", "orm-types"],
+    "run": ["python3", "tests/Orm/Expressions/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-dml": {
     "sources": ["src/Orm/Language/Dml/"],
@@ -42,7 +48,9 @@
   "orm-relational": {
     "sources": ["src/Orm/Language/Relational/"],
     "tests": ["tests/Orm/Relational/"],
-    "depends": ["orm-query", "orm-expressions"]
+    "depends": ["orm-query", "orm-expressions"],
+    "run": ["python3", "tests/Orm/Relational/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-language-expansion": {
     "sources": ["src/Orm/Language/Catalog/", "src/Orm/Language/Extended/"],
