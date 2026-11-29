@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from impact import plan_tree
+from publication import publication_stages
 from catalog import git
 
 
@@ -58,6 +59,13 @@ def main():
         full=full,
         images=images,
         reconcile=kind == "push" and os.environ["GITHUB_REF"] == "refs/heads/main",
+    )
+    result["publication_stages"] = publication_stages(
+        result,
+        event=kind,
+        ref=os.environ.get("GITHUB_REF"),
+        repository=os.environ.get("GITHUB_REPOSITORY"),
+        enabled=os.environ.get("NUGET_PUBLISH_ENABLED"),
     )
     output = Path("artifacts/plan.json")
     output.parent.mkdir(exist_ok=True)

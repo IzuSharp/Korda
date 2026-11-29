@@ -22,6 +22,7 @@ class Catalog:
         self.modules = modules
         self.rules = []
         self.closures = {}
+        self.shared_inputs = {}
         self.packages = {}
         self.targets = {}
         for name, spec in modules.items():
@@ -30,12 +31,15 @@ class Catalog:
             unknown = spec.keys() - {
                 "sources",
                 "metadata",
+                "shared_inputs",
                 "tests",
                 "depends",
                 "api_checks",
                 "checks",
                 "run",
                 "package",
+                "package_manifest",
+                "run_on",
                 "pack",
                 "consume",
                 "artifacts",
@@ -49,6 +53,7 @@ class Catalog:
             for field in (
                 "sources",
                 "metadata",
+                "shared_inputs",
                 "tests",
                 "depends",
                 "api_checks",
@@ -64,12 +69,17 @@ class Catalog:
                 values = spec.get(field, [])
                 if not isinstance(values, list) or not all(isinstance(v, str) and v for v in values):
                     raise ValueError(f"{name}.{field} must be an array of strings")
+            if "run_on" in spec and spec["run_on"] != "direct":
+                raise ValueError(f"{name}: run_on must be direct when specified")
             resources = set(spec.get("resources", []))
             unsupported = resources - {
                 "dotnet",
                 "native",
                 "pg-tools",
                 "pg-server",
+                "orm-postgres-server",
+                "orm-mysql-server",
+                "orm-mariadb-server",
                 "design",
                 "scope-design",
                 "plan",
@@ -77,6 +87,22 @@ class Catalog:
             }
             if unsupported:
                 raise ValueError(f"{name}: unknown runner resources {sorted(unsupported)}")
+            for path in spec.get("shared_inputs", []):
+                if (
+                    not path
+                    or not re.fullmatch(r"[A-Za-z0-9._/-]+", path)
+                    or path.startswith("/")
+                    or ".." in Path(path).parts
+                ):
+                    raise ValueError(f"{name}: expected an exact shared input path, got {path!r}")
+                self.shared_inputs.setdefault(path, set()).add(name)
+            manifest = spec.get("package_manifest")
+            if name.startswith("orm-package-") and "package" in spec:
+                expected = f"packaging/orm/{spec['package']}.json"
+                if manifest != expected:
+                    raise ValueError(f"{name}: expected package_manifest {expected}")
+            elif "package_manifest" in spec:
+                raise ValueError(f"{name}: unexpected package_manifest without a registered ORM package")
             for target in spec.get("targets", []):
                 if target in self.targets:
                     raise ValueError(f"Duplicate target {target} in {name}")
@@ -137,18 +163,20 @@ class Catalog:
             raise ValueError(f"Unregistered CI path: {path}. Add its module under {DIRECTORY}/")
         return best[1:]
 
-    def add_project_references(self, projects):
+    def add_project_references(self, projects, *, tracked=None):
         # Read explicit MSBuild edges, including conditional ones (conservative union).
         # Relative source roots cover linked files and dynamically loaded native assets.
         for path, xml in projects:
             module, kind = self.owner(path)
-            if kind != "sources":
-                continue
             for node in ET.fromstring(xml).iter("ProjectReference"):
                 include = node.get("Include", "").replace("\\", "/")
                 if not include or "$" in include:
                     continue
                 target = posixpath.normpath(posixpath.join(posixpath.dirname(path), include))
+                if tracked is not None and target not in tracked:
+                    raise ValueError(f"{path}: missing referenced project {target}")
+                if kind != "sources":
+                    continue  # Test references never change a production assembly's dependencies.
                 other, _ = self.owner(target)
                 deps = self.modules[module].setdefault("depends", [])
                 if other != module and other not in deps:
@@ -159,7 +187,9 @@ class Catalog:
 
     def resources(self, name):
         resources = set(self.modules[name].get("resources", []))
-        if "pg-server" in resources:
+        if resources & {"orm-mysql-server", "orm-mariadb-server"}:
+            resources.add("native")
+        if resources & {"pg-server", "orm-postgres-server"}:
             resources.add("pg-tools")
         if "pg-tools" in resources:
             resources.add("native")
@@ -169,24 +199,64 @@ class Catalog:
         return {name for name, closure in self.closures.items() if sources & closure}
 
 
+def read_registrations(path, document):
+    def unique_object(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise ValueError(f"{path}: duplicate key {key!r}")
+            fields[key] = value
+        return fields
+
+    return json.loads(document, object_pairs_hook=unique_object)
+
+
 def load_catalog(tree=None, *, historical=False):
     modules = {}
     if tree is None:
-        documents = [(p.name, p.read_bytes()) for p in sorted((ROOT / DIRECTORY).glob("*.json"))]
+        documents = [
+            (p.relative_to(ROOT).as_posix(), p.read_bytes())
+            for p in sorted((ROOT / DIRECTORY).glob("*.json"))
+        ]
     else:
         names = git("ls-tree", "-r", "--name-only", tree, "--", DIRECTORY).decode().splitlines()
         documents = [(p, git("show", f"{tree}:{p}")) for p in names if p.endswith(".json")]
     for path, document in documents:
-        registrations = json.loads(document)
+        registrations = read_registrations(path, document)
         if modules.keys() & registrations.keys():
             raise ValueError(f"Duplicate module in {path}")
         modules.update(registrations)
     catalog = Catalog(modules, historical=historical)
     if tree and modules:
         projects = git("ls-tree", "-r", "--name-only", tree).decode().splitlines()
-        catalog.add_project_references(
-            (p, git("show", tree + ":" + p))
+        tracked = set(projects)
+        for module, spec in modules.items():
+            path = spec.get("package_manifest")
+            if path:
+                if path not in tracked:
+                    raise ValueError(f"{module}: missing registered manifest {path}")
+                manifest = json.loads(git("show", f"{tree}:{path}"))
+                if not isinstance(manifest, dict) or (manifest.get("module"), manifest.get("id")) != (
+                    module,
+                    spec["package"],
+                ):
+                    raise ValueError(f"{path}: registered package identity or module does not match {module}")
+        project_inputs = (
+            p
             for p in projects
-            if p.endswith(".csproj") and catalog.owner(p)[1] == "sources"
+            if p.endswith(".csproj")
+            and (
+                catalog.owner(p)[1] == "sources"
+                or p.startswith(("tests/Orm/", "samples/orm/", "packaging/orm/"))
+            )
         )
+        catalog.add_project_references(
+            ((p, git("show", tree + ":" + p)) for p in project_inputs), tracked=tracked
+        )
+        if "Korda.slnx" in tracked and not historical:
+            solution = ET.fromstring(git("show", tree + ":Korda.slnx"))
+            for item in solution.iter("Project"):
+                path = posixpath.normpath(item.attrib["Path"].replace("\\", "/"))
+                if path not in tracked:
+                    raise ValueError(f"Korda.slnx: missing referenced project {path}")
     return catalog

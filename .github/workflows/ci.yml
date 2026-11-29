@@ -43,6 +43,8 @@ jobs:
           python3 -m unittest discover -s tests/Tooling -v
           git diff --check
       - id: plan
+        env:
+          NUGET_PUBLISH_ENABLED: ${{ vars.NUGET_PUBLISH_ENABLED }}
         run: python3 eng/ci/plan_run.py
   build:
     needs: plan
@@ -92,11 +94,53 @@ jobs:
     if: >-
       !cancelled() && needs.verify.result == 'success' && github.event_name == 'push' &&
       github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' &&
-      fromJSON(needs.plan.outputs.plan).releases[0] != null && vars.NUGET_PUBLISH_ENABLED == 'true'
+      fromJSON(needs.plan.outputs.plan).publication_stages[0][0] != null && vars.NUGET_PUBLISH_ENABLED == 'true'
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.plan.outputs.plan).releases }}
+        include: ${{ fromJSON(needs.plan.outputs.plan).publication_stages[0] }}
+    uses: ./.github/workflows/release.yml
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    with:
+      module: ${{ matrix.module }}
+      database: ${{ matrix.database }}
+      version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
+      plan: ${{ needs.plan.outputs.plan }}
+  publish-execution:
+    needs: [plan, verify, publish]
+    if: >-
+      !cancelled() && needs.verify.result == 'success' && github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' &&
+      needs.publish.result == 'success' &&
+      fromJSON(needs.plan.outputs.plan).publication_stages[1][0] != null && vars.NUGET_PUBLISH_ENABLED == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.plan).publication_stages[1] }}
+    uses: ./.github/workflows/release.yml
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    with:
+      module: ${{ matrix.module }}
+      database: ${{ matrix.database }}
+      version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
+      plan: ${{ needs.plan.outputs.plan }}
+  publish-providers:
+    needs: [plan, verify, publish, publish-execution]
+    if: >-
+      !cancelled() && needs.verify.result == 'success' && github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' &&
+      needs.publish.result == 'success' && needs.publish-execution.result == 'success' &&
+      fromJSON(needs.plan.outputs.plan).publication_stages[2][0] != null && vars.NUGET_PUBLISH_ENABLED == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.plan).publication_stages[2] }}
     uses: ./.github/workflows/release.yml
     permissions:
       contents: read

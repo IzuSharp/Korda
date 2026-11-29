@@ -1,0 +1,567 @@
+"""Route real Git trees through the production plan and execute registered process arguments."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "eng/ci"))
+from modules.orm import FAMILIES, NATIVE, SAMPLE_CASES, recipes, sample_profiles
+from fixtures.orm_routes import activate
+
+
+def git(root, *args):
+    return subprocess.check_output(
+        [
+            "git",
+            "-c",
+            "user.name=ORM CI Fixture",
+            "-c",
+            "user.email=ci@example.invalid",
+            "-c",
+            "core.hooksPath=/dev/null",
+            *args,
+        ],
+        cwd=root,
+        text=True,
+    ).strip()
+
+
+def actions(plan):
+    return {step for group in plan["actions"].values() for step in group}
+
+
+class OrmImpactTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        temp = tempfile.TemporaryDirectory(prefix="korda-orm-ci-")
+        cls.addClassCleanup(temp.cleanup)
+        cls.repo = Path(temp.name) / "repo"
+        git(ROOT, "clone", "--quiet", "--local", "--no-hardlinks", "--no-checkout", str(ROOT), str(cls.repo))
+        git(cls.repo, "checkout", "--quiet", "--detach", git(ROOT, "rev-parse", "HEAD"))
+        for name in (
+            "catalog.py",
+            "impact.py",
+            "facts.py",
+            "database_plan.py",
+            "worker.py",
+            "modules/orm.py",
+            "modules/orm.json",
+        ):
+            shutil.copyfile(ROOT / "eng/ci" / name, cls.repo / "eng/ci" / name)
+        cls.spec = activate(cls.repo)
+        cls.registry = cls.repo / "eng/ci/modules/orm.json"
+        for path in (
+            "src/Orm/Providers/PostgreSql/SessionFactory.cs",
+            "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs",
+        ):
+            source = cls.repo / path
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.touch()
+        # The real package harness is enabled by its delivery commit. This probe exercises its route in isolation.
+        package_probe = cls.repo / "tests/Tooling/fixtures/orm_packages/verify.py"
+        package_probe.parent.mkdir(parents=True, exist_ok=True)
+        if not package_probe.is_file():
+            package_probe.write_text(
+                'raise SystemExit("Use the package staging fixture for archive verification")\n'
+            )
+        cls.spec["orm-packaging-tests"].update(
+            run=["python3", "tests/Tooling/fixtures/orm_packages/verify.py"], resources=["dotnet", "native"]
+        )
+        cls.registry.write_text(json.dumps(cls.spec))
+        git(cls.repo, "add", "-A")
+        git(cls.repo, "commit", "--quiet", "--no-gpg-sign", "-m", "Register ORM process and package fixtures")
+        cls.base = git(cls.repo, "rev-parse", "HEAD")
+        subprocess.run([sys.executable, "eng/ci/worker.py", "check-index"], cwd=cls.repo, check=True)
+
+    def setUp(self):
+        git(self.repo, "checkout", "--quiet", "--force", "--detach", self.base)
+
+    def commit(self, *paths):
+        for path in paths:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("a", encoding="utf-8") as out:
+                out.write("\n")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "--quiet", "--no-gpg-sign", "-m", "Change routing fixture inputs")
+
+    def output(self, *args, check=True):
+        return subprocess.run(
+            [sys.executable, "eng/ci/impact.py", *args],
+            cwd=self.repo,
+            capture_output=True,
+            text=True,
+            check=check,
+        )
+
+    def plan(self, *paths):
+        self.commit(*paths)
+        return json.loads(self.output("HEAD^").stdout)
+
+    def profile(self, plan, family):
+        expected = {r for r in FAMILIES[family][2] if r.startswith("orm-")}
+        actual = {r for group in plan["resources"].values() for r in group if r.startswith("orm-")}
+        self.assertEqual(actual, expected)
+
+    def no_legacy(self, plan):
+        self.assertEqual(plan["packages"], [])
+        self.assertTrue(all(m.startswith("orm-") for m in plan["modules"] + plan["module_packages"]))
+        self.assertTrue(all(a.startswith("orm.") for a in actions(plan)))
+
+    def test_docs_and_benchmark(self):
+        for path in [
+            "docs/orm/guide.md",
+            "docs/orm/research/evidence.md",
+            "samples/orm/01-render-only/README.md",
+        ]:
+            with self.subTest(path=path):
+                p = self.plan(path)
+                self.assertEqual((p["modules"], p["module_packages"], actions(p)), ([], [], set()))
+        p = self.plan("benchmarks/Orm/run.py")
+        self.assertEqual(p["modules"], ["orm-performance"])
+        argv = self.spec["orm-performance"]["run"]
+        self.assertEqual(argv[argv.index("--mode") + 1], "smoke")
+        self.assertFalse(actions(p))
+
+    def test_provider_ownership_and_family_services(self):
+        p = self.plan("tests/Orm/Providers/PostgreSql/Fixture.cs")
+        self.assertEqual(actions(p), {"orm.postgres.driver"})
+        self.assertFalse(p["module_packages"])
+        self.profile(p, "postgres")
+        p = self.plan("src/Orm/Providers/PostgreSql/SessionFactory.cs")
+        self.assertNotIn("orm-performance", p["modules"])
+        self.assertIn("orm.postgres.integration", actions(p))
+        self.assertIn("orm-package-schema-tool", p["module_packages"])
+        self.assertIn("orm-package-postgres", p["module_packages"])
+        self.assertNotIn("orm-package-sqlite", p["module_packages"])
+        self.assertNotIn("orm.mysql.driver", actions(p))
+        self.assertIn("orm.postgres.acquire", actions(p))
+        self.assertNotIn("orm.mysql.acquire", actions(p))
+        self.assertNotIn("orm.mariadb.acquire", actions(p))
+        self.profile(p, "postgres")
+        self.no_legacy(p)
+        for path in (
+            "src/Orm/SchemaTool/Program.cs",
+            "src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj",
+            "tests/Orm/SchemaTool/check.sh",
+        ):
+            with self.subTest(path=path):
+                p = self.plan(path)
+                self.assertTrue({f"orm.{family}.acquire" for family in FAMILIES} <= actions(p))
+                self.assertIn("orm.schema.offline", actions(p))
+        p = self.plan("tests/Orm/SchemaTool/PostgreSql/Acquire.cs")
+        self.assertEqual(actions(p), {"orm.postgres.acquire"})
+        self.profile(p, "postgres")
+        p = self.plan("tests/Orm/Providers/MySql/Common.cs")
+        self.assertEqual(actions(p), {"orm.mysql.driver", "orm.mariadb.driver"})
+        for family, folder in [("mysql", "MySql"), ("mariadb", "MariaDb")]:
+            p = self.plan(f"tests/Orm/Providers/MySql/{folder}/Case.cs")
+            self.assertEqual(actions(p), {f"orm.{family}.driver"})
+            self.profile(p, family)
+
+    def test_foundation_and_shared_inputs(self):
+        paths = [
+            "src/Orm/Compiler/Model/CompiledSitePlan.cs",
+            "src/Orm/Precompile.Build/Protocol/CompilerRequest.cs",
+            "src/Orm/Language/Semantics/SqlSemanticBuilder.cs",
+            "tests/Orm/Contracts/Program.cs",
+        ]
+        for changed in [[s] for s in paths] + [paths]:
+            with self.subTest(changed=changed):
+                p = self.plan(*changed)
+                self.assertEqual(p["modules"].count("orm-foundation-tests"), 1)
+                self.no_legacy(p)
+                if changed == [paths[-1]]:
+                    self.assertEqual(p["modules"], ["orm-foundation-tests"])
+                    self.assertFalse(actions(p) or p["module_packages"])
+        p = self.plan("src/Orm/Contracts/Identity.cs")
+        self.assertIn("orm-generator", p["modules"])
+        self.assertEqual(set(p["module_packages"]), {n for n in self.spec if n.startswith("orm-package-")})
+        for path in ["global.json", "Directory.Build.props", "NuGet.Config"]:
+            with self.subTest(path=path):
+                p = self.plan(path)
+                self.assertIn("orm-foundation-tests", p["modules"])
+                self.assertIn("orm-package-core", p["module_packages"])
+                self.assertCountEqual(p["packages"], ["postgresql", "sqlite"])
+        sln = self.repo / "Korda.slnx"
+        sln.write_text(
+            sln.read_text().replace('    <Project Path="src/Orm/Types/Korda.Orm.Types.csproj" />\n', "")
+        )
+        p = self.plan()
+        self.assertIn("orm-foundation-tests", p["modules"])
+        self.assertFalse(p["packages"])
+        p = self.plan("tests/Tooling/test_planner.py")
+        self.assertNotIn("orm-packaging-tests", p["modules"])
+        for path in [
+            "eng/ci/module_job.py",
+            "eng/ci/orm_package_restore.py",
+            "eng/ci/orm_package_payload.py",
+            "eng/ci/orm_package_payload.targets",
+            "eng/ci/validate_public.py",
+            "tests/Tooling/fixtures/orm_packages/Consumer.cs",
+        ]:
+            with self.subTest(path=path):
+                self.assertIn("orm-packaging-tests", self.plan(path)["modules"])
+
+    def test_renames_multicommit_and_invalid_graphs(self):
+        old = "src/Orm/Providers/PostgreSql/SessionFactory.cs"
+        new = "src/Orm/Providers/Sqlite/Transferred.cs"
+        git(self.repo, "mv", old, new)
+        self.commit()
+        self.commit("src/Orm/Dialects/MySql/Profile.cs")
+        p = json.loads(self.output(self.base).stdout)
+        self.assertEqual(p["reasons"]["orm-postgres-driver"], [old])
+        self.assertEqual(p["reasons"]["orm-sqlite-driver"], [new])
+        self.assertIn("orm-mysql-dialect", p["reasons"])
+        self.assertEqual(len(p["modules"]), len(set(p["modules"])))
+        p = self.plan("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
+        self.assertIn("orm-multiresult", p["reasons"])
+        git(self.repo, "rm", "--quiet", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
+        self.commit()
+        result = self.output("HEAD^", check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("deleted explicitly registered source", result.stderr)
+        spec = json.loads(self.registry.read_bytes())
+        spec["orm-multiresult"]["sources"].remove("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
+        self.registry.write_text(json.dumps(spec))
+        self.commit()
+        repaired = json.loads(self.output("HEAD~2").stdout)
+        self.assertIn("orm-multiresult", repaired["reasons"])
+        self.assertIn("orm.multiresult.contracts.native", actions(repaired))
+        for kind, expected in [
+            ("project", "missing referenced project"),
+            ("fixture-ref", "missing referenced project"),
+            ("solution", "missing referenced project"),
+            ("identity", "registered package identity"),
+            ("unknown", "Unregistered CI path"),
+            ("ambiguous", "Ambiguous ownership"),
+            ("cycle", "Invalid module dependency"),
+            ("stale", "Invalid CI action"),
+        ]:
+            with self.subTest(kind=kind):
+                self.setUp()
+                spec = json.loads(self.registry.read_bytes())
+                if kind == "project":
+                    git(self.repo, "rm", "--quiet", "src/Orm/Contracts/Korda.Orm.Contracts.csproj")
+                elif kind == "fixture-ref":
+                    fixture = self.repo / "tests/Orm/Contracts/Bad.csproj"
+                    fixture.write_text(
+                        '<Project><ItemGroup><ProjectReference Include="missing.csproj" /></ItemGroup></Project>'
+                    )
+                elif kind == "solution":
+                    sln = self.repo / "Korda.slnx"
+                    sln.write_text(
+                        sln.read_text().replace(
+                            "</Solution>", '<Project Path="tests/Orm/Gone.csproj" /></Solution>'
+                        )
+                    )
+                elif kind == "identity":
+                    manifest = self.repo / "packaging/orm/Korda.Orm.json"
+                    data = json.loads(manifest.read_text())
+                    data["module"] = "orm-package-wrong"
+                    manifest.write_text(json.dumps(data))
+                elif kind == "unknown":
+                    (self.repo / "src/Orm/unregistered.cs").touch()
+                elif kind == "ambiguous":
+                    spec["orm-types"]["sources"].append("src/Orm/Contracts/")
+                elif kind == "cycle":
+                    spec["orm-contracts"]["depends"] = ["orm-types"]
+                else:
+                    spec["orm-types"]["checks"] = ["orm.no-such-check"]
+                self.registry.write_text(json.dumps(spec))
+                self.commit()
+                result = self.output("HEAD^", check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stderr)
+
+    def test_language_compiler_and_linked_sources(self):
+        p = self.plan("src/Orm/Language/Dml/Mutation.cs")
+        self.assertIn("orm-dml", p["modules"])
+        self.assertNotIn("orm-query", p["modules"])
+        p = self.plan("src/Orm/Language/Korda.Orm.Language.csproj")
+        self.assertTrue(
+            {"orm-query", "orm-expressions", "orm-dml", "orm-relational", "orm-language-expansion"}
+            <= set(p["modules"])
+        )
+        p = self.plan("src/Orm/Language/Catalog/Operation.cs")
+        self.assertTrue({"orm-language-expansion", "orm-language-expansion-tests"} <= set(p["modules"]))
+        self.assertTrue({"orm-package-core", "orm-package-precompile"} <= set(p["module_packages"]))
+        for path in ["src/Orm/Schema/Model/Schema.cs", "src/Orm/Generation/Emission/SchemaSourceEmitter.cs"]:
+            p = self.plan(path)
+            self.assertIn("orm-generator", p["modules"])
+            self.assertIn("orm.schema.offline", actions(p))
+            self.assertIn("orm.precompile.build.schema-staging", actions(p))
+        p = self.plan("src/Orm/Generation/Korda.Orm.Generators.csproj")
+        self.assertTrue({"orm-package-generator", "orm-package-precompile"} <= set(p["module_packages"]))
+        p = self.plan("src/Orm/Compiler/Emission/Emitter.cs")
+        self.assertIn("orm-precompile-emit", p["modules"])
+        self.assertIn("orm.precompile.build.incremental", actions(p))
+        self.assertNotIn("orm.precompile.frontend.binding", actions(p))
+        p = self.plan("src/Orm/Compiler/Korda.Orm.Compiler.csproj")
+        self.assertIn("orm.precompile.frontend.binding", actions(p))
+        self.assertIn("orm.precompile.coverage", actions(p))
+        p = self.plan("src/Orm/Precompile.Build/Protocol/CompilerRequest.cs")
+        self.assertIn("orm.precompile.verify.build", actions(p))
+        self.assertIn("orm-package-precompile", p["module_packages"])
+        p = self.plan("src/Orm/Precompile.Build/buildTransitive/Korda.Orm.Precompile.targets")
+        self.assertIn("orm.precompile.build.failures", actions(p))
+        self.assertNotIn("orm.precompile.frontend.binding", actions(p))
+        p = self.plan("tests/Orm/Precompile/Coverage/Names.cs")
+        self.assertEqual(actions(p), {"orm.precompile.coverage"})
+        self.assertEqual(p["resources"]["orm.precompile.coverage"], ["dotnet"])
+        p = self.plan("tests/Orm/Precompile/Corpus/case.json")
+        self.assertIn("orm.precompile.coverage", actions(p))
+        self.assertTrue({f"orm.precompile.{f}.native" for f in FAMILIES} <= actions(p))
+
+    def test_execution_leaves_and_host_only_fixtures(self):
+        p = self.plan("src/Orm/Execution/Korda.Orm.Execution.csproj")
+        self.assertIn("orm-execution-core", p["modules"])
+        self.assertTrue(
+            {"orm.batch.contracts.native", "orm.multiresult.contracts.native", "orm.rawsql.contracts"}
+            <= actions(p)
+        )
+        p = self.plan("src/Orm/Execution/Compiled/CompiledQuery.cs")
+        self.assertIn("orm-execution-core", p["modules"])
+        self.assertTrue({"orm.postgres.driver", "orm.mysql.integration", "orm.mariadb.driver"} <= actions(p))
+        p = self.plan("src/Orm/Execution/Batch/BatchPlan.cs")
+        self.assertTrue({"orm.multiresult.contracts.native", "orm.rawsql.generator"} <= actions(p))
+        self.assertIn("orm-package-execution", p["module_packages"])
+        self.assertNotIn("orm-execution-core", p["modules"])
+        self.no_legacy(p)
+        p = self.plan("tests/Orm/Batch/Contracts.cs")
+        self.assertEqual(actions(p), {"orm.batch.contracts.native"})
+        self.assertFalse(p["module_packages"])
+        self.assertEqual(p["resources"]["orm.batch.contracts.native"], sorted(NATIVE))
+        p = self.plan("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
+        self.assertNotIn("orm.batch.contracts.native", actions(p))
+        self.assertIn("orm.rawsql.contracts", actions(p))
+        p = self.plan("src/Orm/Generation/Raw/RawEmitter.cs")
+        self.assertIn("orm-generator", p["modules"])
+        self.assertTrue({"orm.rawsql.generator", "orm.rawsql.sqlite.native"} <= actions(p))
+        for family, folder in [
+            ("sqlite", "Sqlite"),
+            ("postgres", "Postgres"),
+            ("mysql", "MySql"),
+            ("mariadb", "MariaDb"),
+        ]:
+            for leaf, root in [("batch", "Batch"), ("multiresult", "MultipleResults"), ("rawsql", "RawSql")]:
+                p = self.plan(f"tests/Orm/{root}/Native/{folder}/One.cs")
+                self.assertEqual(actions(p), {f"orm.{leaf}.{family}.native"})
+                self.profile(p, family)
+            parent = "MySql/" if family in {"mysql", "mariadb"} else ""
+            p = self.plan(f"tests/Orm/Precompile/Native/{parent}{folder}/One.cs")
+            self.assertEqual(actions(p), {f"orm.precompile.{family}.native"})
+        p = self.plan("tests/Orm/Precompile/Native/MySql/Common.cs")
+        self.assertEqual(actions(p), {"orm.precompile.mysql.native", "orm.precompile.mariadb.native"})
+        for scope in ["Contracts", "Generator"]:
+            p = self.plan(f"tests/Orm/RawSql/{scope}/One.cs")
+            self.assertEqual(actions(p), {"orm.rawsql." + scope.lower()})
+            self.assertEqual(list(p["resources"].values()), [["dotnet"]])
+
+    def test_archive_metadata_and_provider_props(self):
+        for module, identity in [("core", "Korda.Orm"), ("precompile", "Korda.Orm.Precompile")]:
+            key = "orm-package-" + module
+            p = self.plan(f"packaging/orm/{identity}/description.txt")
+            self.assertEqual(p["module_packages"], [key])
+            self.assertEqual(p["module_metadata_only"], [key])
+            self.assertEqual(p["module_resources"], {key: ["dotnet"]})
+            self.assertFalse(actions(p))
+            self.assertFalse(p["modules"])
+        manifest = self.repo / "packaging/orm/Korda.Orm.json"
+        record = json.loads(manifest.read_text())
+        record["description"] = "New description without a managed input change"
+        manifest.write_text(json.dumps(record))
+        p = self.plan()
+        self.assertEqual(p["module_metadata_only"], ["orm-package-core"])
+        self.assertEqual(p["module_packages"], ["orm-package-core"])
+        self.assertFalse(actions(p))
+        record["assemblies"] = ["Korda.Orm.Contracts"]
+        manifest.write_text(json.dumps(record))
+        p = self.plan()
+        self.assertFalse(p["module_metadata_only"])
+        self.assertIn("orm-package-execution", p["module_packages"])
+        p = self.plan("packaging/orm/assets/Providers/PostgreSql/Korda.Orm.PostgreSql.props")
+        self.assertEqual(p["module_packages"], ["orm-package-postgres"])
+        self.assertFalse(p["module_metadata_only"])
+        self.assertIn("orm.docs.dto-query.postgres", actions(p))
+        self.assertNotIn("orm.docs.dto-query.mysql", actions(p))
+
+    def test_sample_scope_and_profile_matrix(self):
+        p = self.plan("samples/orm/manifest.json")
+        self.assertEqual(p["modules"], ["orm-docs"])
+        self.assertEqual(self.spec["orm-docs"]["run"], ["bash", "samples/orm/check.sh", "--all"])
+        self.assertEqual(len(SAMPLE_CASES), 18)
+        for i, case in enumerate(SAMPLE_CASES, 1):
+            with self.subTest(case=case):
+                p = self.plan(f"samples/orm/{i:02}-{case}/config.json")
+                expected = {"orm.docs." + case + ("." + f if f else "") for f in sample_profiles(case)}
+                self.assertEqual(actions(p), expected)
+                for f in sample_profiles(case):
+                    suffix = "." + f if f else ""
+                    action = recipes()["orm.docs." + case + suffix]
+                    command = ["bash", "samples/orm/check.sh", "--case", case]
+                    resources = NATIVE
+                    if f:
+                        command.extend(("--profile", FAMILIES[f][0]))
+                        resources = FAMILIES[f][2]
+                    self.assertEqual(action.commands, (tuple(command),))
+                    self.assertEqual(tuple(action.resources), resources)
+        p = self.plan("samples/orm/12-precompile-fixed/Profiles/postgres/schema.json")
+        self.assertEqual(actions(p), {"orm.docs.precompile-fixed.postgres"})
+        self.profile(p, "postgres")
+
+    def test_ownership_transfer_without_a_file_edit(self):
+        path = "tests/Orm/Providers/MySql/Common.cs"
+        self.commit(path)
+        spec = json.loads(self.registry.read_bytes())
+        spec["orm-rawsql-native-mysql"]["tests"].append(path)
+        self.registry.write_text(json.dumps(spec))
+        p = self.plan()
+        self.assertEqual(actions(p), {"orm.mysql.driver", "orm.mariadb.driver", "orm.rawsql.mysql.native"})
+        self.assertEqual(p["reasons"]["orm-rawsql-native-mysql"], [path])
+        self.assertEqual(p["reasons"]["orm-mysql-driver"], [path])
+        self.assertFalse(p["module_packages"])
+        spec["orm-rawsql-native-postgres"]["tests"].append("tests/Orm/Providers/MySql/NotYetImplemented.cs")
+        self.registry.write_text(json.dumps(spec))
+        p = self.plan()
+        self.assertFalse(actions(p))
+        self.assertFalse(p["module_packages"])
+        # Reclassifying an existing test as a source must reach its actual consumers and packages.
+        spec["orm-rawsql-native-mysql"]["tests"].remove(path)
+        spec["orm-mysql-driver"]["sources"].append(path)
+        self.registry.write_text(json.dumps(spec))
+        p = self.plan()
+        self.assertIn("orm-package-mysql", p["module_packages"])
+        self.assertNotIn("orm-package-postgres", p["module_packages"])
+        self.assertIn("orm.rawsql.mysql.native", actions(p))
+
+    def test_duplicate_keys_in_committed_registry(self):
+        path = "eng/ci/modules/zz-duplicate-fixture.json"
+        same_file = [
+            ('{"orm-fixture": {}, "orm-fixture": {}}', "orm-fixture"),
+            ('{"orm-fixture": {"checks": [], "checks": []}}', "checks"),
+        ]
+        for document, key in same_file:
+            with self.subTest(key=key):
+                self.setUp()
+                fixture = self.repo / path
+                fixture.write_text(document)
+                self.commit()
+                # The index retains the malformed committed blob even when the working copy has been repaired.
+                fixture.write_text("{}")
+                result = subprocess.run(
+                    [sys.executable, "eng/ci/worker.py", "check-index"],
+                    cwd=self.repo,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"{path}: duplicate key {key!r}", result.stderr)
+        self.setUp()
+        (self.repo / path).write_text('{"orm-oracle": {}}')
+        self.commit()
+        (self.repo / path).write_text("{}")
+        result = subprocess.run(
+            [sys.executable, "eng/ci/worker.py", "check-index"], cwd=self.repo, capture_output=True, text=True
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(f"Duplicate module in {path}", result.stderr)
+
+    def test_changed_registry_edges_and_invalid_resources(self):
+        s = json.loads(self.registry.read_bytes())
+        s["orm-precompile-native-sqlite"]["checks"] = ["orm.precompile.postgres.native"]
+        self.registry.write_text(json.dumps(s))
+        p = self.plan()
+        self.assertIn("orm.precompile.postgres.native", actions(p))
+        self.assertNotIn("orm.precompile.mysql.native", actions(p))
+        self.assertIn("orm-foundation-tests", p["modules"])
+        s["orm-types"]["depends"] = ["orm-contracts"]
+        # Add a new, non-transitive peer check dependency.
+        s["orm-precompile-native-sqlite"]["depends"].append("orm-mysql-driver")
+        self.registry.write_text(json.dumps(s))
+        p = self.plan()
+        self.assertIn("orm.precompile.postgres.native", actions(p))
+        s["orm-types"]["resources"] = ["dotnet"]
+        s["orm-postgres-driver"]["api_checks"] = ["orm.postgres.driver"]
+        self.registry.write_text(json.dumps(s))
+        p = self.plan()
+        self.assertIn("orm.postgres.driver", actions(p))
+        self.assertIn("orm-types", p["modules"])
+        self.assertEqual(p["module_resources"]["orm-types"], ["dotnet"])
+        s["orm-types"]["resources"] = ["orm-unregistered-service"]
+        self.registry.write_text(json.dumps(s))
+        self.commit()
+        self.assertIn("unknown runner resources", self.output("HEAD^", check=False).stderr)
+
+    def test_recipe_arguments_reach_a_real_process(self):
+        # Use the production Command and Context. The endpoint lifecycle is exercised in test_orm_services.
+        selected = [
+            "orm.rawsql.postgres.native",
+            "orm.batch.postgres.native",
+            "orm.mariadb.driver",
+            "orm.precompile.frontend.binding",
+            "orm.precompile.verify.catalog",
+            "orm.docs.precompile-policy.sqlite",
+        ]
+        expected = [
+            ["--mode", "native", "--provider", "postgresql"],
+            ["--mode", "native", "--provider", "postgres"],
+            ["--profile", "mariadb-11.8", "--mode", "native", "--connection-env", "KORDA_TEST_MARIADB"],
+            ["--suite", "binding"],
+            [
+                "--lane",
+                "catalog",
+                "--profile",
+                "all",
+                "--native",
+                "false",
+                "--configuration",
+                "Release",
+                "--output",
+                "artifacts/precompile-catalog",
+            ],
+            ["--case", "precompile-policy", "--profile", "sqlite-3.45"],
+        ]
+        cases = [
+            "tests/Orm/RawSql/Native/Postgres/Case.cs",
+            "tests/Orm/Batch/Native/Postgres/Case.cs",
+            "tests/Orm/Providers/MySql/MariaDb/Case.cs",
+            "tests/Orm/Precompile/Frontend/Case.cs",
+            "tests/Orm/Precompile/Conformance/Case.cs",
+            "samples/orm/14-precompile-policy/config.json",
+            "tests/Orm/Providers/Sqlite/Case.cs",
+        ]
+        plan = self.plan(*cases)
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "args.jsonl"
+            path = Path(tmp) / "plan.json"
+            path.write_text(json.dumps(plan))
+            env = os.environ | {
+                "ORM_ARGV_LOG": str(log),
+                "KORDA_TEST_POSTGRES": "borrowed-route-fixture",
+                "KORDA_TEST_MARIADB": "borrowed-route-fixture",
+            }
+            for action in selected:
+                subprocess.run(
+                    [sys.executable, "eng/ci/worker.py", "run", str(path), action],
+                    cwd=self.repo,
+                    env=env,
+                    check=True,
+                    capture_output=True,
+                )
+            subprocess.run(
+                [sys.executable, "eng/ci/worker.py", "module-check", str(path), "orm-sqlite-driver"],
+                cwd=self.repo,
+                env=env,
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual(
+                [json.loads(line) for line in log.read_text().splitlines()], expected + [["--mode", "native"]]
+            )

@@ -71,7 +71,8 @@ jobs:
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
           global-json-file: global.json
-          cache: true
+          # This fixture restores and removes its own per-invocation NuGet caches.
+          cache: ${{ inputs.scope != 'orm-packaging-tests' }}
           cache-dependency-path: |
             global.json
             **/packages*.lock.json
@@ -117,6 +118,27 @@ jobs:
       - name: Prepare pinned PostgreSQL tools for real TLS and process fault oracles
         if: steps.pg.outputs.key
         run: bash eng/postgres-tools.sh
+      - name: Restore verified mysql tool archives
+        if: contains(fromJSON(inputs.resources), 'orm-mysql-server')
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          key: orm-service-linux-x64-mysql-${{ hashFiles('eng/ci/orm-services.lock.json', 'eng/ci/orm_services.py') }}
+          path: |
+            artifacts/orm-service-tools/downloads/mysql-*
+            artifacts/orm-service-tools/downloads/libaio1_*
+      - name: Prepare pinned mysql tools
+        if: contains(fromJSON(inputs.resources), 'orm-mysql-server')
+        run: python3 eng/ci/orm_services.py prepare --family mysql
+      - name: Restore verified mariadb tool archives
+        if: contains(fromJSON(inputs.resources), 'orm-mariadb-server')
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          key: orm-service-linux-x64-mariadb-${{ hashFiles('eng/ci/orm-services.lock.json', 'eng/ci/orm_services.py') }}
+          path: |
+            artifacts/orm-service-tools/downloads/mariadb-*
+      - name: Prepare pinned mariadb tools
+        if: contains(fromJSON(inputs.resources), 'orm-mariadb-server')
+        run: python3 eng/ci/orm_services.py prepare --family mariadb
       - name: Fetch internal outputs for the selected package
         if: inputs.mode == 'module-pack'
         env:

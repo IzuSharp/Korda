@@ -10,21 +10,29 @@ import sys
 import tempfile
 
 from catalog import ROOT, git, load_catalog
-from database_plan import catalog_steps
+from database_plan import all_recipes, catalog_steps
 from facts import files
 from runner import Context
-from modules.database import recipes
 
 
 def check_index():
     tree = git("write-tree").decode().strip()
     graph = load_catalog(tree)
-    allowed = set(recipes()) | {"bundle.check", "consumer.check"}
+    actions = all_recipes()
+    allowed = set(actions) | {"bundle.check", "consumer.check"}
+    tracked = files(tree)
     for name, spec in graph.modules.items():
         unknown = (set(spec.get("checks", ())) | set(spec.get("api_checks", ()))) - allowed
         if unknown:
             raise ValueError(f"{name}: unknown checks {sorted(unknown)}")
-    for path in files(tree):
+        if name.startswith("orm-"):
+            commands = [spec[field] for field in ("run", "pack", "consume", "integration") if field in spec]
+            for check in set(spec.get("checks", ())) | set(spec.get("api_checks", ())):
+                commands.extend(actions[check].commands)
+            for command in commands:
+                if len(command) > 1 and command[0] in {"python3", "bash"} and command[1] not in tracked:
+                    raise ValueError(f"{name}: untracked check entry point {command[1]}")
+    for path in tracked:
         graph.owner(path)
 
 
@@ -106,10 +114,13 @@ def main():
 
         prepare(run)
         return
+    from orm_services import orm_services
+
     plan = json.loads(args.plan.read_text())
     ctx = Context(args.plan.resolve())
     if args.command in ("module-check", "module-pack"):
-        with postgres(ctx, "pg-server" in plan["module_resources"][args.group]):
+        resources = plan["module_resources"][args.group]
+        with postgres(ctx, "pg-server" in resources), orm_services(ctx, resources):
             if args.command == "module-pack":
                 version = plan["versions"][args.group]
                 ctx.call(
@@ -137,7 +148,8 @@ def main():
         dep not in names[:i] for i, name in enumerate(names) for dep in steps[name].needs
     ):
         raise ValueError("Plan is missing a prerequisite")
-    with postgres(ctx, "pg-server" in plan["resources"][args.group]):
+    resources = plan["resources"][args.group]
+    with postgres(ctx, "pg-server" in resources), orm_services(ctx, resources):
         with tempfile.TemporaryDirectory(prefix="nw-native-check-") as session:
             os.environ["NW_NATIVE_CHECK_SESSION"] = session
             try:

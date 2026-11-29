@@ -10,6 +10,7 @@ from catalog import DIRECTORY, git, load_catalog
 from registry import next_preview, public_heads
 
 from facts import IDS as IDS, PROVIDERS, files, fingerprints, inputs as inputs
+from facts import manifest_payload_entry
 from language import language, purpose
 from database_plan import plan_actions
 
@@ -37,18 +38,64 @@ def solution_projects(path, entry):
     return projects, ET.canonicalize(ET.tostring(root, encoding="unicode"), strip_text=True)
 
 
-def classify(paths, catalog, entries, previous):
-    direct, affected_packages, affected_modules, reasons = set(), set(), set(), {}
-    owners, payload_changes, product_changes = set(), set(), set()
+def ownership_events(paths, catalog, entries, previous, old_entries):
+    def assignments(graph, path):
+        return {graph.owner(path)} | {(name, "sources") for name in graph.shared_inputs.get(path, ())}
+
+    changed = set(paths)
     for path in paths:
         graph = catalog if path in entries else previous
-        module, kind = graph.owner(path)
+        for module, kind in sorted(assignments(graph, path)):
+            yield path, graph, module, kind
+
+    if old_entries is None or (
+        previous.rules == catalog.rules and previous.shared_inputs == catalog.shared_inputs
+    ):
+        return
+    # A rule can move an unchanged file between modules, or convert a test into a shipped source.
+    # Apply only the old and new assignments that changed, avoiding unrelated owners of shared inputs.
+    for path in sorted(old_entries.keys() & entries.keys()):
+        old, new = assignments(previous, path), assignments(catalog, path)
+        for module, kind in sorted(old - new):
+            yield path, previous, module, kind
+        if path not in changed:  # The actual diff has already supplied this file's new assignments.
+            for module, kind in sorted(new - old):
+                yield path, catalog, module, kind
+
+
+def classify(paths, catalog, entries, previous, old_entries=None):
+    direct, affected_packages, affected_modules, reasons = set(), set(), set(), {}
+    owners, payload_changes, product_changes, roles = set(), set(), set(), {}
+    for path, graph, module, kind in ownership_events(paths, catalog, entries, previous, old_entries):
+        if (
+            path not in entries
+            and path.endswith(".cs")
+            and module.startswith("orm-")
+            and path in catalog.modules.get(module, {}).get("sources", ())
+        ):
+            raise ValueError(
+                f"{module}: deleted explicitly registered source {path}; update its registration"
+            )
         role = purpose(path, kind)
-        reasons.setdefault(module, []).append(path)
+        if (
+            old_entries is not None
+            and path in old_entries
+            and path in entries
+            and old_entries[path] != entries[path]
+            and previous.owner(path) == catalog.owner(path)
+            and path == graph.modules[module].get("package_manifest")
+            and manifest_payload_entry(old_entries[path]) == manifest_payload_entry(entries[path])
+        ):
+            role = "metadata"
+        reasons.setdefault(module, {})[path] = None
+        roles.setdefault(module, set()).add(role)
         if role == "documentation":
             continue
         if role == "metadata":
-            affected_packages.update(graph.consumers({module}) & catalog.packages.keys())
+            if graph.modules[module].get("package_manifest"):
+                affected_packages.update({module} & catalog.packages.keys())
+            else:
+                affected_packages.update(graph.consumers({module}) & catalog.packages.keys())
             continue
         if module in catalog.modules:
             direct.add(module)
@@ -67,14 +114,43 @@ def classify(paths, catalog, entries, previous):
     if previous is not catalog:
         for name, spec in catalog.modules.items():
             old = previous.modules.get(name, {})
-            if any(spec.get(k) != old.get(k) for k in ("run", "integration", "pack", "consume", "includes")):
+            routing_fields = (
+                "run",
+                "run_on",
+                "integration",
+                "pack",
+                "consume",
+                "includes",
+                "depends",
+                "checks",
+                "api_checks",
+                "resources",
+                "shared_inputs",
+                "package_manifest",
+            )
+            if any(spec.get(k) != old.get(k) for k in routing_fields):
                 direct.add(name)
     # An aggregate source edit exercises its own included components. A test-only
     # edit, or an edit in one of its children, does not pull in its siblings.
     for owner in owners:
-        for child in catalog.modules[owner].get("includes", []):
-            affected_modules.update(catalog.dependencies(child))
-    return direct, affected_modules, affected_packages, payload_changes, product_changes, reasons
+        children = list(catalog.modules[owner].get("includes", []))
+        if owner.startswith("orm-"):
+            while children:
+                child = children.pop()
+                affected_modules.add(child)
+                children.extend(catalog.modules[child].get("includes", []))
+        else:
+            for child in children:
+                affected_modules.update(catalog.dependencies(child))
+    return (
+        direct,
+        affected_modules,
+        affected_packages,
+        payload_changes,
+        product_changes,
+        {m: list(p) for m, p in reasons.items()},
+        roles,
+    )
 
 
 def make_plan(
@@ -88,8 +164,8 @@ def make_plan(
     images=False,
     reconcile=False,
 ):
-    direct, consumers, touched, payload_changes, product_changes, reasons = classify(
-        paths, catalog, entries, previous
+    direct, consumers, touched, payload_changes, product_changes, reasons, roles = classify(
+        paths, catalog, entries, previous, old_entries
     )
     if old_entries is not None:
         # The solution is an index shared by otherwise independent products.
@@ -102,6 +178,8 @@ def make_plan(
                     owner, _ = graph.owner(project)
                     if owner in catalog.modules:
                         direct.add(owner)
+                        if owner.startswith("orm-"):
+                            consumers.update(graph.consumers({owner}) & catalog.modules.keys())
     hashes = fingerprints(catalog, entries)
     payloads = fingerprints(catalog, entries, include_metadata=False)
     if old_entries is not None and previous is not catalog:
@@ -121,12 +199,11 @@ def make_plan(
     result = plan_actions(
         catalog,
         reasons,
-        direct,
+        direct | {m for m in consumers if m.startswith("orm-") and catalog.modules[m].get("checks")},
         product_changes & db,
         package_checks & db,
         payload_changes & db,
-        previous=previous,
-        entries=entries,
+        roles_by_module=roles,
         full=full,
         images=images,
     )
@@ -137,6 +214,8 @@ def make_plan(
     run_steps = {}
     for name in selected:
         spec = catalog.modules[name]
+        if spec.get("run_on") == "direct" and name not in direct and not full:
+            continue
         step = "run" if name in direct or full or "package" not in spec else "integration"
         if spec.get(step):
             run_steps[name] = step
@@ -152,6 +231,18 @@ def make_plan(
     releases = [{"module": p, "database": p in db} for p in sorted(pending)]
     validate_packages = set(catalog.packages) if full else package_checks | (direct & catalog.packages.keys())
     module_packages = sorted(validate_packages - db)
+    metadata_only = (
+        set()
+        if full
+        else {
+            p
+            for p in module_packages
+            if catalog.modules[p].get("package_manifest")
+            and p not in payload_changes
+            and p not in pending
+            and p not in direct
+        }
+    )
     return dict(
         result,
         changed_languages=changed_languages,
@@ -169,8 +260,12 @@ def make_plan(
         languages=sorted(languages),
         artifacts={n: catalog.modules[n]["artifacts"] for n in modules if "artifacts" in catalog.modules[n]},
         module_packages=module_packages,
+        module_metadata_only=sorted(metadata_only),
         reasons=reasons,
-        module_resources={n: catalog.resources(n) for n in set(modules) | set(module_packages)},
+        module_resources={
+            n: (["dotnet"] if n in metadata_only else catalog.resources(n))
+            for n in set(modules) | set(module_packages)
+        },
         compose_from={
             p: sorted(
                 n for n in catalog.dependencies(p) & set(modules) if catalog.modules[n].get("artifacts")
