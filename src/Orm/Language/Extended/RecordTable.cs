@@ -10,7 +10,9 @@ public sealed class RecordTable : TableLike
     public ResultShape Shape { get; }
     internal RecordTable(TableLike source, ResultShape shape) : base(source.Id, source.Node, source.Captured) => Shape = shape;
     /// <summary>Gets one named, typed column of the relation.</summary>
-    public Field<T> Column<T>(string name, SqlType<T> type) => ProjectedColumn.Create(Id, Shape, Captured, name, type);
+    public Field<T> Column<T>(string name, SqlType<T> type) =>
+        Node is DerivedTableNode source ? ProjectedColumn.Create(this, source.Alias, Shape, name, type) :
+        throw new KordaOrmException("KORM-QUERY-002", "Table.Record.Column", "The empty source exposes no columns.");
 }
 
 public static partial class Sql

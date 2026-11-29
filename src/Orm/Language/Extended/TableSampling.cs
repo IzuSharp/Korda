@@ -18,7 +18,7 @@ public sealed class SampleTable : TableLike
     /// <summary>Obtains a typed column from a declared or physical table.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type) =>
         Shape.Columns.IsEmpty && source is Table physical ? physical.Column(name, type) :
-        ProjectedColumn.Create(Id, Shape, Captured, name, type);
+        ProjectedColumn.Create(this, Node.Alias, Shape, name, type);
 
     /// <summary>Reads the table supplied to TABLESAMPLE.</summary>
     public TableLike GetTable() => source;
