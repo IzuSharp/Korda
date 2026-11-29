@@ -9965,6 +9965,66 @@
       "DispositionReason": "Java object identity, ordering or string presentation."
     },
     {
+      "Id": "org.jooq.ForeignKey.fetchChildren.37d8e9738497acf4e8ad510f",
+      "DeclaringType": "org.jooq.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
+      "Signature": "Result<CHILD> fetchChildren(PARENT record) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "ORM-EXECUTION owns these materialized results. ReferenceImpl.fetchParents/fetchChildren executes selectFrom(parents/children).fetch() for nonempty input; fetchParent additionally enforces single-row cardinality."
+    },
+    {
+      "Id": "org.jooq.ForeignKey.fetchChildren.5ed7dec65331652c26e5fd9f",
+      "DeclaringType": "org.jooq.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
+      "Signature": "Result<CHILD> fetchChildren(PARENT... records) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "ORM-EXECUTION owns these materialized results. ReferenceImpl.fetchParents/fetchChildren executes selectFrom(parents/children).fetch() for nonempty input; fetchParent additionally enforces single-row cardinality."
+    },
+    {
+      "Id": "org.jooq.ForeignKey.fetchChildren.c34ba5e53807e04ca51fdf43",
+      "DeclaringType": "org.jooq.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
+      "Signature": "Result<CHILD> fetchChildren(Collection<? extends PARENT> records) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "ORM-EXECUTION owns these materialized results. ReferenceImpl.fetchParents/fetchChildren executes selectFrom(parents/children).fetch() for nonempty input; fetchParent additionally enforces single-row cardinality."
+    },
+    {
+      "Id": "org.jooq.ForeignKey.fetchParent.56e1eb9de9517898b756a2ae",
+      "DeclaringType": "org.jooq.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
+      "Signature": "PARENT fetchParent(CHILD record) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "ORM-EXECUTION owns these materialized results. ReferenceImpl.fetchParents/fetchChildren executes selectFrom(parents/children).fetch() for nonempty input; fetchParent additionally enforces single-row cardinality."
+    },
+    {
+      "Id": "org.jooq.ForeignKey.fetchParents.086063ac2477278720b4e3a4",
+      "DeclaringType": "org.jooq.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
+      "Signature": "Result<PARENT> fetchParents(Collection<? extends CHILD> records) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "ORM-EXECUTION owns these materialized results. ReferenceImpl.fetchParents/fetchChildren executes selectFrom(parents/children).fetch() for nonempty input; fetchParent additionally enforces single-row cardinality."
+    },
+    {
+      "Id": "org.jooq.ForeignKey.fetchParents.bada24ec13a7f8da91b82772",
+      "DeclaringType": "org.jooq.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
+      "Signature": "Result<PARENT> fetchParents(CHILD... records) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "ORM-EXECUTION owns these materialized results. ReferenceImpl.fetchParents/fetchChildren executes selectFrom(parents/children).fetch() for nonempty input; fetchParent additionally enforces single-row cardinality."
+    },
+    {
       "Id": "org.jooq.Formattable.format.0ae0da8ccf509e26bcf4e430",
       "DeclaringType": "org.jooq.Formattable",
       "File": "jOOQ/src/main/java/org/jooq/Formattable.java",
@@ -23705,16 +23765,6 @@
       "DispositionReason": "Java materialized record, collection, mapping, listener or client-side transformation."
     },
     {
-      "Id": "org.jooq.Result.children.edde5a3c5c97414b7b4fd18a",
-      "DeclaringType": "org.jooq.Result",
-      "File": "jOOQ/src/main/java/org/jooq/Result.java",
-      "Signature": "<O extends TableRecord<O>> Table<O> children(ForeignKey<O, R> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "non-language",
-      "DispositionReason": "Java materialized record, collection, mapping, listener or client-side transformation."
-    },
-    {
       "Id": "org.jooq.Result.collect.fbf66d36b0fcaaee0b3c0b83",
       "DeclaringType": "org.jooq.Result",
       "File": "jOOQ/src/main/java/org/jooq/Result.java",
@@ -25309,16 +25359,6 @@
       "DeclaringType": "org.jooq.Result",
       "File": "jOOQ/src/main/java/org/jooq/Result.java",
       "Signature": "<E> List<E> map(RecordMapper<? super R, E> mapper)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "non-language",
-      "DispositionReason": "Java materialized record, collection, mapping, listener or client-side transformation."
-    },
-    {
-      "Id": "org.jooq.Result.parents.2165531f2bda0f37beaf8229",
-      "DeclaringType": "org.jooq.Result",
-      "File": "jOOQ/src/main/java/org/jooq/Result.java",
-      "Signature": "<O extends UpdatableRecord<O>> Table<O> parents(ForeignKey<R, O> key)",
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "non-language",
@@ -28698,16 +28738,6 @@
       "DispositionReason": "Java materialized/mutable record access, navigation, CRUD or mapper service."
     },
     {
-      "Id": "org.jooq.TableRecord.parent.c3a28b8d235cd5b6a3b882d4",
-      "DeclaringType": "org.jooq.TableRecord",
-      "File": "jOOQ/src/main/java/org/jooq/TableRecord.java",
-      "Signature": "<O extends UpdatableRecord<O>> Table<O> parent(ForeignKey<R, O> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "non-language",
-      "DispositionReason": "Java materialized/mutable record access, navigation, CRUD or mapper service."
-    },
-    {
       "Id": "org.jooq.TransactionContext.cause.e95fbf1dfa9f862af86b8607",
       "DeclaringType": "org.jooq.TransactionContext",
       "File": "jOOQ/src/main/java/org/jooq/TransactionContext.java",
@@ -29076,16 +29106,6 @@
       "CSharpMethods": [],
       "Disposition": "non-language",
       "DispositionReason": "Connection, command, fetch, transaction or execution lifecycle service."
-    },
-    {
-      "Id": "org.jooq.UpdatableRecord.children.edde5a3c5c97414b7b4fd18a",
-      "DeclaringType": "org.jooq.UpdatableRecord",
-      "File": "jOOQ/src/main/java/org/jooq/UpdatableRecord.java",
-      "Signature": "<O extends TableRecord<O>> Table<O> children(ForeignKey<O, R> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "non-language",
-      "DispositionReason": "Java materialized/mutable record access, navigation, CRUD or mapper service."
     },
     {
       "Id": "org.jooq.UpdatableRecord.copy.6534d8df8eeb6e37dd4116f4",

@@ -11530,60 +11530,6 @@
       "Disposition": "required-planned"
     },
     {
-      "Id": "org.jooq.ForeignKey.fetchChildren.37d8e9738497acf4e8ad510f",
-      "DeclaringType": "org.jooq.ForeignKey",
-      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
-      "Signature": "Result<CHILD> fetchChildren(PARENT record) throws DataAccessException",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
-    },
-    {
-      "Id": "org.jooq.ForeignKey.fetchChildren.5ed7dec65331652c26e5fd9f",
-      "DeclaringType": "org.jooq.ForeignKey",
-      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
-      "Signature": "Result<CHILD> fetchChildren(PARENT... records) throws DataAccessException",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
-    },
-    {
-      "Id": "org.jooq.ForeignKey.fetchChildren.c34ba5e53807e04ca51fdf43",
-      "DeclaringType": "org.jooq.ForeignKey",
-      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
-      "Signature": "Result<CHILD> fetchChildren(Collection<? extends PARENT> records) throws DataAccessException",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
-    },
-    {
-      "Id": "org.jooq.ForeignKey.fetchParent.56e1eb9de9517898b756a2ae",
-      "DeclaringType": "org.jooq.ForeignKey",
-      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
-      "Signature": "PARENT fetchParent(CHILD record) throws DataAccessException",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
-    },
-    {
-      "Id": "org.jooq.ForeignKey.fetchParents.086063ac2477278720b4e3a4",
-      "DeclaringType": "org.jooq.ForeignKey",
-      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
-      "Signature": "Result<PARENT> fetchParents(Collection<? extends CHILD> records) throws DataAccessException",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
-    },
-    {
-      "Id": "org.jooq.ForeignKey.fetchParents.bada24ec13a7f8da91b82772",
-      "DeclaringType": "org.jooq.ForeignKey",
-      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
-      "Signature": "Result<PARENT> fetchParents(CHILD... records) throws DataAccessException",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
-    },
-    {
       "Id": "org.jooq.ForeignKey.getDeleteRule.3606cddceb0a4fff22f25201",
       "DeclaringType": "org.jooq.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
@@ -17253,6 +17199,26 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.Result.children.edde5a3c5c97414b7b4fd18a",
+      "DeclaringType": "org.jooq.Result",
+      "File": "jOOQ/src/main/java/org/jooq/Result.java",
+      "Signature": "<O extends TableRecord<O>> Table<O> children(ForeignKey<O, R> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
+    },
+    {
+      "Id": "org.jooq.Result.parents.2165531f2bda0f37beaf8229",
+      "DeclaringType": "org.jooq.Result",
+      "File": "jOOQ/src/main/java/org/jooq/Result.java",
+      "Signature": "<O extends UpdatableRecord<O>> Table<O> parents(ForeignKey<R, O> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
+    },
+    {
       "Id": "org.jooq.RowId.value.5af9145fbe081fddd7a1615b",
       "DeclaringType": "org.jooq.RowId",
       "File": "jOOQ/src/main/java/org/jooq/RowId.java",
@@ -17755,6 +17721,16 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.TableRecord.parent.c3a28b8d235cd5b6a3b882d4",
+      "DeclaringType": "org.jooq.TableRecord",
+      "File": "jOOQ/src/main/java/org/jooq/TableRecord.java",
+      "Signature": "<O extends UpdatableRecord<O>> Table<O> parent(ForeignKey<R, O> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
+    },
+    {
       "Id": "org.jooq.Typed.$dataType.897b54c644bd12fad2559ff3",
       "DeclaringType": "org.jooq.Typed",
       "File": "jOOQ/src/main/java/org/jooq/Typed.java",
@@ -17825,6 +17801,16 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UpdatableRecord.children.edde5a3c5c97414b7b4fd18a",
+      "DeclaringType": "org.jooq.UpdatableRecord",
+      "File": "jOOQ/src/main/java/org/jooq/UpdatableRecord.java",
+      "Signature": "<O extends TableRecord<O>> Table<O> children(ForeignKey<O, R> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
     },
     {
       "Id": "org.jooq.impl.DSL.asterisk.ba9cce06a9d67846b0a7dd64",
