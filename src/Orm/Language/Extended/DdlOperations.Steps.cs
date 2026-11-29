@@ -405,7 +405,7 @@ public static partial class DdlOperations
 
     /// <summary>Declares a sequence restart expression.</summary>
     public static DdlBuilder<D.Alter, D.Sequence> RestartWith(this DdlBuilder<D.Alter, D.Sequence> b, Field<long> value) =>
-        AlterAction(b, new RestartSequence(value.Node), value.Captured);
+        b.RestartWith<long>(value);
 
     /// <summary>Sets the initial data mode of a materialized view.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> WithData(this DdlBuilder<D.Create, D.MaterializedView> b) => SetViewData(b, DdlDataMode.WithData);
