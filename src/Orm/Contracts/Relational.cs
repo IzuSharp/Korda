@@ -19,12 +19,11 @@ public sealed class Cte<T> : Cte
 /// <summary>A named reference to a common table expression in the enclosing query.</summary>
 public sealed class CteReference<T> : TableLike
 {
-    internal CteReferenceNode Node { get; }
+    internal new CteReferenceNode Node => (CteReferenceNode)base.Node;
     internal ResultShape Shape { get; }
-    internal ParameterValues Captured { get; }
 
-    internal CteReference(CteReferenceNode node, ResultShape shape, ParameterValues captured) =>
-        (Id, Node, Shape, Captured) = (node.Relation, node, shape, captured);
+    internal CteReference(CteReferenceNode node, ResultShape shape, ParameterValues captured)
+        : base(node.Relation, node, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
         ProjectedColumn.Create(Id, Shape, Captured, alias, type);
@@ -33,12 +32,11 @@ public sealed class CteReference<T> : TableLike
 /// <summary>An aliased subquery whose columns retain their projected types.</summary>
 public sealed class DerivedTable<T> : TableLike
 {
-    internal DerivedTableNode Node { get; }
+    internal new DerivedTableNode Node => (DerivedTableNode)base.Node;
     internal ResultShape Shape { get; }
-    internal ParameterValues Captured { get; }
 
-    internal DerivedTable(DerivedTableNode node, ResultShape shape, ParameterValues captured) =>
-        (Id, Node, Shape, Captured) = (node.Relation, node, shape, captured);
+    internal DerivedTable(DerivedTableNode node, ResultShape shape, ParameterValues captured)
+        : base(node.Relation, node, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
         ProjectedColumn.Create(Id, Shape, Captured, alias, type);

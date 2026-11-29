@@ -8,5 +8,11 @@
     <ProjectReference Include="../Contracts/Korda.Orm.Contracts.csproj" />
     <ProjectReference Include="../Types/Korda.Orm.Types.csproj" />
     <InternalsVisibleTo Include="Korda.Orm.Compiler" />
+    <InternalsVisibleTo Include="Korda.Orm.Rendering" />
+    <InternalsVisibleTo Include="Korda.Orm.Query.Tests" />
+    <InternalsVisibleTo Include="Korda.Orm.Expressions.Tests" />
+    <InternalsVisibleTo Include="Korda.Orm.Dml.Tests" />
+    <InternalsVisibleTo Include="Korda.Orm.Relational.Tests" />
+    <InternalsVisibleTo Include="Korda.Orm.LanguageExpansion.Tests" />
   </ItemGroup>
 </Project>
