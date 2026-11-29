@@ -497,6 +497,33 @@ public static partial class Sql
     /// <summary>Starts DropSequenceIfExists for a single unqualified identifier.</summary>
     public static DdlBuilder<D.Drop, D.Sequence> DropSequenceIfExists(string name) => DropSequenceIfExists(new SqlName([name]));
 
+    /// <summary>Determines output identifiers from the SELECT fields in order when As is called.</summary>
+    public static DdlBuilder<D.Create, D.View> CreateView(SqlName view, Func<IField, SqlName> nameOf)
+    {
+        ArgumentNullException.ThrowIfNull(nameOf);
+        var start = CreateView(view);
+        return new(start.Node, start.Captured, nameOf);
+    }
+
+    /// <summary>Determines each unqualified output name when As is called.</summary>
+    public static DdlBuilder<D.Create, D.View> CreateView(string view, Func<IField, string> nameOf)
+    {
+        ArgumentNullException.ThrowIfNull(nameOf);
+        return CreateView(new SqlName([view]), field => new SqlName([nameOf(field)]));
+    }
+
+    /// <summary>Uses each returned field's explicit column name or alias as an output identifier.</summary>
+    public static DdlBuilder<D.Create, D.View> CreateView(Table view, Func<IField, IField> nameOf)
+    {
+        ArgumentNullException.ThrowIfNull(nameOf);
+        return CreateView(DdlOperations.TableName(view), field => nameOf(field) is IFieldPayload result
+            ? result.Node switch
+            {
+                AliasNode alias => new SqlName([alias.Alias]), ColumnNode column => column.Name,
+                _ => throw DdlOperations.Invalid("A named view field needs a column name or explicit alias.")
+            } : throw DdlOperations.Invalid("A named view field must be a SQL field."));
+    }
+
     /// <summary>Starts an index without an explicit index name.</summary>
     public static DdlBuilder<D.Create, D.Index> CreateIndex() =>
         DdlOperations.Start<D.Create, D.Index>(DdlVerb.Create, DdlObject.Index, null, DdlExistence.Default);
