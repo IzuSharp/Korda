@@ -1,15 +1,2421 @@
 {
   "FormatVersion": 1,
   "FamilyId": "E08",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "aggregate.approxPercentileCont",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "percentile",
+        "withinGroup"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.approxPercentileCont",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.approxPercentileCont",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.approxPercentileDisc",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "percentile",
+        "withinGroup"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.approxPercentileDisc",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.approxPercentileDisc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.corr",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.corr",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.corr",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.covarPop",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.covarPop",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.covarPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.covarSamp",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.covarSamp",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.covarSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.maxBy",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input",
+        "sortBy"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.maxBy",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.maxBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MaxBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MaxBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MaxByReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.median",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.median",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.median",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Median",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Median",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.minBy",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input",
+        "sortBy"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.minBy",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.minBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MinBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MinBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MinByReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.mode",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.mode",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.mode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Mode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Mode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ModeReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.mode.builder",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "The pending ordered MODE has no value or result carrier until its typed ordering field is supplied.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.Sql.Mode",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.mode.builder",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.mode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Mode",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.percentileCont",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "percentile",
+        "withinGroup"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.percentileCont",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.percentileCont",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.percentileDisc",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "percentile",
+        "withinGroup"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.percentileDisc",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier",
+        "aggregate.within-group"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.percentileDisc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrAvgX",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrAvgX",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrAvgX",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrAvgY",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrAvgY",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrAvgY",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrCount",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Return zero for empty input and count only participating rows.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrCount",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrCount",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrIntercept",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrIntercept",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrIntercept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrR2",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrR2",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrR2",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrSXX",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrSXX",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrSXX",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrSXY",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrSXY",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrSXY",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrSYY",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrSYY",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrSYY",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.regrSlope",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "y",
+        "x"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.regrSlope",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.regrSlope",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.stddevPop",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.stddevPop",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.stddevPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.stddevSamp",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.stddevSamp",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.stddevSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.varPop",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.varPop",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.varPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    },
+    {
+      "OperationId": "aggregate.varSamp",
+      "FamilyId": "E08",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "input"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.varSamp",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.impl.DSL.varSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E08"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.Field.median.1bf91624644efc17f9032871",
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<BigDecimal> median()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.median",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Median",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Median",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +2423,41 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<BigDecimal> stddevPop()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.stddevPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -26,8 +2465,41 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<BigDecimal> stddevSamp()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.stddevSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -35,8 +2507,41 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<BigDecimal> varPop()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.varPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -44,8 +2549,41 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<BigDecimal> varSamp()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.varSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -53,8 +2591,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> approxPercentileCont(Field<? extends Number> percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.approxPercentileCont",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -62,8 +2617,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> approxPercentileCont(Number percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.approxPercentileCont",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -71,8 +2643,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> approxPercentileDisc(Field<? extends Number> percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.approxPercentileDisc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +2669,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> approxPercentileDisc(Number percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.approxPercentileDisc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ApproxPercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -89,8 +2695,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> corr(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.corr",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Corr",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,8 +2797,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> covarPop(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.covarPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarPop",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -107,8 +2899,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> covarSamp(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.covarSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CovarSamp",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -116,8 +3001,78 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> OptionallyOrderedAggregateFunction<T> maxBy(Field<T> value, Field<?> by)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.maxBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MaxBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MaxBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MaxByReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -125,8 +3080,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> median(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.median",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Median",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Median",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -134,8 +3122,78 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> OptionallyOrderedAggregateFunction<T> minBy(Field<T> value, Field<?> by)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.minBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MinBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MinBy",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MinByReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "by",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -143,8 +3201,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunctionOfDeferredType mode()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.mode.builder",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Mode",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -152,8 +3219,57 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> mode(Field<T> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.mode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Mode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Mode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ModeReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -161,8 +3277,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> percentileCont(Field<? extends Number> percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.percentileCont",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -170,8 +3303,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> percentileCont(Number percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.percentileCont",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileCont",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -179,8 +3329,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> percentileDisc(Number percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.percentileDisc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -188,8 +3355,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "OrderedAggregateFunction<BigDecimal> percentileDisc(Field<? extends Number> percentile)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.percentileDisc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "PercentileDisc",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "percentile",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -197,8 +3381,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrAvgX(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrAvgX",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -206,8 +3483,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrAvgY(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrAvgY",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrAvgY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -215,8 +3585,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrCount(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrCount",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrCount",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -224,8 +3687,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrIntercept(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrIntercept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrIntercept",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -233,8 +3789,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrR2(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrR2",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrR2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -242,8 +3891,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrSXX(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrSXX",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXX",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -251,8 +3993,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrSXY(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrSXY",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSXY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -260,8 +4095,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrSYY(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrSYY",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSYY",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -269,8 +4197,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> regrSlope(Field<? extends Number> y, Field<? extends Number> x)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.regrSlope",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RegrSlope",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "y",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "x",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -278,8 +4299,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> stddevPop(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.stddevPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -287,8 +4341,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> stddevSamp(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.stddevSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StddevSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -296,8 +4383,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> varPop(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.varPop",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarPop",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -305,8 +4425,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "AggregateFunction<BigDecimal> varSamp(Field<? extends Number> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "aggregate.varSamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "VarSamp",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],
