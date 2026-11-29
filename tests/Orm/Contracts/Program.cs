@@ -15,6 +15,7 @@ internal static class Program
         }
 
         IdentityChecks.Run();
+        CarrierChecks.Run();
         HandleChecks.Run();
         ValueChecks.Run();
         ModelChecks.Run();
