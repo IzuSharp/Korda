@@ -76,6 +76,9 @@ if (!RuntimeFeature.IsDynamicCodeSupported)
     var sourceId=input.Column("id",SqlTypes.Int32); var sourceTitle=input.Column("title",SqlTypes.Text);
     var merge=Sql.MergeInto(declared).Using(input).On(id.Eq(sourceId)).WhenMatched().ThenUpdate(Sql.Set(title,sourceTitle))
         .WhenNotMatchedByTarget().ThenInsert(id,title).Values(sourceId,sourceTitle).WhenNotMatchedBySource().ThenDelete();
+    var collision = Sql.OldTable(merge,Sql.Project<int>(id.As("_korda_action")));
+    var filtered = (SelectNode)DataChangeDeltaLowering.Apply(Sql.Select(collision.Column("_korda_action",SqlTypes.Int32)).From(collision).Node,pg);
+    Check(filtered.Ctes[0].Columns.Columns.Select(c=>c.Alias).Distinct().Count()==2, "Hidden MERGE action cannot shadow a user projection alias");
     Emit("old-merge",Sql.OldTable(merge));
     Emit("new-merge",Sql.NewTable(merge));
     Fail("KORM-DIALECT-001", () => Lower(Sql.FinalTable(merge),pg), "delta.final.merge.after-insert-effects");
