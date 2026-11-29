@@ -9,6 +9,7 @@ internal static partial class SqlSemanticBuilder
         AliasNode n => RelationalFieldType(n.Expression),
         ColumnNode n => n.Type,
         ParameterNode n => n.Type,
+        SqlFragmentNode n => n.ResultType,
         LiteralNode n => n.Type,
         SqlVariableNode n => n.Type,
         ExcludedNode n => n.Type,
