@@ -14,6 +14,25 @@ public static partial class Sql
     public static Field<TArray> ArrayConcat<TArray,T>(SqlArrayType<TArray,T> type, Field<TArray> left, Field<TArray> right) =>
         ArrayOperation(type, FunctionId.ArrayConcat, [left, right], [type.Type.Descriptor, type.Type.Descriptor]);
 
+    /// <summary>PostgreSQL spelling of array concatenation.</summary>
+    public static Field<TArray> ArrayCat<TArray,T>(SqlArrayType<TArray,T> type, Field<TArray> left, Field<TArray> right) =>
+        ArrayConcat(type, left, right);
+
+    /// <summary>Returns the SQL length of the first dimension. PostgreSQL returns NULL for an empty array.</summary>
+    public static Field<int?> ArrayLength<TArray,T>(SqlArrayType<TArray,T> type, Field<TArray> array) =>
+        ArrayResult(SqlTypes.NullableInt32, FunctionId.ArrayLength, [array], [type.Type.Descriptor]);
+
+    /// <summary>Fills a one-dimensional SQL array, optionally declaring its database subscript lower bound.</summary>
+    public static Field<TArray> ArrayFill<TArray,T>(SqlArrayType<TArray,T> type, Field<T> value, Field<int> length, Field<int>? lowerBound = null)
+    {
+        var dimensions = ArrayType(SqlTypes.Int32);
+        var size = Array(dimensions, length);
+        if (lowerBound is null)
+            return ArrayOperation(type, FunctionId.ArrayFill, [value, size], [type.Element.Descriptor, dimensions.Type.Descriptor]);
+        var bounds = Array(dimensions, lowerBound);
+        return ArrayOperation(type, FunctionId.ArrayFill, [value, size, bounds], [type.Element.Descriptor, dimensions.Type.Descriptor, dimensions.Type.Descriptor]);
+    }
+
     /// <summary>Removes all occurrences of an element according to the database's array equality semantics.</summary>
     public static Field<TArray> ArrayRemove<TArray,T>(SqlArrayType<TArray,T> type, Field<TArray> array, Field<T> search) =>
         ArrayOperation(type, FunctionId.ArrayRemove, [array, search], [type.Type.Descriptor, type.Element.Descriptor]);

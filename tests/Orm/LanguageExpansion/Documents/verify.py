@@ -2,7 +2,9 @@
 
 from pathlib import Path
 import json
+import os
 import platform
+import shlex
 import sqlite3
 import subprocess
 import sys
@@ -30,10 +32,23 @@ def verify_postgres(psql, directory):
     row = json.loads(run((directory / "postgres.sql").read_text()))
     assert row[:10] == [None, None, None, "A", "B", True, 3, None, False, None], row
     assert row[10:] == [[1], "[null, 1]", [1], '<r id="1">&lt;&amp;</r>', True, "&lt;&amp;", True,
-                        "<!--safe-->", [2, 1, 1], 3, [2]], row
+                        "<!--safe-->", [2, 1, 1], 3, [2], None, 0, 2], row
     aggregated = json.loads(run((directory / "postgres-aggregate.sql").read_text()))
     assert aggregated == [[1], [], '<r id="1">&lt;&amp;</r><r id="1">&lt;&amp;</r>'], aggregated
     print("PostgreSQL 18 verified document null policies, wrapping, XML escaping/passing, ordered aggregates and arrays.")
+
+
+def verify_mysql(client, family, version, directory):
+    def run(sql):
+        return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], text=True, check=True,
+                              stdout=subprocess.PIPE, input=sql).stdout.rstrip("\n")
+
+    assert run("SELECT VERSION();").startswith(version)
+    row = run((directory / (family + ".sql")).read_text()).split("\t")
+    assert row[:10] == ["null", "NULL", "NULL", "A", "B", "1", "3", "null", "0", "NULL"], row
+    assert json.loads(row[10]) == {"id": 2, "n": None, "a.b": "A", 'a"b': "B"}, row
+    assert json.loads(row[11]) == [1, None], row
+    print(f"{family} {version} verified JSON null, missing and quoted keys, nesting, mutation and predicates.")
 
 
 def main():
@@ -47,6 +62,10 @@ def main():
         verify_sqlite(sql)
         if sys.argv[1:]:
             verify_postgres(sys.argv[1:], sql)
+        for name, variable, version in [("mysql", "KORDA_DOCUMENT_MYSQL_CLIENT", "8.4."),
+                                        ("mariadb", "KORDA_DOCUMENT_MARIADB_CLIENT", "11.8.")]:
+            if os.getenv(variable):
+                verify_mysql(shlex.split(os.environ[variable]), name, version, sql)
 
 
 if __name__ == "__main__":

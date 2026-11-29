@@ -35,6 +35,9 @@ internal static class ArrayFunctionWriter
                     writer.Write("::" + typeName + "[]");
                 }
                 return;
+            case FunctionId.ArrayLength:
+                writer.Write("array_length("); writer.Visit(call.Arguments[0], 0); writer.Write(", 1)");
+                return;
             case FunctionId.ArrayGet:
                 writer.Write("(");
                 writer.Visit(call.Arguments[0], 0);
@@ -57,7 +60,7 @@ internal static class ArrayFunctionWriter
             FunctionId.ArrayAppend => "array_append(", FunctionId.ArrayPrepend => "array_prepend(",
             FunctionId.ArrayRemove => "array_remove(", FunctionId.ArrayReplace => "array_replace(",
             FunctionId.ArrayReverse => "array_reverse(", FunctionId.ArrayToString => "array_to_string(",
-            FunctionId.Cardinality => "cardinality(", FunctionId.StringToArray => "string_to_array(",
+            FunctionId.ArrayFill => "array_fill(", FunctionId.Cardinality => "cardinality(", FunctionId.StringToArray => "string_to_array(",
             _ => throw new KordaOrmException("KORM-MODEL-001", "Array", "The operation has no native array writer.")
         });
         Arguments();
