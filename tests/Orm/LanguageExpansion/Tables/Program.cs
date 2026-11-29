@@ -82,6 +82,7 @@ if (tuple.Type != SqlTypes.TupleId || tuple.Nullable().TypeDescriptor != SqlType
     moved.GetRowIdTable().Id != other.Id || Sql.Select(moved).Projection.Shape.Columns[0].ConversionId != "sample.tid.bytes")
     throw new Exception("Typed tuple identifier, nullable lift or alternative result mapping.");
 Reject("KORM-QUERY-002", () => original.RowId(SqlTypes.TupleId));
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.SelectOne().From(other).Where(tuple.Eq(tuple)).Node));
 var sqliteHeap = original.WithSqliteRowId(true);
 var qualified = sqliteHeap.RowId(SqlTypes.Int64);
 var unqualified = PhysicalRowLocators.SqliteRowId(sqliteHeap);
@@ -156,6 +157,20 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
             [Row("postgresql.tid", "postgresql.tid.exact.v1"), Row("postgresql.tid:sample.tid.bytes", "sample.tid.bytes")]);
         Save("ctid.sql", tuple.Node, registered);
         Save("mapped-ctid.sql", mappedTuple.Node, registered);
+        Save("ctid-registered-equal.sql", tuple.Eq(tuple).Node, registered);
+        Save("mapped-ctid-null.sql", mappedTuple.IsNull().Node, registered);
+        Save("mapped-ctid-equal.sql", mappedTuple.Eq(mappedTuple).Node, registered);
+        var parameter = Sql.Value(new SqlTupleId(0, 1), SqlTypes.TupleId);
+        var bound = tuple.Eq(parameter);
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", bound.Node));
+        var boundWriter = new Writer(profile, registered);
+        boundWriter.Visit(bound.Node, 0);
+        if (boundWriter.Occurrences is not [{ Type: var boundType }] || boundType != SqlTypes.TupleId.Descriptor)
+            throw new Exception("A tuple-id argument must keep its typed physical occurrence.");
+        File.WriteAllText(Path.Combine(args[0], "ctid-bound.sql"), boundWriter.ToString());
+        var noCodecs = new DialectCapabilitySet("empty", "fixture", profile, []);
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", tuple.IsNull().Node, noCodecs));
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", mappedTuple.Eq(mappedTuple).Node, noCodecs));
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", heap.PostgresTupleId(SqlTypes.Binary, "absent").Node, registered));
     }
     Writer Render(SampleTable s)

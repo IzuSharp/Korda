@@ -23,7 +23,11 @@ internal sealed record DialectCapabilitySet(string CatalogHash, string RulesVers
     public ImmutableArray<DialectCapability> Entries { get; } = Freeze(Entries);
 
     // The generated table assigns ordinals in ordinal (operation, availability) order.
-    internal DialectCapability Require(string operationId, string availabilityId)
+    internal DialectCapability Require(string operationId, string availabilityId) =>
+        Find(operationId, availabilityId) ?? throw new KordaOrmException("KORM-DIALECT-001", operationId,
+            $"Capability '{availabilityId}' is absent from the selected profile.") { Profile = ProfileMetadata };
+
+    internal DialectCapability? Find(string operationId, string availabilityId)
     {
         int low = 0, high = Entries.Length - 1;
         while (low <= high)
@@ -35,8 +39,7 @@ internal sealed record DialectCapabilitySet(string CatalogHash, string RulesVers
             if (order < 0) low = index + 1;
             else high = index - 1;
         }
-        throw new KordaOrmException("KORM-DIALECT-001", operationId,
-            $"Capability '{availabilityId}' is absent from the selected profile.") { Profile = ProfileMetadata };
+        return null;
     }
 
     private static int Compare(DialectCapability entry, string operationId, string availabilityId)

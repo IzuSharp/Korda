@@ -8,24 +8,20 @@ internal static class PhysicalLocatorWriter
         SqlNode? predicate = node switch
         {
             NullTestNode { Expression: PhysicalLocatorNode locator } test when IsBuiltinTid(locator) =>
-                test with { Expression = Column(locator) },
+                test with { Expression = locator.Column },
             CompareNode { Left: PhysicalLocatorNode left, Right: PhysicalLocatorNode right } comparison
                 when IsBuiltinTid(left) && IsBuiltinTid(right) =>
-                comparison with { Left = Column(left), Right = Column(right) },
+                comparison with { Left = left.Column, Right = right.Column },
             _ => null
         };
-        return predicate is not null && ScalarPredicateWriter.TryWrite(predicate, writer);
+        if (predicate is null || writer.Profile.Family != DatabaseFamily.PostgreSql ||
+            capabilities.Find("relation.rowid", "postgresql.tid.predicate")?.State != SqlCapabilityState.Native)
+            return false;
+        return ScalarPredicateWriter.TryWrite(predicate, writer);
 
         static bool IsBuiltinTid(PhysicalLocatorNode locator) =>
-            locator.Locator == PhysicalLocatorKind.PostgresTid && locator.Column.ConversionId is null;
-
-        ColumnNode Column(PhysicalLocatorNode locator)
-        {
-            if (writer.Profile.Family != DatabaseFamily.PostgreSql || !locator.Table.PostgresHeap ||
-                capabilities.Require("relation.rowid", "postgresql.tid.predicate").State != SqlCapabilityState.Native)
-                throw ExpansionSelect.Unsupported(writer.Profile, "table.physical-row-locator");
-            return locator.Column;
-        }
+            locator.Locator == PhysicalLocatorKind.PostgresTid && locator.Table.PostgresHeap &&
+            locator.Column.ConversionId is null;
     }
 
     internal static void Write(PhysicalLocatorNode node, ISqlWriter writer, DialectCapabilitySet capabilities)
