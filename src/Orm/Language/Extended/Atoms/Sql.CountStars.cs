@@ -24,17 +24,7 @@ public static partial class Sql
             if (distinct) throw new KordaOrmException("KORM-QUERY-002", "CountDistinct", "A distinct star must identify a relation.");
             return Count();
         }
-        var name = relation.Node switch
-        {
-            TableNode t => t.Alias is null ? t.Name : new SqlName([t.Alias]),
-            DerivedTableNode t => new SqlName([t.Alias]),
-            CteReferenceNode t => new SqlName([t.Alias]),
-            TableFunctionNode t => new SqlName([t.Alias]),
-            RelationDecorationNode t => new SqlName([t.Alias]),
-            JsonTableNode t => new SqlName([t.Alias]),
-            XmlTableNode t => new SqlName([t.Alias]),
-            _ => throw new KordaOrmException("KORM-SCOPE-001", "Count", "A qualified star requires a bound relation name.")
-        };
+        var name = AsteriskOperations.QualifierName(relation);
         var input = new QualifiedAsteriskNode(relation.Id, name);
         // The FROM declaration owns any captures in the relation body. A reference adds none.
         return new(SqlTypes.Int64, new AggregateCallNode(AggregateId.Count, [input], distinct, null, [],

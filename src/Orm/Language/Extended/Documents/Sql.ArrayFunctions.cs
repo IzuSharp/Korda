@@ -17,7 +17,8 @@ public sealed class SqlArrayType<TArray, T>
         ArgumentNullException.ThrowIfNull(element);
         if (type.Descriptor.Id.Value != "array" || type.Descriptor.Facets.ElementType != element.Descriptor.Id)
             throw new KordaOrmException("KORM-TYPE-003", "Array", "The element descriptor does not belong to this SQL array.");
-        (Type, Element) = (type, element);
+        Element = element;
+        Type = type;
     }
 
     /// <summary>Captures the array as one scalar slot using the declared whole-array snapshot policy.</summary>
@@ -37,12 +38,17 @@ public static partial class Sql
     public static SqlArrayType<SqlArray<T>, T> ArrayType<T>(SqlType<T> element)
     {
         var descriptor = new SqlTypeDescriptor(new("array"), typeof(SqlArray<T>), SqlNullability.NonNull, new(ElementType: element.Descriptor.Id));
-        return new(SqlTypes.Define<SqlArray<T>>(descriptor, value =>
+        var type = SqlTypes.Define<SqlArray<T>>(descriptor, value =>
         {
             if (value.ElementType.Descriptor != element.Descriptor)
                 throw SqlSemanticBuilder.TypeMismatch("Array.Element");
             return value;
-        }), element);
+        });
+        var declared = new SqlType<SqlArray<T>>(type.Descriptor, type.Snapshot)
+        {
+            ArrayBaseType = element.Descriptor.Id.Value == "array" ? element.ArrayBaseType : element.Descriptor
+        };
+        return new(declared, element);
     }
 
     /// <summary>Builds an SQL array constructor with an explicit element type, including the empty constructor.</summary>

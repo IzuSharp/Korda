@@ -38,6 +38,26 @@ def main():
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out], check=True)
 
         verify_comparisons(out, args.postgres_container, args.mysql_container, args.mariadb_container)
+        for family, container, client in (
+            ("Sqlite", None, []),
+            ("PostgreSql", args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-F", "\t", "-v", "ON_ERROR_STOP=1"]),
+            ("MySql", args.mysql_container, ["mysql", "-uroot", "-BN"]),
+            ("MariaDb", args.mariadb_container, ["mariadb", "-uroot", "-BN"]),
+        ):
+            expressions = (out / (family + ".nested-atoms.sql")).read_text().splitlines()
+            sql = "SELECT " + ", ".join(expressions) + ";"
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    cells = connection.execute(sql).fetchone()
+            elif container:
+                cells = server_query(container, client, sql)[0].split("\t")
+            else:
+                continue
+            decoded = [json.loads(cell) for cell in cells]
+            if decoded != [[1, "a", None], [None, "a", 1], [1]]:
+                raise AssertionError((family, "rowField", decoded))
+            print(f"{family} returned positional JSON for fixed and variable SQL rows.")
+
         verify_carriers(out, args.postgres_container, args.mysql_container, args.mariadb_container)
 
         verify_profiles(out, args.postgres_container, args.mysql_container, args.mariadb_container, server_query)

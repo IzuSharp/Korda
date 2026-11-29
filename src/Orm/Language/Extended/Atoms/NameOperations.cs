@@ -8,6 +8,14 @@ public sealed class DerivedColumnList
     private readonly string name;
     private readonly ImmutableArray<string> aliases;
 
+    private readonly Func<IField, int, string>? nameField;
+
+    internal DerivedColumnList(SqlName relation, Func<IField, int, string> nameField) : this(relation, Array.Empty<string>())
+    {
+        ArgumentNullException.ThrowIfNull(nameField);
+        this.nameField = nameField;
+    }
+
     internal DerivedColumnList(SqlName relation, IEnumerable<string> aliases)
     {
         name = NameOperations.Segment(relation);
@@ -34,6 +42,11 @@ public sealed class DerivedColumnList
     internal Cte<T> Bind<T>(Query<T> query, CteMaterialization materialization)
     {
         ArgumentNullException.ThrowIfNull(query);
+        if (nameField is not null)
+        {
+            var names = query.Projection.Fields.Select((field, index) => nameField(field, index));
+            return new DerivedColumnList(Sql.Name(name), names).Bind(query, materialization);
+        }
         if (aliases.IsEmpty) return Sql.Cte(name, query).Materialize(materialization);
         SqlSemanticBuilder.RequireFlat(query.Projection.Shape, aliases.Length);
         var columns = query.Projection.Shape.Columns.Select((column, index) => column with { Alias = aliases[index] }).ToImmutableArray();
@@ -47,6 +60,26 @@ public sealed class DerivedColumnList
 /// <summary>Composes SQL identifier segments, derived column declarations, CTEs and named windows.</summary>
 public static partial class NameOperations
 {
+    /// <summary>Returns a defensive copy of the ordered name segments.</summary>
+    public static string[] GetName(this SqlName name) => name.Segments.ToArray();
+
+    /// <summary>Tests whether the name contains no identifier segments.</summary>
+    public static bool Empty(this SqlName name) => name.Segments.IsEmpty;
+
+    /// <summary>Compares the unquoted qualified name text in ordinal order.</summary>
+    public static int CompareTo(this SqlName name, SqlName other) =>
+        string.CompareOrdinal(string.Join(".", name.Segments), string.Join(".", other.Segments));
+
+    /// <summary>Derives aliases from the ordered fields of the query bound to this declaration.</summary>
+    public static DerivedColumnList Fields(this SqlName relation, Func<IField, int, string> names) => new(relation, names);
+
+    /// <summary>Derives each alias from its declared projection field.</summary>
+    public static DerivedColumnList Fields(this SqlName relation, Func<IField, string> names)
+    {
+        ArgumentNullException.ThrowIfNull(names);
+        return new(relation, (field, _) => names(field));
+    }
+
     internal static string Segment(SqlName identifier) => identifier.Segments.Length == 1 ? identifier.Segments[0] :
         throw new KordaOrmException("KORM-SCOPE-002", "Name", "Expected an unqualified SQL identifier.");
 
