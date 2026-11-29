@@ -6,5 +6,9 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Contracts/Korda.Orm.Contracts.csproj" />
+    <InternalsVisibleTo Include="Korda.Orm.Language" />
+    <InternalsVisibleTo Include="Korda.Orm.Rendering" />
+    <InternalsVisibleTo Include="Korda.Orm.Compiler" />
+    <InternalsVisibleTo Include="Korda.Orm.Types.Tests" />
   </ItemGroup>
 </Project>
