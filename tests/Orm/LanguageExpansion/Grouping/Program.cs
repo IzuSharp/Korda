@@ -1,0 +1,81 @@
+using System.Collections.Immutable;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Korda.Orm;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
+var books = Table.Define(new SqlName(["books"]));
+var author = books.Column("author", SqlTypes.NullableInt32);
+var title = books.Column("title", SqlTypes.Text);
+var rows = Sql.Select(author, Sql.Count()).From(books);
+var rollup = rows.GroupBy(Sql.Rollup(author));
+QueryValidator.Validate(rollup.Node);
+Check(((SelectNode)rows.Node).GroupBy.IsEmpty, "Grouping modified the source query.");
+var group = ((SelectNode)rollup.Node).GroupBy;
+var pg = new GroupWriter(DatabaseFamily.PostgreSql);
+string clause = Render(group, pg);
+Check(clause == "GROUP BY ROLLUP(\"author\")", "Unexpected rollup SQL.");
+Check(Render(group, new(DatabaseFamily.MySql)) == "GROUP BY \"author\" WITH ROLLUP", "MySQL postfix rollup.");
+Check(Render(group, new(DatabaseFamily.MariaDb)) == "GROUP BY \"author\" WITH ROLLUP", "MariaDB postfix rollup.");
+Reject("KORM-DIALECT-001", () => Render(group, new(DatabaseFamily.Sqlite)));
+var havingMask = Sql.Select(Sql.Grouping(author)).From(books).GroupBy(Sql.Rollup(author));
+QueryValidator.Validate(havingMask.Node);
+Reject("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(Sql.Grouping(title)).From(books).GroupBy(Sql.Cube(author)).Node));
+Reject("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(Sql.Grouping(author)).From(books).Node));
+Reject("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(author).From(books).GroupBy(Sql.Cube(title)).Node));
+
+var a = new IField[][] { [author, title], [], [author], [author] };
+var explicitSets = Sql.GroupingSets(a);
+a[0][0] = title;
+var setSql = Render([explicitSets.Node], new(DatabaseFamily.PostgreSql));
+Check(setSql == "GROUP BY GROUPING SETS ((\"author\", \"title\"), (), (\"author\"), (\"author\"))",
+    "Set order, duplicates, grand total or snapshot changed.");
+Check(Render([Sql.GroupingSets(author, title).Node], new(DatabaseFamily.PostgreSql)) ==
+    "GROUP BY GROUPING SETS ((\"author\"), (\"title\"))", "Individual arguments are singleton sets.");
+Check(Render([Sql.EmptyGroupingSet().Node], new(DatabaseFamily.PostgreSql)) == "GROUP BY ()", "Lost grand total.");
+Check(Render([Sql.Cube(author, title).Node], new(DatabaseFamily.PostgreSql)) ==
+    "GROUP BY CUBE(\"author\", \"title\")", "Unexpected cube SQL.");
+Reject("KORM-DIALECT-001", () => Render([Sql.Cube(author).Node], new(DatabaseFamily.MariaDb)));
+Reject("KORM-DIALECT-001", () => Render([author.Node, Sql.Rollup(title).Node], new(DatabaseFamily.MySql)));
+var indicator = (FunctionNode)Sql.Grouping(author).Node;
+var mask = new GroupWriter(DatabaseFamily.PostgreSql);
+GroupingRenderer.WriteIndicator(indicator, mask);
+Check(mask.ToString() == "GROUPING(\"author\")", "Wrong grouping mask expression.");
+Reject("KORM-DIALECT-001", () => GroupingRenderer.WriteIndicator(indicator, new GroupWriter(DatabaseFamily.MariaDb)));
+
+if (args is [var output])
+{
+    // The SELECT/FROM harness supplies three fixture rows; both grouping fragments come from the product.
+    File.WriteAllText(output, $"SELECT author, count(*), {mask} FROM (VALUES (1), (1), (2)) AS books(author) {clause} ORDER BY author NULLS LAST;\n");
+}
+Console.WriteLine("Grouping validation, SQL emission and SQL-profile rejection checks passed.");
+
+static string Render(ImmutableArray<SqlNode> nodes, GroupWriter writer)
+{
+    GroupingRenderer.WriteClause(nodes, writer);
+    return writer.ToString();
+}
+static void Check(bool value, string why) { if (!value) throw new InvalidOperationException(why); }
+static void Reject(string code, Action action)
+{
+    try { action(); }
+    catch (KordaOrmException error) when (error.Code == code) { return; }
+    throw new InvalidOperationException("Expected " + code);
+}
+
+internal sealed class GroupWriter(DatabaseFamily family) : ISqlWriter
+{
+    private readonly StringBuilder sql = new();
+    public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0), PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+    public void Write(string text) => sql.Append(text);
+    public void Visit(SqlNode node, int parentPrecedence)
+    {
+        if (node is not ColumnNode column) throw new InvalidOperationException("Expected the fixture column.");
+        Write(Quote(column.Name));
+    }
+    public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
+    public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+    public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
+        throw new InvalidOperationException("Unexpected parameter in grouping fixture.");
+    public override string ToString() => sql.ToString();
+}

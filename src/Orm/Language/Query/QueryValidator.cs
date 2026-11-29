@@ -203,6 +203,8 @@ internal static partial class QueryValidator
     private static void CheckContext(SqlNode expression, string path, bool aggregate, bool window)
     {
         if (expression is QueryNode) return;
+        if (expression is FunctionNode { Function: FunctionId.Grouping } && !aggregate)
+            throw Failure("KORM-QUERY-001", path, "GROUPING is restricted to grouped output clauses.");
         if (QueryExpressions.IsWindow(expression))
         {
             if (!window) throw Failure("KORM-QUERY-001", path, "A window function is illegal in this clause.");
@@ -226,7 +228,17 @@ internal static partial class QueryValidator
 
     private static void CheckGroup(SqlNode expression, ImmutableArray<SqlNode> keys, ImmutableHashSet<RelationId> local, string path)
     {
-        if (expression is QueryNode || keys.Any(key => QueryExpressions.Equivalent(key, expression))) return;
+        if (expression is QueryNode || IsKey(expression)) return;
+        if (expression is FunctionNode { Function: FunctionId.Grouping } mask)
+        {
+            if (mask.Arguments.Length != 1 || !IsKey(mask.Arguments[0]))
+                throw Failure("KORM-QUERY-001", path, "GROUPING requires a grouping expression in the current query.");
+            return;
+        }
+
+        bool IsKey(SqlNode value) => keys.Any(key => key is GroupingNode grouping
+            ? grouping.Sets.Any(set => set.Any(item => QueryExpressions.Equivalent(item, value)))
+            : QueryExpressions.Equivalent(key, value));
         if (QueryExpressions.IsAggregate(expression)) return;
         if (expression is ColumnNode column && local.Contains(column.Relation))
             throw Failure("KORM-QUERY-001", path, "A local column is neither grouped nor aggregated.");
