@@ -17,6 +17,8 @@ INSERT INTO authors VALUES(1),(2),(3); INSERT INTO books VALUES(11,1,1),(12,1,2)
 
 
 def check_collections(run, directory, family):
+    actual = run((directory / ("rows-" + family + ".sql")).read_text())
+    assert actual == ["u\tf\tt\tf\tf\tt\tu\tt\tt\tt\tt"], (family, actual)
     setup = ("USE mysql; " if family in {"MySql", "MariaDb"} else "") + TABLES
     queries = (directory / ("collection-" + family + ".sql")).read_text()
     rows = run(setup + queries)
