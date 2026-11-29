@@ -46,6 +46,12 @@ A01	SqlTableRecord	*	none (static metadata)
 A01	SqlTableRow	*	none (static metadata)
 A01	SqlTypeDescriptor	*	Korda.Orm.SqlSemanticBuilder
 A01	TableIdentity	*	none (static metadata)
+A01	Column	identifier.named-field	<semantic accessor>
+A01	IdentifierPart	identifier.quoted identifier.system identifier.unquoted	Korda.Orm.ISqlWriter.Identifier
+A01	IdentifierPart	identifier.quoting	<semantic accessor>
+A01	IdentifierPart	identifier.template-part	Korda.Orm.ExpansionSqlWriter.TryWrite
+A01	KeywordPart	identifier.keyword identifier.keyword-part	Korda.Orm.ExpansionSqlWriter.TryWrite
+A01	Literal	identifier.no-field	Korda.Orm.Sql.Omitted
 A02	Cast	*	Korda.Orm.SqlSemanticBuilder
 A02	Default	*	Korda.Orm.AtomSqlWriter.TryWrite
 A02	DomainValue	*	Korda.Orm.DdlStatementRenderer.TryWrite
