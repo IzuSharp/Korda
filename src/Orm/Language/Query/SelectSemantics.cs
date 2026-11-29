@@ -1,0 +1,101 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+// Independent immutable adaptation of the clause and alias semantics of jOOQ
+// SelectQueryImpl, SelectFieldList and FieldAlias at 3c58109e7ab69772de75e640852935ee7e284177.
+internal static partial class SqlSemanticBuilder
+{
+    internal static SelectNode From(QueryNode query, SqlNode relation) =>
+        QueryOperations.RequireSelect(query, "From") with { From = relation };
+    internal static SelectNode Where(QueryNode query, SqlNode condition) =>
+        QueryOperations.RequireSelect(query, "Where") with { Where = condition };
+    internal static SelectNode GroupBy(QueryNode query, ImmutableArray<SqlNode> fields) =>
+        QueryOperations.RequireSelect(query, "GroupBy") with { GroupBy = fields };
+    internal static SelectNode Having(QueryNode query, SqlNode condition) =>
+        QueryOperations.RequireSelect(query, "Having") with { Having = condition };
+    internal static SelectNode Qualify(QueryNode query, SqlNode condition) =>
+        QueryOperations.RequireSelect(query, "Qualify") with { Qualify = condition };
+
+    internal static SelectNode AppendJoin(QueryNode query, SqlNode right, JoinKind kind, SqlNode? on)
+    {
+        var select = QueryOperations.RequireSelect(query, "Join");
+        if (!Enum.IsDefined(kind) || (kind == JoinKind.Cross) != (on is null))
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(kind), "A cross join has no ON; a qualified join requires ON.");
+        return select with { Joins = select.Joins.Add(Join(kind, right, on)) };
+    }
+
+    internal static SelectNode Distinct(QueryNode query, DistinctSpecNode distinct)
+    {
+        if (distinct.Kind == SelectDistinctKind.On && distinct.Keys.IsEmpty)
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(distinct), "DISTINCT ON requires at least one key.");
+        return QueryOperations.RequireSelect(query, "Distinct") with { Distinct = distinct };
+    }
+
+    internal static QueryNode Page(QueryNode query, SqlNode count, bool offset)
+    {
+        bool int32 = count is ParameterNode { Type.Id.Value: "int32", Type.Nullability: SqlNullability.NonNull };
+        bool literal = count is LiteralNode { Value: TypedLiteral.IntegerValue { Value: >= 0 and <= int.MaxValue },
+            Type.Id.Value: "int32", Type.Nullability: SqlNullability.NonNull };
+        if (!int32 && (offset || !literal))
+            throw Diagnostics.Argument("KORM-QUERY-001", nameof(count), "Invalid pagination expression.");
+        return query switch
+        {
+            SelectNode select => offset ? select with { Offset = count } : select with { Limit = count },
+            SetNode set => offset ? set with { Offset = count } : set with { Limit = count },
+            _ => throw new KordaOrmException("KORM-QUERY-001", "Page", "Unknown query expression.")
+        };
+    }
+
+    internal static QueryNode OrderBy(QueryNode query, ImmutableArray<SortNode> fields)
+    {
+        if (query is SelectNode select) return select with { OrderBy = fields };
+        var set = (SetNode)query;
+        var left = set.Left;
+        while (left is SetNode nested) left = nested.Left;
+        var output = ((SelectNode)left).Projection;
+        var order = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
+        foreach (var field in fields)
+        {
+            var key = field.Expression;
+            ProjectionItem? match = null;
+            foreach (var item in output)
+                if (key is AliasNode alias && alias.Alias == item.Alias ||
+                    QueryExpressions.Equivalent(Unalias(key), item.Expression))
+                {
+                    match = item;
+                    break;
+                }
+            if (match is null)
+                throw new KordaOrmException("KORM-QUERY-001", "OrderBy", "A compound sort key must resolve to an output column.");
+            order.Add(field with { Expression = Alias(match.Expression, match.Alias) });
+        }
+        return set with { OrderBy = order.MoveToImmutable() };
+    }
+
+    internal static SelectNode Lock(QueryNode query, LockStrength strength, ImmutableArray<RelationId> of)
+    {
+        var select = QueryOperations.RequireSelect(query, "Lock");
+        var clause = new LockClauseNode(strength, of, LockWait.Wait);
+        ValidateLockTargets(select, clause);
+        return select with { LockClause = clause };
+    }
+
+    internal static void ValidateLockTargets(SelectNode query, LockClauseNode clause)
+    {
+        var physical = query.Joins.Select(join => join.Right).Prepend(query.From).OfType<TableNode>()
+            .Select(table => table.Relation).ToHashSet();
+        foreach (var id in clause.Of)
+            if (!physical.Remove(id))
+                throw new KordaOrmException("KORM-QUERY-002", "Lock", "Each OF target must be a distinct local physical relation.");
+    }
+
+    internal static SelectNode Wait(QueryNode query, LockWait wait, int? seconds)
+    {
+        var select = QueryOperations.RequireSelect(query, "Lock");
+        if (select.LockClause is not { } clause ||
+            clause.Wait != LockWait.Wait && (clause.Wait != wait || clause.WaitSeconds != seconds))
+            throw new KordaOrmException("KORM-QUERY-002", "Lock", "A wait policy requires an existing lock with a compatible wait policy.");
+        return select with { LockClause = clause with { Wait = wait, WaitSeconds = seconds } };
+    }
+}
