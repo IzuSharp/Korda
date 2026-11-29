@@ -17,6 +17,7 @@ internal static partial class SqlSemanticBuilder
         TryCastNode n => n.ResultType,
         CollatedNode n => n.Type,
         DefaultNode n => n.Type,
+        DomainValueNode n => n.Type,
         NullabilityNode n => n.ResultType,
         ArithmeticNode n => n.ResultType,
         CaseNode n => n.ResultType,

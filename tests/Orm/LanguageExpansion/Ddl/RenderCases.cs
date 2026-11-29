@@ -84,6 +84,23 @@ internal static class RenderCases
 
     internal static void Run()
     {
+        var setting = Sql.Set(N("original"), Sql.Value(3L));
+        var replacement = Sql.Value(7L);
+        var changed = setting.WithName(N("new")).WithValue(replacement).WithLocal(true);
+        if (setting.GetName().Segments[0] != "original" || setting.GetLocal() || changed.GetName().Segments[0] != "new" ||
+            !changed.GetLocal() || !ReferenceEquals(changed.Captured, replacement.Captured) ||
+            changed.GetValue().AsField(SqlTypes.Int64).Node != replacement.Node)
+            throw new InvalidOperationException("A control model changed its source or retained a replaced parameter.");
+        var unbound = changed.WithValue(new Param<long>("p", SqlTypes.Int64));
+        if (!ReferenceEquals(unbound.Captured, ParameterValues.Empty) || unbound.GetValue().Type != SqlTypes.Int64.Descriptor)
+            throw new InvalidOperationException("A declared slot inherited the prior value.");
+        var rollback = Sql.Rollback().WithToSavepoint(N("old"));
+        if (rollback.GetToSavepoint()?.Segments[0] != "old" || rollback.WithToSavepoint(null).GetToSavepoint() is not null)
+            throw new InvalidOperationException("Optional rollback target lost.");
+        if (Sql.SetCatalog("a").WithCatalog(N("b")).GetCatalog().Segments[0] != "b" ||
+            Sql.SetSchema("s").WithSchema(N("z")).GetSchema().Segments[0] != "z")
+            throw new InvalidOperationException("Wrong setting target.");
+        RejectQuery(() => Sql.Commit().WithName(N("x")), "KORM-QUERY-002");
         DeclaredQueryCases();
         StatementCases.Run(new Writer(DatabaseFamily.PostgreSql).Profile, new Writer(DatabaseFamily.MySql).Profile);
         var table = Table.Define(N("Book"));
@@ -188,8 +205,8 @@ internal static class RenderCases
                     .Where(new Writer(family).Profile, "{0} = {0}", SqlTemplatePart.From(Sql.Literal(1L))).ToCommand().Node;
             WriteOperations(directory, family + ".sql", operations, family);
             WriteOperations(directory, family + ".tx.sql",
-                [Sql.StartTransaction().Node, Sql.Savepoint("ddl_sp").Node, Sql.Rollback().ToSavepoint("ddl_sp").Node,
-                 Sql.ReleaseSavepoint("ddl_sp").Node, Sql.Commit().Node, Sql.Rollback().Node], family);
+                [Sql.StartTransaction().Node, Sql.Savepoint("initial").WithName(N("ddl_sp")).Node, Sql.Rollback().WithToSavepoint(N("ddl_sp")).Node,
+                 Sql.ReleaseSavepoint("initial").WithName(N("ddl_sp")).Node, Sql.Commit().Node, Sql.Rollback().Node], family);
         }
     }
 
