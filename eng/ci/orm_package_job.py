@@ -15,7 +15,7 @@ from orm_package_archives import (
     write_json,
 )
 from orm_package_graph import Cohort, read_json
-from orm_package_contexts import capture_missing
+from orm_package_contexts import capture_tool_assets
 from orm_package_restore import restore_config, verify_restores
 
 
@@ -106,6 +106,8 @@ def run_job(
         cache, receipts = temporary / "packages", temporary / "restore-contexts"
         cache.mkdir()
         receipts.mkdir()
+        tool_root = temporary / "tool-installs"
+        tool_root.mkdir()
         config = temporary / "NuGet.Config"
         restore_config(config, cohort, feeds, cache)
         config.chmod(0o444)
@@ -121,6 +123,7 @@ def run_job(
             NW_CONSUMER_MANIFEST=str(path),
             NW_RESTORE_CONFIG=str(config),
             NW_CONTEXT_ASSETS=str(receipts),
+            NW_CONTEXT_TOOL_DIRECTORY=str(tool_root),
             NUGET_PACKAGES=str(cache),
             RestoreConfigFile=str(config),
             DisableImplicitLibraryPacksFolder="true",
@@ -128,7 +131,7 @@ def run_job(
         )
         command(catalog.modules[module]["consume"], env)
         validate_consumer(path, cohort, records, feeds, plan["inputs"], commit)
-        stores = capture_missing(cohort, temporary, receipts, env, command)
+        stores = capture_tool_assets(cohort, tool_root, receipts)
         verify_restores(receipts, cohort, paths, cache, feeds, records, stores)
     real = sorted({cohort.target} | cohort.dependencies)
     release = dict(

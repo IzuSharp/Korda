@@ -32,23 +32,23 @@ def run():
     config = os.environ["NW_RESTORE_CONFIG"]
     for context in manifest["contexts"]:
         if context["kind"] == "dotnet-tool":
-            with tempfile.TemporaryDirectory(prefix="orm-archive-tool-") as temp:
-                subprocess.run(
-                    [
-                        "dotnet",
-                        "tool",
-                        "install",
-                        context["owned_roots"][0],
-                        "--version",
-                        number,
-                        "--tool-path",
-                        temp,
-                        "--configfile",
-                        config,
-                    ],
-                    check=True,
-                )
-                subprocess.run([Path(temp) / "orm-fixture-tool", "--self-check"], check=True)
+            location = Path(os.environ["NW_CONTEXT_TOOL_DIRECTORY"]) / context["id"]
+            subprocess.run(
+                [
+                    "dotnet",
+                    "tool",
+                    "install",
+                    context["owned_roots"][0],
+                    "--version",
+                    number,
+                    "--tool-path",
+                    str(location),
+                    "--configfile",
+                    config,
+                ],
+                check=True,
+            )
+            subprocess.run([location / "orm-fixture-tool", "--self-check"], check=True)
             continue
         with tempfile.TemporaryDirectory(prefix="orm-archive-app-") as temp:
             work = Path(temp)
@@ -104,8 +104,6 @@ if (RuntimeFeature.IsDynamicCodeSupported || PackageFixture.Contract.Value != 37
                 check=True,
             )
             subprocess.run([app / "bin/Release/net11.0/linux-x64/publish/FixtureApp"], check=True)
-            if manifest["target"]["id"] == EXEC:
-                continue  # Exercise the wrapper for consumers which clean their own restore files.
             shutil.copyfile(
                 app / "obj/project.assets.json",
                 Path(os.environ["NW_CONTEXT_ASSETS"]) / (context["id"] + ".json"),

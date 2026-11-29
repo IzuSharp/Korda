@@ -1,64 +1,33 @@
-"""Obtain a real NuGet resolution for every reviewed consumer context."""
+"""Inspect the actual dotnet-tool store populated and used by the package consumer."""
 
-from pathlib import Path
 import shutil
-import xml.etree.ElementTree as ET
 
 
-def capture_missing(cohort, temporary, receipts, env, command):
-    # Consumers can return the assets files from their execution project(s).
-    # Consumers which verify their own temporary projects need no extra output:
-    # restore the reviewed roots using the same isolated config and package cache.
+def capture_tool_assets(cohort, tool_root, receipts):
     stores = {}
     for context in cohort.contexts:
+        if context["kind"] != "dotnet-tool":
+            continue
+        if len(context["owned_roots"]) != 1 or context["external_roots"]:
+            raise ValueError("A dotnet-tool restore requires one declared tool root")
         name = context["id"]
+        (identity,) = context["owned_roots"]
+        number = cohort.nodes[identity][1]
+        # The consumer installs and invokes the command from this per-context tool
+        # path. The .NET 11 SDK records its real resolution inside that same store.
+        directory = tool_root / name / ".store" / identity.lower() / number.lower()
+        assets = directory / "project.assets.json"
+        if (
+            not assets.is_file()
+            or assets.is_symlink()
+            or not assets.resolve().is_relative_to(tool_root.resolve())
+        ):
+            raise ValueError(f"The actual consumer did not provide the installed tool store for {name}")
         receipt = receipts / (name + ".json")
-        if context["kind"] == "application" and receipt.is_file():
-            continue
-        work = temporary / ("restore-" + name)
-        work.mkdir()
-        if context["kind"] == "dotnet-tool":
-            if len(context["owned_roots"]) != 1 or context["external_roots"]:
-                raise ValueError("A dotnet-tool restore requires one declared tool root")
-            (identity,) = context["owned_roots"]
-            number = cohort.nodes[identity][1]
-            store = work / "tools"
-            command(
-                [
-                    "dotnet",
-                    "tool",
-                    "install",
-                    identity,
-                    "--version",
-                    number,
-                    "--tool-path",
-                    str(store),
-                    "--configfile",
-                    env["NW_RESTORE_CONFIG"],
-                ],
-                env,
-            )
-            directory = store / ".store" / identity.lower() / number.lower()
-            shutil.copyfile(directory / "project.assets.json", receipt)
-            stores[name] = directory
-            continue
-        xml = ET.Element("Project", Sdk="Microsoft.NET.Sdk")
-        props = ET.SubElement(xml, "PropertyGroup")
-        ET.SubElement(props, "TargetFramework").text = "net11.0"
-        ET.SubElement(props, "NuGetAudit").text = "false"
-        refs = ET.SubElement(xml, "ItemGroup")
-        for identity in context["owned_roots"]:
-            ET.SubElement(
-                refs, "PackageReference", Include=identity, Version=f"[{cohort.nodes[identity][1]}]"
-            )
-        for identity in context["external_roots"]:
-            ET.SubElement(
-                refs, "PackageReference", Include=identity, Version=f"[{cohort.external_roots[identity]}]"
-            )
-        project = work / "Context.csproj"
-        ET.ElementTree(xml).write(project, encoding="utf-8")
-        command(["dotnet", "restore", str(project), "--configfile", env["NW_RESTORE_CONFIG"], "-v:q"], env)
-        shutil.copyfile(work / "obj/project.assets.json", receipt)
+        if receipt.exists() and (receipt.is_symlink() or receipt.read_bytes() != assets.read_bytes()):
+            raise ValueError(f"Tool context {name} supplied assets from a different installation")
+        shutil.copyfile(assets, receipt)
+        stores[name] = directory
     return stores
 
 

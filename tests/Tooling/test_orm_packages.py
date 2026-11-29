@@ -365,3 +365,22 @@ class PackageTests(unittest.TestCase):
             if proc.is_alive():
                 proc.kill()
                 proc.join()
+
+    def test_success_without_real_consumer_restore_is_rejected(self):
+        def omit_receipt(argv, env):
+            if "NW_CONTEXT_ASSETS" not in env:
+                self.command(argv, env)
+
+        with self.assertRaisesRegex(ValueError, "actual project.assets.json"):
+            job.run_job(
+                self.root,
+                self.staging,
+                self.catalog,
+                self.root,
+                module(CORE),
+                self.plan,
+                NUMBER,
+                HEAD,
+                TREE,
+                omit_receipt,
+            )
