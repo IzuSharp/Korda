@@ -1,0 +1,299 @@
+Family	OperationSelectors	OrderedSemanticRoles
+A00	model.operator-*	fixed operand tuple in pinned source order
+A01	metadata.catalog.getschemas metadata.catalog.schemastream metadata.characterset.getname metadata.check.* metadata.domain.getchecks metadata.enumtype.getcatalog	receiver
+A01	metadata.enumtype.getliteral metadata.enumtype.getname metadata.enumtype.getschema metadata.fields.fieldsincludinghidden metadata.fields.types metadata.foreignkey.getdeleterule	receiver
+A01	metadata.foreignkey.getinversekey metadata.foreignkey.getupdaterule metadata.foreignkey.unique metadata.identity.getfield metadata.identity.gettable metadata.key.*	receiver
+A01	metadata.named.getcomment metadata.named.getcommentpart metadata.named.getname metadata.named.getqualifiedname metadata.named.getunqualifiedname metadata.named.model-name	receiver
+A01	metadata.schema.domainstream metadata.schema.foreignkeystream metadata.schema.getcatalog metadata.schema.getdomains metadata.schema.getforeignkeys metadata.schema.getindexes	receiver
+A01	metadata.schema.getsequences metadata.schema.gettables metadata.schema.getudts metadata.schema.getuniquekeys metadata.schema.indexstream metadata.schema.primarykeystream	receiver
+A01	metadata.schema.sequencestream metadata.schema.tablestream metadata.schema.udtstream metadata.schema.uniquekeystream metadata.table.getchecks metadata.table.getidentity	receiver
+A01	metadata.table.getindexes metadata.table.getkeys metadata.table.getoptions metadata.table.getprimarykey metadata.table.getrecordtimestamp metadata.table.getrecordversion	receiver
+A01	metadata.table.getreferences metadata.table.gettabletype metadata.table.getuniquekeys metadata.table.recordtype metadata.uniquekey.isprimary	receiver
+A01	metadata.index.*	receiver|b
+A01	metadata.collation.getname	receiver|collation
+A01	metadata.qualified.*	receiver|declaration
+A01	metadata.tablefield.gettable	receiver|field
+A01	metadata.fields.field	receiver|index
+A01	metadata.enumtype.lookupliteral	receiver|literal
+A01	metadata.catalog.getschema metadata.fields.type metadata.schema.getdomain metadata.schema.getprimarykeys metadata.schema.getsequence metadata.schema.gettable	receiver|name
+A01	metadata.schema.getudt	receiver|name
+A01	metadata.table.getreferencesfrom metadata.table.getreferencesto	receiver|other
+A01	metadata.foreignkey.getkey metadata.foreignkey.getkeyfields metadata.foreignkey.getkeyfieldsarray	receiver|parent
+A01	metadata.fieldlike.asfield	receiver|query|alias
+A01	metadata.uniquekey.getreferences	receiver|schema
+A01	query.asterisk	relation|columns|excluded
+A01	reference.children reference.parents	targetProjection|foreignKey|recordKeyCells
+A02	model.*	parameter
+A02	atom.a02.param	type|name
+A05	atom.a05.compare	left|operation|value|right
+A05	comparison.quantified	left|right|quantifier
+D01	model.d01.createtable.* model.d01.droptable.* model.d01.truncate.*	closed source declaration|selected typed operand
+D01	d01.*	definition elements|AS source or ALTER action
+D01	model.d01.tableoptions.*	relation kind|optional commit action|optional original SELECT|optional exact source text
+D02	model.*	closed source declaration|selected typed operand
+D02	public.d02.schema.authorization	enclosing declaration|authorization
+D02	d02.*	object and target name
+D03	d03.*	base type|ordered enum labels|composite attributes or ALTER action
+D03	model.*	closed source declaration|selected typed operand
+D04	model.*	closed source declaration|selected typed operand
+D04	d04.*	target|ordered keys|included columns and predicate
+D05	model.*	closed source declaration|selected typed operand
+D05	public.d05.materialized.with-data public.d05.materialized.with-no-data	enclosing declaration
+D05	d05.*	ordered output names and AS query
+D06	model.*	closed source declaration|selected typed operand
+D06	public.d06.sequence.owned-by	enclosing declaration|owner
+D06	d06.*	sequence type and ordered numeric options
+D07	model.*	closed source declaration|selected typed operand
+D07	d07.entry.key	name
+D07	d07.constraint-* d07.entry.check d07.entry.constraint d07.entry.foreign-key d07.entry.primary-key	ordered key columns|referenced key columns or check predicate
+D08	model.*	closed source declaration|selected typed operand
+D08	d08.*	target kind|routine argument types and comment
+D09	model.*	closed source declaration|selected typed operand
+D09	d09.*	ordered privileges|target object and principal
+E00	aggregate.modifier.orderBy aggregate.modifier.withinGroupOrderBy aggregate.withinGroupOrderBy.deferred	aggregate|sortFields
+E00	aggregate.filter	arguments|filter|withinGroup
+E01	scalar.operator-view	function|ordered-type-witnesses
+E01	arithmetic.abs arithmetic.negate	left
+E01	model.scalar.with*	model|replacement
+E01	temporal.trunc	value|structuralDatePart
+E02	model.scalar.with*	model|replacement
+E03	model.scalar.with*	model|replacement
+E03	scalar.concatWs	separator|values...
+E03	scalar.concat	values...
+E04	model.scalar.with*	model|replacement
+E05	scalar.datepart-token	date-part-token
+E05	model.scalar.datePartToKeyword model.scalar.datePartToName model.scalar.datePartToSql	datePart
+E05	model.scalar.with*	model|replacement
+E05	temporal.dateDiff temporal.localDateDiff temporal.localDateTimeDiff temporal.timestampDiff	start|end|structuralDatePart
+E05	temporal.dateAdd temporal.dateSub temporal.localDateAdd temporal.localDateSub temporal.localDateTimeAdd temporal.localDateTimeSub	value|amount|structuralDatePart
+E05	temporal.timestampAdd temporal.timestampSub	value|amount|structuralDatePart
+E05	temporal.extract temporal.extractLarge	value|structuralDatePart
+E06	model.scalar.withBinToUuidBytes model.scalar.withUuidToBinUuid	model|replacement
+E07	aggregate.count.asterisk aggregate.countDistinct.asterisk aggregate.countLarge.asterisk aggregate.countLargeDistinct.asterisk	fieldOrAsterisk
+E07	aggregate.anyValue aggregate.approxCountDistinct aggregate.approxCountLargeDistinct aggregate.avg aggregate.avgDistinct aggregate.count	input
+E07	aggregate.countDistinct aggregate.countDistinct.row aggregate.countLarge aggregate.countLargeDistinct aggregate.countLargeDistinct.row aggregate.max	input
+E07	aggregate.maxDistinct aggregate.min aggregate.minDistinct aggregate.product aggregate.productDistinct aggregate.sum	input
+E07	aggregate.sumDistinct	input
+E07	aggregate.count.table aggregate.countDistinct.table aggregate.countLarge.table aggregate.countLargeDistinct.table	target
+E08	aggregate.median aggregate.mode aggregate.mode.builder aggregate.stddevPop aggregate.stddevSamp aggregate.varPop	input
+E08	aggregate.varSamp	input
+E08	aggregate.maxBy aggregate.minBy	input|sortBy
+E08	aggregate.approxPercentileCont aggregate.approxPercentileDisc aggregate.percentileCont aggregate.percentileDisc	percentile|withinGroup
+E09	aggregate.separator	aggregate|separator
+E09	aggregate.orderBy	aggregate|sortFields
+E09	aggregate.bitAndAgg aggregate.bitNandAgg aggregate.bitNorAgg aggregate.bitOrAgg aggregate.bitXNorAgg aggregate.bitXorAgg	input
+E09	aggregate.boolAnd aggregate.boolOr aggregate.every	input
+E09	aggregate.arrayAgg aggregate.arrayAggDistinct	input|inputOrder
+E09	aggregate.binaryListAgg aggregate.binaryListAggDistinct aggregate.groupConcat aggregate.groupConcatDistinct aggregate.listAgg aggregate.listAggDistinct	input|separator|inputOrder
+E09	aggregate.stringAgg aggregate.stringAggDistinct	input|separator|inputOrder
+E10	aggregate.cumeDist.hypothetical aggregate.denseRank.hypothetical aggregate.percentRank.hypothetical aggregate.rank.hypothetical	hypotheticalValues|withinGroup
+E10	aggregate.avgOver.alias aggregate.countOver.alias aggregate.maxOver.alias aggregate.minOver.alias aggregate.stddevPopOver.alias aggregate.stddevSampOver.alias	input
+E10	aggregate.sumOver.alias aggregate.varPopOver.alias aggregate.varSampOver.alias window.firstValue window.lastValue window.ratioToReport	input
+E10	window.nthValue.windowArgs	input|offset
+E10	window.lag window.lag.windowArgs window.lead window.lead.windowArgs	input|offset|default
+E10	aggregate.fromFirst aggregate.fromLast aggregate.ignoreNulls aggregate.respectNulls	pendingWindow
+E11	array.all-match array.any-match array.filter array.map array.none-match	array|sql-lambda
+E11	array.append array.cardinality array.concat array.construct array.contains array.fill	operands-in-source-order
+E11	array.from-string array.get array.length array.overlap array.prepend array.remove	operands-in-source-order
+E11	array.replace array.reverse array.to-string	operands-in-source-order
+E12	array.*	declared-variable|body|captured-slots
+E13	document.aggregate-order document.json-array-agg document.json-array-agg-distinct document.json-object-agg document.jsonb-array-agg document.jsonb-array-agg-distinct	arguments|order|filter|document-options
+E13	document.jsonb-object-agg	arguments|order|filter|document-options
+E13	document.is-json document.is-not-json	document
+E13	document.absent-on-null document.default-on-empty document.default-on-error document.entry-key document.entry-value document.error-on-empty	members|arguments|null-policy|wrapper|on-empty|on-error|returning
+E13	document.error-on-error document.json-array document.json-array-length document.json-entry document.json-exists document.json-get*	members|arguments|null-policy|wrapper|on-empty|on-error|returning
+E13	document.json-insert document.json-key-exists document.json-keys document.json-object document.json-query document.json-remove	members|arguments|null-policy|wrapper|on-empty|on-error|returning
+E13	document.json-replace document.json-set document.json-value document.jsonb-array document.jsonb-array-length document.jsonb-exists	members|arguments|null-policy|wrapper|on-empty|on-error|returning
+E13	document.jsonb-get* document.jsonb-insert document.jsonb-key-exists document.jsonb-keys document.jsonb-object document.jsonb-query	members|arguments|null-policy|wrapper|on-empty|on-error|returning
+E13	document.jsonb-remove document.jsonb-replace document.jsonb-set document.jsonb-value document.no-json-entry document.null-*	members|arguments|null-policy|wrapper|on-empty|on-error|returning
+E13	document.returning	members|arguments|null-policy|wrapper|on-empty|on-error|returning
+E13	document.json-array-query document.jsonb-array-query	scalar-result-query|null-policy|returning
+E13	document.json-data document.jsonb-data	strict-serialized-value
+E14	document.xml-agg document.xml-aggregate-order	arguments|order|filter|document-options
+E14	document.is-document document.is-not-document	document
+E14	document.xml-attributes document.xml-comment document.xml-concat document.xml-element document.xml-exists document.xml-forest	name|attributes|content|passing
+E14	document.xml-parse-content document.xml-parse-document document.xml-pi document.xml-query document.xml-serialize-content document.xml-serialize-document	name|attributes|content|passing
+E14	document.xml-lexical	serialized-data
+E15	function.*	declared-name|typed-arguments
+M01	insert.update-where	action|predicate
+M01	insert.model-insert-get-update-where insert.model-insert-with-update-where	action-predicate
+M01	insert.conflict-nothing	arbiter
+M01	insert.target-where	arbiter|index-predicate
+M01	insert.model-insert-get-on-conflict insert.model-insert-with-on-conflict	arbiter-columns
+M01	insert.records insert.rows insert.values	columns|ordered-rows|ordered-cells
+M01	insert.select	columns|source-query
+M01	insert.model-insert-get-on-duplicate-key-ignore insert.model-insert-get-on-duplicate-key-update insert.model-insert-with-on-duplicate-key-ignore insert.model-insert-with-on-duplicate-key-update	conflict-action
+M01	insert.option-flags insert.option-update-where	conflict-action|ordered-operands
+M01	insert.conflict-constraint	constraint
+M01	insert.model-insert-get-default-values insert.model-insert-with-default-values	default-source
+M01	insert.model-insert-get-on-conflict-where insert.model-insert-with-on-conflict-where	index-predicate
+M01	insert.model-insert-returning-get-insert insert.model-insert-returning-with-insert	mutation-body
+M01	insert.model-insert-get-update-set insert.model-insert-with-update-set	ordered-assignments
+M01	insert.model-insert-get-with	ordered-ctes
+M01	insert.update-all-excluded insert.update-nonconflictingkey-excluded insert.update-nonkey-excluded insert.update-nonprimarykey-excluded	ordered-input-columns|arbiter-columns
+M01	insert.model-insert-get-values insert.model-insert-with-values	ordered-rows
+M01	insert.model-insert-returning-get-returning insert.model-insert-returning-with-returning	returning-projection
+M01	insert.text-overlay	source|replacement|start|length
+M01	insert.model-insert-get-select insert.model-insert-with-select	source-query
+M01	insert.defaults insert.model-insert-get-into insert.model-insert-with-into insert.target	target
+M01	insert.conflict-columns	target|arbiter-columns
+M01	insert.columns	target|columns
+M01	insert.any-ignore insert.any-update insert.conflict-update	target|conflict-action
+M01	insert.excluded insert.model-excluded-get-field insert.model-excluded-with-field	target-column
+M01	insert.set insert.update-set	target-column|assignment-value
+M01	insert.model-insert-get-columns insert.model-insert-with-columns	target-columns
+M01	insert.add-record insert.start-row	touched-record
+M02	update.append-conditions	connective|ordered-conditions
+M02	update.limit	count
+M02	update.model-update-returning-get-update update.model-update-returning-with-update	mutation-body
+M02	update.model-update-get-set update.model-update-with-set	ordered-assignments
+M02	update.model-update-get-with	ordered-ctes
+M02	update.add-order update.model-update-get-order-by update.model-update-with-order-by update.order update.order-position	ordered-sort-keys
+M02	update.and update.and-not update.model-update-get-where update.model-update-with-where update.or update.or-not	predicate
+M02	update.where	predicate
+M02	update.and-exists update.and-not-exists update.or-exists update.or-not-exists update.where-exists update.where-not-exists	query
+M02	update.model-update-get-from update.model-update-with-from	relation-sources
+M02	update.model-update-returning-get-returning update.model-update-returning-with-returning	returning-projection
+M02	update.model-update-get-limit update.model-update-with-limit	row-limit
+M02	update.append-source update.source	sources
+M02	update.model-update-get-table update.model-update-with-table	target
+M02	update.set-row-query	target-columns|source-query
+M02	update.set-row-value	target-columns|source-value
+M02	update.set update.set-null	target-columns|values
+M03	delete.append-conditions	connective|ordered-conditions
+M03	delete.limit	count
+M03	delete.model-delete-returning-get-delete delete.model-delete-returning-with-delete	mutation-body
+M03	delete.model-delete-get-with	ordered-ctes
+M03	delete.add-order delete.model-delete-get-order-by delete.model-delete-with-order-by delete.order delete.order-position	ordered-sort-keys
+M03	delete.and delete.and-not delete.model-delete-get-where delete.model-delete-with-where delete.or delete.or-not	predicate
+M03	delete.where	predicate
+M03	delete.and-exists delete.and-not-exists delete.or-exists delete.or-not-exists delete.where-exists delete.where-not-exists	query
+M03	delete.model-delete-get-using delete.model-delete-with-using	relation-sources
+M03	delete.model-delete-returning-get-returning delete.model-delete-returning-with-returning	returning-projection
+M03	delete.model-delete-get-limit delete.model-delete-with-limit	row-limit
+M03	delete.append-source delete.source	sources
+M03	delete.model-delete-get-from delete.model-delete-with-from	target
+M04	merge.default-values merge.delete merge.nothing	
+M04	merge.update	assignments
+M04	keyed-merge.columns merge.insert-columns	columns
+M04	merge.with	definitions
+M04	merge.override-system merge.override-user	identityColumn
+M04	merge.model-merge-get-on merge.model-merge-with-on	join-predicate
+M04	keyed-merge.key	keys
+M04	merge.model-merge-matched-get-delete merge.model-merge-matched-with-delete merge.model-merge-not-matched-by-source-get-delete merge.model-merge-not-matched-by-source-with-delete	match-action
+M04	merge.model-merge-get-when-not-matched-by-source merge.model-merge-with-when-not-matched-by-source	ordered-absent-source-clauses
+M04	merge.model-merge-get-when-not-matched merge.model-merge-with-when-not-matched	ordered-absent-target-clauses
+M04	merge.model-merge-matched-get-update-set merge.model-merge-matched-with-update-set merge.model-merge-not-matched-by-source-get-update-set merge.model-merge-not-matched-by-source-with-update-set	ordered-assignments
+M04	merge.model-merge-get-with	ordered-ctes
+M04	merge.model-merge-get-when-matched merge.model-merge-with-when-matched	ordered-matched-clauses
+M04	merge.model-merge-not-matched-get-values merge.model-merge-not-matched-with-values	ordered-rows
+M04	merge.by-source merge.by-target merge.delete-where merge.matched merge.model-merge-matched-get-where merge.model-merge-not-matched-by-source-get-where	predicate
+M04	merge.model-merge-not-matched-get-where	predicate
+M04	merge.returning	projection
+M04	keyed-merge.select	query
+M04	merge.clause-where merge.matched-delete merge.matched-update merge.new-insert merge.on-* merge.set	receiver|arguments
+M04	merge.set-null merge.set-scalar-reference merge.using-dual	receiver|arguments
+M04	merge.model-merge-get-using merge.model-merge-with-using	relation-sources
+M04	merge.on	target|source|predicate
+M04	merge.model-merge-get-into merge.model-merge-with-into	target
+M04	merge.model-merge-not-matched-get-columns merge.model-merge-not-matched-with-columns	target-columns
+M04	keyed-merge.values merge.insert-values	values
+N01	nested.multiset-agg nested.multiset-agg-distinct	arguments|order|shape
+N01	row.record	declared-fields|captured-values
+N01	nested.optional-row	items|presence-key|shape
+N01	nested.row	items|shape
+N01	row.components	items|types
+N01	row.constructor	items|types|conversions
+N01	row.compare row.membership row.null-test row.overlaps row.range row.subquery-compare	left|operands
+N01	nested.table-field	relation|ordered-fields|shape
+N01	row.static-mapping	row|declared-mapping
+N01	row.quantified	row|subquery|comparison|quantifier
+N01	row.collector	source|ordered-field-selectors
+N01	nested.collect nested.multiset	source|sort|shape
+N02	nested.json-table	document|row-path|passing|declared-columns
+N03	nested.xml-table	document|row-path|passing|declared-columns
+N04	composite.member	composite|member-path
+N04	composite.hierarchy composite.path sequence.declaration	declaration|qualified-name
+N04	enum.index	declared-labels|one-based-index
+N04	sequence.current sequence.next	qualified-sequence|type
+N04	row.record-key	schema|key-columns|captured-values
+N04	value.*	serialized-data
+N04	sequence.next-values	size|sequence
+N04	composite.construct	type|members|arguments
+N05	pg-type.cidr pg-type.citext pg-type.domain pg-type.enum pg-type.hstore pg-type.inet	qualified-name|declared-codec|captured-slot
+N05	pg-type.ltree pg-type.range	qualified-name|declared-codec|captured-slot
+N05	pg-type.range-contains	range|element
+Q01	select.not-null-test select.null-test	complete query
+Q01	select.into	destination table|source query
+Q01	query.qualify	input|condition|visibleProjection
+Q01	query.distinct-on	keys|selectionOrder|visibleProjection
+Q01	select.with-model	ordered CTE definitions|outer query
+Q01	select.append-fields select.append-from select.count select.distinct-projection select.filter-model select.from	ordered projection|from and join group|where, grouping, having, window and qualify|distinct policy
+Q01	select.from-model select.from-table select.get select.having select.one select.plain-distinct	ordered projection|from and join group|where, grouping, having, window and qualify|distinct policy
+Q01	select.projection select.read-fields select.replace-fields select.start select.where select.zero	ordered projection|from and join group|where, grouping, having, window and qualify|distinct policy
+Q01	select.hint select.option	owning query block|fixed profile text
+Q02	join.inverse-key join.kind-metadata	declared-metadata
+Q02	join.divide-*	dividend|divisor|on|returning
+Q02	join.project-as	grouped-relation|projection|alias
+Q02	join.complete-optional	join-stage|declared-keys
+Q02	join.model-*	joined-table|structural-operand
+Q02	join.natural	left|right|join-kind
+Q02	join.append join.by-kind join.cross join.cross-apply join.full join.inner	left|right|join-kind|qualification
+Q02	join.left join.natural-* join.on join.outer-apply join.right join.straight	left|right|join-kind|qualification
+Q02	join.membership	left|right|on
+Q02	join.using	left|right|ordered-columns
+Q02	join.on-key	left|right|ordered-foreign-columns|ordered-reference-columns
+Q02	join.path-endpoint	path
+Q02	join.extend-predicate	prior-join|predicate
+Q02	join.distinct-on-keys	select|ordered-keys
+Q02	join.index-hint	table|index-names|scope
+Q03	relation.table-alias-model	aliased relation
+Q03	relation.unnest	array
+Q03	sqlite.json_each sqlite.json_tree	document|optional-bound-root-path|relation-identity|declared-output
+Q03	relation.values	first-row|remaining-rows
+Q03	postgresql.declared-oid relation.rowid sqlite.unqualified-rowid	physical-table|bound-column
+Q03	relation.derived	query
+Q03	relation.table-identity	relation
+Q03	relation.table-alias	relation|alias|optional ordered column names
+Q03	relation.table-filter-exists	relation|correlated query
+Q03	relation.table-filter-fragment	relation|declared SQL predicate|typed holes
+Q03	relation.table-filter	relation|ordered predicates
+Q03	relation.record	rows
+Q03	relation.series-operands	series|start|end|step
+Q03	relation.generate-series	start|stop|optional-step
+Q03	relation.hint-model	table|hint
+Q03	relation.index-hint	table|index-names|scope
+Q03	relation.ordinal-model	table|ordinality
+Q03	relation.sample	table|size|method|unit|seed
+Q03	relation.with-ordinality	table-function|ordinality-column
+Q03	relation.rows-from	table-functions
+Q04	subquery.distinct-quantified	scalar-subject|quantifier|candidate-query
+Q04	subquery.compare	scalar-subquery|operator|value-or-quantified-query
+Q04	subquery.membership	single-value-query|candidate-query-or-records
+Q04	subquery.scalar	source-query
+Q04	subquery.range	subject-query|lower|upper
+Q05	cte.*	ordered CTE definitions|declared columns|body statement
+Q06	grouping.cube grouping.empty grouping.rollup grouping.sets	ordered grouping sets and ordered keys
+Q06	grouping.append grouping.apply grouping.distinct grouping.inspect grouping.inspect-distinct grouping.replace	query|grouping items or DISTINCT flag
+Q06	grouping.set-distinct	query|grouping items or DISTINCT flag
+Q07	window.*	parent|partition|order|lower-bound|upper-bound|exclusion
+Q08	set.*	left operand|right operand|local output ordering|local limit and offset|ordered CTE definitions
+Q09	order.key	field|direction|null-order
+Q09	order.preference	field|key|rank
+Q09	query.seek	ordering|values
+Q09	query.order	query|order-by
+Q09	query.fetch-percent query.fetch-ties query.limit query.offset	query|order-by|limit|offset
+Q10	query.lock query.lock-configuration	lock-strength|local-relations|wait|seconds
+Q10	view.check-option view.read-only	view-body|access-policy
+R01	r01.*	declared name|direction and type
+R02	r02.model.*	closed source declaration|selected typed operand
+R02	r02.entry.* r02.rollback-to-savepoint.to-savepoint	optional setting name|expression or savepoint
+R03	r03.block.statements r03.entry.begin	ordered statements
+X01	declared.table	frozen fragment|relation identity|static alias|ordered result shape
+X01	declared.list	ordered-children
+X01	declared.raw	profile|literal-text
+X01	declared.command	profile|nonreturning-role|ordered-template-occurrences
+X01	declared.inferred-field	profile|single-typed-scalar-hole
+X01	declared.result-query	static profile and SQL text|typed SQL holes in lexical order|declared ordered scalar outputs
+X01	declared.condition declared.field declared.fragment	static profile and text|typed expression children|ordered lexical hole occurrences
+X01	declared.storage	table-definition|profile|storage-clause|ordered-children
