@@ -41,6 +41,66 @@
               "Optional": false
             },
             {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparison",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
               "Name": "operation",
               "Type": "Korda.Orm.ComparisonKind",
               "RefKind": "none",
@@ -49,7 +109,7 @@
             },
             {
               "Name": "right",
-              "Type": "Korda.Orm.Query`1<!!0>",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -109,7 +169,7 @@
             },
             {
               "Name": "right",
-              "Type": "Korda.Orm.Field`1<!!0>",
+              "Type": "Korda.Orm.Query`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -120,7 +180,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Compare",
+          "MethodName": "IsDistinctFrom",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -131,14 +191,7 @@
               "Optional": false
             },
             {
-              "Name": "comparison",
-              "Type": "Korda.Orm.ComparisonKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "value",
+              "Name": "right",
               "Type": "!!0",
               "RefKind": "none",
               "Params": false,
@@ -150,6 +203,151 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsNotDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsNotDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsNotDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CARDINALITY"
+      ]
+    },
+    {
+      "OperationId": "subquery.distinct-quantified",
+      "FamilyId": "Q04",
+      "NodeKind": "QuantifiedComparison",
+      "OrderedChildRoles": [
+        "scalar-subject",
+        "quantifier",
+        "candidate-query"
+      ],
+      "BuilderTransition": "ExtendedRelationalOperations.IsDistinctFrom / IsNotDistinctFrom with Sql.Any / Sql.All",
+      "TypeRule": "Require one comparable scalar SQL type and identical conversion on both sides.",
+      "NullRule": "NULL equals NULL under null-safe equality. ANY of no rows is false and ALL of no rows is true.",
+      "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
+      "ScopeRule": "Scalar subqueries retain lexical scope and cardinality checks. MariaDB rejects outer references through a materialization boundary.",
+      "ResultShapeRule": "Non-null Boolean predicate.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.QuantifiedSubquery",
+      "Renderer": "Korda.Orm.SelectComparisonWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "ValuePolicy": "SQL identifiers and option keywords are structural. Scalar bind occurrences use the active writer.",
+      "Upstream": "org.jooq.SelectCorrelatedSubqueryStep. SelectImpl 3.21.10 throws on both quantified null-safe convenience methods; the independent SQL adaptation tests for a match or counterexample.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
           "MethodName": "Compare",
           "GenericArity": 1,
           "Parameters": [
@@ -161,15 +359,61 @@
               "Optional": false
             },
             {
-              "Name": "comparison",
+              "Name": "operation",
               "Type": "Korda.Orm.ComparisonKind",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             },
             {
-              "Name": "record",
-              "Type": "Korda.Orm.DynamicRecord",
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsNotDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -179,7 +423,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-CARDINALITY"
+        "Q04-QUANTIFIED-NULLS",
+        "Q04-QUANTIFIED-EMPTY",
+        "Q04-QUANTIFIED-VOLATILITY"
       ]
     },
     {
@@ -306,6 +552,951 @@
       ]
     },
     {
+      "OperationId": "subquery.range",
+      "FamilyId": "Q04",
+      "NodeKind": "Between",
+      "OrderedChildRoles": [
+        "subject-query",
+        "lower",
+        "upper"
+      ],
+      "BuilderTransition": "ExtendedRelationalOperations.Between / BetweenSymmetric / NotBetween / NotBetweenSymmetric and SelectBetweenStep.And",
+      "TypeRule": "One orderable SQL cell per query or record, with matching carrier, conversion and compatible nullability.",
+      "NullRule": "Each empty scalar result is NULL. Preserve three-valued inclusive bounds, reversal and negation.",
+      "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
+      "ScopeRule": "Scalar subqueries retain lexical scope and cardinality checks. MariaDB rejects outer references through a materialization boundary.",
+      "ResultShapeRule": "Nullable scalar predicate.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Between",
+      "Renderer": "Korda.Orm.SelectComparisonWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "ValuePolicy": "SQL identifiers and option keywords are structural. Scalar bind occurrences use the active writer.",
+      "Upstream": "org.jooq.SelectCorrelatedSubqueryStep. SelectImpl 3.21.10 declares but throws for these methods. The one-cell SQL adaptation materializes each bound separately.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Q04-RANGE-NULLS",
+        "Q04-RANGE-CARDINALITY",
+        "Q04-RANGE-VOLATILITY",
+        "Q04-RECORD-CELL"
+      ]
+    },
+    {
       "OperationId": "subquery.scalar",
       "FamilyId": "Q04",
       "NodeKind": "ScalarSubquery",
@@ -388,80 +1579,364 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition between(R minValue, R maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.3eb67fb1b7609c6e5598c3d3",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStep<R> between(R minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cd7276d99e81eea0f2f1ecf7",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStep<R> between(Select<? extends R> minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cec1f297988523d960846a29",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition between(Select<? extends R> minValue, Select<? extends R> maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Between",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.53b879fa4ea02f12dc2eb6b4",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition betweenSymmetric(Select<? extends R> minValue, Select<? extends R> maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.b052f483ef73f7e051c03955",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition betweenSymmetric(R minValue, R maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.c349225737096961f8f95123",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStepR<R> betweenSymmetric(R minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.cb6da065c66e5adb9bdea5cb",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStepR<R> betweenSymmetric(Select<? extends R> minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "BetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.5147ae4a9058d5876622c15d",
@@ -1589,19 +3064,12 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Compare",
+          "MethodName": "IsDistinctFrom",
           "GenericArity": 1,
           "Parameters": [
             {
               "Name": "left",
               "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "operation",
-              "Type": "Korda.Orm.ComparisonKind",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1618,27 +3086,75 @@
         }
       ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.6df7f2197848375e8b5f785e",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition isDistinctFrom(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.fe07a853edbdaaea828fc59e",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition isDistinctFrom(QuantifiedSelect<? extends R> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.distinct-quantified",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.58db3930124c0ace10dcc914",
@@ -1650,19 +3166,12 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Compare",
+          "MethodName": "IsNotDistinctFrom",
           "GenericArity": 1,
           "Parameters": [
             {
               "Name": "left",
               "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "operation",
-              "Type": "Korda.Orm.ComparisonKind",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1679,27 +3188,75 @@
         }
       ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.c7ca6ba80e816c2f0953af89",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition isNotDistinctFrom(QuantifiedSelect<? extends R> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.distinct-quantified",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsNotDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.f0e1f598547a6c035be0bb96",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition isNotDistinctFrom(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "IsNotDistinctFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.5293f3d069f9aae0f154003a",
@@ -2456,80 +4013,364 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notBetween(R minValue, R maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.5c8debd77100bc1fbef42b53",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notBetween(Select<? extends R> minValue, Select<? extends R> maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.d38a5b697b1e80458ef0cf7e",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStepR<R> notBetween(Select<? extends R> minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.ef86adce026c2dbe1039bcb9",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStepR<R> notBetween(R minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetween",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.2aeddb5bb4bd760adf8e6a24",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStepR<R> notBetweenSymmetric(Select<? extends R> minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.73d8f3886dfa52ebbff16879",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "BetweenAndStepR<R> notBetweenSymmetric(R minValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+          "MethodName": "And",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.7423c2ae5bc4d0d6240ab033",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notBetweenSymmetric(R minValue, R maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.b20dc3cf2fa3c41c034e942d",
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notBetweenSymmetric(Select<? extends R> minValue, Select<? extends R> maxValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "subquery.range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NotBetweenSymmetric",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "lower",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "upper",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 unconditionally throws UnsupportedOperationException on the corresponding convenience method. Any provided degree-one SQL operation is independently validated against its predicate semantics."
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.09a8c3eb545b466dd2de2605",

@@ -17,6 +17,7 @@ internal static class ExpansionSqlWriter
 
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
+        if (SelectComparisonWriter.TryWrite(node, writer)) return true;
         switch (node)
         {
             case TableProjectionNode relation:

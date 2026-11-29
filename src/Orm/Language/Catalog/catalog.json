@@ -199,7 +199,7 @@
     },
     {
       "Path": "operations/Q04.json",
-      "Sha256": "dafd2765f76dee8ed4a078ba446f72a13b767d9adb7b1df8daa5ab35c8e8f05c"
+      "Sha256": "e6b0ab2d7f87148f42ea1153ee086c48acac9acaa5bf5c93ab30b893950d3f42"
     },
     {
       "Path": "operations/Q05.json",
@@ -259,19 +259,19 @@
     },
     {
       "Path": "profiles/mariadb-11.8.json",
-      "Sha256": "a3d6fb92d09351524d79225b77720dddace7fa25300beffcdfb17056a1f87681"
+      "Sha256": "20058db4e06d1691e28256c0bb5d4e9f6191b7950e13c187495dc5d78434e8e2"
     },
     {
       "Path": "profiles/mysql-8.4.json",
-      "Sha256": "a5b3cf45ea5d012dbbf863b82e24d9cd7fa5156d7bd520d5a5c61281f7488bf0"
+      "Sha256": "246159c1dad0c0d21e37fa0313e6aed5595efa142fab29d2765e6fcc309fcbe3"
     },
     {
       "Path": "profiles/postgresql-18.json",
-      "Sha256": "7fd11198652412da16bb29be5831cb2dbcc76fc44a8e1136d222588f047350be"
+      "Sha256": "624cc3c0ed9d643df1eb65ca70e06a1d9a782b27362dadb123453425b3ddc290"
     },
     {
       "Path": "profiles/sqlite-3.45.json",
-      "Sha256": "758a8391f127da3502c460ff74fa1bf75ccb12efba3f837ea05603d24fe8f893"
+      "Sha256": "424f5fe9d170778cef2fb826ed2e7324ed070c463802f200f7ba906552d59d6e"
     }
   ]
 }

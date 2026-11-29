@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "26f3afd2370652b38c1985a7561f8b24827100cf5bbfcf4e58af80c7aa7d10ee";
+    internal const string Hash = "93870b8e744c47d0a56e3c14f8a38c2142476229cf4100c6d73d65296ee19dd4";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -4505,8 +4505,12 @@ internal static class ExpansionCatalog
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.distinct-quantified", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-quantifier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.range", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-range", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("temporal.dateAdd", "temporal.dateAdd", SqlCapabilityState.Emulated,
@@ -9212,8 +9216,12 @@ internal static class ExpansionCatalog
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.distinct-quantified", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-quantifier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.range", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-range", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("temporal.dateAdd", "temporal.dateAdd", SqlCapabilityState.Emulated,
@@ -13874,8 +13882,12 @@ internal static class ExpansionCatalog
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.distinct-quantified", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-quantifier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.range", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-range", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("temporal.dateAdd", "temporal.dateAdd", SqlCapabilityState.Emulated,
@@ -18541,8 +18553,12 @@ internal static class ExpansionCatalog
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.distinct-quantified", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-quantifier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.range", "default", SqlCapabilityState.Emulated,
+            ["scope.lexical", "subquery.shape"], "select.materialized-range", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("temporal.dateAdd", "temporal.dateAdd", SqlCapabilityState.Emulated,
