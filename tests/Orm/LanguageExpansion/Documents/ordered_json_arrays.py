@@ -4,13 +4,13 @@ from pathlib import Path
 import subprocess
 
 
-def verify(client, family, directory):
+def verify(client, family, directory, env=None):
     prefix = 'MySql' if family=='mysql' else 'MariaDb'
     expressions = {p.stem.split('-')[-1]:p.read_text() for p in Path(directory).glob(prefix+'-ordered-json-*.sql')}
     def string(value):
         return 'NULL' if value is None else f"CONVERT(X'{value.encode().hex()}' USING utf8mb4)"
     def probe(which, rows, cap, expected, *, overflow=False, integer_type="BIGINT", unordered=False):
-        sql = f"""SET NAMES utf8mb4; USE mysql; CREATE TEMPORARY TABLE matrix_ordered
+        sql = f"""SET NAMES utf8mb4; CREATE TEMPORARY TABLE matrix_ordered
 (k INTEGER, v {integer_type}, t TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci, j LONGTEXT, b TINYINT);"""
         if rows:
             sql+='INSERT INTO matrix_ordered VALUES '+','.join('('+','.join([
@@ -20,7 +20,7 @@ def verify(client, family, directory):
         # MySQL must retain native JSON when the materialized column is nested.
         nested='JSON_ARRAY(result)' if family=='mysql' else "JSON_ARRAY(JSON_EXTRACT(result,'$'))"
         sql+=f'SELECT result,{nested} FROM matrix_readback;'
-        run=subprocess.run([*client,'--batch','--raw','--skip-column-names','--default-character-set=utf8mb4'],input=sql,text=True,capture_output=True)
+        run=subprocess.run([*client,'--batch','--raw','--skip-column-names','--default-character-set=utf8mb4'],input=sql,text=True,capture_output=True,env=env)
         if overflow:
             assert run.returncode and 'ERROR 1242 (21000)' in run.stderr,(prefix,which,run.stderr,run.stdout)
             return
@@ -61,6 +61,40 @@ def verify(client, family, directory):
     markers=','.join('@operand' for _ in range(statement.count('?')))
     setup=f"SET SESSION group_concat_max_len=64;SET @sql=CONVERT(X'{statement.encode().hex()}' USING utf8mb4);PREPARE s FROM @sql;"
     query=setup+f'SET @operand=CAST(-22 AS SIGNED);EXECUTE s USING {markers};SET @operand=NULL;EXECUTE s USING {markers};DEALLOCATE PREPARE s;'
-    run=subprocess.run([*client,'--batch','--raw','--skip-column-names'],input=query,text=True,capture_output=True)
+    run=subprocess.run([*client,'--batch','--raw','--skip-column-names'],input=query,text=True,capture_output=True,env=env)
     assert run.returncode==0 and [json.loads(i) for i in run.stdout.splitlines()]==[[-22],[None]],(prefix,run.stderr,run.stdout)
     print(f'{prefix} verified signed integer DISTINCT, full numeric order, exact payload bytes, NULLs and materialized JSON arrays.')
+
+
+def verify_low_packet(client,directory,env=None):
+    """Run on an isolated connection with max_allowed_packet already configured to 4096."""
+    expressions={p.stem.split('-')[-1]:p.read_text() for p in Path(directory).glob('MySql-ordered-json-*.sql')}
+    def execute(statement, expected, *, error=False):
+        cli=[*client,'--batch','--skip-column-names','--raw']
+        prefix='SET NAMES utf8mb4; SET SESSION group_concat_max_len=8192; SET SESSION cte_max_recursion_depth=2000; '
+        run=subprocess.run(cli,input=prefix+statement+'; SHOW WARNINGS;',capture_output=True,text=True,env=env)
+        if error:
+            assert run.returncode and 'ERROR 1242 (21000)' in run.stderr,(run.stderr,run.stdout[-100:])
+        else:
+            assert run.returncode==0 and len(run.stdout.splitlines())==1,(run.stderr,run.stdout[-200:])
+            assert json.loads(run.stdout)==expected,(len(run.stdout),expected if not isinstance(expected,list) else len(expected))
+    execute('SELECT @@session.max_allowed_packet',4096)
+    for n in (840,841,842):
+        prefix=f'WITH RECURSIVE matrix_ordered(v) AS (SELECT 0 UNION ALL SELECT v+1 FROM matrix_ordered WHERE v<{n-1})'
+        numbers=list(reversed(range(n)))
+        for key,expected in [('unique',numbers),('wrapper',[numbers]),('doublewrapper',[[numbers]])]:
+            size=len(json.dumps(expected,separators=(', ',': ')))
+            select='SELECT '+expressions[key]+' AS j FROM matrix_ordered'
+            for statement in [prefix+' '+select,prefix+', checked_json AS ('+select+') SELECT j FROM checked_json',
+                              prefix+' SELECT j FROM ('+select+') AS checked_json',
+                              'CREATE TEMPORARY TABLE packet_json AS '+prefix+' '+select+'; SELECT j FROM packet_json']:
+                execute(statement,expected,error=size>4096)
+
+    # Two strings have canonical width 4096 (the comma carries one space).
+    for second in (2044,2045):
+        table=f"(SELECT 1 k,1 v,REPEAT('a',2044) t UNION ALL SELECT 2,2,REPEAT('b',{second})) AS matrix_ordered"
+        execute('SELECT '+expressions['text']+' FROM '+table,['a'*2044,'b'*second],error=second!=2044)
+    # Serializing a singleton can itself produce zero bytes plus warning 1301.
+    # The aggregate must recognize that native failure before emitting JSON.
+    execute('SELECT '+expressions['text']+" FROM (SELECT 1 k,1 v,REPEAT('a',4093) t) AS matrix_ordered",None,error=True)
+    print('MySQL 4096-byte packets verified canonical direct, derived, CTE and unary nested array widths.')

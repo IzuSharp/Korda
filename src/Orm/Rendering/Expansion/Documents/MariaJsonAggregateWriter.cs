@@ -36,17 +36,20 @@ internal static class MariaJsonAggregateWriter
             if (sort.Nulls != NullOrder.Unspecified)
                 SqlSemanticBuilder.RequireDuplicable(sort.Expression, "document.aggregate.repeated-order", profile);
         var value = node.Arguments[^1];
-        string? kind = SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value;
+        var type = SqlSemanticBuilder.RelationalFieldType(value);
+        string? kind = type?.Id.Value;
         if (kind is not ("json" or "boolean" or "int16" or "int32" or "int64" or "text"))
             throw Unsupported(profile, "scalar-encoding");
-        if (node.Distinct && kind is not ("int16" or "int32" or "int64"))
+        if (node.Distinct && (kind is not ("int16" or "int32" or "int64") ||
+            type!.Facets.Domain is not null || type.Facets.ElementType is not null ||
+            SqlSemanticBuilder.EffectiveConversion(value) is not (null or "cast.int16.checked" or "cast.int32.checked")))
             throw Unsupported(profile, "distinct-input");
         if (node.Distinct && node.WithinGroup.Any(s => !QueryExpressions.Equivalent(value,s.Expression)))
             throw Unsupported(profile, "distinct-order");
         return kind;
     }
 
-    internal static void Write(AggregateCallNode node, ISqlWriter writer)
+    internal static void Write(AggregateCallNode node, ISqlWriter writer, int enclosingBytes = 0)
     {
         string kind = Validate(node,writer.Profile);
         bool obj = node.Operation == AggregateId.JsonObjectAgg;
@@ -59,8 +62,8 @@ internal static class MariaJsonAggregateWriter
             if (SqlSemanticBuilder.RelationalFieldType(key)?.Id.Value != "text") throw Unsupported(writer.Profile, "key-encoding");
             WriteObject(() => Utf8Text(() => writer.Visit(key, 0), writer), Value, writer);
         }
-        else if (node.Distinct) WriteDistinctInteger(Value, Order, writer);
-        else WriteArray(Value, Order, writer);
+        else if (node.Distinct) WriteDistinctInteger(Value, Order, writer, enclosingBytes);
+        else WriteArray(Value, Order, writer, enclosingBytes);
         if (mysql) writer.Write(" AS JSON)");
 
         void Value() => WriteValue(kind, () => writer.Visit(value, 0), writer);
@@ -99,17 +102,26 @@ internal static class MariaJsonAggregateWriter
     private static void Utf8Text(Action operand, ISqlWriter w)
     {
         void Utf8() { w.Write("CONVERT("); operand(); w.Write(" USING utf8mb4)"); }
-        w.Write("CASE WHEN CHARSET("); operand(); w.Write(") = 'binary' AND BINARY ");
-        Utf8(); w.Write(" <> BINARY "); operand(); Overflow(w); w.Write(" "); Utf8(); w.Write(" END");
+        w.Write("CASE WHEN CHARSET("); operand(); w.Write(") = 'binary' AND CAST(");
+        Utf8(); w.Write(" AS BINARY) <> CAST("); operand(); w.Write(" AS BINARY)"); Overflow(w); w.Write(" "); Utf8(); w.Write(" END");
     }
 
-    internal static void WriteArray(Action value, Action order, ISqlWriter w)
+    internal static void WriteArray(Action value, Action order, ISqlWriter w, int enclosingBytes = 0)
     {
         void Cell() { w.Write("JSON_ARRAY("); value(); w.Write(")"); }
         // Each cell includes two brackets. Its payload plus a separator is length-1.
         // The empty group has a NULL SUM and returns SQL NULL through GROUP_CONCAT.
         w.Write("CASE WHEN COUNT(*) <> COUNT("); Cell();
-        w.Write(") OR SUM(OCTET_LENGTH("); Cell();
+        w.Write(")");
+        if (w.Profile.Family == DatabaseFamily.MySql)
+        {
+            // MySQL emits a space after each comma in its native JSON serialization.
+            // The full wire array is exactly the sum of the bracketed singleton widths.
+            // On an oversized singleton MySQL may return length zero with warning 1301.
+            w.Write(" OR COUNT(*)<>COUNT(OCTET_LENGTH("); Cell(); w.Write(")) OR MIN(OCTET_LENGTH("); Cell();
+            w.Write("))<3 OR SUM(OCTET_LENGTH("); Cell(); w.Write("))+" + enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + ">@@session.max_allowed_packet");
+        }
+        w.Write(" OR SUM(OCTET_LENGTH("); Cell();
         w.Write(") - 1) - 1 > LEAST(@@session.group_concat_max_len, @@session.max_allowed_packet - 2)");
         Overflow(w);
         // Add brackets after GROUP_CONCAT. Native JSON_ARRAYAGG declares only the
@@ -118,7 +130,7 @@ internal static class MariaJsonAggregateWriter
         Cell(); w.Write(") - 2)"); order(); w.Write(" SEPARATOR ','), ']') END");
     }
 
-    private static void WriteDistinctInteger(Action value, Action order, ISqlWriter w)
+    private static void WriteDistinctInteger(Action value, Action order, ISqlWriter w, int enclosingBytes)
     {
         // A signed SQL integer has one decimal spelling and its JSON token occupies
         // 1..20 octets. Sum the actual distinct input widths via the five bits of
@@ -135,7 +147,14 @@ internal static class MariaJsonAggregateWriter
             Cell(); w.Write(")-2) & " + bit + ")<>0 THEN "); value(); w.Write(" END)");
         }
         w.Write("+COUNT(DISTINCT "); value(); w.Write(")+5*(COUNT(*)>COUNT("); value();
-        w.Write("))-1)>LEAST(@@session.group_concat_max_len,@@session.max_allowed_packet-2)");
+        w.Write("))-1)>LEAST(@@session.group_concat_max_len,CAST(@@session.max_allowed_packet AS DECIMAL(20,0))");
+        if (w.Profile.Family == DatabaseFamily.MySql)
+        {
+            // A compact payload needs two brackets and a space for each of n-1
+            // commas on the wire: canonical array width = compact + n + 1.
+            w.Write("-COUNT(DISTINCT "); value(); w.Write(")-(COUNT(*)>COUNT("); value(); w.Write("))-1-" + enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")");
+        }
+        else w.Write("-2)");
         Overflow(w);
         w.Write(" CONCAT('[',GROUP_CONCAT(DISTINCT SUBSTRING("); Cell();
         w.Write(",2,CHAR_LENGTH("); Cell(); w.Write(")-2)"); order(); w.Write(" SEPARATOR ','),']') END");

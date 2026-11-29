@@ -7,6 +7,7 @@ internal static class StoredAggregateInputs
     internal static void Validate(SqlNode root, SqlProfile profile)
     {
         if (profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) return;
+        MySqlJsonPacket.ValidateConsumers(root,profile);
         var seen = new HashSet<SqlNode>(ReferenceEqualityComparer.Instance);
         var stored = new HashSet<RelationId>();
         var ctes = new Dictionary<CteId, QueryNode>();

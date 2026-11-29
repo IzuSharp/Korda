@@ -25,6 +25,23 @@ internal static class OrderedJsonArrayCases
 
         StoredAggregateInputs.Validate(Sql.Select(Sql.JsonArrayAggDistinct(number)).From(table).Node,profile);
         Save("unique",Sql.JsonArrayAggDistinct(number).OrderBy(number.Desc(NullOrder.First)));
+        if (profile.Family==DatabaseFamily.MySql)
+        {
+            var aggregate=Sql.JsonArrayAggDistinct(number).OrderBy(number.Desc(NullOrder.First));
+            Save("wrapper",Sql.JsonArray(aggregate));
+            Save("doublewrapper",Sql.JsonArray(Sql.JsonArray(aggregate)));
+            Reject(() => StoredAggregateInputs.Validate(Sql.Select(Sql.JsonQuery(aggregate,Sql.Literal("$")).WithUnconditionalWrapper()).From(table).Node,profile),
+                "document.aggregate.mysql-enclosing-packet");
+            var groups=Sql.Select(aggregate.As("j")).From(table);
+            var derived=groups.AsTable("arrays");
+            var reference=derived.Column("j",Sql.NullableJsonType);
+            Reject(() => StoredAggregateInputs.Validate(Sql.Select(Sql.JsonArray(reference)).From(derived).Node,profile),
+                "document.aggregate.mysql-enclosing-packet");
+            var definition=Sql.Cte("arrays",groups);
+            var cte=definition.As("d");
+            Reject(() => StoredAggregateInputs.Validate(Sql.Select(Sql.JsonArray(cte.Column("j",Sql.NullableJsonType))).From(cte).With(definition).Node,profile),
+                "document.aggregate.mysql-enclosing-packet");
+        }
         Save("unordered",Sql.JsonArrayAggDistinct(number));
         var small = table.Column("v",SqlTypes.NullableInt16);
         var standard = table.Column("v",SqlTypes.NullableInt32);
@@ -38,6 +55,13 @@ internal static class OrderedJsonArrayCases
         Reject(() => w.Render(Sql.JsonArrayAggDistinct(number).OrderBy(key.Desc()).Node),"document.aggregate.distinct-order");
         Reject(() => w.Render(Sql.JsonArrayAggDistinct(number).AbsentOnNull().Node),"document.aggregate.omitted-null-array");
         Reject(() => StoredAggregateInputs.Validate(Sql.Select(Sql.JsonArrayAggDistinct(text)).From(table).Node,profile),
+            "document.aggregate.distinct-input");
+        var baseCall=(AggregateCallNode)Sql.JsonArrayAggDistinct(number).Node;
+        var original=(ColumnNode)number.Node;
+        Reject(() => MariaJsonAggregateWriter.Validate(baseCall with { Arguments=[original with { ConversionId="fixture.unknown" }] },profile),
+            "document.aggregate.distinct-input");
+        Reject(() => MariaJsonAggregateWriter.Validate(baseCall with { Arguments=[original with
+            { Type=original.Type with { Facets=original.Type.Facets with { Domain="fixture.domain" } } }] },profile),
             "document.aggregate.distinct-input");
         var captured=Sql.Value((long?)12,SqlTypes.NullableInt64);
         var bindings=new List<SlotId>();

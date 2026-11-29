@@ -31,7 +31,7 @@ internal static class JsonFunctionWriter
         {
             if (op is FunctionId.JsonArray or FunctionId.JsonbArray && node.Arguments is [QueryNode query])
                 JsonArrayQueryWriter.Write(node, query, writer);
-            else WriteConstructor();
+            else if (!MySqlJsonPacket.TryWriteUnary(node,writer)) WriteConstructor();
             return;
         }
         if (options && sqlite && op is FunctionId.JsonQuery or FunctionId.JsonValue)

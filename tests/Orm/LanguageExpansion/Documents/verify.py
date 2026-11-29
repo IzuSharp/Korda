@@ -114,7 +114,7 @@ def verify_mysql(client, family, version, directory):
         prepared_client = [*client, "--database=" + sorted(databases)[0]]
     if family == "mysql":
         mysql_json_value.verify(prepared_client, directory)
-    ordered_json_arrays.verify(client, family, directory)
+    ordered_json_arrays.verify(prepared_client, family, directory)
     mysql_document_paths.verify(prepared_client, family, directory)
     label = "MySql" if family == "mysql" else "MariaDb"
     assert run((directory / (label + "-inspection.sql")).read_text()).split("\t") == ["17", "23", "<r/>", "29"]
@@ -177,6 +177,8 @@ def main():
                         "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
         verify_sqlite(sql)
+        if low_packet := os.environ.get("KORDA_DOCUMENT_MYSQL_LOW_PACKET_CLIENT"):
+            ordered_json_arrays.verify_low_packet(shlex.split(low_packet),sql)
         if sys.argv[1:]:
             verify_postgres(sys.argv[1:], sql)
         for name, variable, version in [("mysql", "KORDA_DOCUMENT_MYSQL_CLIENT", "8.4."),
