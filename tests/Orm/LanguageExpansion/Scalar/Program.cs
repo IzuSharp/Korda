@@ -1,0 +1,149 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.Json;
+
+namespace Korda.Orm.ScalarTests;
+
+internal static class Program
+{
+    public static void Main(string[] args)
+    {
+        Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        using var stream = File.Create(args[0]);
+        using var output = new Utf8JsonWriter(stream);
+        output.WriteStartArray();
+        Sqlite("bits", Sql.BitAnd(6, 3));
+        Sqlite("signed-and", Sql.BitAnd(int.MinValue, -1));
+        Sqlite("signed-xor", Sql.BitXor(int.MinValue, -1));
+        Sqlite("shift", Sql.Shl(1, 3));
+        Sqlite("shift-width", Sql.Shl(1, 31));
+        Sqlite("shift-right", Sql.Shr(-8, 2));
+        Sqlite("null-bits", Sql.BitAndNullable((int?)null, 7));
+        Sqlite("substring", Sql.Substring("a😀cd", 2, 2));
+        Sqlite("substring-zero", Sql.Substring("a😀cd", 2, 0));
+        Sqlite("replace", Sql.Replace("aabb", "a", "z"));
+        Sqlite("remove", Sql.Replace("aabb", "a"));
+        Sqlite("bytes", Sql.OctetLength("😀"));
+        byte[] bytes = [0, 65, 255];
+        var frozen = Sql.BinarySubstring(bytes, 2, 2);
+        bytes[1] = 42;
+        Sqlite("binary", frozen);
+        Sqlite("binary-length", Sql.BinaryLength(bytes));
+        Sqlite("binary-cat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 65, 0 }));
+        Sqlite("leap", Sql.DateAdd(new DateOnly(2024, 2, 28), 1));
+        Sqlite("date-sub", Sql.DateSub(new DateOnly(2024, 3, 1), 1));
+        Sqlite("date-null", Sql.DateAddNullable((DateOnly?)null, 3));
+        Sqlite("year", Sql.Year(new DateOnly(2024, 2, 29)));
+        Sqlite("schema", Sql.CurrentSchema());
+        var uuid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
+        Sqlite("uuid-bytes", Sql.UuidToBin(uuid));
+        Sqlite("uuid-roundtrip", Sql.BinToUuid(Sql.UuidToBin(uuid)));
+        Sqlite("uuid-null", Sql.BinToUuidNullable((byte[]?)null));
+        Sqlite("new-uuid", Sql.Uuid());
+        Check(SqlSemanticBuilder.Effects(Sql.Uuid().Node).Volatility == SqlVolatility.Volatile, "UUID must execute in SQL.");
+        Check(SqlSemanticBuilder.Effects(Sql.CurrentSchema().Node).Volatility == SqlVolatility.StablePerStatement, "System operation volatility.");
+        Check(Render(Sql.Power(2D, 3D), DatabaseFamily.PostgreSql).Sql == "POWER(?, ?)", "POWER has two data occurrences.");
+        Check(Render(Sql.Sin(0D), DatabaseFamily.MySql).Sql == "SIN(?)", "SIN argument must be bound.");
+        Check(Render(Sql.DateAdd(new DateOnly(2024, 2, 28), 1), DatabaseFamily.MariaDb).Sql ==
+            "DATE_ADD(?, INTERVAL ? DAY)", "DATE_ADD days are data, the unit is grammar.");
+        Check(Render(Sql.CurrentSchema(), DatabaseFamily.PostgreSql).Sql == "CURRENT_SCHEMA", "PG system expression.");
+        Check(Render(Sql.CurrentSchema(), DatabaseFamily.MySql).Sql == "DATABASE()", "MySQL uses the active database.");
+        Check(Render(Sql.UuidToBin(uuid), DatabaseFamily.PostgreSql).Sql ==
+            "DECODE(REPLACE(CAST(? AS TEXT), '-', ''), 'hex')", "PG UUID network byte order.");
+        Expect("KORM-QUERY-002", () => Sql.Shl(1, 32));
+        Expect("KORM-QUERY-002", () => Sql.Shr(1, -1));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Sin(0D), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.BinaryMd5(bytes), DatabaseFamily.Sqlite));
+        var column = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
+        Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.BinaryLength,
+            [column.Node], [column.TypeDescriptor], SqlTypes.Int32.Descriptor));
+        Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.Sin,
+            [], [], SqlTypes.NullableFloat64.Descriptor));
+        Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.BitNot,
+            [column.Node], [column.TypeDescriptor], SqlTypes.NullableInt32.Descriptor));
+        output.WriteEndArray();
+
+        void Sqlite<T>(string id, Field<T> field)
+        {
+            var writer = Render(field, DatabaseFamily.Sqlite);
+            output.WriteStartObject();
+            output.WriteString("case", id);
+            output.WriteString("sql", writer.Sql);
+            output.WritePropertyName("arguments");
+            output.WriteStartArray();
+            var visitor = new Arguments(output);
+            foreach (var occurrence in writer.Parameters)
+                field.Captured.Accept(occurrence, visitor);
+            output.WriteEndArray();
+            output.WriteEndObject();
+        }
+    }
+
+    private sealed class Arguments(Utf8JsonWriter writer) : IParameterValueVisitor
+    {
+        public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
+        {
+            writer.WriteStartObject();
+            writer.WriteString("type", type.Descriptor.Id.Value);
+            switch (value)
+            {
+                case null: writer.WriteNull("value"); break;
+                case int i: writer.WriteNumber("value", i); break;
+                case double d: writer.WriteNumber("value", d); break;
+                case string s: writer.WriteString("value", s); break;
+                case DateOnly date: writer.WriteString("value", date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)); break;
+                case byte[] bytes: writer.WriteString("value", Convert.ToHexString(bytes)); break;
+                case Guid guid: writer.WriteString("value", guid.ToString("D")); break;
+                default: throw new InvalidOperationException("Unexpected fixture carrier.");
+            }
+            writer.WriteEndObject();
+        }
+    }
+
+    private static Writer Render<T>(Field<T> field, DatabaseFamily family)
+    {
+        var writer = new Writer(family);
+        writer.Visit(field.Node, 0);
+        return writer;
+    }
+
+    private sealed class Writer(DatabaseFamily family) : ISqlWriter
+    {
+        private readonly StringBuilder output = new();
+        public string Sql => output.ToString();
+        public List<ParameterOccurrence> Parameters { get; } = [];
+        public SqlProfile Profile { get; } = new(family, new(1, 0), new(99, 0), PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+        public void Write(string sql) => output.Append(sql);
+        public void Visit(SqlNode node, int parentPrecedence)
+        {
+            switch (node)
+            {
+                case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); return;
+                case FunctionNode f when ScalarFunctionWriter.TryWrite(f, this): return;
+                default: throw new InvalidOperationException("Unexpected scalar fixture node.");
+            }
+        }
+        public string Quote(SqlName name) => throw new InvalidOperationException("No identifiers in fixture.");
+        public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
+        public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        {
+            Parameters.Add(new(slot, elementIndex, Parameters.Count, string.Empty, type) { Constraint = constraint });
+            return "?";
+        }
+    }
+
+    private static void Expect(string code, Action action)
+    {
+        try { action(); }
+        catch (KordaOrmException error) when (error.Code == code) { return; }
+        catch (ArgumentException error) when (Equals(error.Data["KordaCode"], code)) { return; }
+        throw new InvalidOperationException("Missing diagnostic " + code);
+    }
+
+    private static void Check(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+}
