@@ -72,15 +72,23 @@ internal static class RenderCases
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) dropIndex = dropIndex.On(name);
             SqlNode[] operations = [create.Node, view.Node, index.Node, Sql.DropView("ddl_view").ToCommand().Node,
                 dropIndex.ToCommand().Node, Sql.DropTable(name).ToCommand().Node];
-            var lines = new List<string>();
-            foreach (var operation in operations)
-            {
-                var writer = new Writer(family);
-                if (!DdlStatementRenderer.TryWrite(operation, writer)) throw new InvalidOperationException("Expected DDL.");
-                lines.Add(writer.Sql);
-            }
-            File.WriteAllLines(Path.Combine(directory, family + ".sql"), lines);
+            WriteOperations(directory, family + ".sql", operations, family);
+            WriteOperations(directory, family + ".tx.sql",
+                [Sql.StartTransaction().Node, Sql.Savepoint("ddl_sp").Node, Sql.Rollback().ToSavepoint("ddl_sp").Node,
+                 Sql.ReleaseSavepoint("ddl_sp").Node, Sql.Commit().Node, Sql.Rollback().Node], family);
         }
+    }
+
+    private static void WriteOperations(string directory, string filename, SqlNode[] operations, DatabaseFamily family)
+    {
+        var lines = new List<string>();
+        foreach (var operation in operations)
+        {
+            var writer = new Writer(family);
+            if (!DdlStatementRenderer.TryWrite(operation, writer)) throw new InvalidOperationException("Expected DDL.");
+            lines.Add(writer.Sql);
+        }
+        File.WriteAllLines(Path.Combine(directory, filename), lines);
     }
 
     private static void Expect(DatabaseFamily family, SqlNode node, string expected)
