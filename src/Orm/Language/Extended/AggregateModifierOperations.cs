@@ -30,6 +30,25 @@ public static class AggregateModifierOperations
     public static Field<T> OrderBy<T>(this Field<T> value, params SortField[] fields) =>
         Ordered(value, fields, false);
 
+    /// <summary>Sets a GROUP_CONCAT separator, retaining its captured operand.</summary>
+    public static Field<string?> Separator(this Field<string?> value, Field<string> separator)
+    {
+        var node = SqlSemanticBuilder.AsAggregate(value.Node);
+        if (node.Operation != AggregateId.GroupConcat || node.Arguments.Length != 1)
+            throw SqlSemanticBuilder.InvalidAggregate("GROUP_CONCAT accepts a single separator.");
+        if (separator.TypeDescriptor.Id.Value != "text") throw SqlSemanticBuilder.UnsupportedType("GroupConcat.Separator");
+        return new(value.Type, node with { Arguments = node.Arguments.Add(separator.Node) },
+            ParameterValues.MergeCaptured(value.Captured, separator.Captured));
+    }
+
+    /// <summary>Captures the separator used by GROUP_CONCAT.</summary>
+    public static Field<string?> Separator(this Field<string?> value, string separator) =>
+        Separator(value, ExpressionOperand.Capture(separator, SqlTypes.Text));
+
+    /// <summary>Uses an explicit text parameter for the GROUP_CONCAT separator.</summary>
+    public static Field<string?> Separator(this Field<string?> value, Param<string> separator) =>
+        Separator(value, ExpressionOperand.Parameter(separator));
+
     private static Field<T> Ordered<T>(Field<T> value, SortField[] fields, bool withinGroup)
     {
         ArgumentNullException.ThrowIfNull(fields);
@@ -85,7 +104,8 @@ internal static partial class SqlSemanticBuilder
         if (order.IsDefaultOrEmpty || !node.WithinGroup.IsEmpty)
             throw InvalidAggregate("Each ordered aggregate must declare its nonempty key list once.");
         bool orderedSet = Percentile(node.Operation) || Hypothetical(node.Operation) || node.Operation == AggregateId.Mode;
-        bool collection = Concatenating(node.Operation) || node.Operation is AggregateId.ArrayAgg or AggregateId.MaxBy or AggregateId.MinBy;
+        bool collection = Concatenating(node.Operation) || node.Operation is AggregateId.ArrayAgg or AggregateId.ArrayAggDistinct
+            or AggregateId.JsonArrayAgg or AggregateId.JsonbArrayAgg or AggregateId.Xmlagg or AggregateId.MaxBy or AggregateId.MinBy;
         if (withinGroup ? !(orderedSet || Concatenating(node.Operation)) : !(collection || orderedSet))
             throw InvalidAggregate("This aggregate has no ORDER BY modifier.");
         if (Percentile(node.Operation) && order.Length != 1)

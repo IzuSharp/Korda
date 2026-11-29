@@ -430,20 +430,20 @@ public static partial class Sql
         WindowValue(FunctionId.Lag, value.Type, [value], offset, fallback, SqlSemanticBuilder.EffectiveConversion(value.Node));
 
     /// <summary>Computes the ratio of an input to the sum over its SQL window.</summary>
-    public static Field<decimal?> RatioToReport<T>(T value) where T : struct, INumber<T> =>
+    public static Field<double?> RatioToReport<T>(T value) where T : struct, INumber<T> =>
         RatioToReport(ExpressionOperand.Capture(value, SqlTypes.Define<T>(ExtendedNumeric.TypeFor<T>())));
 
     /// <summary>Computes the ratio of an input to the sum over its SQL window.</summary>
-    public static Field<decimal?> RatioToReport<T>(Param<T> value) where T : struct, INumber<T> =>
+    public static Field<double?> RatioToReport<T>(Param<T> value) where T : struct, INumber<T> =>
         RatioToReport(ExpressionOperand.Parameter(value));
 
     /// <summary>Computes the ratio of an input to the sum over its SQL window.</summary>
-    public static Field<decimal?> RatioToReport<T>(Field<T> value) where T : struct, INumber<T> =>
-        WindowValue(FunctionId.RatioToReport, SqlTypes.NullableDecimal, [value], null, null, null);
+    public static Field<double?> RatioToReport<T>(Field<T> value) where T : struct, INumber<T> =>
+        WindowValue(FunctionId.RatioToReport, SqlTypes.NullableFloat64, [value], null, null, null);
 
     /// <summary>Computes the ratio of an input to the sum over its SQL window.</summary>
-    public static Field<decimal?> RatioToReport<T>(Field<T?> value) where T : struct, INumber<T> =>
-        WindowValue(FunctionId.RatioToReport, SqlTypes.NullableDecimal, [value], null, null, null);
+    public static Field<double?> RatioToReport<T>(Field<T?> value) where T : struct, INumber<T> =>
+        WindowValue(FunctionId.RatioToReport, SqlTypes.NullableFloat64, [value], null, null, null);
 
     private static Field<T> HypotheticalRank<T>(AggregateId kind, SqlType<T> result, IField[] values)
     {

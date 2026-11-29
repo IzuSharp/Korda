@@ -38,11 +38,22 @@ Expect("KORM-QUERY-004", () => Sql.PercentileCont(Sql.Literal(1.5m, SqlTypes.Dec
 Expect("KORM-QUERY-004", () => Sql.Count().OrderBy(title.Asc()));
 Expect("KORM-QUERY-004", () => Sql.Rank(price, title).WithinGroupOrderBy(price.Asc()));
 Expect("KORM-QUERY-004", () => Sql.Sum(price).FilterWhere(allowed).FilterWhere(allowed));
-Check(new LeafWriter(DatabaseFamily.PostgreSql).Render(Sql.VarPop(price).Node) == "var_pop(\"price\")" &&
-      new LeafWriter(DatabaseFamily.PostgreSql).Render(Sql.VarSamp(price).Node) == "var_samp(\"price\")", "Variance SQL");
+Check(new LeafWriter(DatabaseFamily.PostgreSql).Render(Sql.VarPop(price).Node) == "var_pop(CAST(\"price\" AS double precision))" &&
+      new LeafWriter(DatabaseFamily.PostgreSql).Render(Sql.VarSamp(price).Node) == "var_samp(CAST(\"price\" AS double precision))", "Variance SQL");
 var hypothetical = Sql.Rank(price).WithinGroupOrderBy(price.Asc());
 Check(hypothetical.Node is AggregateCallNode { Operation: AggregateId.Rank } && Sql.Rank().Node is FunctionNode { Function: FunctionId.Rank },
     "Hypothetical rank is distinct from window rank");
+
+var array = Sql.ArrayAggDistinct(title).OrderBy(title.Asc());
+Check(array.TypeDescriptor is { Id.Value: "array", Nullability: SqlNullability.Nullable } &&
+    array.TypeDescriptor.Facets.ElementType == title.TypeDescriptor.Id &&
+    new LeafWriter(DatabaseFamily.PostgreSql).Render(array.Node) == "array_agg(DISTINCT \"title\" ORDER BY \"title\" ASC)",
+    "Array collection retains ordered element identity and SQL-null result on an empty group.");
+Expect("KORM-DIALECT-001", () => new LeafWriter(DatabaseFamily.Sqlite).Render(array.Node));
+var keyed = Table.Define(new(["books"]), [new TableKeyDefinition(["id", "part"], true, true)]);
+Check(new LeafWriter(DatabaseFamily.MySql).Render(Sql.CountDistinct(keyed).Node) == "count(DISTINCT \"books\".\"id\", \"books\".\"part\")",
+    "Composite distinct table count uses every primary-key component.");
+Expect("KORM-DIALECT-001", () => new LeafWriter(DatabaseFamily.Sqlite).Render(Sql.CountDistinct(keyed).Node));
 
 var window = Sql.Window().OrderBy(price.Asc());
 var lag = Sql.Lag(price, Sql.Literal(1, SqlTypes.Int32), Sql.Literal(-1, SqlTypes.Int32)).Over(window);
@@ -54,6 +65,12 @@ var write = new LeafWriter(DatabaseFamily.Sqlite);
 File.WriteAllLines(output, [
     write.Render(sum.Node), write.Render(count.Node), write.Render(noRows.Node), write.Render(ordered.Node),
     write.Render(Sql.ApproxCountLargeDistinct(title).Node), write.Render(lag.Node)
+]);
+var pgFragments = new LeafWriter(DatabaseFamily.PostgreSql);
+File.WriteAllLines(output + ".pg", [
+    pgFragments.Render(Sql.VarPop(price).Node), pgFragments.Render(Sql.VarSamp(price).Node),
+    pgFragments.Render(Sql.Median(price).Node), pgFragments.Render(Sql.ArrayAgg(title).OrderBy(title.Asc()).Node),
+    pgFragments.Render(lag.Node), pgFragments.Render(Sql.Mode(price).Node)
 ]);
 Console.WriteLine("Aggregate shapes, profile guards and window checks passed.");
 
