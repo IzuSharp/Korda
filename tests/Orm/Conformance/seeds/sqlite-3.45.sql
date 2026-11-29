@@ -1,9 +1,9 @@
 PRAGMA foreign_keys = ON;
 -- Run once per fresh, disposable fixture database.
 CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
-CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, age INTEGER, active INTEGER NOT NULL, dept_id INTEGER REFERENCES departments(id));
+CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, age INTEGER, active INTEGER NOT NULL, dept_id INTEGER, FOREIGN KEY (dept_id) REFERENCES departments(id));
 CREATE TABLE author (id INTEGER PRIMARY KEY, name TEXT NOT NULL, age INTEGER);
-CREATE TABLE book (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES author(id), title TEXT, price INTEGER);
+CREATE TABLE book (id INTEGER PRIMARY KEY, author_id INTEGER, title TEXT, price INTEGER, FOREIGN KEY (author_id) REFERENCES author(id));
 CREATE TABLE merge_target (id INTEGER PRIMARY KEY, price INTEGER NOT NULL);
 INSERT INTO departments (id,name) VALUES (1,'Engineering'),(2,'Operations');
 INSERT INTO users (id,name,age,active,dept_id) VALUES

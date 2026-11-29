@@ -1,8 +1,8 @@
 -- Run once per fresh, disposable fixture database.
 CREATE TABLE departments (id BIGINT PRIMARY KEY, name TEXT NOT NULL);
-CREATE TABLE users (id BIGINT PRIMARY KEY, name TEXT NOT NULL, age INTEGER, active INTEGER NOT NULL, dept_id BIGINT REFERENCES departments(id));
+CREATE TABLE users (id BIGINT PRIMARY KEY, name TEXT NOT NULL, age INTEGER, active INTEGER NOT NULL, dept_id BIGINT, FOREIGN KEY (dept_id) REFERENCES departments(id));
 CREATE TABLE author (id BIGINT PRIMARY KEY, name TEXT NOT NULL, age INTEGER);
-CREATE TABLE book (id BIGINT PRIMARY KEY, author_id BIGINT REFERENCES author(id), title TEXT, price INTEGER);
+CREATE TABLE book (id BIGINT PRIMARY KEY, author_id BIGINT, title TEXT, price INTEGER, FOREIGN KEY (author_id) REFERENCES author(id));
 CREATE TABLE merge_target (id BIGINT PRIMARY KEY, price INTEGER NOT NULL);
 INSERT INTO departments (id,name) VALUES (1,'Engineering'),(2,'Operations');
 INSERT INTO users (id,name,age,active,dept_id) VALUES

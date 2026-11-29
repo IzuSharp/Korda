@@ -27,8 +27,8 @@
   "expectedSql": {
     "postgres-18": "SELECT ABS(CAST(-3 AS BIGINT)) AS \"Value\"",
     "sqlite-3.45": "SELECT ABS(CAST(-3 AS BIGINT)) AS \"Value\"",
-    "mysql-8.4": "SELECT ABS(CAST(-3 AS BIGINT)) AS `Value`",
-    "mariadb-11.8": "SELECT ABS(CAST(-3 AS BIGINT)) AS `Value`"
+    "mysql-8.4": "SELECT ABS(CAST(-3 AS SIGNED)) AS `Value`",
+    "mariadb-11.8": "SELECT ABS(CAST(-3 AS SIGNED)) AS `Value`"
   },
   "expectedRows": [
     [

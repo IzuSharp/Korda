@@ -3,7 +3,10 @@
   "id": "ORACLE-NESTED-04",
   "family": "nested",
   "profiles": [
-    "postgres-18"
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
   ],
   "upstream": {
     "commit": "3c58109e7ab69772de75e640852935ee7e284177",
@@ -31,7 +34,10 @@
     }
   ],
   "expectedSql": {
-    "postgres-18": "SELECT COALESCE((SELECT jsonb_agg(jsonb_build_array(\"id\")) FROM \"users\" WHERE \"dept_id\" = 2), '[]'::jsonb) AS \"Children\""
+    "postgres-18": "SELECT COALESCE((SELECT jsonb_agg(jsonb_build_array(\"id\")) FROM \"users\" WHERE \"dept_id\" = 2), '[]'::jsonb) AS \"Children\"",
+    "sqlite-3.45": "SELECT (SELECT json_group_array(json_array(\"id\")) FROM \"users\" WHERE \"dept_id\" = 2) AS \"Children\"",
+    "mysql-8.4": "SELECT COALESCE((SELECT JSON_ARRAYAGG(JSON_ARRAY(`id`)) FROM `users` WHERE `dept_id` = 2), JSON_ARRAY()) AS `Children`",
+    "mariadb-11.8": "SELECT CASE WHEN COUNT(*) = 0 THEN JSON_ARRAY() WHEN SUM(OCTET_LENGTH(JSON_ARRAY(`id`))) + COUNT(*) + 1 > LEAST(1048576, @@session.group_concat_max_len) THEN JSON_OBJECT('$korda_error', 'nested-budget') ELSE JSON_ARRAYAGG(JSON_ARRAY(`id`)) END AS `Children` FROM `users` WHERE `dept_id` = 2"
   },
   "expectedRows": [
     [
@@ -54,7 +60,7 @@
   "difference": {
     "reason": "Each element is one positional SQL row. Duplicates remain separate entries.",
     "ruleId": "nested-aggregate-order",
-    "expectedKorda": "Collect orders the final aggregate, Multiset retains bag multiplicity, and no rows decode as the empty collection.",
-    "upstreamBehavior": "The OSS PostgreSQL MULTISET renderer aggregates row arrays from a derived SELECT."
+    "expectedKorda": "Order the final Collect aggregate/window, compare Multiset with multiplicity and enforce the MariaDB byte guard in the statement.",
+    "upstreamBehavior": "The OSS MULTISET renderer wraps row arrays in a derived source and may adjust session group_concat_max_len on MySQL-family profiles."
   }
 }

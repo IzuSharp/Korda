@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-EXTRA-MERGE-CARDINALITY",
+  "family": "dml",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "MergeImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/MergeImpl.java"
+  },
+  "construction": "extra-merge-cardinality",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": "MERGE INTO \"merge_target\" AS \"b\" USING (VALUES (11, 15), (11, 30)) AS \"s\" (\"id\", \"price\") ON \"b\".\"id\" = \"s\".\"id\" WHEN MATCHED THEN UPDATE SET \"price\" = \"s\".\"price\""
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": {
+    "category": "cardinality-violation",
+    "driverCodes": [
+      "21000"
+    ]
+  },
+  "difference": null
+}

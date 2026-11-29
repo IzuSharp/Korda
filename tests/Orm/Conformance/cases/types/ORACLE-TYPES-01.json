@@ -27,8 +27,8 @@
   "expectedSql": {
     "postgres-18": "SELECT CAST(NULL AS BIGINT) AS \"Value\"",
     "sqlite-3.45": "SELECT CAST(NULL AS BIGINT) AS \"Value\"",
-    "mysql-8.4": "SELECT CAST(NULL AS BIGINT) AS `Value`",
-    "mariadb-11.8": "SELECT CAST(NULL AS BIGINT) AS `Value`"
+    "mysql-8.4": "SELECT CAST(NULL AS SIGNED) AS `Value`",
+    "mariadb-11.8": "SELECT CAST(NULL AS SIGNED) AS `Value`"
   },
   "expectedRows": [
     [

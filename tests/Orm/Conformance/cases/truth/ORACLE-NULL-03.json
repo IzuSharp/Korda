@@ -27,8 +27,8 @@
   "expectedSql": {
     "postgres-18": "SELECT ROW(CAST(NULL AS INTEGER), 1) IS NULL AS \"Value\"",
     "sqlite-3.45": "SELECT CAST(NULL AS INTEGER) IS NULL AND 1 IS NULL AS \"Value\"",
-    "mysql-8.4": "SELECT CAST(NULL AS INTEGER) IS NULL AND 1 IS NULL AS `Value`",
-    "mariadb-11.8": "SELECT CAST(NULL AS INTEGER) IS NULL AND 1 IS NULL AS `Value`"
+    "mysql-8.4": "SELECT CAST(NULL AS SIGNED) IS NULL AND 1 IS NULL AS `Value`",
+    "mariadb-11.8": "SELECT CAST(NULL AS SIGNED) IS NULL AND 1 IS NULL AS `Value`"
   },
   "expectedRows": [
     [
