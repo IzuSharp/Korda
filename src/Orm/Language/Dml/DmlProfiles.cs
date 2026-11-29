@@ -25,6 +25,21 @@ internal static partial class DmlValidator
 
     private static void CheckProfile(DmlNode node, SqlProfile profile)
     {
+        if (node is UpdateNode or DeleteNode) MutationTail.ValidateProfile(node, profile);
+        if (node is DeleteNode { Using.IsEmpty: false, Returning: { } output } limited && MutationTail.KeySelection(limited, profile))
+        {
+            foreach (var item in output.Items)
+            {
+                // The bounded deletion moves USING inside the key selector. Recheck the result
+                // with just the target and its own subqueries; lexical CTEs were validated at finalization.
+                var ctes = Descendants(item.Expression).OfType<CteReferenceNode>().Select(cte => cte.Cte).ToImmutableHashSet();
+                try { QueryValidator.ValidateExpression(item.Expression, [limited.Target.Relation], ctes, "Delete.Returning"); }
+                catch (KordaOrmException error) when (error.Code == "KORM-SCOPE-001")
+                {
+                    throw Unsupported(profile, "KORM-DIALECT-005", "DeleteLimitSourceReturning");
+                }
+            }
+        }
         var family = profile.Family;
         bool duplicateKey = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         if (!Ctes(node).IsEmpty && (family == DatabaseFamily.MariaDb || family == DatabaseFamily.MySql && node is InsertNode))
@@ -174,12 +189,16 @@ internal static partial class DmlValidator
                     yield return from;
                 if (update.Where is { } updateWhere)
                     yield return updateWhere;
+                foreach (var term in update.OrderBy) yield return term.Expression;
+                if (update.Limit is { } updateLimit) yield return updateLimit;
                 break;
             case DeleteNode delete:
                 foreach (var source in delete.Using)
                     yield return source;
                 if (delete.Where is { } deleteWhere)
                     yield return deleteWhere;
+                foreach (var term in delete.OrderBy) yield return term.Expression;
+                if (delete.Limit is { } deleteLimit) yield return deleteLimit;
                 break;
         }
         if (Returning(mutation) is { } result)

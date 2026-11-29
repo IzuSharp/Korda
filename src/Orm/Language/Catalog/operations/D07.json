@@ -25800,16 +25800,1022 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Check.$condition.3cefcc95a87d4c576a8fecda",
+      "DeclaringType": "org.jooq.impl.QOM.Check",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Check $condition(Condition newCondition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Check.$condition.eb6af941965fdfd3024fcf30",
+      "DeclaringType": "org.jooq.impl.QOM.Check",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $condition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Check.$enforced.87714163c453dc0752129f76",
+      "DeclaringType": "org.jooq.impl.QOM.Check",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $enforced(boolean newEnforced)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Check.$enforced.e4249c83286378cba83fe648",
+      "DeclaringType": "org.jooq.impl.QOM.Check",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $enforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Check.$name.24b6a883362e6ffbc9a579c4",
+      "DeclaringType": "org.jooq.impl.QOM.Check",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $name(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Check.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.impl.QOM.Check",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $name()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$deleteRule.07b8534c292e9260c653aa6b",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ForeignKey $deleteRule(ForeignKeyRule newDeleteRule)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$deleteRule.8078619d9ea8e6f9b8da8c48",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ForeignKeyRule $deleteRule()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$enforced.87714163c453dc0752129f76",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $enforced(boolean newEnforced)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$enforced.e4249c83286378cba83fe648",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $enforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$fields.95cb39bd82cc47b2a46b9a26",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ForeignKey $fields(UnmodifiableList<? extends Field<?>> newFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$fields.bf24673f9f4edaa637f79c9c",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$name.24b6a883362e6ffbc9a579c4",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $name(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $name()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$referencesFields.62c60955f408ceeb53fd1a8b",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $referencesFields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$referencesFields.72e66ce5a929cf03e4e9286b",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ForeignKey $referencesFields(UnmodifiableList<? extends Field<?>> newReferencesFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$referencesTable.5df1a5b5b224dbbde0921d6a",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ForeignKey $referencesTable(Table<?> newReferencesTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$referencesTable.c5f54e3c3fc9fd6693596a13",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $referencesTable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$updateRule.8a7e1cd9f912c3a9edb2645e",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ForeignKey $updateRule(ForeignKeyRule newDeleteRule)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ForeignKey.$updateRule.ea8dc094082681bab562389d",
+      "DeclaringType": "org.jooq.impl.QOM.ForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ForeignKeyRule $updateRule()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PrimaryKey.$enforced.87714163c453dc0752129f76",
+      "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $enforced(boolean newEnforced)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PrimaryKey.$enforced.e4249c83286378cba83fe648",
+      "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $enforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PrimaryKey.$fields.bf24673f9f4edaa637f79c9c",
+      "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PrimaryKey.$fields.f4e42a94895ed9edb9f04104",
+      "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "PrimaryKey $fields(UnmodifiableList<? extends Field<?>> newFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PrimaryKey.$name.24b6a883362e6ffbc9a579c4",
+      "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $name(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PrimaryKey.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.impl.QOM.PrimaryKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $name()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UniqueKey.$enforced.87714163c453dc0752129f76",
+      "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $enforced(boolean newEnforced)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UniqueKey.$enforced.e4249c83286378cba83fe648",
+      "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $enforced()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UniqueKey.$fields.9252cff5afe872a4d453e758",
+      "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UniqueKey $fields(UnmodifiableList<? extends Field<?>> newFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UniqueKey.$fields.bf24673f9f4edaa637f79c9c",
+      "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UniqueKey.$name.24b6a883362e6ffbc9a579c4",
+      "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Constraint $name(Name newName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UniqueKey.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.impl.QOM.UniqueKey",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $name()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.ColumnElement",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ColumnElement.java",
+      "Symbol": "org.jooq.ColumnElement",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Constraint",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Constraint.java",
+      "Symbol": "org.jooq.Constraint",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "FieldOrConstraint",
+        "TableElement"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintEnforcementStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintEnforcementStep.java",
+      "Symbol": "org.jooq.ConstraintEnforcementStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "ConstraintFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintFinalStep.java",
+      "Symbol": "org.jooq.ConstraintFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Constraint"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyOnStep.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "ConstraintEnforcementStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep1.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep10.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep11.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep12.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep13.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep14.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep15.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep16.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep17.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep18.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep19.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep2.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep20.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep21.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep22.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep3.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep4.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep5.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep6.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep7.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep8.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStep9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStep9.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStep9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintForeignKeyReferencesStepN",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintForeignKeyReferencesStepN.java",
+      "Symbol": "org.jooq.ConstraintForeignKeyReferencesStepN",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConstraintTypeStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConstraintTypeStep.java",
+      "Symbol": "org.jooq.ConstraintTypeStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "ConstraintFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.Check",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Check",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.Constraint"
+      ]
     },
     {
       "Id": "qom.ForeignKey",
@@ -25817,7 +26823,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ForeignKey",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.Constraint"
+      ]
     },
     {
       "Id": "qom.PrimaryKey",
@@ -25825,7 +26835,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.PrimaryKey",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.Constraint"
+      ]
     },
     {
       "Id": "qom.UniqueKey",
@@ -25833,7 +26847,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.UniqueKey",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.Constraint"
+      ]
     },
     {
       "Id": "renderer.AbstractConstraint",

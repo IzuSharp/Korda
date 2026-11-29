@@ -320,8 +320,11 @@
       "FamilyId": "A04",
       "NodeKind": "Junction",
       "OrderedChildRoles": [
+        "operation",
+        "conditions",
         "field",
-        "value"
+        "value",
+        "entries"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
@@ -338,6 +341,52 @@
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.condition",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -385,6 +434,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "entries",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!!0>,!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
@@ -417,6 +482,92 @@
           "MethodName": "False",
           "GenericArity": 0,
           "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A04"
+      ]
+    },
+    {
+      "OperationId": "atom.a04.isFalse",
+      "FamilyId": "A04",
+      "NodeKind": "Junction",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.IsFalse",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a04.isFalse",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Field.isFalse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A04"
+      ]
+    },
+    {
+      "OperationId": "atom.a04.isTrue",
+      "FamilyId": "A04",
+      "NodeKind": "Junction",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.IsTrue",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a04.isTrue",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Field.isTrue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
@@ -494,6 +645,38 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Boolean>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
       "Fixtures": [
@@ -2061,12 +2244,89 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.ConditionProvider.addConditions.260b26a6173db86fe1b25628",
+      "DeclaringType": "org.jooq.ConditionProvider",
+      "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
+      "Signature": "void addConditions(Operator operator, Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+    },
+    {
+      "Id": "org.jooq.ConditionProvider.addConditions.50dcdc103c75bdde3c7d7588",
+      "DeclaringType": "org.jooq.ConditionProvider",
+      "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
+      "Signature": "void addConditions(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+    },
+    {
+      "Id": "org.jooq.ConditionProvider.addConditions.59541224cea95b5b7e2e4bbc",
+      "DeclaringType": "org.jooq.ConditionProvider",
+      "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
+      "Signature": "void addConditions(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+    },
+    {
+      "Id": "org.jooq.ConditionProvider.addConditions.9052a333a1319f4e741bb5d8",
+      "DeclaringType": "org.jooq.ConditionProvider",
+      "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
+      "Signature": "void addConditions(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+    },
+    {
+      "Id": "org.jooq.ConditionProvider.addConditions.b6fb77ee9a7d6142a1cfb4d3",
+      "DeclaringType": "org.jooq.ConditionProvider",
+      "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
+      "Signature": "void addConditions(Operator operator, Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+    },
+    {
+      "Id": "org.jooq.ConditionProvider.addConditions.e90709097b09272d58b8e45b",
+      "DeclaringType": "org.jooq.ConditionProvider",
+      "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
+      "Signature": "void addConditions(Operator operator, Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+    },
+    {
       "Id": "org.jooq.Field.isFalse.52d3a2a14bd5cfd1937a54b9",
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition isFalse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.isFalse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2074,9 +2334,56 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition isTrue()",
+      "OperationId": "atom.a04.isTrue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "IsTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Operator.identity.6a4331debd12e0ed11894097",
+      "DeclaringType": "org.jooq.Operator",
+      "File": "jOOQ/src/main/java/org/jooq/Operator.java",
+      "Signature": "Condition identity()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "SQL boolean operator token and identity element."
+    },
+    {
+      "Id": "org.jooq.Operator.toKeyword.07dfdad567a2a5836d73bf1e",
+      "DeclaringType": "org.jooq.Operator",
+      "File": "jOOQ/src/main/java/org/jooq/Operator.java",
+      "Signature": "Keyword toKeyword()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "SQL boolean operator token and identity element."
+    },
+    {
+      "Id": "org.jooq.Operator.toSQL.a8f6f182c2778d48d6d5baad",
+      "DeclaringType": "org.jooq.Operator",
+      "File": "jOOQ/src/main/java/org/jooq/Operator.java",
+      "Signature": "String toSQL()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "SQL boolean operator token and identity element."
     },
     {
       "Id": "org.jooq.impl.DSL.and.783d9ee7be174f7309950401",
@@ -2168,8 +2475,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Operator operator, Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2212,8 +2543,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Operator operator, Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2263,8 +2618,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Map<Field<?>, ?> map)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "entries",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!!0>,!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2272,8 +2644,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(Operator operator, Condition left, Condition right)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Condition",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ConditionOperator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2317,8 +2713,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Boolean> not(Field<Boolean> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a04.not",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Boolean>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Not",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2552,16 +2981,227 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ConditionAsField.$condition.c111a36dc1564f1c75dbbee3",
+      "DeclaringType": "org.jooq.impl.QOM.ConditionAsField",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ConditionAsField $condition(Condition newCondition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ConditionAsField.$condition.eb6af941965fdfd3024fcf30",
+      "DeclaringType": "org.jooq.impl.QOM.ConditionAsField",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $condition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FieldCondition.$field.1e541124567d9a1e29be32da",
+      "DeclaringType": "org.jooq.impl.QOM.FieldCondition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "FieldCondition $field(Field<Boolean> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FieldCondition.$field.815b1b4d514308bac4fdc7ff",
+      "DeclaringType": "org.jooq.impl.QOM.FieldCondition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<Boolean> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Not.$condition.c43f49343937e9e2436cd1ca",
+      "DeclaringType": "org.jooq.impl.QOM.Not",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Not $condition(Condition newCondition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Not.$condition.eb6af941965fdfd3024fcf30",
+      "DeclaringType": "org.jooq.impl.QOM.Not",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $condition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotField.$field.190ab61a886682d51cd5c689",
+      "DeclaringType": "org.jooq.impl.QOM.NotField",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotField $field(Field<Boolean> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotField.$field.815b1b4d514308bac4fdc7ff",
+      "DeclaringType": "org.jooq.impl.QOM.NotField",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<Boolean> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.Condition",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Symbol": "org.jooq.Condition",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Field<Boolean>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ConditionProvider",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ConditionProvider.java",
+      "Symbol": "org.jooq.ConditionProvider",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.False",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/False.java",
+      "Symbol": "org.jooq.False",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Operator",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Operator.java",
+      "Symbol": "org.jooq.Operator",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "AND",
+        "OR",
+        "XOR"
+      ],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.True",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/True.java",
+      "Symbol": "org.jooq.True",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.And",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.And",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UCommutativeOperator<Condition, And>",
+        "CombinedCondition<And>"
+      ]
     },
     {
       "Id": "qom.CombinedCondition",
@@ -2569,7 +3209,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CombinedCondition",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends CombinedCondition<R>"
+      ],
+      "SuperTypes": [
+        "Condition",
+        "UCommutativeOperator<Condition, R>"
+      ]
     },
     {
       "Id": "qom.ConditionAsField",
@@ -2577,7 +3224,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ConditionAsField",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Condition, ConditionAsField>",
+        "org.jooq.Field<Boolean>"
+      ]
     },
     {
       "Id": "qom.False",
@@ -2585,7 +3238,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.False",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition"
+      ]
     },
     {
       "Id": "qom.FieldCondition",
@@ -2593,7 +3250,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.FieldCondition",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<Boolean>, FieldCondition>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Not",
@@ -2601,7 +3264,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Not",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Condition, Not>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.NotField",
@@ -2609,7 +3278,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotField",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<Boolean>, NotField>",
+        "org.jooq.Field<Boolean>"
+      ]
     },
     {
       "Id": "qom.Null",
@@ -2617,7 +3292,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Null",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition"
+      ]
     },
     {
       "Id": "qom.Or",
@@ -2625,7 +3304,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Or",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UCommutativeOperator<Condition, Or>",
+        "CombinedCondition<Or>"
+      ]
     },
     {
       "Id": "qom.True",
@@ -2633,7 +3317,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.True",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition"
+      ]
     },
     {
       "Id": "qom.Xor",
@@ -2641,7 +3329,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Xor",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UCommutativeOperator<Condition, Xor>",
+        "CombinedCondition<Xor>"
+      ]
     },
     {
       "Id": "renderer.And",

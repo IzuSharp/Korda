@@ -1,7 +1,7 @@
 namespace Korda.Orm.Compilation;
 
 /// <summary>Replays a compiled query clause using a parameter that was frozen at its source location.</summary>
-public static class CompiledSqlReplay
+public static partial class CompiledSqlReplay
 {
     /// <summary>Applies an already captured row limit without repeating the caller's snapshot.</summary>
     public static Query<TRow> Limit<TRow>(Query<TRow> query, in CapturedParameter<int> count) =>

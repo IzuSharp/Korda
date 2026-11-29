@@ -418,6 +418,403 @@
       ]
     },
     {
+      "OperationId": "relation.values",
+      "FamilyId": "Q03",
+      "NodeKind": "DerivedTable",
+      "OrderedChildRoles": [
+        "first-row",
+        "remaining-rows"
+      ],
+      "BuilderTransition": "Sql.ValuesRelation",
+      "TypeRule": "Preserve every tuple and duplicate; require a common fixed degree, type and conversion and name the columns c1...cN.",
+      "NullRule": "Preserve every tuple and duplicate; require a common fixed degree, type and conversion and name the columns c1...cN.",
+      "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
+      "ScopeRule": "Sources bind fresh relation identities; left, right and nested lexical scopes remain distinct.",
+      "ResultShapeRule": "Preserve every tuple and duplicate; require a common fixed degree, type and conversion and name the columns c1...cN.",
+      "SemanticConstructor": "Korda.Orm.Sql.ValuesRelation",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder.Set",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Structure is fixed and expressions retain captured slots and occurrence order.",
+      "Upstream": "org.jooq.impl.Values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`2<!!0,!!1>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`2<!!0,!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`3<!!0,!!1,!!2>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 8,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 10,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 11,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 12,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 13,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 14,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 15,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 16,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 17,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 18,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 19,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 20,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 21,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 22,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpressionN[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.DynamicRecord>"
+        }
+      ],
+      "Fixtures": [
+        "VALUES-TYPED"
+      ]
+    },
+    {
       "OperationId": "relation.with-ordinality",
       "FamilyId": "Q03",
       "NodeKind": "TableFunction",
@@ -1605,8 +2002,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> Table<Record10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> values(Row10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 10,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1614,8 +2028,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> Table<Record13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> values(Row13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 13,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1623,8 +2054,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2> Table<Record2<T1, T2>> values(Row2<T1, T2>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`2<!!0,!!1>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`2<!!0,!!1>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1632,8 +2080,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> Table<Record17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>> values(Row17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 17,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1641,8 +2106,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> Table<Record19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>> values(Row19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 19,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1650,8 +2132,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3> Table<Record3<T1, T2, T3>> values(Row3<T1, T2, T3>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`3<!!0,!!1,!!2>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1659,8 +2158,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> Table<Record16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>> values(Row16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 16,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1668,8 +2184,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> Table<Record8<T1, T2, T3, T4, T5, T6, T7, T8>> values(Row8<T1, T2, T3, T4, T5, T6, T7, T8>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 8,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1677,8 +2210,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1> Table<Record1<T1>> values(Row1<T1>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`1<!!0>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1686,8 +2236,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> Table<Record21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>> values(Row21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 21,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1695,8 +2262,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4> Table<Record4<T1, T2, T3, T4>> values(Row4<T1, T2, T3, T4>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1704,8 +2288,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> Table<Record22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>> values(Row22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 22,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1713,8 +2314,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7> Table<Record7<T1, T2, T3, T4, T5, T6, T7>> values(Row7<T1, T2, T3, T4, T5, T6, T7>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1722,8 +2340,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> Table<Record15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> values(Row15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 15,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1731,8 +2366,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> Table<Record11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> values(Row11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 11,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1740,8 +2392,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> Table<Record18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>> values(Row18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 18,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1749,8 +2418,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> Table<Record9<T1, T2, T3, T4, T5, T6, T7, T8, T9>> values(Row9<T1, T2, T3, T4, T5, T6, T7, T8, T9>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1758,8 +2444,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> Table<Record12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> values(Row12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 12,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1767,8 +2470,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> values(RowN... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpressionN[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.DynamicRecord>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1776,8 +2496,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5> Table<Record5<T1, T2, T3, T4, T5>> values(Row5<T1, T2, T3, T4, T5>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1785,8 +2522,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6> Table<Record6<T1, T2, T3, T4, T5, T6>> values(Row6<T1, T2, T3, T4, T5, T6>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1794,8 +2548,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> Table<Record20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>> values(Row20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>... rows)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 20,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1803,9 +2574,256 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> Table<Record14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> values(Row14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>... rows)",
+      "OperationId": "relation.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Values",
+          "GenericArity": 14,
+          "Parameters": [
+            {
+              "Name": "rows",
+              "Type": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.GenerateSeries.$from.e6f95b365332ff645af7a5a1",
+      "DeclaringType": "org.jooq.impl.QOM.GenerateSeries",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $from()",
       "OperationId": null,
       "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.GenerateSeries.$step.98ad3022dd89c922032189d0",
+      "DeclaringType": "org.jooq.impl.QOM.GenerateSeries",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $step()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.GenerateSeries.$to.1d5f9b0dbdf93c38aed7ccbe",
+      "DeclaringType": "org.jooq.impl.QOM.GenerateSeries",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $to()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.HintedTable.$table.15f8bb52977a30397ea32d13",
+      "DeclaringType": "org.jooq.impl.QOM.HintedTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.HintedTable.$table.5b4b9eea39543af4c3b6e7c1",
+      "DeclaringType": "org.jooq.impl.QOM.HintedTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "<O extends Record> HintedTable<O> $table(Table<O> newTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QualifiedRowid.$table.1b297854c2bec6b3ae3bdedb",
+      "DeclaringType": "org.jooq.impl.QOM.QualifiedRowid",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QualifiedRowid.$table.c306405ef501900705c67bc7",
+      "DeclaringType": "org.jooq.impl.QOM.QualifiedRowid",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "QualifiedRowid $table(Table<?> newTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RowsFrom.$tables.9b01a5bb55579e0ff8a12eec",
+      "DeclaringType": "org.jooq.impl.QOM.RowsFrom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Table<?>> $tables()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$method.92a54085ea00fa88c1c9c834",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SampleTable<R> $method(SampleMethod newMethod)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$method.a9ecedfe644c3f6d0eecf6e7",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SampleMethod $method()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$seed.5c290ba953fe7a3f06ead2ad",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $seed()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$seed.ba239c96b1e4afc58c0a5e51",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SampleTable<R> $seed(Field<? extends Number> newSeed)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$size.27ec58fdb4be036a263c2a30",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SampleTable<R> $size(Field<? extends Number> newSize)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$size.5350481d2e4f319a8b8131d3",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $size()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$sizeType.5a67d3f16f7ec95e69fdc5f6",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SampleSizeType $sizeType()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$sizeType.aa912ea56f49e51421c8b896",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SampleTable<R> $sizeType(SampleSizeType newSizeType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$table.15f8bb52977a30397ea32d13",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SampleTable.$table.3925be2e16c8434930acc17b",
+      "DeclaringType": "org.jooq.impl.QOM.SampleTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SampleTable<R> $table(Table<R> newTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TableAlias.$alias.c860af3afe8789ff5034c055",
+      "DeclaringType": "org.jooq.impl.QOM.TableAlias",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $alias()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TableAlias.$aliased.388d828982288b725d4a02ac",
+      "DeclaringType": "org.jooq.impl.QOM.TableAlias",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $aliased()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TableAlias.$table.15f8bb52977a30397ea32d13",
+      "DeclaringType": "org.jooq.impl.QOM.TableAlias",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WithOrdinalityTable.$table.1b297854c2bec6b3ae3bdedb",
+      "DeclaringType": "org.jooq.impl.QOM.WithOrdinalityTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WithOrdinalityTable.$table.7a3e9fccfb851c63b8408dc7",
+      "DeclaringType": "org.jooq.impl.QOM.WithOrdinalityTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "WithOrdinalityTable<?> $table(Table<?> newTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.oid.41bb0ff9f795a331fa6521ed",
@@ -1837,12 +2855,87 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.TableLike",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Symbol": "org.jooq.TableLike",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Fields",
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TableSampleRepeatableStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TableSampleRepeatableStep.java",
+      "Symbol": "org.jooq.TableSampleRepeatableStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "N04",
+        "Q02",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TableSampleRowsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TableSampleRowsStep.java",
+      "Symbol": "org.jooq.TableSampleRowsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "N04",
+        "Q02",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "TableSampleRepeatableStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.DerivedTable",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DerivedTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.Table<R>",
+        "UOperator1<org.jooq.Select<R>, DerivedTable<R>>"
+      ]
     },
     {
       "Id": "qom.Dual",
@@ -1850,7 +2943,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Dual",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Table<Record>",
+        "UEmpty"
+      ]
     },
     {
       "Id": "qom.GenerateSeries",
@@ -1858,7 +2956,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.GenerateSeries",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Table<Record1<T>>",
+        "UOperator3<Field<T>, Field<T>, Field<T>, GenerateSeries<T>>"
+      ]
     },
     {
       "Id": "qom.HintedTable",
@@ -1866,7 +2971,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.HintedTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.Table<R>"
+      ]
     },
     {
       "Id": "qom.Lateral",
@@ -1874,7 +2985,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Lateral",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>",
+        "UOperator1<Table<R>, Lateral<R>>"
+      ]
     },
     {
       "Id": "qom.QualifiedRowid",
@@ -1882,7 +3000,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.QualifiedRowid",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<Table<?>, QualifiedRowid>",
+        "org.jooq.Field<RowId>"
+      ]
     },
     {
       "Id": "qom.RowsFrom",
@@ -1890,7 +3013,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RowsFrom",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Table<Record>"
+      ]
     },
     {
       "Id": "qom.SampleTable",
@@ -1898,7 +3025,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.SampleTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UOperator5<Table<R>, Field<? extends Number>, SampleMethod, SampleSizeType, Field<? extends Number>, SampleTable<R>>",
+        "Table<R>"
+      ]
     },
     {
       "Id": "qom.TableAlias",
@@ -1906,7 +3040,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.TableAlias",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>",
+        "Aliasable<Table<R>>"
+      ]
     },
     {
       "Id": "qom.Values",
@@ -1914,7 +3055,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Values",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>",
+        "UOperator1<UnmodifiableList<? extends Row>, Values<R>>"
+      ]
     },
     {
       "Id": "qom.WithOrdinalityTable",
@@ -1922,7 +3070,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.WithOrdinalityTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>"
+      ]
     },
     {
       "Id": "renderer.DerivedTable",

@@ -1,4 +1,5 @@
 """Execute the native scalar renderer's prepared SQL with profile command-line clients."""
+from datetime import datetime
 from decimal import Decimal
 import json
 import os
@@ -49,6 +50,8 @@ def verify(path):
         if not actual_version.startswith(version):
             raise ValueError(f"Expected {engine} {version}, found {actual_version}")
         if not pg:
+            if run("SELECT @@have_compress;") != ["YES"]:
+                raise ValueError("Vendor compression fixtures require an enabled native compression library")
             if run("SELECT @@block_encryption_mode;") != ["aes-128-ecb"]:
                 raise ValueError("Scalar AES fixtures require aes-128-ecb")
             if engine == "MariaDb" and run("SELECT @@old_passwords;") != ["0"]:
@@ -74,6 +77,11 @@ def verify(path):
                 using = " USING " + ", ".join(f"@p{i}" for i in range(len(args))) if args else ""
                 text = sql.encode("utf-8").hex()
                 command = f"{assignments}SET @stmt = CONVERT(X'{text}' USING utf8mb4); PREPARE q FROM @stmt; EXECUTE q{using};"
+            if pg and case["expected"] == "error-22012":
+                fail = subprocess.run(client, input="\\set VERBOSITY sqlstate\n" + command, text=True, capture_output=True)
+                if fail.returncode == 0 or "22012" not in fail.stderr:
+                    raise AssertionError(f"{engine}.{case['case']} did not preserve division-by-zero SQLSTATE")
+                continue
             try:
                 output = run(command)
             except subprocess.CalledProcessError as error:
@@ -83,6 +91,8 @@ def verify(path):
                 raise AssertionError(f"{engine}.{case['case']} returned {output}")
             if case["type"] == "float64" and expected != "<sql-null>":
                 equal = abs(Decimal(output[0]) - Decimal(expected)) <= Decimal("0.000000000001")
+            elif case["type"] == "timestamp" and expected != "<sql-null>":
+                equal = datetime.fromisoformat(output[0]) == datetime.fromisoformat(expected)
             else:
                 equal = output[0] == expected
             if not equal:

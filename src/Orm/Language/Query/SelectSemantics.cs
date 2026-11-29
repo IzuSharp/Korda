@@ -20,8 +20,8 @@ internal static partial class SqlSemanticBuilder
     internal static SelectNode AppendJoin(QueryNode query, SqlNode right, JoinKind kind, SqlNode? on)
     {
         var select = QueryOperations.RequireSelect(query, "Join");
-        if (!Enum.IsDefined(kind) || (kind == JoinKind.Cross) != (on is null))
-            throw Diagnostics.Argument("KORM-QUERY-002", nameof(kind), "A cross join has no ON; a qualified join requires ON.");
+        if (!Enum.IsDefined(kind) || (kind == JoinKind.Cross || NaturalJoinKind(kind)) != (on is null))
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(kind), "CROSS and NATURAL joins exclude ON. Other qualified joins require an explicit join condition.");
         return select with { Joins = select.Joins.Add(Join(kind, right, on)) };
     }
 

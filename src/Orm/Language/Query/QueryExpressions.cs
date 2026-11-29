@@ -10,9 +10,9 @@ internal static partial class QueryExpressions
 
     internal static bool IsWindow(SqlNode node) => node is OverNode or WindowCallNode;
     internal static bool ContainsAggregate(SqlNode node) =>
-        node is not QueryNode && !IsWindow(node) && (IsAggregate(node) || Children(node).Any(ContainsAggregate));
+        node is not (QueryNode or NestedMultisetNode) && !IsWindow(node) && (IsAggregate(node) || Children(node).Any(ContainsAggregate));
     internal static bool ContainsWindow(SqlNode node) =>
-        node is not QueryNode && (IsWindow(node) || Children(node).Any(ContainsWindow));
+        node is not (QueryNode or NestedMultisetNode) && (IsWindow(node) || Children(node).Any(ContainsWindow));
 
     // Repeated declarations of a column allocate fresh SqlName arrays. Match the
     // relation ID and identifier segments, and never identify columns by spelling alone.
@@ -77,6 +77,7 @@ internal static partial class QueryExpressions
         TryCastNode n => [n.Value],
         SqlFragmentTableNode n => [n.Fragment],
         SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),
+        CollatedNode n => [n.Value],
         AliasNode n => [n.Expression],
         CompareNode n => [n.Left, n.Right],
         JunctionNode n => [n.Left, n.Right],

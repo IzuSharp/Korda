@@ -851,16 +851,164 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AggregateFunction.$filterWhere.944fcdb0de2273e3051f8c94",
+      "DeclaringType": "org.jooq.impl.QOM.AggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $filterWhere()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AggregateFunction.$filterWhere.e4d4e5a32f80afb8e7bf720c",
+      "DeclaringType": "org.jooq.impl.QOM.AggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Q $filterWhere(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy.4db423ed7aea73312f1529c8",
+      "DeclaringType": "org.jooq.impl.QOM.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Q $withinGroupOrderBy(Collection<? extends SortField<?>> orderBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy.8085a96a8118384342ba5fab",
+      "DeclaringType": "org.jooq.impl.QOM.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends SortField<?>> $withinGroupOrderBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.AggregateFilterStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Symbol": "org.jooq.AggregateFilterStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q07",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "WindowBeforeOverStep<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AggregateFunction",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFunction.java",
+      "Symbol": "org.jooq.AggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q07",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "AggregateFilterStep<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.OrderedAggregateFunction",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Symbol": "org.jooq.OrderedAggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.OrderedAggregateFunctionOfDeferredType",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunctionOfDeferredType.java",
+      "Symbol": "org.jooq.OrderedAggregateFunctionOfDeferredType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.AggregateFunction",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.AggregateFunction",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T",
+        "Q extends AggregateFunction<T, Q>"
+      ],
+      "SuperTypes": [
+        "org.jooq.AggregateFunction<T>",
+        "WindowFunction<T, Q>"
+      ]
     },
     {
       "Id": "qom.OrderedAggregateFunction",
@@ -868,7 +1016,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.OrderedAggregateFunction",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T",
+        "Q extends OrderedAggregateFunction<T, Q>"
+      ],
+      "SuperTypes": [
+        "AggregateFunction<T, Q>"
+      ]
     },
     {
       "Id": "renderer.AbstractAggregateFunction",

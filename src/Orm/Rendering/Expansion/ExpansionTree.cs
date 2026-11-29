@@ -111,6 +111,7 @@ internal class ExpansionTree
         QualifiedAsteriskNode or NoConditionNode or DomainValueNode => node,
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
+        CollatedNode n => RewriteCollated(n),
         SqlFragmentTableNode n => RewriteFragmentTable(n),
         SqlFragmentNode n => RewriteFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
@@ -188,6 +189,12 @@ internal class ExpansionTree
         XmlTableNode n => RewriteXmlTableNode(n),
         _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
     };
+
+    private CollatedNode RewriteCollated(CollatedNode node)
+    {
+        var value = Visit(node.Value);
+        return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
 
     private TryCastNode RewriteTryCast(TryCastNode node)
     {
@@ -527,17 +534,22 @@ internal class ExpansionTree
         var newTarget = (TableNode)Visit(n.Target);
         var newUsing = Map(n.Using, item => Visit(item));
         var newWhere = Optional(n.Where);
+        var newOrder = Map(n.OrderBy, Rewrite);
+        var newLimit = Optional(n.Limit);
         var newReturning = n.Returning is null ? null : (ReturningProjectionNode)Visit(n.Returning);
         var newCtes = Map(n.Ctes, item => (CteDefinitionNode)Visit(item));
         if (ReferenceEquals(newTarget, n.Target) &&
             newUsing == n.Using &&
             ReferenceEquals(newWhere, n.Where) &&
+            newOrder == n.OrderBy && ReferenceEquals(newLimit, n.Limit) &&
             ReferenceEquals(newReturning, n.Returning) &&
             newCtes == n.Ctes) return n;
         return n with {
             Target = newTarget,
             Using = newUsing,
             Where = newWhere,
+            OrderBy = newOrder,
+            Limit = newLimit,
             Returning = newReturning,
             Ctes = newCtes
         };
@@ -725,15 +737,16 @@ internal class ExpansionTree
 
     private KeyedMergeNode RewriteKeyedMergeNode(KeyedMergeNode n)
     {
+        var definitions = Map(n.Ctes, cte => (CteDefinitionNode)Visit(cte));
         var newTarget = (TableNode)Visit(n.Target);
         var newColumns = Map(n.Columns, item => (ColumnNode)Visit(item));
         var newKeys = Map(n.Keys, item => (ColumnNode)Visit(item));
         var newSource = Rewrite(n.Source);
-        if (ReferenceEquals(newTarget, n.Target) &&
+        if (definitions == n.Ctes && ReferenceEquals(newTarget, n.Target) &&
             newColumns == n.Columns &&
             newKeys == n.Keys &&
             ReferenceEquals(newSource, n.Source)) return n;
-        return n with { Target = newTarget, Columns = newColumns, Keys = newKeys, Source = newSource };
+        return n with { Ctes = definitions, Target = newTarget, Columns = newColumns, Keys = newKeys, Source = newSource };
     }
 
     private LikeNode RewriteLikeNode(LikeNode n)
@@ -1130,12 +1143,15 @@ internal class ExpansionTree
         var newAssignments = Map(n.Assignments, item => Rewrite(item));
         var newFrom = Map(n.From, item => Visit(item));
         var newWhere = Optional(n.Where);
+        var newOrder = Map(n.OrderBy, Rewrite);
+        var newLimit = Optional(n.Limit);
         var newReturning = n.Returning is null ? null : (ReturningProjectionNode)Visit(n.Returning);
         var newCtes = Map(n.Ctes, item => (CteDefinitionNode)Visit(item));
         if (ReferenceEquals(newTarget, n.Target) &&
             newAssignments == n.Assignments &&
             newFrom == n.From &&
             ReferenceEquals(newWhere, n.Where) &&
+            newOrder == n.OrderBy && ReferenceEquals(newLimit, n.Limit) &&
             ReferenceEquals(newReturning, n.Returning) &&
             newCtes == n.Ctes) return n;
         return n with {
@@ -1143,6 +1159,8 @@ internal class ExpansionTree
             Assignments = newAssignments,
             From = newFrom,
             Where = newWhere,
+            OrderBy = newOrder,
+            Limit = newLimit,
             Returning = newReturning,
             Ctes = newCtes
         };

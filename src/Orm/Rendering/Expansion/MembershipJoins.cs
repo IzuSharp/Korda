@@ -27,6 +27,10 @@ internal static class MembershipJoins
             }
             else if (condition is not null && join.JoinKind is JoinKind.Right or JoinKind.Full or JoinKind.NaturalRight or JoinKind.NaturalFull)
             {
+                // A natural or USING join observes original column names across the whole left input.
+                // Moving its left input into a derived table with generated projection aliases changes those keys.
+                if (select.Joins[i..].Any(j => SqlSemanticBuilder.NaturalJoinKind(j.JoinKind) || j.Constraint?.Constraint == RelationJoinConstraint.Using))
+                    throw ExpansionSelect.Unsupported(profile, "join.membership.implicit-columns-through-derived");
                 if (select.LockClause is not null) throw ExpansionSelect.Unsupported(profile, "select.lock-through-derived");
                 var prefix = ExpansionSelect.From(from, []) with { Joins = joins.ToImmutable(), Where = condition };
                 var locals = ExpansionSelect.Locals(prefix);

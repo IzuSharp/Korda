@@ -42,6 +42,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftSemiJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftAntiJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "ArgumentBindings": [
@@ -70,6 +130,156 @@
         ]
       },
       "Disposition": "required-planned"
+    },
+    {
+      "OperationId": "join.natural",
+      "FamilyId": "Q02",
+      "NodeKind": "Join",
+      "OrderedChildRoles": [
+        "left",
+        "right",
+        "join-kind"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.AppendJoin",
+      "TypeRule": "Use the database-defined common column names and requested outer join; NATURAL cannot carry an ON clause.",
+      "NullRule": "Use the database-defined common column names and requested outer join; NATURAL cannot carry an ON clause.",
+      "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
+      "ScopeRule": "Sources bind fresh relation identities; left, right and nested lexical scopes remain distinct.",
+      "ResultShapeRule": "Use the database-defined common column names and requested outer join; NATURAL cannot carry an ON clause.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendJoin",
+      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Structure is fixed and expressions retain captured slots and occurrence order.",
+      "Upstream": "org.jooq.impl.JoinTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "JOIN-NATURAL"
+      ]
+    },
+    {
+      "OperationId": "join.using",
+      "FamilyId": "Q02",
+      "NodeKind": "Join",
+      "OrderedChildRoles": [
+        "left",
+        "right",
+        "ordered-columns"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.JoinUsing",
+      "TypeRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "NullRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
+      "ScopeRule": "Sources bind fresh relation identities; left, right and nested lexical scopes remain distinct.",
+      "ResultShapeRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.JoinUsing",
+      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Structure is fixed and expressions retain captured slots and occurrence order.",
+      "Upstream": "org.jooq.impl.JoinTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JoinColumns",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.JoinColumnPair"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinUsing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.JoinColumnPair[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "JOIN-USING"
+      ]
     }
   ],
   "Signatures": [
@@ -333,6 +543,86 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.InverseForeignKey.getForeignKey.a72961ed6c87027b2724dbfe",
+      "DeclaringType": "org.jooq.InverseForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/InverseForeignKey.java",
+      "Signature": "ForeignKey<CHILD, PARENT> getForeignKey()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Referenced key and ordered column metadata participate in relationship joins."
+    },
+    {
+      "Id": "org.jooq.InverseForeignKey.getForeignKeyFields.6a0f179b9ef5dcf4ef430429",
+      "DeclaringType": "org.jooq.InverseForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/InverseForeignKey.java",
+      "Signature": "List<TableField<CHILD, ?>> getForeignKeyFields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Referenced key and ordered column metadata participate in relationship joins."
+    },
+    {
+      "Id": "org.jooq.InverseForeignKey.getForeignKeyFieldsArray.9bc41686e9d6b819b98ede2f",
+      "DeclaringType": "org.jooq.InverseForeignKey",
+      "File": "jOOQ/src/main/java/org/jooq/InverseForeignKey.java",
+      "Signature": "TableField<CHILD, ?> @NotNull [] getForeignKeyFieldsArray()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Referenced key and ordered column metadata participate in relationship joins."
+    },
+    {
+      "Id": "org.jooq.JoinType.correlated.c70b090b8952df5d15345c2e",
+      "DeclaringType": "org.jooq.JoinType",
+      "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
+      "Signature": "boolean correlated()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Join grammar, qualification and correlation capabilities."
+    },
+    {
+      "Id": "org.jooq.JoinType.qualified.9a3aea5f1d4e264074fd9765",
+      "DeclaringType": "org.jooq.JoinType",
+      "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
+      "Signature": "boolean qualified()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Join grammar, qualification and correlation capabilities."
+    },
+    {
+      "Id": "org.jooq.JoinType.toKeyword.07dfdad567a2a5836d73bf1e",
+      "DeclaringType": "org.jooq.JoinType",
+      "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
+      "Signature": "Keyword toKeyword()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Join grammar, qualification and correlation capabilities."
+    },
+    {
+      "Id": "org.jooq.JoinType.toKeyword.7b4eb6d4cfaa2f772ae7bcb0",
+      "DeclaringType": "org.jooq.JoinType",
+      "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
+      "Signature": "Keyword toKeyword(boolean includeOptionalKeywords)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Join grammar, qualification and correlation capabilities."
+    },
+    {
+      "Id": "org.jooq.JoinType.toSQL.a8f6f182c2778d48d6d5baad",
+      "DeclaringType": "org.jooq.JoinType",
+      "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
+      "Signature": "String toSQL()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Join grammar, qualification and correlation capabilities."
     },
     {
       "Id": "org.jooq.SelectDistinctOnStep.distinctOn.6a8145a648a41c0c9df75834",
@@ -766,8 +1056,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "Join",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftAntiJoin",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -778,7 +1068,7 @@
               "Optional": false
             },
             {
-              "Name": "table",
+              "Name": "right",
               "Type": "Korda.Orm.TableLike",
               "RefKind": "none",
               "Params": false,
@@ -790,13 +1080,6 @@
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            },
-            {
-              "Name": "kind",
-              "Type": "Korda.Orm.JoinKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
@@ -939,8 +1222,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "Join",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftSemiJoin",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -951,7 +1234,7 @@
               "Optional": false
             },
             {
-              "Name": "table",
+              "Name": "right",
               "Type": "Korda.Orm.TableLike",
               "RefKind": "none",
               "Params": false,
@@ -963,13 +1246,6 @@
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            },
-            {
-              "Name": "kind",
-              "Type": "Korda.Orm.JoinKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
@@ -1027,8 +1303,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalFullOuterJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1045,8 +1352,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1144,8 +1482,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1153,8 +1522,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalRightOuterJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1720,8 +2120,69 @@
       "DeclaringType": "org.jooq.SelectOnStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
       "Signature": "SelectJoinStep<R> using(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JoinColumns",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.JoinColumnPair"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinUsing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.JoinColumnPair[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1729,8 +2190,69 @@
       "DeclaringType": "org.jooq.SelectOnStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
       "Signature": "SelectJoinStep<R> using(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JoinColumns",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.JoinColumnPair"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinUsing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.JoinColumnPair[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3266,6 +3788,266 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FullJoin.$partitionBy1.2e352da63a06f36ec91f8cfb",
+      "DeclaringType": "org.jooq.impl.QOM.FullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "FullJoin<R> $partitionBy1(Collection<? extends Field<?>> partitionBy1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FullJoin.$partitionBy1.c0e65640f69059a6664a5bc1",
+      "DeclaringType": "org.jooq.impl.QOM.FullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FullJoin.$partitionBy2.caa9d954c3a8b8c2c96a3cdf",
+      "DeclaringType": "org.jooq.impl.QOM.FullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FullJoin.$partitionBy2.d7d3f2458ae7fa28cc6a4935",
+      "DeclaringType": "org.jooq.impl.QOM.FullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "FullJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.JoinTable.$hint.424f82250949be9ded96f4e0",
+      "DeclaringType": "org.jooq.impl.QOM.JoinTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "JoinHint $hint()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.JoinTable.$hint.8426a9d4c2cf470d010ec9bb",
+      "DeclaringType": "org.jooq.impl.QOM.JoinTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "J $hint(JoinHint hint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.JoinTable.$table1.06661fde0cf71a45c4b867d7",
+      "DeclaringType": "org.jooq.impl.QOM.JoinTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table1()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.JoinTable.$table1.9796649371a91fb2e865884f",
+      "DeclaringType": "org.jooq.impl.QOM.JoinTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "J $table1(Table<?> table1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.JoinTable.$table2.61ebc1f1af1405c415249e20",
+      "DeclaringType": "org.jooq.impl.QOM.JoinTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "J $table2(Table<?> table2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.JoinTable.$table2.85555fa12e357d6b0773a9fc",
+      "DeclaringType": "org.jooq.impl.QOM.JoinTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table2()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LeftJoin.$partitionBy2.70d1521ee356dd27c509ab03",
+      "DeclaringType": "org.jooq.impl.QOM.LeftJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "LeftJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LeftJoin.$partitionBy2.caa9d954c3a8b8c2c96a3cdf",
+      "DeclaringType": "org.jooq.impl.QOM.LeftJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalFullJoin.$partitionBy1.40368b692befa8213fae5971",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalFullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NaturalFullJoin<R> $partitionBy1(Collection<? extends Field<?>> partitionBy1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalFullJoin.$partitionBy1.c0e65640f69059a6664a5bc1",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalFullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalFullJoin.$partitionBy2.96826697ef6635807c4dd772",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalFullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NaturalFullJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalFullJoin.$partitionBy2.caa9d954c3a8b8c2c96a3cdf",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalFullJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalLeftJoin.$partitionBy2.caa9d954c3a8b8c2c96a3cdf",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalLeftJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalLeftJoin.$partitionBy2.db3b789edb737290aff29bc5",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalLeftJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NaturalLeftJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalRightJoin.$partitionBy1.78fe627cee0878caec2b1c5d",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalRightJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NaturalRightJoin<R> $partitionBy1(Collection<? extends Field<?>> partitionBy1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NaturalRightJoin.$partitionBy1.c0e65640f69059a6664a5bc1",
+      "DeclaringType": "org.jooq.impl.QOM.NaturalRightJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QualifiedJoin.$on.3200ea3bd6a1793deb71e4bd",
+      "DeclaringType": "org.jooq.impl.QOM.QualifiedJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "J $on(Condition on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QualifiedJoin.$on.df4607810e4cd4d17a98396a",
+      "DeclaringType": "org.jooq.impl.QOM.QualifiedJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $on()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QualifiedJoin.$using.a5850d4fc3f55bc8d20138b6",
+      "DeclaringType": "org.jooq.impl.QOM.QualifiedJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $using()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QualifiedJoin.$using.f65c4e625bac85d2a855e8c3",
+      "DeclaringType": "org.jooq.impl.QOM.QualifiedJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "J $using(Collection<? extends Field<?>> using)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RightJoin.$partitionBy1.c0e65640f69059a6664a5bc1",
+      "DeclaringType": "org.jooq.impl.QOM.RightJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RightJoin.$partitionBy1.e5c91ca1e7d2baff9090c0a6",
+      "DeclaringType": "org.jooq.impl.QOM.RightJoin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RightJoin<R> $partitionBy1(Collection<? extends Field<?>> partitionBy1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -3302,12 +4084,294 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.DivideByOnConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Symbol": "org.jooq.DivideByOnConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DivideByReturningStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DivideByOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Symbol": "org.jooq.DivideByOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DivideByReturningStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByReturningStep.java",
+      "Symbol": "org.jooq.DivideByReturningStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InverseForeignKey",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InverseForeignKey.java",
+      "Symbol": "org.jooq.InverseForeignKey",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "PARENT extends Record",
+        "CHILD extends Record"
+      ],
+      "SuperTypes": [
+        "Key<PARENT>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.JoinType",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
+      "Symbol": "org.jooq.JoinType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "JOIN",
+        "CROSS_JOIN",
+        "LEFT_OUTER_JOIN",
+        "RIGHT_OUTER_JOIN",
+        "FULL_OUTER_JOIN",
+        "NATURAL_JOIN",
+        "NATURAL_LEFT_OUTER_JOIN",
+        "NATURAL_RIGHT_OUTER_JOIN",
+        "NATURAL_FULL_OUTER_JOIN",
+        "CROSS_APPLY",
+        "OUTER_APPLY",
+        "STRAIGHT_JOIN",
+        "LEFT_SEMI_JOIN",
+        "LEFT_ANTI_JOIN"
+      ],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectDistinctOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectDistinctOnStep.java",
+      "Symbol": "org.jooq.SelectDistinctOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectIntoStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectJoinStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Symbol": "org.jooq.SelectJoinStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectWhereStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectOnConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Symbol": "org.jooq.SelectOnConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectJoinStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Symbol": "org.jooq.SelectOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Table",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Symbol": "org.jooq.Table",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "N04",
+        "Q03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "TableLike<R>",
+        "RecordQualifier<R>",
+        "GroupField",
+        "SelectField<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TableOnConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Symbol": "org.jooq.TableOnConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "N04",
+        "Q03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TableOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Symbol": "org.jooq.TableOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TablePartitionByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TablePartitionByStep.java",
+      "Symbol": "org.jooq.TablePartitionByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "TableOnStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.CrossApply",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CrossApply",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, CrossApply<R>>"
+      ]
     },
     {
       "Id": "qom.CrossJoin",
@@ -3315,7 +4379,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CrossJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, CrossJoin<R>>"
+      ]
     },
     {
       "Id": "qom.FullJoin",
@@ -3323,7 +4393,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.FullJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "QualifiedJoin<R, FullJoin<R>>"
+      ]
     },
     {
       "Id": "qom.Join",
@@ -3331,7 +4407,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Join",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "QualifiedJoin<R, Join<R>>"
+      ]
     },
     {
       "Id": "qom.JoinTable",
@@ -3339,7 +4421,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.JoinTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record",
+        "J extends JoinTable<R, J>"
+      ],
+      "SuperTypes": [
+        "org.jooq.Table<R>"
+      ]
     },
     {
       "Id": "qom.LeftAntiJoin",
@@ -3347,7 +4436,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.LeftAntiJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "QualifiedJoin<R, LeftAntiJoin<R>>"
+      ]
     },
     {
       "Id": "qom.LeftJoin",
@@ -3355,7 +4450,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.LeftJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "QualifiedJoin<R, LeftJoin<R>>"
+      ]
     },
     {
       "Id": "qom.LeftSemiJoin",
@@ -3363,7 +4464,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.LeftSemiJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "QualifiedJoin<R, LeftSemiJoin<R>>"
+      ]
     },
     {
       "Id": "qom.NaturalFullJoin",
@@ -3371,7 +4478,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NaturalFullJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, NaturalFullJoin<R>>"
+      ]
     },
     {
       "Id": "qom.NaturalJoin",
@@ -3379,7 +4492,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NaturalJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, NaturalJoin<R>>"
+      ]
     },
     {
       "Id": "qom.NaturalLeftJoin",
@@ -3387,7 +4506,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NaturalLeftJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, NaturalLeftJoin<R>>"
+      ]
     },
     {
       "Id": "qom.NaturalRightJoin",
@@ -3395,7 +4520,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NaturalRightJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, NaturalRightJoin<R>>"
+      ]
     },
     {
       "Id": "qom.OuterApply",
@@ -3403,7 +4534,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.OuterApply",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, OuterApply<R>>"
+      ]
     },
     {
       "Id": "qom.QualifiedJoin",
@@ -3411,7 +4548,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.QualifiedJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record",
+        "J extends QualifiedJoin<R, J>"
+      ],
+      "SuperTypes": [
+        "JoinTable<R, J>"
+      ]
     },
     {
       "Id": "qom.RightJoin",
@@ -3419,7 +4563,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RightJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "QualifiedJoin<R, RightJoin<R>>"
+      ]
     },
     {
       "Id": "qom.StraightJoin",
@@ -3427,7 +4577,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.StraightJoin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "QualifiedJoin<R, StraightJoin<R>>"
+      ]
     },
     {
       "Id": "renderer.JoinTable",

@@ -1,16 +1,5 @@
 namespace Korda.Orm;
 
-/// <summary>SQL three-valued operation used to append a group of mutation conditions.</summary>
-public enum ConditionOperator
-{
-    /// <summary>Requires every operand to be true.</summary>
-    And,
-    /// <summary>Requires at least one true operand.</summary>
-    Or,
-    /// <summary>Combines operands by SQL exclusive-or, propagating UNKNOWN.</summary>
-    Xor
-}
-
 internal static class MutationPredicates
 {
     internal static Condition? Combine(SqlNode? previous, ParameterValues captures, ConditionOperator kind,

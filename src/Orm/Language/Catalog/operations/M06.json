@@ -114,6 +114,24 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.Queries",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Symbol": "org.jooq.Queries",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AttachableQueryPart",
+        "Iterable<Query>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "renderer.QueriesImpl",
       "Kind": "renderer-candidate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QueriesImpl.java",

@@ -14,6 +14,15 @@ internal static partial class Program
         var guid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
+            var integer = ExpressionOperand.Capture(-7, SqlTypes.Int32);
+            Add("arithmetic-divide", integer.IntegerDivide(2), "-3");
+            Add("arithmetic-zero", integer.IntegerDivide(0), family == DatabaseFamily.PostgreSql ? "error-22012" : null);
+            Add("arithmetic-remainder", integer.Modulo(2), "-1");
+            Add("arithmetic-negative", integer.Negate(), "7");
+            Add("arithmetic-add", integer.Add(9), "2");
+            Add("arithmetic-subtract", integer.Subtract(3), "-10");
+            Add("arithmetic-multiply", integer.Multiply(3), "-21");
+            Add("arithmetic-float-divide", ExpressionOperand.Capture(7D, SqlTypes.Float64).Divide(2D), "3.5");
             Add("power", Sql.Power(2D, 3D), "8");
             Add("atan2", Sql.Atan2(0D, 4D), "0");
             Add("round", Sql.Round(1.125, 2), "1.13");
@@ -46,6 +55,11 @@ internal static partial class Program
             Add("binary-slice", Sql.BinarySubstring(bytes, 2, 2), "ff41");
             Add("binary-overlay", Sql.BinaryOverlay(bytes, new byte[] { 95 }, 2, 1), "005f4100");
             Add("binary-concat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 0, 7 }), "00ff0007");
+            Add("trunc-date-month", Sql.Trunc(origin, SqlDatePart.Month), "2024-02-01");
+            var timestamp = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+            Add("trunc-timestamp-month", Sql.Trunc(timestamp, SqlDatePart.Month), "2024-02-01 00:00:00");
+            Add("trunc-timestamp-second", Sql.Trunc(timestamp, SqlDatePart.Second), "2024-02-29 23:59:59");
+            Add("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Minute), null);
             Add("date-add", Sql.DateAdd(origin, 1), "2024-02-29");
             Add("date-diff", Sql.DateDiff(origin, origin.AddDays(1)), "-1");
             Add("iso-week", Sql.Week(new DateOnly(2019, 12, 30)), "1");
@@ -80,6 +94,9 @@ internal static partial class Program
                 byte[] key = [1, 2, 3];
                 Add("vendor-aes", Sql.VendorAesEncrypt(message, key), "7ecd59cddc9526916c61d0ff8455cf68");
                 Add("vendor-aes-roundtrip", Sql.VendorAesDecryptNullable(Sql.VendorAesEncrypt(message, key), key), "00ff");
+                Add("vendor-deflate-empty", Sql.VendorUncompressNullable(Sql.VendorCompress(Array.Empty<byte>())), "");
+                Add("vendor-deflate-null", Sql.VendorCompressNullable((byte[]?)null), null);
+                Add("vendor-aes-empty", Sql.VendorAesDecryptNullable(Sql.VendorAesEncrypt(Array.Empty<byte>(), key), key), "");
                 Add("vendor-deflate-roundtrip", Sql.VendorUncompressNullable(Sql.VendorCompress(message)), "00ff");
                 Add("vendor-deflate-length", Sql.VendorUncompressedLengthNullable(Sql.VendorCompress(message)), "2");
                 Add("vendor-sha1-text", Sql.VendorSha1("abc"), "a9993e364706816aba3e25717850c26c9cd0d89d");

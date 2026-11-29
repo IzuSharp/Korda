@@ -16,6 +16,15 @@ internal static partial class Program
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
         output.WriteStartArray();
+        var integer = ExpressionOperand.Capture(-7, SqlTypes.Int32);
+        Sqlite("arithmetic-divide", integer.IntegerDivide(2));
+        Sqlite("arithmetic-zero", integer.IntegerDivide(0));
+        Sqlite("arithmetic-remainder", integer.Modulo(2));
+        Sqlite("arithmetic-negative", integer.Negate());
+        Sqlite("arithmetic-add", integer.Add(9));
+        Sqlite("arithmetic-subtract", integer.Subtract(3));
+        Sqlite("arithmetic-multiply", integer.Multiply(3));
+        Sqlite("arithmetic-float-divide", ExpressionOperand.Capture(7D, SqlTypes.Float64).Divide(2D));
         Sqlite("bits", Sql.BitAnd(6, 3));
         Sqlite("signed-and", Sql.BitAnd(int.MinValue, -1));
         Sqlite("signed-xor", Sql.BitXor(int.MinValue, -1));
@@ -98,6 +107,11 @@ internal static partial class Program
         Sqlite("last-hour", Sql.Hour(endOfDay));
         Sqlite("last-minute", Sql.Minute(endOfDay));
         Sqlite("last-second", Sql.Second(endOfDay));
+        Sqlite("trunc-leap-month", Sql.Trunc(leapDay, SqlDatePart.Month));
+        Sqlite("trunc-timestamp-year", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Year));
+        Sqlite("trunc-timestamp-second", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Second));
+        Sqlite("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Hour));
+        Expect("KORM-QUERY-002", () => Sql.Trunc(leapDay, (SqlDatePart)1000));
         Sqlite("typed-date", Sql.Date(sunday));
         Sqlite("typed-local-date", Sql.LocalDate(leapDay));
         Sqlite("typed-time", Sql.Time(endOfDay));
@@ -143,6 +157,7 @@ internal static partial class Program
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorPassword("word"), DatabaseFamily.MariaDb));
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorEncode(bytes, bytes), DatabaseFamily.MySql));
         Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.PostgreSql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.MySql));
         Expect("KORM-QUERY-002", () => Sql.CubridIncr(Sql.Literal(1, SqlTypes.Int32)));
         var vendorColumn = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
         foreach (var family in Enum.GetValues<DatabaseFamily>())
@@ -193,6 +208,19 @@ internal static partial class Program
         total++;
     }
 
+    private static void CheckNumeric<T>(Field<T> field, ArithmeticKind operation, string rhs, SqlType<T> type, ref int total)
+    {
+        if (field.Node is not ArithmeticNode n || n.Operation != operation || n.ResultType != type.Descriptor ||
+            field.TypeDescriptor != type.Descriptor || n.ConversionId is not null)
+            throw new InvalidOperationException("Invalid promoted numeric binding for " + operation);
+        static SqlNode? Unwrap(SqlNode? v) => v is CastNode c ? c.Value : v;
+        var right = Unwrap(n.Right);
+        if (Unwrap(n.Left) is not LiteralNode || rhs == "unary" && right is not null ||
+            rhs == "field" && right is not LiteralNode || rhs == "parameter" && right is not ParameterNode)
+            throw new InvalidOperationException("Invalid numeric operand roles for " + operation);
+        total++;
+    }
+
     private sealed class Arguments(Utf8JsonWriter writer) : IParameterValueVisitor
     {
         public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
@@ -234,7 +262,7 @@ internal static partial class Program
             family == DatabaseFamily.PostgreSql ? new(18, 0) : new(1, 0),
             family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
             PlaceholderStyle.Named, vendorSettings
-                ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0")
+                ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
                 : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);
         public void Visit(SqlNode node, int parentPrecedence)
@@ -242,6 +270,19 @@ internal static partial class Program
             switch (node)
             {
                 case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); return;
+                case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); return;
+                case CastNode c:
+                    string name = (c.ResultType.Id.Value, family) switch
+                    {
+                        ("int64", DatabaseFamily.PostgreSql) => "BIGINT",
+                        ("int64", DatabaseFamily.Sqlite) => "INTEGER",
+                        ("int64", _) => "SIGNED",
+                        ("float64", DatabaseFamily.PostgreSql) => "DOUBLE PRECISION",
+                        ("float64", DatabaseFamily.Sqlite) => "REAL",
+                        ("float64", _) => "DOUBLE",
+                        _ => throw new InvalidOperationException("Unexpected numeric fixture cast.")
+                    };
+                    Write("CAST("); Visit(c.Value, 0); Write(" AS " + name + ")"); return;
                 case FunctionNode f when ScalarFunctionWriter.TryWrite(f, this): return;
                 default: throw new InvalidOperationException("Unexpected scalar fixture node.");
             }

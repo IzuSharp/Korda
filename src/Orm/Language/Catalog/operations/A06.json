@@ -172,6 +172,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "Contains",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
@@ -217,6 +240,29 @@
             {
               "Name": "pattern",
               "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "ContainsIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -274,6 +320,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "EndsWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
@@ -319,6 +388,29 @@
             {
               "Name": "pattern",
               "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "EndsWithIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1184,6 +1276,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "NotContains",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
@@ -1229,6 +1344,29 @@
             {
               "Name": "pattern",
               "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "NotContainsIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -2188,6 +2326,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "StartsWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
@@ -2233,6 +2394,29 @@
             {
               "Name": "pattern",
               "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "StartsWithIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -2351,8 +2535,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition contains(T content)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.contains",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "Contains",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2393,8 +2601,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition containsIgnoreCase(T content)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.containsIgnoreCase",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "ContainsIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2468,8 +2700,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition endsWith(T suffix)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.endsWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "EndsWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2477,8 +2733,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition endsWithIgnoreCase(T suffix)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.endsWithIgnoreCase",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "EndsWithIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3168,8 +3448,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition notContains(T value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.notContains",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "NotContains",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3210,8 +3514,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition notContainsIgnoreCase(T value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.notContainsIgnoreCase",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "NotContainsIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4094,8 +4422,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition startsWith(T prefix)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.startsWith",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "StartsWith",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4136,8 +4488,32 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition startsWithIgnoreCase(T prefix)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a06.startsWithIgnoreCase",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PatternPredicates",
+          "MethodName": "StartsWithIgnoreCase",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pattern",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4271,16 +4647,1134 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLike.$pattern.461c1bbd1f9e9e82648d2ae3",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryLike $pattern(Field<byte[]> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLike.$pattern.da1a9429ce8c13203ee2cdef",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLike.$value.b9fa5fa84805ff99055109df",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryLike $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLike.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLikeQuantified.$pattern.ac718e0933f98f6097cffdb0",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "org.jooq.QuantifiedSelect<? extends Record1<byte[]>> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLikeQuantified.$pattern.b35a490b9df31c016ee7330c",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryLikeQuantified $pattern(org.jooq.QuantifiedSelect<? extends Record1<byte[]>> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLikeQuantified.$value.3102cdf8d3b94960c23ef18a",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryLikeQuantified $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLikeQuantified.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Contains.$content.04cea56cabb3f22d6d3426af",
+      "DeclaringType": "org.jooq.impl.QOM.Contains",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Contains<T> $content(Field<T> newContent)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Contains.$content.e8c4771c4f73335c2382a258",
+      "DeclaringType": "org.jooq.impl.QOM.Contains",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $content()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Contains.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.Contains",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Contains.$value.ee33bc5d143d7fc41a8b0ebc",
+      "DeclaringType": "org.jooq.impl.QOM.Contains",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Contains<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ContainsIgnoreCase.$content.5e3894c9b853ed392a885c42",
+      "DeclaringType": "org.jooq.impl.QOM.ContainsIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ContainsIgnoreCase<T> $content(Field<T> newContent)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ContainsIgnoreCase.$content.e8c4771c4f73335c2382a258",
+      "DeclaringType": "org.jooq.impl.QOM.ContainsIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $content()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ContainsIgnoreCase.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.ContainsIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ContainsIgnoreCase.$value.eb92fda7f77bb0b97b906a13",
+      "DeclaringType": "org.jooq.impl.QOM.ContainsIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ContainsIgnoreCase<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWith.$string.4ba2643678ed7375e71bef5b",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $string()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWith.$string.d2e328c5d267623c55d735c6",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "EndsWith<T> $string(Field<T> newString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWith.$suffix.1f220b0995436bbc3692a54e",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "EndsWith<T> $suffix(Field<T> newSuffix)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWith.$suffix.4f6b0ad79f3794a816d3e1db",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $suffix()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWithIgnoreCase.$string.243442801f7847eebebe5e72",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "EndsWithIgnoreCase<T> $string(Field<T> newString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWithIgnoreCase.$string.4ba2643678ed7375e71bef5b",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $string()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWithIgnoreCase.$suffix.4f6b0ad79f3794a816d3e1db",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $suffix()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.EndsWithIgnoreCase.$suffix.5fd8d1537075ba48f44bb2d7",
+      "DeclaringType": "org.jooq.impl.QOM.EndsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "EndsWithIgnoreCase<T> $suffix(Field<T> newSuffix)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Like.$escape.439b3b3faede420a2bc7bce0",
+      "DeclaringType": "org.jooq.impl.QOM.Like",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Like $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Like.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.Like",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Like.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.Like",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Like.$pattern.ad77be2ac19b9ce91ea60135",
+      "DeclaringType": "org.jooq.impl.QOM.Like",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Like $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Like.$value.165ad4d77a1f5956137259ec",
+      "DeclaringType": "org.jooq.impl.QOM.Like",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Like $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Like.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.Like",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeIgnoreCase.$escape.798af25345de207a54aa26ba",
+      "DeclaringType": "org.jooq.impl.QOM.LikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "LikeIgnoreCase $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeIgnoreCase.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.LikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeIgnoreCase.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.LikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeIgnoreCase.$pattern.43b820f139233a4edc9fe162",
+      "DeclaringType": "org.jooq.impl.QOM.LikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "LikeIgnoreCase $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeIgnoreCase.$value.a8c1ec4207c5ed484dda8d60",
+      "DeclaringType": "org.jooq.impl.QOM.LikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "LikeIgnoreCase $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeIgnoreCase.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.LikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeQuantified.$escape.2ad01ecb2996de45290ffc37",
+      "DeclaringType": "org.jooq.impl.QOM.LikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "LikeQuantified $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeQuantified.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.LikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeQuantified.$pattern.99b7d12ec5d7e61fcdc76a52",
+      "DeclaringType": "org.jooq.impl.QOM.LikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "org.jooq.QuantifiedSelect<? extends Record1<String>> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeQuantified.$pattern.9c5afde4e20747c5c7d1c120",
+      "DeclaringType": "org.jooq.impl.QOM.LikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "LikeQuantified $pattern(org.jooq.QuantifiedSelect<? extends Record1<String>> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeQuantified.$value.5ecca4ff907524308af7e290",
+      "DeclaringType": "org.jooq.impl.QOM.LikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "LikeQuantified $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.LikeQuantified.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.LikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLike.$pattern.9c5628b38b363d5932903d65",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotBinaryLike $pattern(Field<byte[]> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLike.$pattern.da1a9429ce8c13203ee2cdef",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLike.$value.9927adc035d2e5775dc40037",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotBinaryLike $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLike.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLikeQuantified.$pattern.5054c82a7ad7ed8fbb5bab79",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotBinaryLikeQuantified $pattern(org.jooq.QuantifiedSelect<? extends Record1<byte[]>> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLikeQuantified.$pattern.ac718e0933f98f6097cffdb0",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "org.jooq.QuantifiedSelect<? extends Record1<byte[]>> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLikeQuantified.$value.d3e95733b2542576d3cce353",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotBinaryLikeQuantified $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotBinaryLikeQuantified.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.NotBinaryLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLike.$escape.c76f4c055c5b144e40fc912f",
+      "DeclaringType": "org.jooq.impl.QOM.NotLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLike $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLike.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.NotLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLike.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.NotLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLike.$pattern.efc42243c4d35af6fddd2c12",
+      "DeclaringType": "org.jooq.impl.QOM.NotLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLike $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLike.$value.05ed783d9bfa0d168f87a6fe",
+      "DeclaringType": "org.jooq.impl.QOM.NotLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLike $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLike.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.NotLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeIgnoreCase.$escape.3f6b517442735f0cec33d01a",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLikeIgnoreCase $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeIgnoreCase.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeIgnoreCase.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeIgnoreCase.$pattern.53562e9088f76fcc1ccaf66b",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLikeIgnoreCase $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeIgnoreCase.$value.a34e1a80d7aa44f356c3799e",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLikeIgnoreCase $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeIgnoreCase.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeQuantified.$escape.a42738bb22088fbad125b405",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLikeQuantified $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeQuantified.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeQuantified.$pattern.99b7d12ec5d7e61fcdc76a52",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "org.jooq.QuantifiedSelect<? extends Record1<String>> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeQuantified.$pattern.ebc851d358f676170a4c1dcf",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLikeQuantified $pattern(org.jooq.QuantifiedSelect<? extends Record1<String>> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeQuantified.$value.84a6e128a861f31e5a81649f",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotLikeQuantified $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotLikeQuantified.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.NotLikeQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotRegexpLike.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.NotRegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotRegexpLike.$pattern.ddee196458a95478ba98cd89",
+      "DeclaringType": "org.jooq.impl.QOM.NotRegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotRegexpLike $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotRegexpLike.$search.bef291a2aa392f8fd9489239",
+      "DeclaringType": "org.jooq.impl.QOM.NotRegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotRegexpLike $search(Field<?> newSearch)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotRegexpLike.$search.d6f0745e216bc447da3d9d0b",
+      "DeclaringType": "org.jooq.impl.QOM.NotRegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $search()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarTo.$escape.0c578907d02a6a8cf0a1ff9b",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotSimilarTo $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarTo.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarTo.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarTo.$pattern.32529befebeb06afbef37d33",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotSimilarTo $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarTo.$value.e53bd2fac3b2417041a0f8a6",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotSimilarTo $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarTo.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarToQuantified.$escape.03607b3acde67e331db6af7a",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotSimilarToQuantified $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarToQuantified.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarToQuantified.$pattern.99b7d12ec5d7e61fcdc76a52",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "org.jooq.QuantifiedSelect<? extends Record1<String>> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarToQuantified.$pattern.cbb5cc37138698a75d7cbd00",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotSimilarToQuantified $pattern(org.jooq.QuantifiedSelect<? extends Record1<String>> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarToQuantified.$value.26a8f0ce14edb94a005d7ae6",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "NotSimilarToQuantified $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotSimilarToQuantified.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.NotSimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegexpLike.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.RegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegexpLike.$pattern.d511366d61c17d74ec4583fc",
+      "DeclaringType": "org.jooq.impl.QOM.RegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegexpLike $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegexpLike.$search.342062c95181ef44c17d771b",
+      "DeclaringType": "org.jooq.impl.QOM.RegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegexpLike $search(Field<?> newSearch)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegexpLike.$search.d6f0745e216bc447da3d9d0b",
+      "DeclaringType": "org.jooq.impl.QOM.RegexpLike",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $search()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarTo.$escape.bc26d967e0402922bbc0ca73",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SimilarTo $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarTo.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarTo.$pattern.111373643d4b4b1cb711e84c",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarTo.$pattern.9784097ce51ca9fbc887aea9",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SimilarTo $pattern(Field<String> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarTo.$value.8a7c7f5b6d92d115fb083e76",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SimilarTo $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarTo.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarTo",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarToQuantified.$escape.9d000c8e7547b834842e75d0",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SimilarToQuantified $escape(Character newEscape)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarToQuantified.$escape.eb3a435c16b24a21fa7e2728",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Character $escape()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarToQuantified.$pattern.99b7d12ec5d7e61fcdc76a52",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "org.jooq.QuantifiedSelect<? extends Record1<String>> $pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarToQuantified.$pattern.d8f2632c6c21f32a34695199",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SimilarToQuantified $pattern(org.jooq.QuantifiedSelect<? extends Record1<String>> newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarToQuantified.$value.2419ed9bf97db7eb5d327737",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SimilarToQuantified $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SimilarToQuantified.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.SimilarToQuantified",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWith.$prefix.3fc7baf31202721f33dcdf57",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "StartsWith<T> $prefix(Field<T> newPrefix)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWith.$prefix.70850d04b180a0c1166df16f",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $prefix()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWith.$string.4ba2643678ed7375e71bef5b",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $string()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWith.$string.e590d9e67321904b9ae57c36",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWith",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "StartsWith<T> $string(Field<T> newString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWithIgnoreCase.$prefix.70850d04b180a0c1166df16f",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $prefix()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWithIgnoreCase.$prefix.d0a1d936d14b13c3c5bf0559",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "StartsWithIgnoreCase<T> $prefix(Field<T> newPrefix)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWithIgnoreCase.$string.0b3f185cccb023554d40068c",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "StartsWithIgnoreCase<T> $string(Field<T> newString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StartsWithIgnoreCase.$string.4ba2643678ed7375e71bef5b",
+      "DeclaringType": "org.jooq.impl.QOM.StartsWithIgnoreCase",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $string()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.LikeEscapeStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/LikeEscapeStep.java",
+      "Symbol": "org.jooq.LikeEscapeStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.BinaryLike",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryLike",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<?>, Field<byte[]>, BinaryLike>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.BinaryLikeQuantified",
@@ -4288,7 +5782,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryLikeQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<?>, org.jooq.QuantifiedSelect<? extends Record1<byte[]>>, BinaryLikeQuantified>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Contains",
@@ -4296,7 +5796,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Contains",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, Contains<T>>",
+        "CompareCondition<T, Contains<T>>"
+      ]
     },
     {
       "Id": "qom.ContainsIgnoreCase",
@@ -4304,7 +5812,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ContainsIgnoreCase",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, ContainsIgnoreCase<T>>",
+        "CompareCondition<T, ContainsIgnoreCase<T>>"
+      ]
     },
     {
       "Id": "qom.EndsWith",
@@ -4312,7 +5828,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.EndsWith",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, EndsWith<T>>",
+        "CompareCondition<T, EndsWith<T>>"
+      ]
     },
     {
       "Id": "qom.EndsWithIgnoreCase",
@@ -4320,7 +5844,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.EndsWithIgnoreCase",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, EndsWithIgnoreCase<T>>",
+        "CompareCondition<T, EndsWithIgnoreCase<T>>"
+      ]
     },
     {
       "Id": "qom.Like",
@@ -4328,7 +5860,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Like",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, Field<String>, Character, Like>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.LikeIgnoreCase",
@@ -4336,7 +5874,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.LikeIgnoreCase",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, Field<String>, Character, LikeIgnoreCase>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.LikeQuantified",
@@ -4344,7 +5888,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.LikeQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, org.jooq.QuantifiedSelect<? extends Record1<String>>, Character, LikeQuantified>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.NotBinaryLike",
@@ -4352,7 +5902,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotBinaryLike",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<?>, Field<byte[]>, NotBinaryLike>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.NotBinaryLikeQuantified",
@@ -4360,7 +5916,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotBinaryLikeQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<?>, org.jooq.QuantifiedSelect<? extends Record1<byte[]>>, NotBinaryLikeQuantified>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.NotLike",
@@ -4368,7 +5930,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotLike",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, Field<String>, Character, NotLike>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.NotLikeIgnoreCase",
@@ -4376,7 +5944,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotLikeIgnoreCase",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, Field<String>, Character, NotLikeIgnoreCase>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.NotLikeQuantified",
@@ -4384,7 +5958,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotLikeQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, org.jooq.QuantifiedSelect<? extends Record1<String>>, Character, NotLikeQuantified>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.NotRegexpLike",
@@ -4392,7 +5972,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotRegexpLike",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<?>, Field<String>, NotRegexpLike>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.NotSimilarTo",
@@ -4400,7 +5986,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotSimilarTo",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, Field<String>, Character, NotSimilarTo>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.NotSimilarToQuantified",
@@ -4408,7 +6000,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotSimilarToQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, org.jooq.QuantifiedSelect<? extends Record1<String>>, Character, NotSimilarToQuantified>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.RegexpLike",
@@ -4416,7 +6014,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegexpLike",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<?>, Field<String>, RegexpLike>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.SimilarTo",
@@ -4424,7 +6028,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.SimilarTo",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, Field<String>, Character, SimilarTo>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.SimilarToQuantified",
@@ -4432,7 +6042,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.SimilarToQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<?>, org.jooq.QuantifiedSelect<? extends Record1<String>>, Character, SimilarToQuantified>",
+        "Condition"
+      ]
     },
     {
       "Id": "qom.StartsWith",
@@ -4440,7 +6056,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.StartsWith",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, StartsWith<T>>",
+        "CompareCondition<T, StartsWith<T>>"
+      ]
     },
     {
       "Id": "qom.StartsWithIgnoreCase",
@@ -4448,7 +6072,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.StartsWithIgnoreCase",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, StartsWithIgnoreCase<T>>",
+        "CompareCondition<T, StartsWithIgnoreCase<T>>"
+      ]
     },
     {
       "Id": "renderer.BinaryLike",

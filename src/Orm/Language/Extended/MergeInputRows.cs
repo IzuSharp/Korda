@@ -11,6 +11,16 @@ internal sealed class MergeInputRows : IFieldInputFactory
     internal static IField CaptureValue(IField column, object? input) =>
         input is IField field ? field : QueryProjection.Payload(column).CaptureInput(input, Factory);
 
+    internal static IField[] Capture(IReadOnlyList<IField> columns, DynamicRecord record)
+    {
+        ArgumentNullException.ThrowIfNull(record);
+        SqlSemanticBuilder.RequireFlat(record.Shape, columns.Count);
+        var fields = new IField[columns.Count];
+        for (int i = 0; i < columns.Count; i++)
+            fields[i] = QueryProjection.Payload(columns[i]).CaptureCell(record, i, Factory);
+        return fields;
+    }
+
     // Only explicitly runtime-degree or collection overloads enter here. Enumerate the caller's collection once.
     internal static IField[] Capture(IReadOnlyList<IField> columns, IEnumerable inputs)
     {
@@ -19,11 +29,11 @@ internal sealed class MergeInputRows : IFieldInputFactory
         int index = 0;
         foreach (var input in inputs)
         {
-            if (index == fields.Length) throw DmlValidator.Invalid("MergeValues", "The source contains too many values.");
+            if (index == fields.Length) throw DmlValidator.Invalid("Values", "The source contains too many values.");
             fields[index] = CaptureValue(columns[index], input);
             index++;
         }
-        if (index != fields.Length) throw DmlValidator.Invalid("MergeValues", "The source contains too few values.");
+        if (index != fields.Length) throw DmlValidator.Invalid("Values", "The source contains too few values.");
         return fields;
     }
 }

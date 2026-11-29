@@ -340,6 +340,26 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.Lambda1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Lambda1.java",
+      "Symbol": "org.jooq.Lambda1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "Q1 extends QueryPart",
+        "QR extends QueryPart"
+      ],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "renderer.LambdaImpl1",
       "Kind": "renderer-candidate",
       "File": "jOOQ/src/main/java/org/jooq/impl/LambdaImpl1.java",

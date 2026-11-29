@@ -4952,6 +4952,36 @@
   ],
   "Signatures": [
     {
+      "Id": "org.jooq.DatePart.toKeyword.07dfdad567a2a5836d73bf1e",
+      "DeclaringType": "org.jooq.DatePart",
+      "File": "jOOQ/src/main/java/org/jooq/DatePart.java",
+      "Signature": "Keyword toKeyword()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Datetime part is a structural SQL operand."
+    },
+    {
+      "Id": "org.jooq.DatePart.toName.06281ecedfbb07032066e6bb",
+      "DeclaringType": "org.jooq.DatePart",
+      "File": "jOOQ/src/main/java/org/jooq/DatePart.java",
+      "Signature": "Name toName()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Datetime part is a structural SQL operand."
+    },
+    {
+      "Id": "org.jooq.DatePart.toSQL.a8f6f182c2778d48d6d5baad",
+      "DeclaringType": "org.jooq.DatePart",
+      "File": "jOOQ/src/main/java/org/jooq/DatePart.java",
+      "Signature": "String toSQL()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Datetime part is a structural SQL operand."
+    },
+    {
       "Id": "org.jooq.Field.extract.6f1aed3835a4baaad2129bf1",
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
@@ -11160,6 +11190,246 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Convert.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.Convert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "source-unavailable",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Convert.$style.ad393157b5d8302130c20fa7",
+      "DeclaringType": "org.jooq.impl.QOM.Convert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "int $style()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "source-unavailable",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DateAdd.$date.5698cb37271f23adcaa1a513",
+      "DeclaringType": "org.jooq.impl.QOM.DateAdd",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DateAdd<T> $date(Field<T> newDate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DateAdd.$date.e4b52d75d73375c7a88c5985",
+      "DeclaringType": "org.jooq.impl.QOM.DateAdd",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $date()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DateAdd.$datePart.07951a823859f976513c9a07",
+      "DeclaringType": "org.jooq.impl.QOM.DateAdd",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DatePart $datePart()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DateAdd.$datePart.eaf06d75346bf1dafeaa6d8f",
+      "DeclaringType": "org.jooq.impl.QOM.DateAdd",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DateAdd<T> $datePart(DatePart newDatePart)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DateAdd.$interval.1c5a92faf3331ae458bd8009",
+      "DeclaringType": "org.jooq.impl.QOM.DateAdd",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DateAdd<T> $interval(Field<? extends Number> newInterval)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DateAdd.$interval.3d383c8fb6cc4d01ef7d8b85",
+      "DeclaringType": "org.jooq.impl.QOM.DateAdd",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $interval()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Extract.$datePart.07951a823859f976513c9a07",
+      "DeclaringType": "org.jooq.impl.QOM.Extract",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DatePart $datePart()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Extract.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.Extract",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TimestampDiff.$minuend.571eec250acfc003c0a20a9e",
+      "DeclaringType": "org.jooq.impl.QOM.TimestampDiff",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $minuend()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.TimestampDiff.$subtrahend.c3b20abdd069592eb9167708",
+      "DeclaringType": "org.jooq.impl.QOM.TimestampDiff",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $subtrahend()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToChar.$formatMask.979240495f2c981c7a7c4f47",
+      "DeclaringType": "org.jooq.impl.QOM.ToChar",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $formatMask()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToChar.$formatMask.ede975b06aee84e048a844d0",
+      "DeclaringType": "org.jooq.impl.QOM.ToChar",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ToChar $formatMask(Field<String> newFormatMask)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToChar.$value.19e3ea40a5cb0000bcdf1b02",
+      "DeclaringType": "org.jooq.impl.QOM.ToChar",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ToChar $value(Field<?> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToChar.$value.eb993d3a66d1cda5844eef9c",
+      "DeclaringType": "org.jooq.impl.QOM.ToChar",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToDate.$formatMask.115bf9b0c3f0646d0ef5791c",
+      "DeclaringType": "org.jooq.impl.QOM.ToDate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ToDate $formatMask(Field<String> newFormatMask)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToDate.$formatMask.979240495f2c981c7a7c4f47",
+      "DeclaringType": "org.jooq.impl.QOM.ToDate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $formatMask()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToDate.$value.9048bc182e0611095ffa017b",
+      "DeclaringType": "org.jooq.impl.QOM.ToDate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ToDate $value(Field<String> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToDate.$value.db7cd70cb00b8a94b46fe187",
+      "DeclaringType": "org.jooq.impl.QOM.ToDate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToTimestamp.$formatMask.6326b0c3933ac7cbee734d1f",
+      "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ToTimestamp $formatMask(Field<String> newFormatMask)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToTimestamp.$formatMask.979240495f2c981c7a7c4f47",
+      "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $formatMask()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToTimestamp.$value.120af10a76894625dbaab530",
+      "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ToTimestamp $value(Field<String> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ToTimestamp.$value.db7cd70cb00b8a94b46fe187",
+      "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<String> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -11172,12 +11442,53 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.DatePart",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DatePart.java",
+      "Symbol": "org.jooq.DatePart",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "YEAR",
+        "MONTH",
+        "DAY",
+        "HOUR",
+        "MINUTE",
+        "SECOND",
+        "MILLISECOND",
+        "MICROSECOND",
+        "NANOSECOND",
+        "MILLENNIUM",
+        "CENTURY",
+        "DECADE",
+        "EPOCH",
+        "QUARTER",
+        "WEEK",
+        "DAY_OF_YEAR",
+        "DAY_OF_WEEK",
+        "ISO_DAY_OF_WEEK",
+        "TIMEZONE",
+        "TIMEZONE_HOUR",
+        "TIMEZONE_MINUTE"
+      ],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.Convert",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Convert",
       "Disposition": "source-unavailable",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>"
+      ]
     },
     {
       "Id": "qom.CurrentDate",
@@ -11185,7 +11496,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CurrentDate",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>",
+        "UEmpty"
+      ]
     },
     {
       "Id": "qom.CurrentTime",
@@ -11193,7 +11511,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CurrentTime",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>",
+        "UEmpty"
+      ]
     },
     {
       "Id": "qom.CurrentTimestamp",
@@ -11201,7 +11526,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CurrentTimestamp",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>",
+        "UEmpty"
+      ]
     },
     {
       "Id": "qom.DateAdd",
@@ -11209,7 +11541,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DateAdd",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<T>, Field<? extends Number>, DatePart, DateAdd<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Extract",
@@ -11217,7 +11557,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Extract",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>"
+      ]
     },
     {
       "Id": "qom.TimestampDiff",
@@ -11225,7 +11571,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.TimestampDiff",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<DayToSecond>",
+        "UOperator2<Field<T>, Field<T>, TimestampDiff<T>>"
+      ]
     },
     {
       "Id": "qom.ToChar",
@@ -11233,7 +11586,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ToChar",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<?>, Field<String>, ToChar>",
+        "org.jooq.Field<String>"
+      ]
     },
     {
       "Id": "qom.ToDate",
@@ -11241,7 +11600,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ToDate",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<String>, Field<String>, ToDate>",
+        "org.jooq.Field<Date>"
+      ]
     },
     {
       "Id": "qom.ToTimestamp",
@@ -11249,7 +11614,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ToTimestamp",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<String>, Field<String>, ToTimestamp>",
+        "org.jooq.Field<Timestamp>"
+      ]
     },
     {
       "Id": "renderer.CurrentDate",

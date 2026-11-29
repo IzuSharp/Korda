@@ -114,6 +114,55 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.JSONTableColumnForOrdinalityStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnForOrdinalityStep.java",
+      "Symbol": "org.jooq.JSONTableColumnForOrdinalityStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.JSONTableColumnPathStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnPathStep.java",
+      "Symbol": "org.jooq.JSONTableColumnPathStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "N04",
+        "Q02",
+        "Q03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "JSONTableColumnForOrdinalityStep",
+        "JSONTableColumnsStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.JSONTableColumnsFirstStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
+      "Symbol": "org.jooq.JSONTableColumnsFirstStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "renderer.JSONTable",
       "Kind": "renderer-candidate",
       "File": "jOOQ/src/main/java/org/jooq/impl/JSONTable.java",
