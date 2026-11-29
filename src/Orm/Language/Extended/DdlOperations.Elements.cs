@@ -39,19 +39,29 @@ public enum ReferentialAction
     SetDefault
 }
 
-/// <summary>A declared column with a closed SQL descriptor and structural definition.</summary>
-public sealed class SqlColumnDefinition
+/// <summary>One typed element in an ordered table declaration.</summary>
+public abstract class SqlTableElement
 {
+    internal abstract TableElement Definition { get; }
+    internal abstract ParameterValues Captured { get; }
+    internal SqlTableElement() { }
+}
+
+/// <summary>A declared column with a closed SQL descriptor and structural definition.</summary>
+public sealed class SqlColumnDefinition : SqlTableElement
+{
+    internal override TableElement Definition => new TableColumnElement(Column);
     internal DdlColumn Column { get; }
-    internal ParameterValues Captured { get; }
+    internal override ParameterValues Captured { get; }
     internal SqlColumnDefinition(DdlColumn column, ParameterValues captured) => (Column, Captured) = (column, captured);
 }
 
 /// <summary>An immutable, named or unnamed SQL constraint.</summary>
-public sealed class SqlConstraint
+public sealed class SqlConstraint : SqlTableElement
 {
+    internal override TableElement Definition => new TableConstraintElement(Node);
     internal DdlConstraint Node { get; }
-    internal ParameterValues Captured { get; }
+    internal override ParameterValues Captured { get; }
     internal SqlConstraint(DdlConstraint node, ParameterValues captured) => (Node, Captured) = (node, captured);
 }
 

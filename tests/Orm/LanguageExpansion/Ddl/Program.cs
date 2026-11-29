@@ -91,7 +91,7 @@ internal static class Program
             .Node.Actions is [DefineTable { Elements.Length: 4 }], "Ordered foreign key");
         Reject(() => Sql.CommentOnTable(N("Book")).ToCommand());
         Check(Sql.CommentOnTable(N("Book")).Is("it's a book").ToCommand().Node.Actions is [CommentOn { Comment: "it's a book", HasValue: true }], "Quoted text retained as data");
-        Check(Sql.CommentOnFunction(N("f"), SqlTypes.Int64.Descriptor).Is(null).ToCommand().Node.Actions is [CommentOn { HasValue: true, Comment: null, ParameterTypes.Length: 1 }], "Comment removal and routine identity");
+        Check(Sql.CommentOnFunction(N("f"), SqlTypes.Int64.Descriptor).Remove().ToCommand().Node.Actions is [CommentOn { HasValue: true, Comment: null, ParameterTypes.Length: 1 }], "Comment removal and routine identity");
         var privileges = Sql.Grant(SqlPrivilege.Select, SqlPrivilege.Update).On(N("Book"));
         Reject(() => privileges.ToCommand());
         Check(privileges.To(Sql.Role(N("editor"))).WithGrantOption().ToCommand().Node.Actions is [Privileges { PrincipalKind: DdlPrincipalKind.Role, WithGrantOption: true }], "Grant role");
@@ -99,6 +99,30 @@ internal static class Program
         Reject(() => Sql.Grant());
         Reject(() => privileges.On(N("Author")));
         Reject(() => privileges.ToPublic().ToPublic());
+
+        var changed = Sql.AlterTable(book).ChangeColumnIfExists(N("Price"), N("Cost")).Set(SqlTypes.Decimal).ToCommand();
+        Check(changed.Node.Actions is [ChangeColumnDefinition { Existence: DdlExistence.IfExists, Column.Name.Segments: ["Cost"] }],
+            "A conditional CHANGE must retain its replacement name and type");
+        Reject(() => Sql.AlterTable(book).AlterColumn(id).SetDefault(7, SqlTypes.Int32));
+        Check(Sql.AlterTable(book).AlterColumn(id).SetDefault(7L, SqlTypes.Int64).ToCommand().Node.Actions is [ChangeDefault],
+            "Typed ALTER default");
+        Reject(() => Sql.AlterTable(book).ChangeColumn(N("a"), N("b")).ToCommand());
+        var forged = SqlSemanticBuilder.DdlCommand(DdlVerb.Create, DdlObject.Table, N("a"), DdlExistence.Default,
+            [new DropObject(null, DdlDependencyMode.Default, DdlTableScope.Persistent)], DdlCommandRequirement.Native);
+        Reject(() => SqlSemanticBuilder.CompleteDdl(forged));
+        Reject(() => Sql.Privilege("SELECT arbitrary"));
+        Check(Sql.CreateIndexIfNotExists().On(book, id).ToCommand().Node.Name is null, "Unnamed conditional index");
+
+        var namedIndex = Sql.CreateIndex("ix_name").On("Book", "Id").Include(N("Price")).ToCommand();
+        Check(namedIndex.Node.Actions is [DefineIndex { NamedKeys: [{ Segments: ["Id"] }], Include: [{ Segments: ["Price"] }] }],
+            "Untyped index identifiers retained as names");
+        var order = Sql.CreateTable("tuple").TableElements(Sql.Column(N("A"), SqlTypes.Int64),
+            Sql.Constraint("u").Unique(N("A")), Sql.Column(N("B"), SqlTypes.Text)).ToCommand();
+        Check(order.Node.Actions is [DefineTable { Elements: [TableColumnElement, TableConstraintElement, TableColumnElement] }],
+            "Mixed table-element order");
+        var sig = Sql.CommentOnProcedure(N("p")).Parameters(SqlTypes.Int64.Descriptor).Is(null).ToCommand();
+        Check(sig.Node.Actions is [CommentOn { ParametersSpecified: true, HasValue: true, Comment: null }], "Routine comment signature");
+        Reject(() => Sql.CommentOnProcedure(N("p")).Parameters().Parameters());
 
         var routine = Sql.InOut("setting", SqlTypes.NullableText);
         Check(routine.Mode == RoutineParameterMode.InputOutput && routine.Type.Descriptor == SqlTypes.NullableText.Descriptor, "Routine direction and type");
