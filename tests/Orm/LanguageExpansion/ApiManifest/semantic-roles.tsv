@@ -23,6 +23,10 @@ A01	metadata.fieldlike.asfield	receiver|query|alias
 A01	metadata.uniquekey.getreferences	receiver|schema
 A01	query.asterisk	relation|columns|excluded
 A01	reference.children reference.parents	targetProjection|foreignKey|recordKeyCells
+A01	identifier.keyword identifier.keyword-part	token
+A01	identifier.named-field	field|scope
+A01	identifier.no-field	typeWitness
+A01	identifier.quoted identifier.quoting identifier.system identifier.template-part identifier.unquoted	name|segments
 A02	model.*	parameter
 A02	atom.a02.param	type|name
 A05	atom.a05.compare	left|operation|value|right
