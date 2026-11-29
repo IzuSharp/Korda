@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Orm/Language/Korda.Orm.Language.csproj" />
+    <Compile Include="../Contracts/Surface.Reference/Consumer/Positive/TypedInsertValues.cs" Link="TypedInsertValues.cs" />
+    <Compile Include="../Contracts/Surface.Reference/Consumer/Negative/TypedInsert*.cs" Condition="'$(CheckRejectedDml)' == 'true'" />
+    <Compile Remove="Negative/*.cs" />
+    <Compile Include="Negative/*.cs" Condition="'$(CheckRejectedDml)' == 'true'" />
+  </ItemGroup>
+</Project>
