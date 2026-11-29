@@ -131,6 +131,17 @@ internal sealed partial class DdlStatementRenderer
     private void Create(DdlCommandNode d)
     {
         var action = d.Actions[0];
+        if (Pg && d.Object == DdlObject.View && d.Existence == DdlExistence.IfNotExists)
+        {
+            // jOOQ Tools.tryCatch(CREATE_VIEW) handles only duplicate_table.
+            var wrappedView = new DdlStatementRenderer(writer);
+            wrappedView.Text("BEGIN ");
+            wrappedView.Create(d with { Existence = DdlExistence.Default });
+            wrappedView.Text("; EXCEPTION WHEN SQLSTATE '42P07' THEN NULL; END");
+            wrappedView.WrapPostgreSqlBody();
+            parts.AddRange(wrappedView.parts);
+            return;
+        }
         if (action is DefineNamespace) Need(!Lite, "create.namespace");
         if (action is DefineDomain or DefineEnum or DefineEnumExpressions or DefineComposite || d.Object == DdlObject.MaterializedView)
             Need(Pg, "create.postgresql-object");
@@ -305,6 +316,11 @@ internal sealed partial class DdlStatementRenderer
 
     private void Constraint(DdlConstraint c, SqlTypeDescriptor? domainBaseType = null)
     {
+        if (c.Kind is DdlConstraintKind.PrimaryKey or DdlConstraintKind.Unique or DdlConstraintKind.ForeignKey)
+        {
+            if (family == DatabaseFamily.MySql) Need(c.Columns.Length <= 16, "mysql.index.maximum-key-parts");
+            if (Pg || family == DatabaseFamily.MariaDb) Need(c.Columns.Length <= 32, "index.maximum-key-parts");
+        }
         if (c.Name is not null) { Words("CONSTRAINT ", c.Name); Text(" "); }
         switch (c.Kind)
         {
@@ -316,13 +332,22 @@ internal sealed partial class DdlStatementRenderer
                 Text(")");
                 break;
             case DdlConstraintKind.ForeignKey:
+                Need(family != DatabaseFamily.MySql || !c.ReferencedColumns.IsEmpty, "mysql.foreign-key.explicit-target-columns");
+                Need(!Mysql || (c.OnDelete != DdlReferenceAction.SetDefault && c.OnUpdate != DdlReferenceAction.SetDefault),
+                    "innodb.foreign-key.set-default");
                 Text("FOREIGN KEY "); Names(c.Columns); Words(" REFERENCES ", c.ReferencedTable!);
                 if (!c.ReferencedColumns.IsEmpty) Names(c.ReferencedColumns);
                 if (c.OnDelete != DdlReferenceAction.Default) { Text(" ON DELETE "); Text(ReferentialAction(c.OnDelete)); }
                 if (c.OnUpdate != DdlReferenceAction.Default) { Text(" ON UPDATE "); Text(ReferentialAction(c.OnUpdate)); }
                 break;
         }
-        if (c.Enforced is not null) Missing("constraint.enforcement");
+        // The source serializes the flag only when enforcement is disabled.
+        if (c.Enforced == false)
+        {
+            Need(Pg && c.Kind is DdlConstraintKind.ForeignKey or DdlConstraintKind.Check ||
+                family == DatabaseFamily.MySql && c.Kind == DdlConstraintKind.Check, "constraint.not-enforced");
+            Text(" NOT ENFORCED");
+        }
         if (c.Deferrable is not null)
         {
             Need((Pg && c.Kind != DdlConstraintKind.Check) || (Lite && c.Kind == DdlConstraintKind.ForeignKey), "constraint.deferrable");
@@ -496,12 +521,22 @@ internal sealed partial class DdlStatementRenderer
     private void Alter(DdlCommandNode d)
     {
         var a = d.Actions[0];
+        if (d.Object == DdlObject.Sequence) Need(Pg || family == DatabaseFamily.MariaDb, "alter.sequence");
         if (d.Object is DdlObject.View or DdlObject.MaterializedView)
         {
+            if (d.Object == DdlObject.MaterializedView) Need(Pg, "alter.materialized-view");
             if (a is DefineView)
             {
-                // The pinned ALTER VIEW AS requires a DROP/CREATE plan on every target profile.
-                Need(false, "alter.view-as.multiple-commands");
+                // AlterViewImpl accepts its AS operand before the other modifiers.
+                // Its replacement drops and recreates the view in source order.
+                Need(Pg || family == DatabaseFamily.MariaDb, "alter.view-as.multiple-commands");
+                var drop = d with { Verb = DdlVerb.Drop, Existence = DdlExistence.Default,
+                    Actions = [new DropObject(null, DdlDependencyMode.Default, DdlTableScope.Persistent)] };
+                var create = d with { Verb = DdlVerb.Create, Existence = DdlExistence.Default };
+                var compound = new DdlStatementRenderer(writer);
+                compound.Block(new StatementBlockNode([drop, create]));
+                parts.AddRange(compound.parts);
+                return;
             }
             if (a is ChangeTableComment comment)
             {
@@ -512,8 +547,9 @@ internal sealed partial class DdlStatementRenderer
             }
             if (a is RenameObject viewRename && Mysql)
             {
-                Need(d.Object == DdlObject.View && d.Existence == DdlExistence.Default, "rename.view.mysql");
-                Words("RENAME TABLE ", d.Name!); Words(" TO ", viewRename.NewName); return;
+                Need(d.Object == DdlObject.View && (d.Existence == DdlExistence.Default || family == DatabaseFamily.MariaDb),
+                    "rename.view.mysql");
+                Text("RENAME TABLE "); Existence(d.Existence); Name(d.Name!); Words(" TO ", viewRename.NewName); return;
             }
         }
         if (d.Object == DdlObject.Table && a is ChangeTableComment tableComment && Pg)
@@ -651,6 +687,13 @@ internal sealed partial class DdlStatementRenderer
 
     private void Comment(DdlCommandNode d, CommentOn c)
     {
+        if (Mysql && c.Target == DdlTargetKind.Table)
+        {
+            Words("ALTER TABLE ", d.Name!);
+            Text(" COMMENT = ");
+            Literal(c.Comment ?? "");
+            return;
+        }
         Need(Pg, "comment.on");
         string target = c.Target switch
         {
@@ -678,10 +721,18 @@ internal sealed partial class DdlStatementRenderer
 
     private void Privilege(DdlCommandNode d, Privileges p)
     {
-        // Account naming in MySQL/Maria needs user/host identity, which a generic SqlName does not prove.
-        if (Lite) Need(false, "sqlite.privileges");
-        if (!Pg) Missing("privileges.account-identity");
+        Need(!Lite, "sqlite.privileges");
         bool grant = d.Verb == DdlVerb.Grant;
+        if (p.PrincipalKind == DdlPrincipalKind.Public)
+        {
+            Need(family != DatabaseFamily.MySql, "mysql.privileges.public");
+            Need(!Pg || !grant || !p.WithGrantOption, "postgresql.public.grant-option");
+        }
+        else
+            Need(p.Principal!.Segments.Length == 1, "privileges.single-principal");
+        // MySQL/MariaDB GRANT OPTION is attached to the whole table scope;
+        // revoking it cannot preserve the grant option on the other privileges.
+        Need(Pg || grant || !p.WithGrantOption, "privileges.scoped-grant-option-revocation");
         Text(grant ? "GRANT " : p.WithGrantOption ? "REVOKE GRANT OPTION FOR " : "REVOKE ");
         Items(p.PrivilegeList, v =>
         {

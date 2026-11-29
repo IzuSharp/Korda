@@ -7855,41 +7855,41 @@
     {
       "OperationId": "d05.alter-view.as",
       "AvailabilityId": "d05.alter-view.as",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.view-as.multiple-commands",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.alter-view.comment",
       "AvailabilityId": "d05.alter-view.comment",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "comment.on",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.alter-view.rename-to",
       "AvailabilityId": "d05.alter-view.rename-to",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ddl.view.rename-table",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -7897,7 +7897,7 @@
     {
       "OperationId": "d05.create-view-as.as",
       "AvailabilityId": "d05.create-view-as.as",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
@@ -7911,69 +7911,69 @@
     {
       "OperationId": "d05.drop-view.cascade",
       "AvailabilityId": "d05.drop-view.cascade",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.drop-view.restrict",
       "AvailabilityId": "d05.drop-view.restrict",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "ddl.cascade-restrict",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.alter-materialized-view",
       "AvailabilityId": "d05.entry.alter-materialized-view",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.materialized-view",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.alter-materialized-view-if-exists",
       "AvailabilityId": "d05.entry.alter-materialized-view-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.materialized-view",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.alter-view",
       "AvailabilityId": "d05.entry.alter-view",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ddl.view.rename-table",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -7981,63 +7981,63 @@
     {
       "OperationId": "d05.entry.alter-view-if-exists",
       "AvailabilityId": "d05.entry.alter-view-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "rename.view.mysql",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.create-materialized-view",
       "AvailabilityId": "d05.entry.create-materialized-view",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.create-materialized-view-if-not-exists",
       "AvailabilityId": "d05.entry.create-materialized-view-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.create-or-replace-materialized-view",
       "AvailabilityId": "d05.entry.create-or-replace-materialized-view",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.postgresql-object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.create-or-replace-view",
       "AvailabilityId": "d05.entry.create-or-replace-view",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
@@ -8051,7 +8051,7 @@
     {
       "OperationId": "d05.entry.create-view",
       "AvailabilityId": "d05.entry.create-view",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
@@ -8065,49 +8065,49 @@
     {
       "OperationId": "d05.entry.create-view-if-not-exists",
       "AvailabilityId": "d05.entry.create-view-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.if-not-exists",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.drop-materialized-view",
       "AvailabilityId": "d05.entry.drop-materialized-view",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.drop-materialized-view-if-exists",
       "AvailabilityId": "d05.entry.drop-materialized-view-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d05.entry.drop-view",
       "AvailabilityId": "d05.entry.drop-view",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
@@ -8121,7 +8121,7 @@
     {
       "OperationId": "d05.entry.drop-view-if-exists",
       "AvailabilityId": "d05.entry.drop-view-if-exists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d05.shape",
         "ddl.d05.scope"
@@ -8135,427 +8135,427 @@
     {
       "OperationId": "d06.alter-sequence-flags.cache",
       "AvailabilityId": "d06.alter-sequence-flags.cache",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.cycle",
       "AvailabilityId": "d06.alter-sequence-flags.cycle",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.increment-by",
       "AvailabilityId": "d06.alter-sequence-flags.increment-by",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.maxvalue",
       "AvailabilityId": "d06.alter-sequence-flags.maxvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.minvalue",
       "AvailabilityId": "d06.alter-sequence-flags.minvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.no-cache",
       "AvailabilityId": "d06.alter-sequence-flags.no-cache",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.no-cycle",
       "AvailabilityId": "d06.alter-sequence-flags.no-cycle",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.no-maxvalue",
       "AvailabilityId": "d06.alter-sequence-flags.no-maxvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.no-minvalue",
       "AvailabilityId": "d06.alter-sequence-flags.no-minvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.restart",
       "AvailabilityId": "d06.alter-sequence-flags.restart",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.restart-with",
       "AvailabilityId": "d06.alter-sequence-flags.restart-with",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence-flags.start-with",
       "AvailabilityId": "d06.alter-sequence-flags.start-with",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.alter-sequence.rename-to",
       "AvailabilityId": "d06.alter-sequence.rename-to",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-as.as",
       "AvailabilityId": "d06.create-sequence-as.as",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.cache",
       "AvailabilityId": "d06.create-sequence-flags.cache",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.cycle",
       "AvailabilityId": "d06.create-sequence-flags.cycle",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.increment-by",
       "AvailabilityId": "d06.create-sequence-flags.increment-by",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.maxvalue",
       "AvailabilityId": "d06.create-sequence-flags.maxvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.minvalue",
       "AvailabilityId": "d06.create-sequence-flags.minvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.no-cache",
       "AvailabilityId": "d06.create-sequence-flags.no-cache",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.no-cycle",
       "AvailabilityId": "d06.create-sequence-flags.no-cycle",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.no-maxvalue",
       "AvailabilityId": "d06.create-sequence-flags.no-maxvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.no-minvalue",
       "AvailabilityId": "d06.create-sequence-flags.no-minvalue",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.create-sequence-flags.start-with",
       "AvailabilityId": "d06.create-sequence-flags.start-with",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.entry.alter-sequence",
       "AvailabilityId": "d06.entry.alter-sequence",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.entry.alter-sequence-if-exists",
       "AvailabilityId": "d06.entry.alter-sequence-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "alter.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.entry.create-sequence",
       "AvailabilityId": "d06.entry.create-sequence",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.entry.create-sequence-if-not-exists",
       "AvailabilityId": "d06.entry.create-sequence-if-not-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "create.sequence",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.entry.drop-sequence",
       "AvailabilityId": "d06.entry.drop-sequence",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d06.entry.drop-sequence-if-exists",
       "AvailabilityId": "d06.entry.drop-sequence-if-exists",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d06.shape",
         "ddl.d06.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.drop.object",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-enforcement.enforced",
       "AvailabilityId": "d07.constraint-enforcement.enforced",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8569,7 +8569,49 @@
     {
       "OperationId": "d07.constraint-enforcement.not-enforced",
       "AvailabilityId": "d07.constraint-enforcement.not-enforced",
-      "State": "Unimplemented",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-enforcement.not-enforced",
+      "AvailabilityId": "foreign-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "constraint.not-enforced",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-enforcement.not-enforced",
+      "AvailabilityId": "unique-or-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "constraint.not-enforced",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-on.on-delete",
+      "AvailabilityId": "d07.constraint-foreign-key-on.on-delete",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8582,22 +8624,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-on.on-delete",
-      "AvailabilityId": "d07.constraint-foreign-key-on.on-delete",
-      "State": "Unimplemented",
+      "AvailabilityId": "set-default",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "innodb.foreign-key.set-default",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-on.on-delete-cascade",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-delete-cascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8611,7 +8653,7 @@
     {
       "OperationId": "d07.constraint-foreign-key-on.on-delete-no-action",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-delete-no-action",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8625,7 +8667,7 @@
     {
       "OperationId": "d07.constraint-foreign-key-on.on-delete-restrict",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-delete-restrict",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8639,21 +8681,21 @@
     {
       "OperationId": "d07.constraint-foreign-key-on.on-delete-set-default",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-delete-set-default",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "innodb.foreign-key.set-default",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-on.on-delete-set-null",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-delete-set-null",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8667,7 +8709,7 @@
     {
       "OperationId": "d07.constraint-foreign-key-on.on-update",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-update",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8679,9 +8721,23 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-on.on-update",
+      "AvailabilityId": "set-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "innodb.foreign-key.set-default",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-on.on-update-cascade",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-update-cascade",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8695,7 +8751,7 @@
     {
       "OperationId": "d07.constraint-foreign-key-on.on-update-no-action",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-update-no-action",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8709,7 +8765,7 @@
     {
       "OperationId": "d07.constraint-foreign-key-on.on-update-restrict",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-update-restrict",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8723,21 +8779,21 @@
     {
       "OperationId": "d07.constraint-foreign-key-on.on-update-set-default",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-update-set-default",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "innodb.foreign-key.set-default",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-on.on-update-set-null",
       "AvailabilityId": "d07.constraint-foreign-key-on.on-update-set-null",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8751,7 +8807,35 @@
     {
       "OperationId": "d07.constraint-foreign-key-references-step-n.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step-n.references",
-      "State": "Unimplemented",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step1.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step1.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8764,8 +8848,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step1.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step1.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step10.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step10.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8778,8 +8876,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step10.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step10.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step11.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step11.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8792,8 +8904,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step11.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step11.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step12.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step12.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8806,8 +8932,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step12.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step12.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step13.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step13.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8820,8 +8960,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step13.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step13.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step14.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step14.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8834,8 +8988,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step14.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step14.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step15.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step15.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8848,8 +9016,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step15.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step15.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step16.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step16.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8862,50 +9044,106 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step16.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step16.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step17.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step17.references",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.index.maximum-key-parts",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step17.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step18.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step18.references",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.index.maximum-key-parts",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step18.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step19.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step19.references",
-      "State": "Unimplemented",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.index.maximum-key-parts",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step19.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step2.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step2.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8918,50 +9156,106 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step2.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step2.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step20.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step20.references",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.index.maximum-key-parts",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step20.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step21.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step21.references",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.index.maximum-key-parts",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step21.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step22.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step22.references",
-      "State": "Unimplemented",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.index.maximum-key-parts",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step22.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step3.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step3.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8974,8 +9268,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step3.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step3.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step4.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step4.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -8988,8 +9296,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step4.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step4.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step5.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step5.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9002,8 +9324,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step5.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step5.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step6.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step6.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9016,8 +9352,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step6.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step6.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step7.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step7.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9030,8 +9380,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step7.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step7.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step8.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step8.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9044,8 +9408,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step8.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step8.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step9.references",
+      "AvailabilityId": "d07.constraint-foreign-key-references-step9.references",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9058,22 +9436,22 @@
     },
     {
       "OperationId": "d07.constraint-foreign-key-references-step9.references",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step9.references",
-      "State": "Unimplemented",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.foreign-key.explicit-target-columns",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d07.constraint-type.check",
       "AvailabilityId": "d07.constraint-type.check",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9087,7 +9465,7 @@
     {
       "OperationId": "d07.constraint-type.foreign-key",
       "AvailabilityId": "d07.constraint-type.foreign-key",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9101,7 +9479,7 @@
     {
       "OperationId": "d07.constraint-type.primary-key",
       "AvailabilityId": "d07.constraint-type.primary-key",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9115,7 +9493,7 @@
     {
       "OperationId": "d07.constraint-type.unique",
       "AvailabilityId": "d07.constraint-type.unique",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9129,7 +9507,7 @@
     {
       "OperationId": "d07.entry.check",
       "AvailabilityId": "d07.entry.check",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9157,7 +9535,7 @@
     {
       "OperationId": "d07.entry.foreign-key",
       "AvailabilityId": "d07.entry.foreign-key",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9185,7 +9563,7 @@
     {
       "OperationId": "d07.entry.primary-key",
       "AvailabilityId": "d07.entry.primary-key",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
         "ddl.d07.scope"
@@ -9199,13 +9577,13 @@
     {
       "OperationId": "d08.comment-on-is.is",
       "AvailabilityId": "d08.comment-on-is.is",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d08.shape",
         "ddl.d08.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ddl.comment.alter-table",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -9213,14 +9591,14 @@
     {
       "OperationId": "d08.comment-on-routine-parameters.parameters",
       "AvailabilityId": "d08.comment-on-routine-parameters.parameters",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d08.shape",
         "ddl.d08.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "comment.on",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -9241,41 +9619,41 @@
     {
       "OperationId": "d08.entry.comment-on-column",
       "AvailabilityId": "d08.entry.comment-on-column",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d08.shape",
         "ddl.d08.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "comment.on",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d08.entry.comment-on-materialized-view",
       "AvailabilityId": "d08.entry.comment-on-materialized-view",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d08.shape",
         "ddl.d08.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "comment.on",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d08.entry.comment-on-table",
       "AvailabilityId": "d08.entry.comment-on-table",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "ddl.d08.shape",
         "ddl.d08.scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ddl.comment.alter-table",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -9283,21 +9661,21 @@
     {
       "OperationId": "d08.entry.comment-on-view",
       "AvailabilityId": "d08.entry.comment-on-view",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d08.shape",
         "ddl.d08.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "comment.on",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d09.entry.grant",
       "AvailabilityId": "d09.entry.grant",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
@@ -9325,7 +9703,7 @@
     {
       "OperationId": "d09.entry.revoke",
       "AvailabilityId": "d09.entry.revoke",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
@@ -9339,14 +9717,14 @@
     {
       "OperationId": "d09.entry.revoke-grant-option-for",
       "AvailabilityId": "d09.entry.revoke-grant-option-for",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "privileges.scoped-grant-option-revocation",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -9381,7 +9759,7 @@
     {
       "OperationId": "d09.grant-on.on",
       "AvailabilityId": "d09.grant-on.on",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
@@ -9395,7 +9773,7 @@
     {
       "OperationId": "d09.grant-to.to",
       "AvailabilityId": "d09.grant-to.to",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
@@ -9409,21 +9787,21 @@
     {
       "OperationId": "d09.grant-to.to-public",
       "AvailabilityId": "d09.grant-to.to-public",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.privileges.public",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d09.grant-with-grant-option.with-grant-option",
       "AvailabilityId": "d09.grant-with-grant-option.with-grant-option",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
@@ -9437,7 +9815,7 @@
     {
       "OperationId": "d09.revoke-from.from",
       "AvailabilityId": "d09.revoke-from.from",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
@@ -9451,21 +9829,21 @@
     {
       "OperationId": "d09.revoke-from.from-public",
       "AvailabilityId": "d09.revoke-from.from-public",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.privileges.public",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "d09.revoke-on.on",
       "AvailabilityId": "d09.revoke-on.on",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.d09.shape",
         "ddl.d09.scope"

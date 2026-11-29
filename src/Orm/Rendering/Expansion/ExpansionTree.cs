@@ -130,7 +130,7 @@ internal class ExpansionTree
         PhysicalLocatorNode n => RewriteLocator(n),
         ColumnNode n => n,
         CompareNode n => RewriteCompareNode(n),
-        ControlStatementNode n => n,
+        ControlStatementNode n => RewriteControl(n),
         CteDefinitionNode n => RewriteCteDefinitionNode(n),
         CteReferenceNode n => n,
         DdlCommandNode n => RewriteDdlCommandNode(n),
@@ -185,7 +185,7 @@ internal class ExpansionTree
         SequenceValueNode n => n,
         SetNode n => RewriteSetNode(n),
         SqlVariableNode n => n,
-        StatementBlockNode n => n,
+        StatementBlockNode n => RewriteBlock(n),
         StatementSequenceNode n => RewriteStatementSequenceNode(n),
         TableFunctionNode n => RewriteTableFunctionNode(n),
         TableNode n => n,
@@ -514,6 +514,18 @@ internal class ExpansionTree
         if (ReferenceEquals(newDefault, n.Default) &&
             ReferenceEquals(newGeneratedExpression, n.GeneratedExpression)) return n;
         return n with { Default = newDefault, GeneratedExpression = newGeneratedExpression };
+    }
+
+    private ControlStatementNode RewriteControl(ControlStatementNode node)
+    {
+        var value = Optional(node.Value);
+        return ReferenceEquals(node.Value, value) ? node : new(node.Operation, node.Name, value);
+    }
+
+    private StatementBlockNode RewriteBlock(StatementBlockNode node)
+    {
+        var statements = Map(node.Statements, Visit);
+        return statements == node.Statements ? node : new(statements);
     }
 
     private DdlCommandNode RewriteDdlCommandNode(DdlCommandNode n)

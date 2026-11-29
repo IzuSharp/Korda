@@ -1,16 +1,38 @@
 namespace Korda.Orm;
 
+// A recursive writer can render a child into an isolated sink with its exact
+// profile, lexical relation scope and lowering rules. It must reject any bind
+// allocation. This operation cannot update the outer layout or output.
+internal interface IStaticSqlBuffer
+{
+    string RenderWithoutParameters(SqlNode node);
+}
+
 internal sealed partial class DdlStatementRenderer
 {
     private void Block(StatementBlockNode block)
     {
         Need(!Lite, "sqlite.anonymous-block");
         Need(family != DatabaseFamily.MySql, "mysql.anonymous-block.requires-stored-program");
+        if (Pg) new BlockParameterGuard(this).Visit(block);
         BlockBody(block, true);
-        if (!Pg) return;
+        if (Pg) WrapPostgreSqlBody();
+    }
 
+    private void WrapPostgreSqlBody()
+    {
         // A PostgreSQL DO body is a string constant. Choose its delimiter after all
         // nested identifier tokens and literal contents have been validated.
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (parts[i].Child is not { } child || child is LiteralNode { Value: TypedLiteral.TextValue or
+                    TypedLiteral.IntegerValue or TypedLiteral.UnsignedValue or TypedLiteral.BooleanValue or TypedLiteral.NullValue })
+                continue;
+            if (writer is IStaticSqlBuffer buffer)
+                parts[i] = (buffer.RenderWithoutParameters(child), null);
+            else
+                Missing("postgresql.block.embedded-query-writer");
+        }
         var delimiter = "$$";
         var suffix = 0;
         while (parts.Any(p => p.Text?.Contains(delimiter, StringComparison.Ordinal) == true ||
@@ -47,18 +69,20 @@ internal sealed partial class DdlStatementRenderer
                     Command(ddl);
                     break;
                 default:
-                    if (Pg) Missing("postgresql.block.embedded-query-writer");
                     parts.Add((null, statement));
                     break;
             }
             Text("; ");
         }
         Text("END");
-        // Complex children need the common writer to render their complete text in
-        // isolation before the delimiter can be chosen. Existing scalar literal
-        // recipes other than text below contain no caller-controlled SQL tokens.
-        if (Pg && parts.Any(p => p.Child is not (null or LiteralNode { Value: TypedLiteral.TextValue or
-            TypedLiteral.IntegerValue or TypedLiteral.UnsignedValue or TypedLiteral.BooleanValue or TypedLiteral.NullValue })))
-            Missing("postgresql.block.embedded-query-writer");
+    }
+
+    private sealed class BlockParameterGuard(DdlStatementRenderer renderer) : ExpansionTree
+    {
+        protected override SqlNode RewriteNode(SqlNode node)
+        {
+            renderer.Need(node is not (ParameterNode or InNode), "postgresql.block.parameter");
+            return Children(node);
+        }
     }
 }
