@@ -369,3 +369,4 @@ X01	SqlFragmentQuery	*	Korda.Orm.SqlFragmentWriter.WriteQuery
 X01	SqlFragmentStorage	*	Korda.Orm.SqlFragmentWriter.WriteComplete
 X01	SqlFragmentTable	*	Korda.Orm.SqlFragmentWriter.WriteTable
 X01	SqlPartList	*	Korda.Orm.SqlFragmentWriter.WriteParts
+A00	Immutable SQL operator model	model.a00.inspect-json-query model.a00.inspect-json-value model.a00.inspect-sample	none (static metadata)
