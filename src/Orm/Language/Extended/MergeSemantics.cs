@@ -93,7 +93,7 @@ internal static partial class DmlValidator
             };
             if (clause.Condition is { } predicate) Check(predicate, scope, clausePath);
             foreach (var value in MergeValues(clause))
-                Check(value, scope, clausePath);
+                Check(value, scope, clausePath, allowRootDefault: true);
         }
 
         if (merge.Returning is { } returning)
@@ -109,9 +109,9 @@ internal static partial class DmlValidator
         }
         validated = true;
 
-        void Check(SqlNode expression, ImmutableHashSet<RelationId> scope, string at)
+        void Check(SqlNode expression, ImmutableHashSet<RelationId> scope, string at, bool allowRootDefault = false)
         {
-            QueryValidator.ValidateExpression(expression, scope, ctes, at);
+            QueryValidator.ValidateExpression(expression, scope, ctes, at, allowRootDefault: allowRootDefault);
             if (QueryExpressions.ContainsAggregate(expression) || QueryExpressions.ContainsWindow(expression))
                 throw new KordaOrmException("KORM-QUERY-001", "Merge", "Aggregate or window is outside a query.") { ExpressionPath = at };
         }

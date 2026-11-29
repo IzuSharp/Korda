@@ -120,7 +120,7 @@ internal static partial class DmlValidator
                 scope = SourceScope(target, update.From, ctes, path);
                 Assignments(target, update.Assignments, "Update");
                 foreach (var assignment in update.Assignments)
-                    QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".Set");
+                    QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".Set", allowRootDefault: true);
                 CheckFilter(update.Where, update.AllowAllRows, scope, ctes, path);
                 break;
             case DeleteNode delete:
@@ -179,7 +179,7 @@ internal static partial class DmlValidator
                     if (row.IsEmpty || row.Length != insert.Columns.Length)
                         throw Invalid("Values", "Row degree differs from target column count.");
                     foreach (var expression in row)
-                        QueryValidator.ValidateExpression(expression, [], ctes, path + ".Values");
+                        QueryValidator.ValidateExpression(expression, [], ctes, path + ".Values", allowRootDefault: true);
                 }
                 break;
             case QuerySource source when !insert.Columns.IsEmpty:
@@ -199,7 +199,7 @@ internal static partial class DmlValidator
             QueryValidator.ValidateExpression(indexPredicate, scope, ctes, path + ".TargetWhere");
         Assignments(insert.Target, conflict.Assignments, "Conflict");
         foreach (var assignment in conflict.Assignments)
-            QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".DoUpdate", insert.Target.Relation);
+            QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".DoUpdate", insert.Target.Relation, allowRootDefault: true);
         if (conflict.UpdateWhere is { } updateWhere)
             QueryValidator.ValidateExpression(updateWhere, scope, ctes, path + ".ConflictUpdateWhere", insert.Target.Relation);
     }

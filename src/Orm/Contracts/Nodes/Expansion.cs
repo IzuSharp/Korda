@@ -25,7 +25,12 @@ internal enum GroupingKind { Empty, Rollup, Cube, GroupingSets }
 internal enum SeekDirection { Before, After }
 internal enum ComparisonSource { Query, Array }
 internal enum PatternQuantifier { One, Any, All }
-internal enum PredicateOperation { Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps, RowIsDistinctFrom, RowIsNotDistinctFrom }
+internal enum PredicateOperation
+{
+    Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps,
+    RowIsDistinctFrom, RowIsNotDistinctFrom, LikeIgnoreCase, Regex, Contains, StartsWith, EndsWith,
+    ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields
+}
 internal enum RelationJoinConstraint { On, Using, Key }
 internal enum RelationSampleMethod { Bernoulli, System }
 internal enum RelationSampleUnit { Rows, Percent }
