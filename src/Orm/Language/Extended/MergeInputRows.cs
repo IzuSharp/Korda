@@ -2,14 +2,19 @@ using System.Collections;
 
 namespace Korda.Orm;
 
-internal sealed class MergeInputRows : IFieldInputFactory
+internal static class MergeInputRows
 {
-    private static readonly MergeInputRows Factory = new();
-    private MergeInputRows() { }
-    IField IFieldInputFactory.Capture<T>(T input, SqlType<T> type) => Sql.Value(input, type);
+    internal static IField CaptureValue(IField column, object? input) => DeclaredFieldInputs.Capture(column, input);
 
-    internal static IField CaptureValue(IField column, object? input) =>
-        input is IField field ? field : QueryProjection.Payload(column).CaptureInput(input, Factory);
+    internal static IField[] Capture(IReadOnlyList<IField> columns, DynamicRecord record)
+    {
+        ArgumentNullException.ThrowIfNull(record);
+        SqlSemanticBuilder.RequireFlat(record.Shape, columns.Count);
+        var fields = new IField[columns.Count];
+        for (int i = 0; i < columns.Count; i++)
+            fields[i] = DeclaredFieldInputs.Capture(columns[i], record, i);
+        return fields;
+    }
 
     // Only explicitly runtime-degree or collection overloads enter here. Enumerate the caller's collection once.
     internal static IField[] Capture(IReadOnlyList<IField> columns, IEnumerable inputs)
@@ -19,11 +24,11 @@ internal sealed class MergeInputRows : IFieldInputFactory
         int index = 0;
         foreach (var input in inputs)
         {
-            if (index == fields.Length) throw DmlValidator.Invalid("MergeValues", "The source contains too many values.");
+            if (index == fields.Length) throw DmlValidator.Invalid("Values", "The source contains too many values.");
             fields[index] = CaptureValue(columns[index], input);
             index++;
         }
-        if (index != fields.Length) throw DmlValidator.Invalid("MergeValues", "The source contains too few values.");
+        if (index != fields.Length) throw DmlValidator.Invalid("Values", "The source contains too few values.");
         return fields;
     }
 }

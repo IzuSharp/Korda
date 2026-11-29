@@ -622,6 +622,65 @@
       ]
     },
     {
+      "OperationId": "atom.a05.compare.quantified",
+      "FamilyId": "A05",
+      "NodeKind": "QuantifiedComparison",
+      "OrderedChildRoles": [
+        "left",
+        "operation",
+        "query"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a05.compare.quantified",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Field.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A05"
+      ]
+    },
+    {
       "OperationId": "atom.a05.compare.subquery",
       "FamilyId": "A05",
       "NodeKind": "Compare",
@@ -3077,6 +3136,76 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.Comparator.inverse.998739c9a0172e5e89fddfbb",
+      "DeclaringType": "org.jooq.Comparator",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Signature": "Comparator inverse()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Comparison operator capabilities and structural identity."
+    },
+    {
+      "Id": "org.jooq.Comparator.mirror.b38d2c29d8511943f1cd3b00",
+      "DeclaringType": "org.jooq.Comparator",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Signature": "Comparator mirror()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Comparison operator capabilities and structural identity."
+    },
+    {
+      "Id": "org.jooq.Comparator.supportsNulls.5f441a1402abbcd755d2364f",
+      "DeclaringType": "org.jooq.Comparator",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Signature": "boolean supportsNulls()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Comparison operator capabilities and structural identity."
+    },
+    {
+      "Id": "org.jooq.Comparator.supportsQuantifier.e3720b345631386e00e76c4c",
+      "DeclaringType": "org.jooq.Comparator",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Signature": "boolean supportsQuantifier()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Comparison operator capabilities and structural identity."
+    },
+    {
+      "Id": "org.jooq.Comparator.supportsSubselect.13609ab137bd34e55cb2f3f7",
+      "DeclaringType": "org.jooq.Comparator",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Signature": "boolean supportsSubselect()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Comparison operator capabilities and structural identity."
+    },
+    {
+      "Id": "org.jooq.Comparator.toKeyword.07dfdad567a2a5836d73bf1e",
+      "DeclaringType": "org.jooq.Comparator",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Signature": "Keyword toKeyword()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Comparison operator capabilities and structural identity."
+    },
+    {
+      "Id": "org.jooq.Comparator.toSQL.a8f6f182c2778d48d6d5baad",
+      "DeclaringType": "org.jooq.Comparator",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Signature": "String toSQL()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Comparison operator capabilities and structural identity."
+    },
+    {
       "Id": "org.jooq.Field.between.046466c331a304d2a464f815",
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
@@ -3493,8 +3622,39 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition compare(Comparator comparator, QuantifiedSelect<? extends Record1<T>> query)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a05.compare.quantified",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6303,16 +6463,387 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Between.$symmetric.784ec49ebb668caf21c6f50f",
+      "DeclaringType": "org.jooq.impl.QOM.Between",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $symmetric()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Between.$symmetric.9250816c9ebb3fea19aeeea5",
+      "DeclaringType": "org.jooq.impl.QOM.Between",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Between<T> $symmetric(boolean symmetric)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Exists.$query.56b53b896cda8ed448fc2a2c",
+      "DeclaringType": "org.jooq.impl.QOM.Exists",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Exists $query(TableLike<?> newQuery)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Exists.$query.cb00a3d439eede52f4f473ea",
+      "DeclaringType": "org.jooq.impl.QOM.Exists",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "TableLike<?> $query()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Ge.$converse.0167f8792a7c0c22fb2290f4",
+      "DeclaringType": "org.jooq.impl.QOM.Ge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Le<T> $converse()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Gt.$converse.91b5115e65f76b525760111d",
+      "DeclaringType": "org.jooq.impl.QOM.Gt",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Lt<T> $converse()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.InList.$field.37df79a8dbc763158e66abab",
+      "DeclaringType": "org.jooq.impl.QOM.InList",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.InList.$list.e54c4cbc005ad82063f8bac0",
+      "DeclaringType": "org.jooq.impl.QOM.InList",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<T>> $list()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsNotNull.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.IsNotNull",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsNotNull.$field.ebaabdd4863fb2af55d54e2d",
+      "DeclaringType": "org.jooq.impl.QOM.IsNotNull",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "IsNotNull $field(Field<?> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsNull.$field.6b7189584cbbdab4aedf63dd",
+      "DeclaringType": "org.jooq.impl.QOM.IsNull",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "IsNull $field(Field<?> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.IsNull.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.IsNull",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Le.$converse.aaa6e13897ae6d0b97b6d087",
+      "DeclaringType": "org.jooq.impl.QOM.Le",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Ge<T> $converse()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Lt.$converse.4f3345e204b667953c2cdfa3",
+      "DeclaringType": "org.jooq.impl.QOM.Lt",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Gt<T> $converse()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotInList.$field.37df79a8dbc763158e66abab",
+      "DeclaringType": "org.jooq.impl.QOM.NotInList",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.NotInList.$list.e54c4cbc005ad82063f8bac0",
+      "DeclaringType": "org.jooq.impl.QOM.NotInList",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<T>> $list()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedArray.$array.b2353932a6c4332c72e89eed",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T[]> $array()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedArray.$array.dac912ba94f234947154593b",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "QuantifiedArray<T> $array(Field<T[]> newArray)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedArray.$quantifier.a741d3cd81656c569c1adebc",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "QuantifiedArray<T> $quantifier(Quantifier newQuantifier)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedArray.$quantifier.c1064d3a33b09f9fa3094d77",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedArray",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Quantifier $quantifier()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedSelect.$quantifier.35bdce8fbd6dc79c7d49860f",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "QuantifiedSelect<R> $quantifier(Quantifier newQuantifier)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedSelect.$quantifier.c1064d3a33b09f9fa3094d77",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Quantifier $quantifier()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedSelect.$query.5bd540b2ecc0b71433582f9e",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "QuantifiedSelect<R> $query(Select<R> newSelect)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.QuantifiedSelect.$query.7b28931ef176a6e3bd361268",
+      "DeclaringType": "org.jooq.impl.QOM.QuantifiedSelect",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Select<R> $query()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SelectIsNotNull.$field.f61c9fbc9af1319cedc017ad",
+      "DeclaringType": "org.jooq.impl.QOM.SelectIsNotNull",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Select<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SelectIsNull.$field.f61c9fbc9af1319cedc017ad",
+      "DeclaringType": "org.jooq.impl.QOM.SelectIsNull",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Select<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Unique.$query.2061cf9469df8ab9dfecc3c3",
+      "DeclaringType": "org.jooq.impl.QOM.Unique",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Unique $query(Select<?> newQuery)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Unique.$query.65445fce6a7e518411322250",
+      "DeclaringType": "org.jooq.impl.QOM.Unique",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Select<?> $query()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.BetweenAndStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/BetweenAndStep.java",
+      "Symbol": "org.jooq.BetweenAndStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Comparator",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Comparator.java",
+      "Symbol": "org.jooq.Comparator",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "IN",
+        "NOT_IN",
+        "EQUALS",
+        "NOT_EQUALS",
+        "LESS",
+        "LESS_OR_EQUAL",
+        "GREATER",
+        "GREATER_OR_EQUAL",
+        "IS_DISTINCT_FROM",
+        "IS_NOT_DISTINCT_FROM",
+        "LIKE",
+        "NOT_LIKE",
+        "SIMILAR_TO",
+        "NOT_SIMILAR_TO",
+        "LIKE_IGNORE_CASE",
+        "NOT_LIKE_IGNORE_CASE"
+      ],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Field",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Symbol": "org.jooq.Field",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "SelectField<T>",
+        "GroupField",
+        "OrderField<T>",
+        "FieldOrRow",
+        "FieldOrConstraint",
+        "TableElement"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.Between",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Between",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Condition",
+        "UOperator3<Field<T>, Field<T>, Field<T>, Between<T>>"
+      ]
     },
     {
       "Id": "qom.CompareCondition",
@@ -6320,7 +6851,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CompareCondition",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T",
+        "R extends CompareCondition<T, R>"
+      ],
+      "SuperTypes": [
+        "Condition",
+        "UOperator2<Field<T>, Field<T>, R>"
+      ]
     },
     {
       "Id": "qom.Eq",
@@ -6328,7 +6867,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Eq",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UCommutativeOperator<Field<T>, Eq<T>>",
+        "CompareCondition<T, Eq<T>>"
+      ]
     },
     {
       "Id": "qom.EqQuantified",
@@ -6336,7 +6883,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.EqQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, org.jooq.QuantifiedSelect<? extends Record1<T>>, EqQuantified<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Exists",
@@ -6344,7 +6899,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Exists",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<TableLike<?>, Exists>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Ge",
@@ -6352,7 +6912,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Ge",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UConvertibleOperator<Field<T>, Ge<T>, Le<T>>",
+        "CompareCondition<T, Ge<T>>"
+      ]
     },
     {
       "Id": "qom.GeQuantified",
@@ -6360,7 +6928,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.GeQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, org.jooq.QuantifiedSelect<? extends Record1<T>>, GeQuantified<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Gt",
@@ -6368,7 +6944,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Gt",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UConvertibleOperator<Field<T>, Gt<T>, Lt<T>>",
+        "CompareCondition<T, Gt<T>>"
+      ]
     },
     {
       "Id": "qom.GtQuantified",
@@ -6376,7 +6960,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.GtQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, org.jooq.QuantifiedSelect<? extends Record1<T>>, GtQuantified<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.In",
@@ -6384,7 +6976,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.In",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UOperator2<Field<T>, Select<? extends Record1<T>>, In<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.InList",
@@ -6392,7 +6991,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.InList",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Condition",
+        "UOperator2<Field<T>, UnmodifiableList<? extends Field<T>>, InList<T>>"
+      ]
     },
     {
       "Id": "qom.IsDistinctFrom",
@@ -6400,7 +7006,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.IsDistinctFrom",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UCommutativeOperator<Field<T>, IsDistinctFrom<T>>",
+        "CompareCondition<T, IsDistinctFrom<T>>"
+      ]
     },
     {
       "Id": "qom.IsNotDistinctFrom",
@@ -6408,7 +7021,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.IsNotDistinctFrom",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UCommutativeOperator<Field<T>, IsNotDistinctFrom<T>>",
+        "CompareCondition<T, IsNotDistinctFrom<T>>"
+      ]
     },
     {
       "Id": "qom.IsNotNull",
@@ -6416,7 +7036,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.IsNotNull",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<Field<?>, IsNotNull>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.IsNull",
@@ -6424,7 +7049,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.IsNull",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<Field<?>, IsNull>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Le",
@@ -6432,7 +7062,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Le",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UConvertibleOperator<Field<T>, Le<T>, Ge<T>>",
+        "CompareCondition<T, Le<T>>"
+      ]
     },
     {
       "Id": "qom.LeQuantified",
@@ -6440,7 +7078,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.LeQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, org.jooq.QuantifiedSelect<? extends Record1<T>>, LeQuantified<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Lt",
@@ -6448,7 +7094,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Lt",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UConvertibleOperator<Field<T>, Lt<T>, Gt<T>>",
+        "CompareCondition<T, Lt<T>>"
+      ]
     },
     {
       "Id": "qom.LtQuantified",
@@ -6456,7 +7110,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.LtQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, org.jooq.QuantifiedSelect<? extends Record1<T>>, LtQuantified<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.Ne",
@@ -6464,7 +7126,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Ne",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UCommutativeOperator<Field<T>, Ne<T>>",
+        "CompareCondition<T, Ne<T>>"
+      ]
     },
     {
       "Id": "qom.NeQuantified",
@@ -6472,7 +7142,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NeQuantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, org.jooq.QuantifiedSelect<? extends Record1<T>>, NeQuantified<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.NotIn",
@@ -6480,7 +7158,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotIn",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UOperator2<Field<T>, Select<? extends Record1<T>>, NotIn<T>>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "qom.NotInList",
@@ -6488,7 +7173,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NotInList",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Condition",
+        "UOperator2<Field<T>, UnmodifiableList<? extends Field<T>>, NotInList<T>>"
+      ]
     },
     {
       "Id": "qom.Quantified",
@@ -6496,7 +7188,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Quantified",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.QueryPart"
+      ]
     },
     {
       "Id": "qom.QuantifiedArray",
@@ -6504,7 +7200,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.QuantifiedArray",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Quantified",
+        "UOperator2<Quantifier, Field<T[]>, QuantifiedArray<T>>"
+      ]
     },
     {
       "Id": "qom.QuantifiedSelect",
@@ -6512,7 +7215,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.QuantifiedSelect",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Quantified",
+        "UOperator2<Quantifier, Select<R>, QuantifiedSelect<R>>"
+      ]
     },
     {
       "Id": "qom.SelectIsNotNull",
@@ -6520,7 +7230,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.SelectIsNotNull",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition",
+        "UOperator1<Select<?>, SelectIsNotNull>"
+      ]
     },
     {
       "Id": "qom.SelectIsNull",
@@ -6528,7 +7243,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.SelectIsNull",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Condition",
+        "UOperator1<Select<?>, SelectIsNull>"
+      ]
     },
     {
       "Id": "qom.Unique",
@@ -6536,7 +7256,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Unique",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator1<Select<?>, Unique>",
+        "org.jooq.Condition"
+      ]
     },
     {
       "Id": "renderer.AbstractInList",

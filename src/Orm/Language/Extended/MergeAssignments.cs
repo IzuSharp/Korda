@@ -101,7 +101,7 @@ public static partial class MergeOperations
 
     /// <summary>Assigns a typed SQL NULL to a nullable target.</summary>
     public static MergeAssigned SetNull<T>(this MergeAssignmentStep step, Field<T> column) =>
-        step.Set(MergeNull(column));
+        step.Set(MutationAssignments.Null(column));
 
     /// <summary>Sets one typed column in the current MERGE action.</summary>
     public static MergeAssigned Set<T>(this MergeAssigned step, Field<T> column, T value) =>
@@ -117,7 +117,7 @@ public static partial class MergeOperations
 
     /// <summary>Assigns a typed SQL NULL to a nullable target.</summary>
     public static MergeAssigned SetNull<T>(this MergeAssigned step, Field<T> column) =>
-        step.Set(MergeNull(column));
+        step.Set(MutationAssignments.Null(column));
 
     /// <summary>Assigns the single projected value or SQL NULL when the query is empty.</summary>
     public static MergeAssigned Set<T>(this MergeAssignmentStep step, Field<T?> column, Query<T> value) where T : struct =>
@@ -145,31 +145,10 @@ public static partial class MergeOperations
 
     /// <summary>Assigns the explicitly supplied physical columns in dictionary enumeration order.</summary>
     public static MergeAssigned Set(this MergeAssignmentStep step, IReadOnlyDictionary<IField, object?> values) =>
-        step.Set(MapAssignments(values));
+        step.Set(MutationAssignments.Map(values));
 
     /// <summary>Appends the explicitly supplied physical columns in dictionary enumeration order.</summary>
     public static MergeAssigned Set(this MergeAssigned command, IReadOnlyDictionary<IField, object?> values) =>
-        command.Set(MapAssignments(values));
+        command.Set(MutationAssignments.Map(values));
 
-    private static Assignment[] MapAssignments(IReadOnlyDictionary<IField, object?> values)
-    {
-        ArgumentNullException.ThrowIfNull(values);
-        var assignments = new List<Assignment>(values.Count);
-        foreach (var (field, input) in values)
-        {
-            var column = DmlValidator.Column(field, "MergeSet");
-            var value = MergeInputRows.CaptureValue(field, input);
-            var payload = QueryProjection.Payload(value);
-            assignments.Add(new(SqlSemanticBuilder.AssignColumn(column, payload.Node, value.TypeDescriptor), payload.Captured));
-        }
-        return assignments.ToArray();
-    }
-
-    private static Assignment MergeNull<T>(Field<T> column)
-    {
-        if (column.TypeDescriptor.Nullability != SqlNullability.Nullable)
-            throw DmlValidator.Invalid("SetNull", "An explicit SQL NULL requires a nullable target.");
-        return Sql.Set(column, new Field<T>(column.Type, SqlSemanticBuilder.Literal(new TypedLiteral.NullValue(),
-            column.TypeDescriptor), ParameterValues.Empty));
-    }
 }

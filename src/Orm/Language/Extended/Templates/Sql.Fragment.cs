@@ -39,8 +39,23 @@ public sealed class SqlFragment
         return new(type, SqlSemanticBuilder.FragmentResult(node, type.Descriptor), captured);
     }
 
+    /// <summary>Uses trusted relation text with a separate alias and ordered result columns.</summary>
+    public SqlFragmentTable AsTable(string alias, ResultShape shape) =>
+        new(SqlSemanticBuilder.FragmentTable(node, RelationId.Allocate(), alias, shape), captured);
+
     /// <summary>Declares a SQL predicate evaluated using database three-valued logic.</summary>
     public Condition AsCondition() => new(node, captured);
+}
+
+/// <summary>A declared table expression with a lexical identity and known column descriptors.</summary>
+public sealed class SqlFragmentTable : TableLike
+{
+    /// <summary>The physical columns and logical members declared by the caller.</summary>
+    public ResultShape Shape => ((SqlFragmentTableNode)Node).Shape;
+    internal SqlFragmentTable(SqlFragmentTableNode node, ParameterValues captured) : base(node.Relation, node, captured) { }
+
+    /// <summary>Resolves a named column and validates its SQL type against the declaration.</summary>
+    public Field<T> Column<T>(string alias, SqlType<T> type) => ProjectedColumn.Create(Id, Shape, Captured, alias, type);
 }
 
 public static partial class Sql
@@ -63,6 +78,14 @@ public static partial class Sql
 
 internal static partial class SqlSemanticBuilder
 {
+    internal static SqlFragmentTableNode FragmentTable(SqlFragmentNode fragment, RelationId relation, string alias, ResultShape shape)
+    {
+        ArgumentNullException.ThrowIfNull(shape);
+        if (shape.Columns.IsEmpty)
+            throw new KordaOrmException("KORM-QUERY-002", "SqlFragment.AsTable", "Declared table expressions require named result columns.");
+        return new(fragment, relation, SqlName.Segment(alias), shape);
+    }
+
     internal static SqlFragmentNode FragmentResult(SqlFragmentNode node, SqlTypeDescriptor result) => node with { ResultType = result };
 
     internal static SqlFragmentNode Fragment(SqlProfile profile, string text, ImmutableArray<SqlNode> children)

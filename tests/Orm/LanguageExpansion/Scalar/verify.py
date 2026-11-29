@@ -36,13 +36,32 @@ def main():
             "date-diff": -1, "local-date-diff-null": None, "local-date-add": "2000-03-01", "local-date-sub": "2000-02-28",
             "sunday": 1, "iso-sunday": 7, "leap-day-number": 60, "iso-week-previous-year": 53, "iso-week-next-year": 1,
             "quarter": 4, "century-boundary": 20, "millennium-boundary": 2, "decade": 202,
+            "epoch32-negative": -86400, "epoch32-null": None, "epoch32-overflow": "overflow",
             "epoch-negative": -86400, "epoch-large": 4102444800, "last-hour": 23, "last-minute": 59, "last-second": 59,
+            "ws-frozen": "a::b", "ws-null-separator": None, "ws-null-values": "",
+            "empty-concat": None, "concat-many": "a😀b", "concat-only-null": None, "concat-characters": "A😀",
             "digits": "0000000043", "digits-null": None, "digits-min": "2147483648", "length-alias": 3,
             "trim-chars": "inner", "ltrim-chars": "inner..", "rtrim-chars": "..inner",
             "format-date-text": "2000-02-29",
+            "duration-midnight-positive": 1, "duration-midnight-negative": -1, "duration-negative-days": -259200000001,
+            "duration-zero": 0, "duration-null": None,
+            "difference-calendar-year": 1, "difference-calendar-month": -1, "difference-negative-minute": -1,
+            "difference-cross-midnight": 0, "difference-null": None,
+            "shift-month-boundary": "2024-02-29", "shift-year-boundary": "2001-02-28",
+            "shift-sub-month": "2024-02-29", "shift-below-midnight": "2000-02-28",
+            "shift-ts-second": "2000-03-01 00:00:00.999999", "shift-ts-day": "2000-02-28 23:59:59.999999",
+            "shift-ts-leap": "1999-02-28 23:59:59.999999", "shift-ts-null": None,
+            "trunc-leap-month": "2000-02-01", "trunc-timestamp-year": "2000-01-01 00:00:00",
+            "trunc-timestamp-second": "2000-02-29 23:59:59", "trunc-timestamp-null": None,
+            "text-date-abbreviated": "2024-02-09", "text-date-prefix": "2024-02-29", "text-invalid-date": None,
+            "text-legacy-clock": "12:34:56.000000", "text-local-clock": "01:02:03.000001",
+            "text-timestamp": "2024-02-29 23:59:59.000001", "text-local-datetime": "2024-02-03 00:00:00.000000",
+            "text-instant": "2024-03-01T00:00:00.1234560+00:00", "text-invalid-instant": None, "text-null-timestamp": None,
             "typed-date": "2021-01-03", "typed-local-date": "2000-02-29", "typed-time": "23:59:59.999999",
             "typed-local-time": "23:59:59.999999", "typed-timestamp": "2000-02-29 23:59:59.999999",
             "typed-local-timestamp": "2000-02-29 23:59:59.999999",
+            "arithmetic-divide": -3, "arithmetic-zero": None, "arithmetic-remainder": -1, "arithmetic-negative": 7,
+            "arithmetic-add": 2, "arithmetic-subtract": -10, "arithmetic-multiply": -21, "arithmetic-float-divide": 3.5,
             "nand": 2147483647, "xnor": -6, "popcount": 32, "popcount-null": None, "bit-get": 1,
             "bit-set": -2147483648, "bit-clear": 2147483647, "invalid-bit-value": None,
             "negative": -3.5, "square": 12.25, "round": 1.23, "upper": "MIXED", "concat-null": None,
@@ -67,6 +86,15 @@ def main():
                 name = case["case"]
                 if name in results:
                     raise ValueError(f"Duplicate native case {name}")
+                if name == "epoch32-overflow":
+                    try:
+                        connection.execute("SELECT " + case["sql"], values).fetchone()
+                    except sqlite3.OperationalError as error:
+                        if "integer overflow" not in str(error):
+                            raise
+                        results[name] = "overflow"
+                        continue
+                    raise AssertionError("Epoch overflow must not produce an out-of-range integer.")
                 if name.startswith("server-"):
                     actual, native = connection.execute("SELECT " + case["sql"] + ", " + clocks[name], values).fetchone()
                     if actual is None or actual != native:
@@ -76,7 +104,9 @@ def main():
                 results[name] = connection.execute("SELECT " + case["sql"], values).fetchone()[0]
             new_uuid = results.pop("new-uuid")
             if str(UUID(new_uuid)) != new_uuid or results != expected:
-                raise AssertionError(f"Scalar execution mismatch: {results!r}")
+                mismatch = {k: (results.get(k), expected.get(k)) for k in results.keys() | expected.keys()
+                            if k not in results or k not in expected or results[k] != expected[k]}
+                raise AssertionError(f"Scalar execution mismatch: {mismatch!r}, UUID: {new_uuid!r}")
         print(f"Validated frozen native scalar output on SQLite {sqlite3.sqlite_version}.", flush=True)
         if use_servers:
             server_checks.verify(server)

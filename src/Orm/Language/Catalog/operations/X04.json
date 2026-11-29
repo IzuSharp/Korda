@@ -4,6 +4,876 @@
   "Operations": [],
   "Signatures": [
     {
+      "Id": "org.jooq.Commit.commit.4027e04a006bb6dba9eab3ec",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit commit(String id, String message, File... delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.commit.5ca5c49525689eb9d1440c80",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit commit(String id, String message, Collection<? extends File> delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.commit.62b0874b1686e390d08dd766",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit commit(String id, String message, String author, File... delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.commit.a640c1eda9420c16bed7c02e",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit commit(String id, Collection<? extends File> delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.commit.ef3656d30a81b14bcbbb69b0",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit commit(String id, String message, String author, Collection<? extends File> delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.commit.f1895d97baa548b01807b624",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit commit(String id, File... delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.delta.31d659d1b39b250fb08e8828",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Collection<File> delta()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.files.ba3fde4934a1a4184e47e2ff",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Collection<File> files()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.merge.19bf6aff5f0d534e8ab2767f",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit merge(String id, Commit with, Collection<? extends File> delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.merge.1f026becebdc7578b37daabc",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit merge(String id, String message, String author, Commit with, File... delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.merge.4899377095e17bcfa2d48c6f",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit merge(String id, String message, String author, Commit with, Collection<? extends File> delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.merge.5003df67938eabfb3dc7688b",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit merge(String id, String message, Commit with, File... delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.merge.670327f1509fc667783950d0",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit merge(String id, Commit with, File... delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.merge.9173edc70b0a26e7e088b819",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit merge(String id, String message, Commit with, Collection<? extends File> delta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.meta.8e2e8e82a19fa533ab4d7f2e",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Meta meta()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.migrateTo.40c98bc1b494f275beadc939",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Files migrateTo(Commit commit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.sources.359d405d03865e1f16a30f24",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Collection<Source> sources()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.tag.1195ea6dd0038c48bc28f07e",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit tag(String id)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.tag.4f76dccec8d17cdc85741587",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit tag(String id, String message)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.tags.f5714181e751ea1e508036bf",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Collection<Tag> tags()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.valid.2e7584bae772ae39b6b2c2cb",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "boolean valid()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.valid.c76740936e62dcbdd9db5aba",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Commit valid(boolean valid)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commit.version.000b10549e9b2619209a032b",
+      "DeclaringType": "org.jooq.Commit",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Signature": "Version version()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.CommitProvider.provide.0277cc201a16264f4d707b6e",
+      "DeclaringType": "org.jooq.CommitProvider",
+      "File": "jOOQ/src/main/java/org/jooq/CommitProvider.java",
+      "Signature": "Commits provide()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.add.425a6e7f0d7c6e83c8d32ad1",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commits add(Commit commit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.addAll.045c5bd2c31b0f688ecaa599",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commits addAll(Collection<? extends Commit> commits)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.addAll.c2a5cf3bb574f616b4743105",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commits addAll(Commit... commits)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.current.21f14eaa94918e51443b77fe",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commit current() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.export.104b2de2a57ff60df3a98f84",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "MigrationsType export()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.get.ba03676af3927e02776b5f79",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commit get(String id)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.latest.45ab283d07898f85b842516a",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commit latest() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.load.166f3cfd159c72f1bea19d31",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commits load(java.io.File directory) throws IOException, DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.load.8d252603aa31ace20d828b51",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commits load(MigrationsType migrations) throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Commits.root.fbdfef555479f1c045c0337a",
+      "DeclaringType": "org.jooq.Commits",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Signature": "Commit root()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createDomainIfNotExists.9cf44330be3edf0140fd5980",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createDomainIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createDomainIfNotExists.c23a82dd3588557804493f09",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createDomainIfNotExists(boolean newCreateDomainIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createIndexIfNotExists.6d00a5f2a1ac4ea349cdd797",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createIndexIfNotExists(boolean newCreateIndexIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createIndexIfNotExists.8e8f4fab5b93a1c48233c8fd",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createIndexIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createMaterializedViewIfNotExists.212549bad770a9930831f911",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createMaterializedViewIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createMaterializedViewIfNotExists.6dfb224f9e091d22108a560b",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createMaterializedViewIfNotExists(boolean newCreateMaterializedViewIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createOrReplaceMaterializedView.b0f56d061ee8385125549505",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createOrReplaceMaterializedView()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createOrReplaceMaterializedView.e1d33e29947113734ec52638",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createOrReplaceMaterializedView(boolean newCreateOrReplaceMaterializedView)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createOrReplaceView.03089c6f8ba3fbd257ae77c3",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createOrReplaceView(boolean newCreateOrReplaceView)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createOrReplaceView.4252577caca13f372e820912",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createOrReplaceView()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createSchemaIfNotExists.71e6f493e647a6545e497ca8",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createSchemaIfNotExists(boolean newCreateSchemaIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createSchemaIfNotExists.9a3dbfd218ceb2c16361b974",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createSchemaIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createSequenceIfNotExists.3a58158160224fbc992d0e5f",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createSequenceIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createSequenceIfNotExists.ab2f75bd34e7af3921df93ed",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createSequenceIfNotExists(boolean newCreateSequenceIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createTableIfNotExists.44a9b6244445833b6ac267e7",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createTableIfNotExists(boolean newCreateTableIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createTableIfNotExists.f22848f8a3c1c64e78c5f99d",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createTableIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createUDTIfNotExists.5c1cbcbbe831c3c50c5ee843",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createUDTIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createUDTIfNotExists.fbe839d0005d66df06941f25",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createUDTIfNotExists(boolean newCreateUDTIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createViewIfNotExists.8716ba0d9e7d3c89308011d7",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean createViewIfNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.createViewIfNotExists.d2fcdb1d54f92e68b3851440",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration createViewIfNotExists(boolean newCreateViewIfNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.defaultSequenceFlags.5558a24bbfde2a705041c27e",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration defaultSequenceFlags(boolean newDefaultSequenceFlags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.defaultSequenceFlags.c9d4264dc02ce1f5d43004ae",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean defaultSequenceFlags()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.flags.5bc789c536049c67593d1aee",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration flags(DDLFlag... newFlags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.flags.e569bc0f3cf26b5a9d63f50f",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration flags(Collection<DDLFlag> newFlags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.flags.fd4faf228382a1bf68971885",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "Set<DDLFlag> flags()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.includeConstraintsOnViews.918d50e7256badbc1dfe5cf0",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration includeConstraintsOnViews(boolean newIncludeConstraintsOnViews)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.includeConstraintsOnViews.a63f1ef5437fdb4bb96b1902",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean includeConstraintsOnViews()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlineCheckConstraints.7f1aa335ccd578bbc9708ced",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean inlineCheckConstraints()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlineCheckConstraints.a97e381e4751849924119fce",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration inlineCheckConstraints(boolean newInlineCheckConstraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlineForeignKeyConstraints.6e1f6b97f29164f0b25afab8",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration inlineForeignKeyConstraints(InlineForeignKeyConstraints newInlineForeignKeyConstraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlineForeignKeyConstraints.e6a1a6ad41ea180543080875",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "InlineForeignKeyConstraints inlineForeignKeyConstraints()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlinePrimaryKeyConstraints.293e0c76373e2d1ca5e582de",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration inlinePrimaryKeyConstraints(boolean newInlinePrimaryKeyConstraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlinePrimaryKeyConstraints.c8958004c43c934ae8921bae",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean inlinePrimaryKeyConstraints()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlineUniqueConstraints.82d305f52c897d8ffa142474",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean inlineUniqueConstraints()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.inlineUniqueConstraints.e7e06283cb688d379c90314a",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration inlineUniqueConstraints(boolean newInlineUniqueConstraints)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectCatalogOrder.8bfcb59b4616057cf94e2f08",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectCatalogOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectCatalogOrder.d5f72962a7f37e7fc6a67f42",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectCatalogOrder(boolean newRespectCatalogOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectColumnOrder.34cf31ae393c46917aac1da6",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectColumnOrder(boolean newRespectColumnOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectColumnOrder.86dc77610f0841b09dbed78f",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectColumnOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectConstraintOrder.28b96b72b187a5ed1bd62f31",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectConstraintOrder(boolean newRespectConstraintOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectConstraintOrder.56805ba07ef413ab6e8e3730",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectConstraintOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectDomainOrder.c6e3c39148383469676edfb0",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectDomainOrder(boolean newRespectDomainOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectDomainOrder.df7cdf9b3ca6006b585e9b4e",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectDomainOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectIndexOrder.855bd077df285eb857f093ee",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectIndexOrder(boolean newRespectIndexOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectIndexOrder.d22f1a35c138232e03008159",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectIndexOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectSchemaOrder.0db06298025b4180c1ab1f6f",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectSchemaOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectSchemaOrder.20a2cff40f472a92184fb2c4",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectSchemaOrder(boolean newRespectSchemaOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectSequenceOrder.10709414aab209a604e6a5c2",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectSequenceOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectSequenceOrder.f4f2259deda5c55ef5a8b5b8",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectSequenceOrder(boolean newRespectSequenceOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectTableOrder.5150cf56f64f6c98d84ba450",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectTableOrder(boolean newRespectTableOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectTableOrder.a9c1017c637bf2668d7c21c2",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectTableOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectUDTOrder.1a7e1df0f267baacc50b186d",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "boolean respectUDTOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DDLExportConfiguration.respectUDTOrder.f394a586c54a624c4278669f",
+      "DeclaringType": "org.jooq.DDLExportConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Signature": "DDLExportConfiguration respectUDTOrder(boolean newRespectUDTOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
       "Id": "org.jooq.DSLContext.ddl.0f25c740f6e9c049cc5eee52",
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
@@ -281,9 +1151,2060 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.Dependencies.viewTables.7abd0cdc93e25834af1edeed",
+      "DeclaringType": "org.jooq.Dependencies",
+      "File": "jOOQ/src/main/java/org/jooq/Dependencies.java",
+      "Signature": "Set<Table<?>> viewTables(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Dependencies.viewTablesTransitive.5d7f2799d282fd478e08421b",
+      "DeclaringType": "org.jooq.Dependencies",
+      "File": "jOOQ/src/main/java/org/jooq/Dependencies.java",
+      "Signature": "Set<Table<?>> viewTablesTransitive(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.DiffCLI.main.b0d8f5e9cc28996940a84327",
+      "DeclaringType": "org.jooq.DiffCLI",
+      "File": "jOOQ/src/main/java/org/jooq/DiffCLI.java",
+      "Signature": "void main(String... args) throws Exception",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.File.content.fe5b73194b5d472c4af808a3",
+      "DeclaringType": "org.jooq.File",
+      "File": "jOOQ/src/main/java/org/jooq/File.java",
+      "Signature": "String content()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.File.name.33305295865e67049a8babb8",
+      "DeclaringType": "org.jooq.File",
+      "File": "jOOQ/src/main/java/org/jooq/File.java",
+      "Signature": "String name()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.File.path.996bf14deedf2bb3ad26ca36",
+      "DeclaringType": "org.jooq.File",
+      "File": "jOOQ/src/main/java/org/jooq/File.java",
+      "Signature": "String path()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.File.type.d8e95c94896c48d43c12d671",
+      "DeclaringType": "org.jooq.File",
+      "File": "jOOQ/src/main/java/org/jooq/File.java",
+      "Signature": "ContentType type()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.basedir.59d4c7b4e89011f20b853f69",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "File basedir()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.basedir.af6ea99a3498cc4630dec965",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "FilePattern basedir(File newBasedir)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.collect.5a120de46cfb5c588a21d067",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "List<Source> collect()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.encoding.816bbb7bb809c31b3735e405",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "String encoding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.encoding.b00e581cb021606ae06c0de9",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "FilePattern encoding(String newEncoding)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.fileComparator.bdaa1780bac1b1429346318b",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "Comparator<File> fileComparator(Sort sort)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.fileComparator.ec18620404f71b424c3b2dca",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "Comparator<File> fileComparator()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.load.26e6da93f56eae258e7abe7d",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "void load(Consumer<Source> loader)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.matches.faa29f77637a0b07cac57b3d",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "boolean matches(String path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.path.a7cdc91f520514395db0ae23",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "String path(File file)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.pathFile.9661b42cbc20564cefd3ada7",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "File pathFile(File file)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.pattern.7b752dd389a8324ad151f66f",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "String pattern()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.pattern.9e45d8a0b2a383ec699ba2af",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "FilePattern pattern(String newPattern)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.sort.49e4ca45306254c5f4eb81df",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "Sort sort()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.FilePattern.sort.6d94ac4dfc84daa5f3da6d75",
+      "DeclaringType": "org.jooq.FilePattern",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Signature": "FilePattern sort(Sort newSort)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Files.from.d3c017145640a9cd06aedb21",
+      "DeclaringType": "org.jooq.Files",
+      "File": "jOOQ/src/main/java/org/jooq/Files.java",
+      "Signature": "Version from()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Files.fromSnapshot.d0086598ff0c364d260c8649",
+      "DeclaringType": "org.jooq.Files",
+      "File": "jOOQ/src/main/java/org/jooq/Files.java",
+      "Signature": "Version fromSnapshot()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Files.to.39e312cb83ecd924e47f1eab",
+      "DeclaringType": "org.jooq.Files",
+      "File": "jOOQ/src/main/java/org/jooq/Files.java",
+      "Signature": "Version to()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.History.available.4157c0f56b30b0b179d076e2",
+      "DeclaringType": "org.jooq.History",
+      "File": "jOOQ/src/main/java/org/jooq/History.java",
+      "Signature": "boolean available()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.History.contains.16d887d9c3edc0a67e24898b",
+      "DeclaringType": "org.jooq.History",
+      "File": "jOOQ/src/main/java/org/jooq/History.java",
+      "Signature": "boolean contains(String id)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.History.current.01e56aa3b2d803ec369caae8",
+      "DeclaringType": "org.jooq.History",
+      "File": "jOOQ/src/main/java/org/jooq/History.java",
+      "Signature": "HistoryVersion current() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.History.resolve.684cc79c5e8a5768ae18161c",
+      "DeclaringType": "org.jooq.History",
+      "File": "jOOQ/src/main/java/org/jooq/History.java",
+      "Signature": "void resolve(String message)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.History.root.c14cedd084d4024c1f5c1a7a",
+      "DeclaringType": "org.jooq.History",
+      "File": "jOOQ/src/main/java/org/jooq/History.java",
+      "Signature": "HistoryVersion root() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.HistoryVersion.history.1ad2e925f70cd28411aa8a2a",
+      "DeclaringType": "org.jooq.HistoryVersion",
+      "File": "jOOQ/src/main/java/org/jooq/HistoryVersion.java",
+      "Signature": "History history()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.HistoryVersion.migratedAt.cc7b5da086dcf7700092ae86",
+      "DeclaringType": "org.jooq.HistoryVersion",
+      "File": "jOOQ/src/main/java/org/jooq/HistoryVersion.java",
+      "Signature": "Instant migratedAt()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.HistoryVersion.version.000b10549e9b2619209a032b",
+      "DeclaringType": "org.jooq.HistoryVersion",
+      "File": "jOOQ/src/main/java/org/jooq/HistoryVersion.java",
+      "Signature": "Version version()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.apply.2922401e0ea6788c9e0073a0",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta apply(String migration) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.apply.5c41f9b99073615b1c19fab8",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta apply(Query... migration) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.apply.8c6c1765ecaba98f1487bc04",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta apply(Queries migration) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.apply.a2764e6f551fb2b544933c24",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta apply(Collection<? extends Query> migration) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.ddl.368472df6980def44e5f6aed",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Queries ddl(DDLExportConfiguration configuration) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.ddl.459dcd24087ed9bb279b3d3c",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Queries ddl() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.dependencies.5e51bbbbcf15b08451caffca",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Dependencies dependencies() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterCatalogs.96e6847a981987d4993ed3a5",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterCatalogs(Predicate<? super Catalog> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterDomains.1b123833e3ce67e53d7bb0ad",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterDomains(Predicate<? super Domain<?>> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterForeignKeys.4f9aa35e1c2587036ba40798",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterForeignKeys(Predicate<? super ForeignKey<?, ?>> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterIndexes.ddf5ee35dfe69a81c42027aa",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterIndexes(Predicate<? super Index> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterPrimaryKeys.91138af7db82b556c5894a0c",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterPrimaryKeys(Predicate<? super UniqueKey<?>> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterSchemas.f37ea4c55c965929f4db486b",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterSchemas(Predicate<? super Schema> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterSequences.8ce55d8e59247f53ddee63ec",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterSequences(Predicate<? super Sequence<?>> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterTables.e5c3ca88dd9670c70aa4e9d4",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterTables(Predicate<? super Table<?>> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterUDTs.00476d656e39e4d6a782b03b",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterUDTs(Predicate<? super UDT<?>> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.filterUniqueKeys.9bfdb6d4f7f797a3f555c667",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta filterUniqueKeys(Predicate<? super UniqueKey<?>> filter)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getCatalog.3425a5bc2677f1ea36149233",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Catalog getCatalog(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getCatalog.e34333192c961e5c605d9313",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Catalog getCatalog(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getCatalogs.89237f1408724d7c28987e79",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Catalog> getCatalogs() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getDomains.102eced6f1aea1e41e031a5c",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Domain<?>> getDomains(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getDomains.7a205d75189165aa725697b5",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Domain<?>> getDomains() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getDomains.b4d1f3d9d6942ee2832bf1fe",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Domain<?>> getDomains(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getForeignKeys.172570ffd8192dfc5333f71f",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<ForeignKey<?, ?>> getForeignKeys(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getForeignKeys.3eebef0143ab4bacf853d4ba",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<ForeignKey<?, ?>> getForeignKeys() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getForeignKeys.7b2dba1cb88662d390179ad1",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<ForeignKey<?, ?>> getForeignKeys(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getIndexes.35ad538999586b0b3ea98784",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Index> getIndexes(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getIndexes.481e1bf8f285729f62220fe9",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Index> getIndexes(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getIndexes.4db7052440464cf70b53893c",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Index> getIndexes() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getPrimaryKeys.7f76d5d6b00dd9f2c926945f",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UniqueKey<?>> getPrimaryKeys() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getPrimaryKeys.cbbe4746334c3a9cdec97483",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UniqueKey<?>> getPrimaryKeys(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getPrimaryKeys.eac9394f224e8de1264d3a97",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UniqueKey<?>> getPrimaryKeys(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getSchemas.3f30e7c3a5894cc01e9603fa",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Schema> getSchemas(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getSchemas.b410cea16a3a74f25d97bcb9",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Schema> getSchemas() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getSchemas.e3d5bb899a8a325fd96af53b",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Schema> getSchemas(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getSequences.07ee9176fad4a35db39105f4",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Sequence<?>> getSequences(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getSequences.587992cb0f027b7baefc4b5d",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Sequence<?>> getSequences(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getSequences.c3685b217f40d9d4b18d76a9",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Sequence<?>> getSequences() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getTables.c0001ae8e2df1cf2827bc4c0",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Table<?>> getTables(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getTables.cd80a851623a57d12ac0ce40",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Table<?>> getTables(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getTables.e9f9afc1d98b916320401617",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<Table<?>> getTables() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getUDTs.3ebca8b63ed9e4e3beb49a15",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UDT<?>> getUDTs(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getUDTs.6f408ecf0f809cd3fec86861",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UDT<?>> getUDTs() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getUDTs.e1ab87b3bd9725f52f8c594d",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UDT<?>> getUDTs(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getUniqueKeys.1c62f08ee13944d3eaf84c10",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UniqueKey<?>> getUniqueKeys() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getUniqueKeys.2f11b2e8db907207a050a81c",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UniqueKey<?>> getUniqueKeys(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.getUniqueKeys.652670d889c233a9ce5ded65",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "List<UniqueKey<?>> getUniqueKeys(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.informationSchema.ba6e5084ba26d9aa568bf089",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "InformationSchema informationSchema() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.migrateTo.02dd768fbb1e2eb4765f283c",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Queries migrateTo(Meta other, MigrationConfiguration configuration) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.migrateTo.442cd43f2668dea98f4e97e2",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Queries migrateTo(Meta other) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveDomain.0cbbb23b6a638a91a1e798d7",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Domain<?> resolveDomain(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveDomain.f0519cca33bcc2f1e9b7ed08",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Domain<?> resolveDomain(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveSequence.a1730759103b04831588a6a9",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Sequence<?> resolveSequence(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveSequence.ec6a6aceb845ac36c2201dc4",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Sequence<?> resolveSequence(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveTable.13ddf7df2b02424d5a20cea2",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Table<?> resolveTable(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveTable.ff7fa226531d6cfa0ede2951",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Table<?> resolveTable(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveUDT.e1f56f15127a42db8202f8dc",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "UDT<?> resolveUDT(String name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.resolveUDT.e901fc2b3ddbe077db2eac1f",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "UDT<?> resolveUDT(Name name) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Meta.snapshot.1afaea1a7c77059422516491",
+      "DeclaringType": "org.jooq.Meta",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Signature": "Meta snapshot() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MetaProvider.provide.82e9165e9ce4480f5bf3aa7f",
+      "DeclaringType": "org.jooq.MetaProvider",
+      "File": "jOOQ/src/main/java/org/jooq/MetaProvider.java",
+      "Signature": "Meta provide()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.baseline.f1036b44e9f8beaf95862f68",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "void baseline() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.execute.29be3eccc7627142eeb30ced",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "void execute() throws DataMigrationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.from.03761c0158346cdf62ffdffd",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "Commit from()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.fromSnapshot.029b3e184399368ba355d752",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "Commit fromSnapshot()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.logHistory.408237366560546cbe0b591f",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "void logHistory() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.logPending.84d5f22745ee5fe396f55b00",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "void logPending() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.logUntracked.125bd6d93134051819eb2342",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "void logUntracked() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.queries.31dbb8142a315fe38235e423",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "Queries queries()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.revertUntracked.8b79e39db2976c9062cedef5",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "Queries revertUntracked()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.to.247e10a95fc284ceee272d85",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "Commit to()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.untracked.70476f8d8ea5e9432160afcb",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "Queries untracked()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migration.verify.b0ed51b1946d977790ab170a",
+      "DeclaringType": "org.jooq.Migration",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Signature": "void verify() throws DataMigrationVerificationException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.alterTableAddMultiple.4c8a50629c7863c112738195",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean alterTableAddMultiple()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.alterTableAddMultiple.878680f0f250b8d024cb548d",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration alterTableAddMultiple(boolean newAlterTableAddMultiple)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.alterTableDropCascade.503b0814705f7f3e31d3c100",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean alterTableDropCascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.alterTableDropCascade.e22ccadcd12e936064d41c9f",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration alterTableDropCascade(boolean newAlterTableDropCascade)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.alterTableDropMultiple.7d89289a97cc080a2c13aef0",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean alterTableDropMultiple()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.alterTableDropMultiple.c468ceb8a33cfa455ee3000c",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration alterTableDropMultiple(boolean newAlterTableDropMultiple)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.createOrReplaceMaterializedView.5a67a8b821bb9ab09963b7f3",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration createOrReplaceMaterializedView(boolean newCreateOrReplaceMaterializedView)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.createOrReplaceMaterializedView.b0f56d061ee8385125549505",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean createOrReplaceMaterializedView()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.createOrReplaceView.4252577caca13f372e820912",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean createOrReplaceView()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.createOrReplaceView.c4691f921080ee4f6985716a",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration createOrReplaceView(boolean newCreateOrReplaceView)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.dropSchemaCascade.1a019899d717519288471113",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration dropSchemaCascade(boolean newDropSchemaCascade)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.dropSchemaCascade.b8018d92e143529c06a165a9",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean dropSchemaCascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.dropTableCascade.4d8a5357588c7c01d518d539",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean dropTableCascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.dropTableCascade.b49a75274f6206cd855bb5ec",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration dropTableCascade(boolean newDropTableCascade)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.respectColumnOrder.106f9239babd8ed81052194a",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "MigrationConfiguration respectColumnOrder(boolean newRespectColumnOrder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationConfiguration.respectColumnOrder.86dc77610f0841b09dbed78f",
+      "DeclaringType": "org.jooq.MigrationConfiguration",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Signature": "boolean respectColumnOrder()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.baseline.6060c4e5f2a78da6203081c4",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "boolean baseline()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.migratedSchemas.2bc33df60e81149002aa9fd8",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Set<Schema> migratedSchemas()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.migrationFrom.e56b009784f950ca9ada760a",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Commit migrationFrom()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.migrationQueries.302aec086b460d6ff31f140a",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Queries migrationQueries()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.migrationTo.7ad4ccad7b7a17dba36610ed",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Commit migrationTo()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.queries.31dbb8142a315fe38235e423",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Queries queries()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.queriesFrom.f5816ee2a94fa6b7c002b8b5",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Commit queriesFrom()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.queriesTo.79dd9e3f0047a6c0ca24950b",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Commit queriesTo()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationContext.query.e53cf753fa14415dd1d3a785",
+      "DeclaringType": "org.jooq.MigrationContext",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Signature": "Query query()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationListener.migrationEnd.02ed72f1aa58c0a88c6d3c3c",
+      "DeclaringType": "org.jooq.MigrationListener",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListener.java",
+      "Signature": "void migrationEnd(MigrationContext ctx)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationListener.migrationStart.303457013e4f763b0afce05d",
+      "DeclaringType": "org.jooq.MigrationListener",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListener.java",
+      "Signature": "void migrationStart(MigrationContext ctx)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationListener.queriesEnd.95bda31aa407b1d64e692e5b",
+      "DeclaringType": "org.jooq.MigrationListener",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListener.java",
+      "Signature": "void queriesEnd(MigrationContext ctx)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationListener.queriesStart.b521326ea27571dd788425ff",
+      "DeclaringType": "org.jooq.MigrationListener",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListener.java",
+      "Signature": "void queriesStart(MigrationContext ctx)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationListener.queryEnd.0cb360a67774a3cffb899901",
+      "DeclaringType": "org.jooq.MigrationListener",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListener.java",
+      "Signature": "void queryEnd(MigrationContext ctx)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationListener.queryStart.bef050e6c19ee65700ba4645",
+      "DeclaringType": "org.jooq.MigrationListener",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListener.java",
+      "Signature": "void queryStart(MigrationContext ctx)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.MigrationListenerProvider.provide.211e60df53308877acca343d",
+      "DeclaringType": "org.jooq.MigrationListenerProvider",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListenerProvider.java",
+      "Signature": "MigrationListener provide()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migrations.commits.6b75ae07ebe25447f651a6b4",
+      "DeclaringType": "org.jooq.Migrations",
+      "File": "jOOQ/src/main/java/org/jooq/Migrations.java",
+      "Signature": "Commits commits()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migrations.file.b9a2f8b03af7c505481e519c",
+      "DeclaringType": "org.jooq.Migrations",
+      "File": "jOOQ/src/main/java/org/jooq/Migrations.java",
+      "Signature": "File file(String path, String content, ContentType type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migrations.history.1ad2e925f70cd28411aa8a2a",
+      "DeclaringType": "org.jooq.Migrations",
+      "File": "jOOQ/src/main/java/org/jooq/Migrations.java",
+      "Signature": "History history()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migrations.migrateTo.f73e1537e2d8c5c2cf721d32",
+      "DeclaringType": "org.jooq.Migrations",
+      "File": "jOOQ/src/main/java/org/jooq/Migrations.java",
+      "Signature": "Migration migrateTo(Commit to)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Migrations.version.b7546ebe81e09c437a41024d",
+      "DeclaringType": "org.jooq.Migrations",
+      "File": "jOOQ/src/main/java/org/jooq/Migrations.java",
+      "Signature": "Version version(String id)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Node.author.c0e9942b8055e4f2ad223e62",
+      "DeclaringType": "org.jooq.Node",
+      "File": "jOOQ/src/main/java/org/jooq/Node.java",
+      "Signature": "String author()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Node.id.fd0f08a2cbd27d7d89de609b",
+      "DeclaringType": "org.jooq.Node",
+      "File": "jOOQ/src/main/java/org/jooq/Node.java",
+      "Signature": "String id()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Node.message.91220eca695727751c09a3c6",
+      "DeclaringType": "org.jooq.Node",
+      "File": "jOOQ/src/main/java/org/jooq/Node.java",
+      "Signature": "String message()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Node.parents.2bc9fa2a751200ab18d3af87",
+      "DeclaringType": "org.jooq.Node",
+      "File": "jOOQ/src/main/java/org/jooq/Node.java",
+      "Signature": "List<N> parents()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Node.root.5b93f6ae91b3fc2ca696c5d8",
+      "DeclaringType": "org.jooq.Node",
+      "File": "jOOQ/src/main/java/org/jooq/Node.java",
+      "Signature": "N root()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.add.79e17582bdf5ce0dcae6fe57",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void add(Table<?> inputTable, Table<?> outputTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.add.7a02b255a3999d8f8408e983",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void add(Schema inputSchema, Schema outputSchema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.add.7fd6abafc272edd8eaf8a2ff",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void add(String inputSchema, String outputSchema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.add.8a787f66645ab733887d2790",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void add(Schema inputSchema, String outputSchema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.add.cb03d5b3ca7f7a76f890e731",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void add(String inputSchema, Schema outputSchema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.add.d6d07dfaef44345425548d25",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void add(Table<?> inputTable, String outputTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.map.1268cda80459846e9a1d2113",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "<R extends UDTRecord<R>> UDT<R> map(UDT<R> udt)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.map.861080a045816009879d1aa2",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "Catalog map(Catalog catalog)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.map.87e7db0883bada1002737506",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "Schema map(Schema schema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.map.9977b245e2ab714630720bf5",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "<R extends Record> Table<R> map(Table<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.setDefaultSchema.968aa9ad11dff16f5a136a3d",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void setDefaultSchema(String schema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.setSchemaMapping.df76f4c902c280297ff3a2cd",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void setSchemaMapping(Map<String, String> schemaMap)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.use.02ab82a04d58e4c20b2bdbf9",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void use(Schema schema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.SchemaMapping.use.f3bc51098b80d5f01acaf7d5",
+      "DeclaringType": "org.jooq.SchemaMapping",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Signature": "void use(String schemaName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.file.3f76ce2cf00b06d7c218cd32",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "File file()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.name.33305295865e67049a8babb8",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "String name()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.0085595aa264c9ebaaffb85d",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream, String charsetName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.0656ed74c618c94947954831",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream, int length, Charset charset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.21e7f4d05dd82feb4dde95f6",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(byte[] bytes, String charsetName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.26f946cde1f5070067bd5ed1",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(Reader reader, int length)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.3b996bb5038690033031468e",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(File file, String charsetName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.44c77063a9d2c4f99d2ab2ea",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream, Charset charset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.61c40e321796583c093ba864",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(File file)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.65de88fca866854247f13411",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(File file, Charset charset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.676a3ee3c2bd8acd8c897bac",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(Reader reader)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.6ff2953adb58ddee0f827faf",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(File file, CharsetDecoder charsetDecoder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.7b2664b70a92a9165747abfe",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream, int length)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.87bed73e6e35959d05a57571",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream, int length, String charsetName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.a9a7be5f4a8753ffb11fb525",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(byte[] bytes, Charset charset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.ab6961f85e74cfecd6888a5f",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(byte[] bytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.c2de339794a4eb3142c4ad0c",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.d657fa66b5a56bf6b2950fef",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream, int length, CharsetDecoder charsetDecoder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.d7a1cb498c721bd10fb896b4",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(InputStream inputStream, CharsetDecoder charsetDecoder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.e1ff40fc49f09d8ccff45350",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(String string)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.of.e6c03c049e500ea0eb692d18",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source of(byte[] bytes, CharsetDecoder charsetDecoder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.readString.8e6c95c0c74d6947da6bb836",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "String readString() throws IOException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.reader.7a1eb6c245e69c70f36dcf42",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Reader reader() throws IOException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.resolve.2b1c0ebfdca9168d6813b77a",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source resolve(String string)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.resolve.3dbc51c2b68636292d901007",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source resolve(String string, CharsetDecoder charsetDecoder)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.resolve.50843658bbaec17f32c2b9db",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source resolve(String string, String charsetName)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Source.resolve.b6ddd4b0b2ba27e52101106b",
+      "DeclaringType": "org.jooq.Source",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Signature": "Source resolve(String string, Charset charset)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Tag.id.fd0f08a2cbd27d7d89de609b",
+      "DeclaringType": "org.jooq.Tag",
+      "File": "jOOQ/src/main/java/org/jooq/Tag.java",
+      "Signature": "String id()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Tag.message.91220eca695727751c09a3c6",
+      "DeclaringType": "org.jooq.Tag",
+      "File": "jOOQ/src/main/java/org/jooq/Tag.java",
+      "Signature": "String message()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.apply.28595741aaf24df1a502188a",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version apply(String id, Query... migration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.apply.4bd83703e5dc3ab77523d0d5",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version apply(String id, Collection<? extends Query> migration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.apply.525aa92c4c8c1b836da2a432",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version apply(String id, String migration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.apply.e5093be77975fadfc7a55daf",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version apply(String id, Queries migration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.commit.091e1ff27f4142b749dac15f",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version commit(String id, Source... meta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.commit.4e8ba84ecf65a93861a955ef",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version commit(String id, Meta meta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.commit.846338f0e0541759476ba4e8",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version commit(String id, String... meta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.merge.cbd8d8b4a9e873a6f99f22d5",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Version merge(String id, Version with)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.meta.8e2e8e82a19fa533ab4d7f2e",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Meta meta()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
+    },
+    {
+      "Id": "org.jooq.Version.migrateTo.811dd4f7b661d5d98e26aa12",
+      "DeclaringType": "org.jooq.Version",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Signature": "Queries migrateTo(Version version)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "Schema acquisition, schema export or migration history service; static SQL inputs are owned by the schema tool."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "boundary.schema.diff",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Diff.java",
+      "Symbol": "org.jooq.impl.Diff",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "Migration planning is a separate tool and does not execute in Fluent compilation.",
+      "Owner": "ORM-SCHEMA-TOOL",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.schema.inspect",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Symbol": "org.jooq.Meta",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "Building from a frozen schema snapshot has no live acquisition side effects.",
+      "Owner": "ORM-SCHEMA-TOOL",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.schema.interpret",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Interpreter.java",
+      "Symbol": "org.jooq.impl.Interpreter",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "A live or interpreted metadata service is outside the SQL renderer.",
+      "Owner": "ORM-SCHEMA-TOOL",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
     {
       "Id": "no-type.impl.AuditGenerator",
       "Kind": "no-type-file",
@@ -443,6 +3364,411 @@
       "Symbol": null,
       "Disposition": "source-unavailable",
       "RelatedFamilies": []
+    },
+    {
+      "Id": "public-type.Commit",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Commit.java",
+      "Symbol": "org.jooq.Commit",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Node<Commit>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CommitProvider",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CommitProvider.java",
+      "Symbol": "org.jooq.CommitProvider",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Commits",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Commits.java",
+      "Symbol": "org.jooq.Commits",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Iterable<Commit>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ContentType",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ContentType.java",
+      "Symbol": "org.jooq.ContentType",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "SCHEMA",
+        "INCREMENT",
+        "DECREMENT",
+        "SCRIPT",
+        "SNAPSHOT"
+      ],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DDLExportConfiguration",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DDLExportConfiguration.java",
+      "Symbol": "org.jooq.DDLExportConfiguration",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DDLFlag",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DDLFlag.java",
+      "Symbol": "org.jooq.DDLFlag",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "SCHEMA",
+        "TABLE",
+        "PRIMARY_KEY",
+        "UNIQUE",
+        "FOREIGN_KEY",
+        "CHECK",
+        "INDEX",
+        "UDT",
+        "DOMAIN",
+        "SEQUENCE",
+        "COMMENT"
+      ],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Dependencies",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Dependencies.java",
+      "Symbol": "org.jooq.Dependencies",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DiffCLI",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DiffCLI.java",
+      "Symbol": "org.jooq.DiffCLI",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.File",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/File.java",
+      "Symbol": "org.jooq.File",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.FilePattern",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/FilePattern.java",
+      "Symbol": "org.jooq.FilePattern",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Files",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Files.java",
+      "Symbol": "org.jooq.Files",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Iterable<File>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.History",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/History.java",
+      "Symbol": "org.jooq.History",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Iterable<HistoryVersion>",
+        "Scope"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.HistoryVersion",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/HistoryVersion.java",
+      "Symbol": "org.jooq.HistoryVersion",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Meta",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Symbol": "org.jooq.Meta",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Scope"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MetaProvider",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MetaProvider.java",
+      "Symbol": "org.jooq.MetaProvider",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Migration",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Migration.java",
+      "Symbol": "org.jooq.Migration",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Scope"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MigrationConfiguration",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationConfiguration.java",
+      "Symbol": "org.jooq.MigrationConfiguration",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MigrationContext",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationContext.java",
+      "Symbol": "org.jooq.MigrationContext",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Scope"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MigrationListener",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListener.java",
+      "Symbol": "org.jooq.MigrationListener",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "EventListener"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MigrationListenerProvider",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MigrationListenerProvider.java",
+      "Symbol": "org.jooq.MigrationListenerProvider",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Migrations",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Migrations.java",
+      "Symbol": "org.jooq.Migrations",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Scope"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Node",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Node.java",
+      "Symbol": "org.jooq.Node",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "N extends Node<N>"
+      ],
+      "SuperTypes": [
+        "Scope"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SchemaMapping",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SchemaMapping.java",
+      "Symbol": "org.jooq.SchemaMapping",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Serializable"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Source",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Source.java",
+      "Symbol": "org.jooq.Source",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Tag",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Tag.java",
+      "Symbol": "org.jooq.Tag",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Version",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Version.java",
+      "Symbol": "org.jooq.Version",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Node<Version>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
     }
   ]
 }

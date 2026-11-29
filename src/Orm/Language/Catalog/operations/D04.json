@@ -240,6 +240,29 @@
             },
             {
               "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Include",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
               "Type": "Korda.Orm.IField[]",
               "RefKind": "none",
               "Params": true,
@@ -264,6 +287,29 @@
             {
               "Name": "columns",
               "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Include",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false
@@ -369,6 +415,158 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
         }
       ],
       "Fixtures": [
@@ -445,6 +643,66 @@
             },
             {
               "Name": "table",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlName>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
               "Type": "Korda.Orm.Table",
               "RefKind": "none",
               "Params": false,
@@ -455,6 +713,36 @@
               "Type": "Korda.Orm.SortField[]",
               "RefKind": "none",
               "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
               "Optional": false
             }
           ],
@@ -1626,8 +1914,32 @@
       "DeclaringType": "org.jooq.CreateIndexIncludeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexIncludeStep.java",
       "Signature": "CreateIndexWhereStep include(String... include)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-include.include",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Include",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1668,8 +1980,32 @@
       "DeclaringType": "org.jooq.CreateIndexIncludeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexIncludeStep.java",
       "Signature": "CreateIndexWhereStep include(Collection<? extends Field<?>> include)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-include.include",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Include",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1717,8 +2053,39 @@
       "DeclaringType": "org.jooq.CreateIndexStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
       "Signature": "CreateIndexIncludeStep on(Name table, Collection<? extends Name> on)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlName>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1726,8 +2093,39 @@
       "DeclaringType": "org.jooq.CreateIndexStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
       "Signature": "CreateIndexIncludeStep on(Table<?> table, Collection<? extends OrderField<?>> on)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1815,8 +2213,39 @@
       "DeclaringType": "org.jooq.CreateIndexStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
       "Signature": "CreateIndexIncludeStep on(String table, Collection<? extends String> on)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1850,8 +2279,32 @@
       "DeclaringType": "org.jooq.CreateIndexWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
       "Signature": "CreateIndexFinalStep where(SQL where)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-where.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1859,8 +2312,32 @@
       "DeclaringType": "org.jooq.CreateIndexWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
       "Signature": "CreateIndexFinalStep where(Condition... where)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-where.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1892,6 +2369,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
         }
       ],
       "Disposition": "required-planned"
@@ -1901,8 +2401,46 @@
       "DeclaringType": "org.jooq.CreateIndexWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
       "Signature": "CreateIndexFinalStep where(String where)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-where.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1910,8 +2448,46 @@
       "DeclaringType": "org.jooq.CreateIndexWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
       "Signature": "CreateIndexFinalStep where(String where, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-where.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1919,8 +2495,55 @@
       "DeclaringType": "org.jooq.CreateIndexWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
       "Signature": "CreateIndexFinalStep where(Field<Boolean> where)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-where.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1928,8 +2551,46 @@
       "DeclaringType": "org.jooq.CreateIndexWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
       "Signature": "CreateIndexFinalStep where(String where, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-where.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1937,8 +2598,32 @@
       "DeclaringType": "org.jooq.CreateIndexWhereStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
       "Signature": "CreateIndexFinalStep where(Collection<? extends Condition> where)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d04.create-index-where.where",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Where",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3509,16 +4194,517 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$ifExists.886e9767f5831ed7560a1bdb",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterIndex $ifExists(boolean ifExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$ifExists.d229c0376365e1e2a5f5a1df",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$index.0c4da7feb31aabecb2a391b0",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterIndex $index(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$index.8bd3d09edf6c06ea8ab7855b",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Index $index()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$on.15551b6d39e8b4eb9078ef99",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterIndex $on(Table<?> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$on.c0a6f07cefe7335fa42eee54",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $on()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$renameTo.853d865ab275b269d5ee6102",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Index $renameTo()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterIndex.$renameTo.d1da35b1c8ef9a5793022442",
+      "DeclaringType": "org.jooq.impl.QOM.AlterIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterIndex $renameTo(Index renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$excludeNullKeys.48402c5bf3d1012724bee62a",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $excludeNullKeys()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$excludeNullKeys.7d421f9e7cdd666819265e63",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $excludeNullKeys(boolean excludeNullKeys)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$ifNotExists.73517753fbd382607aaf5955",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$ifNotExists.ec60f36987bdc4bc997901b7",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $ifNotExists(boolean ifNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$include.075988ab2c90d37710761332",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $include(Collection<? extends Field<?>> include)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$include.c455c919bcf1656058243049",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $include()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$index.8bd3d09edf6c06ea8ab7855b",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Index $index()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$index.d2f0b7b25a749db4e4baecc3",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $index(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$on.1532a286ae2826a768396752",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $on(Collection<? extends OrderField<?>> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$on.1fb4fa1a6c242fc431b50e39",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends OrderField<?>> $on()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$table.1b297854c2bec6b3ae3bdedb",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$table.ae77668cac627b620a9b6a61",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $table(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$unique.a067a90f680321c69f275f99",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $unique(boolean unique)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$unique.f168bc3843651d4e77b8970e",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $unique()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$where.45667592dfafdc22cc7c7ed2",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $where()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateIndex.$where.75f81e78221bde07daf522ee",
+      "DeclaringType": "org.jooq.impl.QOM.CreateIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateIndex $where(Condition where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$cascade.299cae9f5afc5c1609271898",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cascade $cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$cascade.e30940be4fe51bc5c6190d09",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropIndex $cascade(Cascade cascade)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$ifExists.0e5365227569be65cf5e2ea4",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropIndex $ifExists(boolean ifExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$ifExists.d229c0376365e1e2a5f5a1df",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$index.2a9f9386d8cb350e9ca403ed",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropIndex $index(Index index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$index.8bd3d09edf6c06ea8ab7855b",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Index $index()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$on.6550fd4af52aabf9e9cb43ab",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropIndex $on(Table<?> on)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropIndex.$on.c0a6f07cefe7335fa42eee54",
+      "DeclaringType": "org.jooq.impl.QOM.DropIndex",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $on()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.AlterIndexFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexFinalStep.java",
+      "Symbol": "org.jooq.AlterIndexFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterIndexOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexOnStep.java",
+      "Symbol": "org.jooq.AlterIndexOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AlterIndexStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterIndexStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterIndexStep.java",
+      "Symbol": "org.jooq.AlterIndexStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableUsingIndexStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableUsingIndexStep.java",
+      "Symbol": "org.jooq.AlterTableUsingIndexStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AlterTableFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateIndexFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexFinalStep.java",
+      "Symbol": "org.jooq.CreateIndexFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateIndexIncludeStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexIncludeStep.java",
+      "Symbol": "org.jooq.CreateIndexIncludeStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CreateIndexWhereStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateIndexStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexStep.java",
+      "Symbol": "org.jooq.CreateIndexStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateIndexWhereStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateIndexWhereStep.java",
+      "Symbol": "org.jooq.CreateIndexWhereStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CreateIndexFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropIndexCascadeStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexCascadeStep.java",
+      "Symbol": "org.jooq.DropIndexCascadeStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DropIndexFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropIndexFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexFinalStep.java",
+      "Symbol": "org.jooq.DropIndexFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropIndexOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropIndexOnStep.java",
+      "Symbol": "org.jooq.DropIndexOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DropIndexCascadeStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.AlterIndex",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.AlterIndex",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.CreateIndex",
@@ -3526,7 +4712,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CreateIndex",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.DropIndex",
@@ -3534,7 +4724,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DropIndex",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "renderer.AlterIndexImpl",

@@ -632,6 +632,236 @@
   ],
   "Signatures": [
     {
+      "Id": "org.jooq.Data.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Data",
+      "File": "jOOQ/src/main/java/org/jooq/Data.java",
+      "Signature": "String data()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Source value-carrier data accessor."
+    },
+    {
+      "Id": "org.jooq.Decfloat.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "String data()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.decfloat.209ef061ebdd20feef1b66c0",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "Decfloat decfloat(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.decfloatOrNull.32afe3b062b85b255a29de0e",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "Decfloat decfloatOrNull(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.doubleValue.25655f810915f4a07c792d09",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "double doubleValue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.floatValue.943c5df3cf80ef087e56bd1d",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "float floatValue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.intValue.adb3e2a5484779833ddb6ed4",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "int intValue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.isNaN.080742c792da140d949132b6",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "boolean isNaN()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.isNegativeInfinity.6a51dcc13679bec377de5870",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "boolean isNegativeInfinity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.isPositiveInfinity.4acd8edda82f02e2a4bcefa3",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "boolean isPositiveInfinity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.longValue.6ea9aec13cc450e385cd4376",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "long longValue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.valueOf.4c1423c3aec5d75b8463cb86",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "Decfloat valueOf(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Geography.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "String data()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geography.geography.6192f7528c11a4f8a83c647d",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "Geography geography(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geography.geographyOrNull.98481dc923b5e247e8deac38",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "Geography geographyOrNull(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geography.valueOf.c212dd3fef26d8ce7647f64b",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "Geography valueOf(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "String data()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.geometry.9694977d9ce18d5dd5e9a42d",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "Geometry geometry(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.geometryOrNull.66f61816379b5f35e0016316",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "Geometry geometryOrNull(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.valueOf.47a1eae131038a9388ab694e",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "Geometry valueOf(String data)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.QualifiedRecord.getQualifier.04e8f16dd159d4171683284d",
+      "DeclaringType": "org.jooq.QualifiedRecord",
+      "File": "jOOQ/src/main/java/org/jooq/QualifiedRecord.java",
+      "Signature": "RecordQualifier<R> getQualifier()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.RecordQualifier.getDataType.fbe3d354dd2141969a5ebfdf",
+      "DeclaringType": "org.jooq.RecordQualifier",
+      "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
+      "Signature": "DataType<R> getDataType()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.RecordQualifier.getPackage.705794effb056de619ffbae0",
+      "DeclaringType": "org.jooq.RecordQualifier",
+      "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
+      "Signature": "Package getPackage()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
       "Id": "org.jooq.Sequence.currval.3b080584ad21125ea3e7ade5",
       "DeclaringType": "org.jooq.Sequence",
       "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
@@ -800,6 +1030,16 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableRecord.getTable.9e2470f32aac158e05e33933",
+      "DeclaringType": "org.jooq.TableRecord",
+      "File": "jOOQ/src/main/java/org/jooq/TableRecord.java",
+      "Signature": "Table<R> getTable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
     {
       "Id": "org.jooq.UDT.construct.c9d03b2d6a1311f9e8fbd031",
@@ -1065,6 +1305,46 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.UDTRecord.getUDT.a5968f75a6a816e18dc0de8d",
+      "DeclaringType": "org.jooq.UDTRecord",
+      "File": "jOOQ/src/main/java/org/jooq/UDTRecord.java",
+      "Signature": "UDT<R> getUDT()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared UDT type identity."
+    },
+    {
+      "Id": "org.jooq.UpdatableRecord.key.a11f58174e9a0720356ea81e",
+      "DeclaringType": "org.jooq.UpdatableRecord",
+      "File": "jOOQ/src/main/java/org/jooq/UpdatableRecord.java",
+      "Signature": "Record key()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UDTConstructor.$args.4a62c48d6f233edd23be26d2",
+      "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $args()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UDTConstructor.$udt.66591e8f920757bbd7f2a04c",
+      "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UDT<R> $udt()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.enumType.c32e553d495eeeb53f13e0db",
       "DeclaringType": "org.jooq.util.mariadb.MariaDBDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/mariadb/MariaDBDSL.java",
@@ -1269,12 +1549,273 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.Data",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Data.java",
+      "Symbol": "org.jooq.Data",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Serializable"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Decfloat",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Symbol": "org.jooq.Decfloat",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Number",
+        "Data"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Geography",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Symbol": "org.jooq.Geography",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Spatial"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Geometry",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Symbol": "org.jooq.Geometry",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Spatial"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Sequence",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Symbol": "org.jooq.Sequence",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "Qualified",
+        "Typed<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Spatial",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Spatial.java",
+      "Symbol": "org.jooq.Spatial",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Data"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDT",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Symbol": "org.jooq.UDT",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends UDTRecord<R>"
+      ],
+      "SuperTypes": [
+        "RecordQualifier<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTField.java",
+      "Symbol": "org.jooq.UDTField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends UDTRecord<R>",
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTPathField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Symbol": "org.jooq.UDTPathField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "U extends UDTRecord<U>",
+        "T"
+      ],
+      "SuperTypes": [
+        "UDTField<U, T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTPathTableField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathTableField.java",
+      "Symbol": "org.jooq.UDTPathTableField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "U extends UDTRecord<U>",
+        "T"
+      ],
+      "SuperTypes": [
+        "TableField<R, T>",
+        "UDTPathField<R, U, T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTRecord",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTRecord.java",
+      "Symbol": "org.jooq.UDTRecord",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends UDTRecord<R>"
+      ],
+      "SuperTypes": [
+        "QualifiedRecord<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.UDTConstructor",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.UDTConstructor",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends UDTRecord<R>"
+      ],
+      "SuperTypes": [
+        "Field<R>"
+      ]
     },
     {
       "Id": "renderer.AbstractDataType",

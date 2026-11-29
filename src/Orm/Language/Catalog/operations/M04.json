@@ -20878,6 +20878,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.MergeAssigned"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeOperations",
+          "MethodName": "SetReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.MergeAssignmentStep",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeAssigned"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeOperations",
+          "MethodName": "SetReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.MergeAssigned",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeAssigned"
         }
       ],
       "Fixtures": [
@@ -50415,16 +50475,2473 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$into.2afe939b58ede1c8c4ee3e06",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $into()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$into.a38d6e7f74eb485bce7ee4ae",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Merge<?> $into(Table<?> into)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$on.41ae6cdcf7de68fec8a320dd",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Merge<R> $on(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$on.df4607810e4cd4d17a98396a",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $on()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$using.8af8c84aebc6b97e3ba06197",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Merge<R> $using(TableLike<?> into)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$using.91e59dc90b65d8e2e0c94f07",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "TableLike<?> $using()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$whenMatched.5f06f50343e7b04d856473b5",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Merge<R> $whenMatched(Collection<? extends MergeMatched> whenMatched)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$whenMatched.b72177168443793f5e3fd454",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends MergeMatched> $whenMatched()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$whenNotMatched.30300648acdc1529d505e368",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Merge<R> $whenNotMatched(Collection<? extends MergeNotMatched> whenNotMatched)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$whenNotMatched.9763f7d3f2737d358366de28",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends MergeNotMatched> $whenNotMatched()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$whenNotMatchedBySource.204c27cf111d8cbe62583b79",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Merge<R> $whenNotMatchedBySource(Collection<? extends MergeNotMatchedBySource> whenNotMatchedBySource)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$whenNotMatchedBySource.9c5c14dd2ad3438c70e40010",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends MergeNotMatchedBySource> $whenNotMatchedBySource()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Merge.$with.809dde6be98b0306d26deb69",
+      "DeclaringType": "org.jooq.impl.QOM.Merge",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "With $with()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeMatched.$delete.174db56279352f57e372ef43",
+      "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeMatched $delete(boolean delete)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeMatched.$delete.f2a679971858959881510dea",
+      "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $delete()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeMatched.$updateSet.0b787c4d9e96c3c9135afc81",
+      "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeMatched $updateSet(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> updateSet)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeMatched.$updateSet.4be94396333d7e6c56bfd334",
+      "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $updateSet()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeMatched.$where.45667592dfafdc22cc7c7ed2",
+      "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $where()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeMatched.$where.dc2e0f9a8d56a3e3d9274ba6",
+      "DeclaringType": "org.jooq.impl.QOM.MergeMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeMatched $where(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatched.$columns.0bbb3a80041241963e5dbac3",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $columns()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatched.$columns.b0cda0099edc79caff23bf28",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeNotMatched $columns(Collection<? extends Field<?>> columns)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatched.$values.2da01a09050bd0b14f83a52a",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Row> $values()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatched.$values.49e5bc89378b007f4914fe43",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeNotMatched $values(Collection<? extends Row> values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatched.$where.2318b30a6f3daba7a64af678",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeNotMatched $where(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatched.$where.45667592dfafdc22cc7c7ed2",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatched",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $where()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatchedBySource.$delete.174db56279352f57e372ef43",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeMatched $delete(boolean delete)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatchedBySource.$delete.f2a679971858959881510dea",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $delete()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatchedBySource.$updateSet.0b787c4d9e96c3c9135afc81",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeMatched $updateSet(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> updateSet)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatchedBySource.$updateSet.4be94396333d7e6c56bfd334",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $updateSet()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatchedBySource.$where.45667592dfafdc22cc7c7ed2",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $where()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MergeNotMatchedBySource.$where.dc2e0f9a8d56a3e3d9274ba6",
+      "DeclaringType": "org.jooq.impl.QOM.MergeNotMatchedBySource",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MergeMatched $where(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.Merge",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Merge.java",
+      "Symbol": "org.jooq.Merge",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DMLQuery<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeColumnsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeColumnsStep.java",
+      "Symbol": "org.jooq.MergeColumnsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeKeyStepN<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeFinalStep.java",
+      "Symbol": "org.jooq.MergeFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Merge<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep1.java",
+      "Symbol": "org.jooq.MergeKeyStep1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep1<R, T1>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep10.java",
+      "Symbol": "org.jooq.MergeKeyStep10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep10<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep11.java",
+      "Symbol": "org.jooq.MergeKeyStep11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep11<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep12.java",
+      "Symbol": "org.jooq.MergeKeyStep12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep12<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep13.java",
+      "Symbol": "org.jooq.MergeKeyStep13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep13<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep14.java",
+      "Symbol": "org.jooq.MergeKeyStep14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep14<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep15.java",
+      "Symbol": "org.jooq.MergeKeyStep15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep15<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep16.java",
+      "Symbol": "org.jooq.MergeKeyStep16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep16<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep17.java",
+      "Symbol": "org.jooq.MergeKeyStep17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep17<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep18.java",
+      "Symbol": "org.jooq.MergeKeyStep18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep18<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep19.java",
+      "Symbol": "org.jooq.MergeKeyStep19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep19<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep2.java",
+      "Symbol": "org.jooq.MergeKeyStep2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep2<R, T1, T2>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep20.java",
+      "Symbol": "org.jooq.MergeKeyStep20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep20<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep21.java",
+      "Symbol": "org.jooq.MergeKeyStep21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep21<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep22.java",
+      "Symbol": "org.jooq.MergeKeyStep22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep22<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep3.java",
+      "Symbol": "org.jooq.MergeKeyStep3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep3<R, T1, T2, T3>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep4.java",
+      "Symbol": "org.jooq.MergeKeyStep4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep4<R, T1, T2, T3, T4>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep5.java",
+      "Symbol": "org.jooq.MergeKeyStep5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep5<R, T1, T2, T3, T4, T5>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep6.java",
+      "Symbol": "org.jooq.MergeKeyStep6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep6<R, T1, T2, T3, T4, T5, T6>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep7.java",
+      "Symbol": "org.jooq.MergeKeyStep7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep7<R, T1, T2, T3, T4, T5, T6, T7>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep8.java",
+      "Symbol": "org.jooq.MergeKeyStep8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep8<R, T1, T2, T3, T4, T5, T6, T7, T8>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStep9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStep9.java",
+      "Symbol": "org.jooq.MergeKeyStep9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "SuperTypes": [
+        "MergeValuesStep9<R, T1, T2, T3, T4, T5, T6, T7, T8, T9>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeKeyStepN",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeKeyStepN.java",
+      "Symbol": "org.jooq.MergeKeyStepN",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeValuesStepN<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeMatchedDeleteStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeMatchedDeleteStep.java",
+      "Symbol": "org.jooq.MergeMatchedDeleteStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeMatchedStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeMatchedSetMoreStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeMatchedSetMoreStep.java",
+      "Symbol": "org.jooq.MergeMatchedSetMoreStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeMatchedSetStep<R>",
+        "MergeMatchedWhereStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeMatchedSetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeMatchedSetStep.java",
+      "Symbol": "org.jooq.MergeMatchedSetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeMatchedStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeMatchedStep.java",
+      "Symbol": "org.jooq.MergeMatchedStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeNotMatchedStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeMatchedThenStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeMatchedThenStep.java",
+      "Symbol": "org.jooq.MergeMatchedThenStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeMatchedWhereStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeMatchedWhereStep.java",
+      "Symbol": "org.jooq.MergeMatchedWhereStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeMatchedDeleteStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedSetMoreStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedSetMoreStep.java",
+      "Symbol": "org.jooq.MergeNotMatchedSetMoreStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeNotMatchedSetStep<R>",
+        "MergeNotMatchedWhereStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedSetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedSetStep.java",
+      "Symbol": "org.jooq.MergeNotMatchedSetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedStep.java",
+      "Symbol": "org.jooq.MergeNotMatchedStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeFinalStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedThenStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedThenStep.java",
+      "Symbol": "org.jooq.MergeNotMatchedThenStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep1.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep10.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep11.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep12.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep13.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep14.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep15.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep16.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep17.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep18.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep19.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep2.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep20.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep21.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep22.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep3.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep4.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep5.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep6.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep7.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep8.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStep9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStep9.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStep9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedValuesStepN",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedValuesStepN.java",
+      "Symbol": "org.jooq.MergeNotMatchedValuesStepN",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeNotMatchedWhereStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeNotMatchedWhereStep.java",
+      "Symbol": "org.jooq.MergeNotMatchedWhereStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeNotMatchedStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeOnConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeOnConditionStep.java",
+      "Symbol": "org.jooq.MergeOnConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeMatchedStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeOnStep.java",
+      "Symbol": "org.jooq.MergeOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeUsingStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeUsingStep.java",
+      "Symbol": "org.jooq.MergeUsingStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "MergeColumnsStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep1.java",
+      "Symbol": "org.jooq.MergeValuesStep1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep10.java",
+      "Symbol": "org.jooq.MergeValuesStep10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep11.java",
+      "Symbol": "org.jooq.MergeValuesStep11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep12.java",
+      "Symbol": "org.jooq.MergeValuesStep12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep13.java",
+      "Symbol": "org.jooq.MergeValuesStep13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep14.java",
+      "Symbol": "org.jooq.MergeValuesStep14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep15.java",
+      "Symbol": "org.jooq.MergeValuesStep15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep16.java",
+      "Symbol": "org.jooq.MergeValuesStep16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep17.java",
+      "Symbol": "org.jooq.MergeValuesStep17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep18.java",
+      "Symbol": "org.jooq.MergeValuesStep18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep19.java",
+      "Symbol": "org.jooq.MergeValuesStep19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep2.java",
+      "Symbol": "org.jooq.MergeValuesStep2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep20.java",
+      "Symbol": "org.jooq.MergeValuesStep20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep21.java",
+      "Symbol": "org.jooq.MergeValuesStep21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep22.java",
+      "Symbol": "org.jooq.MergeValuesStep22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep3.java",
+      "Symbol": "org.jooq.MergeValuesStep3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep4.java",
+      "Symbol": "org.jooq.MergeValuesStep4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep5.java",
+      "Symbol": "org.jooq.MergeValuesStep5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep6.java",
+      "Symbol": "org.jooq.MergeValuesStep6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep7.java",
+      "Symbol": "org.jooq.MergeValuesStep7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep8.java",
+      "Symbol": "org.jooq.MergeValuesStep8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStep9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStep9.java",
+      "Symbol": "org.jooq.MergeValuesStep9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.MergeValuesStepN",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/MergeValuesStepN.java",
+      "Symbol": "org.jooq.MergeValuesStepN",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.Merge",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Merge",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.DMLQuery<R>"
+      ]
     },
     {
       "Id": "qom.MergeMatched",
@@ -50432,7 +52949,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.MergeMatched",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.QueryPart"
+      ]
     },
     {
       "Id": "qom.MergeNotMatched",
@@ -50440,7 +52961,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.MergeNotMatched",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.QueryPart"
+      ]
     },
     {
       "Id": "qom.MergeNotMatchedBySource",
@@ -50448,7 +52973,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.MergeNotMatchedBySource",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.QueryPart"
+      ]
     },
     {
       "Id": "renderer.MergeImpl",

@@ -78,6 +78,13 @@ public static class SqlTypes
     /// <summary>The nullable SQL time-with-time-zone type with microsecond precision.</summary>
     public static SqlType<SqlOffsetTime?> NullableOffsetTime { get; } = Nullable(OffsetTime);
 
+    /// <summary>The signed day-to-second duration with microsecond precision.</summary>
+    public static SqlType<TimeSpan> DayToSecond { get; } = Define<TimeSpan>(
+        new(new("interval-day-second"), typeof(TimeSpan), SqlNullability.NonNull, new(Precision: 6)), static value => value);
+
+    /// <summary>The nullable signed day-to-second duration with microsecond precision.</summary>
+    public static SqlType<TimeSpan?> NullableDayToSecond { get; } = Nullable(DayToSecond);
+
     /// <summary>The required SQL timestamp type.</summary>
     public static SqlType<DateTime> Timestamp { get; } = BuiltIn<DateTime>("timestamp", new(Precision: 6));
     /// <summary>The nullable SQL timestamp type.</summary>

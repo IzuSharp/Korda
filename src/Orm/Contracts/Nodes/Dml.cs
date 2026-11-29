@@ -55,6 +55,8 @@ internal sealed record UpdateNode(TableNode Target,
     SqlNode? Where, bool AllowAllRows, ReturningProjectionNode? Returning,
     ImmutableArray<CteDefinitionNode> Ctes) : DmlNode(NodeKind.Update)
 {
+    internal ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = [];
+    internal SqlNode? Limit { get; init; }
     public ImmutableArray<UpdateAssignment> Assignments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Assignments);
     public ImmutableArray<SqlNode> From { get; init => field = Frozen.Copy(value); } = Frozen.Copy(From);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
@@ -63,16 +65,38 @@ internal sealed record DeleteNode(TableNode Target, ImmutableArray<SqlNode> Usin
     SqlNode? Where, bool AllowAllRows, ReturningProjectionNode? Returning,
     ImmutableArray<CteDefinitionNode> Ctes) : DmlNode(NodeKind.Delete)
 {
+    internal ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = [];
+    internal SqlNode? Limit { get; init; }
     public ImmutableArray<SqlNode> Using { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Using);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
 internal sealed record ExcludedNode(RelationId Target, SqlName Column,
-    SqlTypeDescriptor Type) : SqlNode(NodeKind.Excluded);
+    SqlTypeDescriptor Type) : SqlNode(NodeKind.Excluded)
+{
+    // Dialect-rendering copy only. The semantic node retains the original target identity.
+    internal string? InputAlias { get; init; }
+}
 internal sealed record ProjectionItem(SqlNode Expression, string Alias,
     SqlTypeDescriptor Type);
+/// <summary>The requested image of each row affected by a data change.</summary>
+public enum DataChangeImage
+{
+    /// <summary>The row before DELETE or UPDATE.</summary>
+    Old,
+    /// <summary>The row produced by INSERT or UPDATE.</summary>
+    New,
+    /// <summary>The final row after trigger effects have completed.</summary>
+    Final
+}
+internal sealed record DataChangeDeltaNode(CteId Change, RelationId Relation, string Alias, DataChangeImage Image,
+    DmlNode Mutation, ResultShape Shape) : SqlNode(NodeKind.DataChangeDelta);
+
 internal sealed record ReturningProjectionNode(RelationId Target,
     ImmutableArray<ProjectionItem> Items) : SqlNode(NodeKind.ReturningProjection)
 {
+    internal DataChangeImage? Image { get; init; }
+    internal string? ImageAlias { get; init; }
+    internal string? MergeActionAlias { get; init; }
     public ImmutableArray<ProjectionItem> Items { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Items);
 }
 

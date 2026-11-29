@@ -3,10 +3,12 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+import numeric_checks
+import vendor_checks
 
 
 def doc_type(metadata):
-    return re.sub(r"`\d+<", "{", metadata).replace(">", "}")
+    return re.sub(r"`\d+<", "{", metadata).replace(">", "}").replace("!!", "``")
 
 
 def verify(root, xml):
@@ -15,19 +17,37 @@ def verify(root, xml):
     source_methods = set()
     for family in ("E01", "E02", "E03", "E04", "E05", "E06"):
         source = (library / "Extended/Scalar" / f"Sql.{family}.cs").read_text()
-        source_methods.update(re.findall(r"public static Field<[^>]+> (\w+)\(", source))
+        source_methods.update(re.findall(r"public static Field<[^>]+> (\w+)(?:<[^>]+>)?\(", source))
         catalogue = json.loads((library / "Catalog/operations" / f"{family}.json").read_text())
+        if family == "E04":
+            for row in catalogue["Signatures"]:
+                if not row["DeclaringType"].startswith("org.jooq.util."):
+                    continue
+                first = row["Signature"].split("(", 1)[1].split(",")[0].split(")")[0].rsplit(" ", 1)[0]
+                if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
+                    raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
-            if operation["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.ScalarFunction":
+            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "UnaryPlus"):
                 continue
             for method in operation["CSharpMethods"]:
                 if method["Assembly"] != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
                     raise ValueError("Incorrect scalar declaring assembly")
                 args = ",".join(doc_type(p["Type"]) for p in method["Parameters"])
-                name = f"M:{method['DeclaringType']}.{method['MethodName']}" + (f"({args})" if args else "")
+                generics = f"``{method['GenericArity']}" if method["GenericArity"] else ""
+                name = f"M:{method['DeclaringType']}.{method['MethodName']}{generics}" + (f"({args})" if args else "")
                 if name in expected:
                     raise ValueError(f"Duplicate scalar method binding: {name}")
                 expected[name] = operation["OperationId"]
+    members = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")}
+    numeric = [m for o in json.loads((library / "Catalog/operations/E01.json").read_text())["Operations"]
+               if o["SemanticConstructor"] == "Korda.Orm.SqlSemanticBuilder.PromotedArithmetic" for m in o["CSharpMethods"]]
+    numeric_ids = {f"M:{m['DeclaringType']}.{m['MethodName']}(" +
+                   ",".join(doc_type(p["Type"]) for p in m["Parameters"]) + ")" for m in numeric}
+    numeric_names = {m["MethodName"] for m in numeric}
+    actual_numeric = {item for item in members if item.startswith("M:Korda.Orm.NumericFields.") and
+                      item.split("(", 1)[0].rsplit(".", 1)[-1] in numeric_names}
+    if not numeric_ids or numeric_ids != actual_numeric:
+        raise ValueError("Promoted arithmetic public method identities differ from compiled documentation.")
     actual = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")
               if re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]) and
               re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]).group(1) in source_methods}
@@ -79,16 +99,64 @@ def generate_consumer(root, target):
             name = op["OperationId"].split(".", 1)[1]
             name = name[0].upper() + name[1:]
             for m in op["CSharpMethods"]:
+                params = m["Parameters"]
+                last = params[-1]["Type"] if params else ""
+                variadic = m["MethodName"] in ("Concat", "ConcatWs") and (
+                    not params or params[-1]["Params"] or last.startswith("System.Collections.Generic.IReadOnlyCollection"))
+                if variadic:
+                    tail = []
+                    roles = ""
+                    if len(params) > 1:
+                        lead, _, is_field = argument(params[0]["Type"], last != "System.Char[]")
+                        tail.append(lead)
+                        roles += "F" if is_field else "V"
+                    if last == "System.Char[]":
+                        tail.append("new char[] { 'a', 'b' }")
+                        roles += "V"
+                    elif last == "System.String[]":
+                        tail.append('new string?[] { "a", "b" }')
+                        roles += "VV"
+                    elif last:
+                        item = 'Sql.Literal((string?)"x", SqlTypes.NullableText)'
+                        array = f"new Field<string?>[] {{ {item}, {item} }}"
+                        if last.startswith("System.Collections.Generic.IReadOnlyCollection"):
+                            array = "(IReadOnlyCollection<Field<string?>>)" + array
+                        tail.append(array)
+                        roles += "FF"
+                    result = "Text" if last == "System.Char[]" else "NullableText"
+                    call = f"Sql.{m['MethodName']}(" + ", ".join(tail) + ")"
+                    source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
+                    continue
                 nullable = m["MethodName"].endswith("Nullable")
                 parts = [argument(p["Type"], nullable) for p in m["Parameters"]]
                 if name == "OffsetTime" and m["Parameters"][0]["Type"] == "System.String":
                     parts[0] = ('"01:02:03.123456+04:05:06"', "OffsetTime", False)
+                cubrid = name in ("CubridIncr", "CubridDecr")
+                if cubrid:
+                    descriptor = "NullableInt32" if nullable else "Int32"
+                    parts[0] = (f'Table.Define(new SqlName(["items"])).Column("n", SqlTypes.{descriptor})', descriptor, True)
                 call = f"Sql.{m['MethodName']}(" + ", ".join(x[0] for x in parts) + ")"
-                roles = "".join("F" if x[2] else "V" for x in parts)
+                roles = "C" if cubrid else "".join("F" if x[2] else "V" for x in parts)
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
+    source += ["    private static void VerifyDurationBindings(ref int total)", "    {"]
+    for op in json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]:
+        if not op["SemanticConstructor"].endswith(".TemporalDuration"):
+            continue
+        for method in op["CSharpMethods"]:
+            args = [argument(p["Type"], False) for p in method["Parameters"]]
+            name = method["MethodName"]
+            result = "NullableDayToSecond" if name.endswith("Nullable") else "DayToSecond"
+            call = f"Sql.{name}(" + ", ".join(x[0] for x in args) + ")"
+            roles = "".join("F" if x[2] else "V" for x in args)
+            source.append(f'        CheckBinding({call}, FunctionId.{name.removesuffix("Nullable")}, "{roles}", SqlTypes.{result}, ref total);')
+    source += ["    }"]
+    source.extend(numeric_checks.consumer(root))
+    source.extend(numeric_checks.temporal_consumer(root))
+    source.extend(numeric_checks.shift_consumer(root))
+    source.extend(vendor_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["    }", "}"]
+    source += ["        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

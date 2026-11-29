@@ -15,7 +15,14 @@ ROOT = HERE.parents[2]
 PROJECT = HERE / "Ddl/Korda.Orm.Ddl.Tests.csproj"
 
 
-def sqlite_cases(statements):
+def transaction_sequence(controls):
+    begin, save, rewind, release, commit, rollback = controls
+    return ["CREATE TEMPORARY TABLE ddl_tx (n INTEGER)", "INSERT INTO ddl_tx VALUES (1)", begin,
+            "INSERT INTO ddl_tx VALUES (2)", save, "INSERT INTO ddl_tx VALUES (3)", rewind, release, commit,
+            begin, "INSERT INTO ddl_tx VALUES (4)", rollback, "SELECT n FROM ddl_tx ORDER BY n"]
+
+
+def sqlite_cases(statements, controls):
     with sqlite3.connect(":memory:") as db:
         for statement in statements[:3]:
             db.execute(statement)
@@ -28,10 +35,15 @@ def sqlite_cases(statements):
         for statement in statements[3:]:
             db.execute(statement)
         assert db.execute("SELECT count(*) FROM sqlite_schema WHERE name LIKE 'ddl_%'").fetchone() == (0,)
+        db.commit()
+        db.isolation_level = None
+        for statement in transaction_sequence(controls):
+            cursor = db.execute(statement)
+        assert cursor.fetchall() == [(1,), (2,)]
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements):
+def server_cases(family, client, statements, controls, domain_statements, routine_comment):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -66,7 +78,21 @@ def server_cases(family, client, statements):
             sql.append("ROLLBACK;")
         rows = execute("\n".join(sql))
         assert rows == [f"id/{kind}/NO", f"price/{kind}/YES", "1", "19", "1", "0"], (family, rows)
-        print(f"{family} verified DDL metadata, index, query results and teardown.")
+        if postgres:
+            routine = [prefix, "CREATE FUNCTION ddl_routine(IN x bigint, OUT label text) LANGUAGE SQL AS 'SELECT x::text';",
+                       routine_comment + ";", "SELECT obj_description('ddl_routine(bigint)'::regprocedure);", "ROLLBACK;"]
+            assert execute("\n".join(routine)) == ["ordered roles"]
+            checks = [prefix, *(statement + ";" for statement in domain_statements),
+                      "SELECT (5::ddl_amount)::bigint, (NULL::ddl_amount) IS NULL;",
+                      "DO $$ DECLARE n bigint; BEGIN FOREACH n IN ARRAY ARRAY[-1,9] LOOP "
+                      "BEGIN PERFORM n::ddl_amount; RAISE EXCEPTION 'domain accepted %', n; "
+                      "EXCEPTION WHEN check_violation THEN NULL; END; END LOOP; END $$;", "ROLLBACK;"]
+            assert execute("\n".join(checks)) == ["5|t"]
+        tx = [stmt + ";" for stmt in transaction_sequence(controls)]
+        if not postgres:
+            tx.insert(0, prefix)
+        assert execute("\n".join(tx)) == ["1", "2"]
+        print(f"{family} verified DDL metadata, index, query results, rollback and savepoints.")
     finally:
         if not postgres:
             execute(f"DROP DATABASE {namespace};")
@@ -92,11 +118,15 @@ def main():
                         "-p:PublishAot=true", "-o", publish], cwd=ROOT, check=True)
         directory = Path(publish) / "fixtures"
         subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
-        sqlite_cases((directory / "Sqlite.sql").read_text().splitlines())
+        sqlite_cases((directory / "Sqlite.sql").read_text().splitlines(),
+                     (directory / "Sqlite.tx.sql").read_text().splitlines())
         for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):
-                server_cases(family, client, (directory / (family + ".sql")).read_text().splitlines())
+                server_cases(family, client, (directory / (family + ".sql")).read_text().splitlines(),
+                             (directory / (family + ".tx.sql")).read_text().splitlines(),
+                             (directory / "PostgreSql.domain.sql").read_text().splitlines() if family == "PostgreSql" else [],
+                             (directory / "PostgreSql.routine.sql").read_text().strip() if family == "PostgreSql" else "")
 
 
 if __name__ == "__main__":

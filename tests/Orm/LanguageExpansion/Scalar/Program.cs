@@ -11,11 +11,27 @@ internal static partial class Program
     public static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        Expect("KORM-BIND-005", () => Sql.OffsetDateTime(DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(1))));
+        Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetDateTime(), DatabaseFamily.PostgreSql));
+        Expect("KORM-BIND-005", () => Sql.LocalTime("12:00:00.000000001"));
+        Expect("KORM-BIND-005", () => Sql.OffsetDateTime("2024-02-29T12:34:56+01:00"));
+        Expect("KORM-TYPE-001", () => Sql.Instant("2024-02-29 12:34:56"));
+        Expect("KORM-TYPE-001", () => Sql.LocalDateTime("2024-02-29T12:34:56Z"));
         VerifyOffsetTimes();
+        VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
         output.WriteStartArray();
+        var integer = ExpressionOperand.Capture(-7, SqlTypes.Int32);
+        Sqlite("arithmetic-divide", integer.IntegerDivide(2));
+        Sqlite("arithmetic-zero", integer.IntegerDivide(0));
+        Sqlite("arithmetic-remainder", integer.Modulo(2));
+        Sqlite("arithmetic-negative", integer.Negate());
+        Sqlite("arithmetic-add", integer.Add(9));
+        Sqlite("arithmetic-subtract", integer.Subtract(3));
+        Sqlite("arithmetic-multiply", integer.Multiply(3));
+        Sqlite("arithmetic-float-divide", ExpressionOperand.Capture(7D, SqlTypes.Float64).Divide(2D));
         Sqlite("bits", Sql.BitAnd(6, 3));
         Sqlite("signed-and", Sql.BitAnd(int.MinValue, -1));
         Sqlite("signed-xor", Sql.BitXor(int.MinValue, -1));
@@ -31,6 +47,17 @@ internal static partial class Program
         Sqlite("square", Sql.Square(-3.5));
         Sqlite("round", Sql.Round(1.23456, 2));
         Sqlite("upper", Sql.Upper("MiXeD"));
+        var words = new string?[] { null, "a", "", "b", null };
+        var joined = Sql.ConcatWs(":", words);
+        words[1] = "changed";
+        Sqlite("ws-frozen", joined);
+        Sqlite("ws-null-separator", Sql.ConcatWs((string?)null, words));
+        Sqlite("ws-null-values", Sql.ConcatWs(":", new string?[] { null, null }));
+        Sqlite("empty-concat", Sql.Concat());
+        Sqlite("concat-many", Sql.Concat(new string?[] { "a", "😀", "b" }));
+        Sqlite("concat-only-null", Sql.Concat(new string?[] { null }));
+        Sqlite("concat-characters", Sql.Concat(Sql.Upper("a"), "😀".ToCharArray()));
+        Expect("KORM-QUERY-002", () => Sql.ConcatWs(":", Array.Empty<string?>()));
         Sqlite("concat-null", Sql.ConcatNullable("a", (string?)null));
         Sqlite("position-offset", Sql.Position("abcabc", "b", 4));
         Sqlite("position-absent", Sql.Position("abc", "d", 3));
@@ -82,11 +109,49 @@ internal static partial class Program
         Sqlite("century-boundary", Sql.Century(leapDay));
         Sqlite("millennium-boundary", Sql.Millennium(leapDay));
         Sqlite("decade", Sql.Decade(sunday));
+        Sqlite("epoch32-negative", Sql.Epoch(new DateOnly(1969, 12, 31)));
+        Sqlite("epoch32-null", Sql.EpochNullable((DateOnly?)null));
+        Sqlite("epoch32-overflow", Sql.Epoch(new DateOnly(2100, 1, 1)));
         Sqlite("epoch-negative", Sql.EpochLarge(new DateOnly(1969, 12, 31)));
         Sqlite("epoch-large", Sql.EpochLarge(new DateOnly(2100, 1, 1)));
         Sqlite("last-hour", Sql.Hour(endOfDay));
         Sqlite("last-minute", Sql.Minute(endOfDay));
         Sqlite("last-second", Sql.Second(endOfDay));
+        Sqlite("shift-month-boundary", Sql.DateAdd(new DateOnly(2024, 1, 31), 1, SqlDatePart.Month));
+        Sqlite("shift-year-boundary", Sql.LocalDateAdd(leapDay, 1, SqlDatePart.Year));
+        Sqlite("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month));
+        Sqlite("shift-below-midnight", Sql.LocalDateSub(leapDay, 1, SqlDatePart.Hour));
+        var precise = leapDay.ToDateTime(endOfDay);
+        var boundary = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+        Sqlite("duration-midnight-positive", Sql.TimestampDiff(boundary.AddTicks(10), boundary), new TemporalGrammarRules());
+        Sqlite("duration-midnight-negative", Sql.LocalDateTimeDiff(boundary, boundary.AddTicks(10)), new TemporalGrammarRules());
+        Sqlite("duration-negative-days", Sql.TimestampDiff(boundary, boundary.AddDays(3).AddTicks(10)), new TemporalGrammarRules());
+        Sqlite("duration-zero", Sql.LocalDateTimeDiff(boundary, boundary), new TemporalGrammarRules());
+        Sqlite("duration-null", Sql.TimestampDiffNullable((DateTime?)null, boundary), new TemporalGrammarRules());
+        Sqlite("difference-calendar-year", Sql.DateDiff(SqlDatePart.Year, new DateOnly(2023, 12, 31), new DateOnly(2024, 1, 1)));
+        Sqlite("difference-calendar-month", Sql.LocalDateDiff(SqlDatePart.Month, new DateOnly(2024, 1, 31), new DateOnly(2023, 12, 31)));
+        Sqlite("difference-negative-minute", Sql.TimestampDiff(SqlDatePart.Minute, precise, precise.AddSeconds(-119)));
+        Sqlite("difference-cross-midnight", Sql.LocalDateTimeDiff(SqlDatePart.Second, precise, precise.AddTicks(10)));
+        Sqlite("difference-null", Sql.DateDiffNullable(SqlDatePart.Day, (DateOnly?)null, leapDay));
+        Sqlite("shift-ts-second", Sql.TimestampAdd(precise, 1, SqlDatePart.Second));
+        Sqlite("shift-ts-day", Sql.LocalDateTimeSub(precise, 1));
+        Sqlite("shift-ts-leap", Sql.TimestampSub(precise, 1, SqlDatePart.Year));
+        Sqlite("shift-ts-null", Sql.LocalDateTimeAddNullable(precise, (int?)null, SqlDatePart.Month));
+        Sqlite("trunc-leap-month", Sql.Trunc(leapDay, SqlDatePart.Month));
+        Sqlite("trunc-timestamp-year", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Year));
+        Sqlite("trunc-timestamp-second", Sql.Trunc(leapDay.ToDateTime(endOfDay), SqlDatePart.Second));
+        Sqlite("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Hour));
+        Expect("KORM-QUERY-002", () => Sql.Trunc(leapDay, (SqlDatePart)1000));
+        Sqlite("text-date-abbreviated", Sql.Date("2024-2-9"));
+        Sqlite("text-date-prefix", Sql.LocalDate("2024-02-29 23:59:59"));
+        Sqlite("text-invalid-date", Sql.Date("2024-13-32"));
+        Sqlite("text-legacy-clock", Sql.Time("12:34:56.123456789"));
+        Sqlite("text-local-clock", Sql.LocalTime("1:2:03.000001000"));
+        Sqlite("text-timestamp", Sql.Timestamp("2024-02-29T23:59:59.000001"));
+        Sqlite("text-local-datetime", Sql.LocalDateTime("2024-2-3"));
+        Sqlite("text-instant", Sql.Instant("2024-02-29T23:59:59.123456-00:00:01"));
+        Sqlite("text-invalid-instant", Sql.Instant("no date"));
+        Sqlite("text-null-timestamp", Sql.Timestamp((string?)null));
         Sqlite("typed-date", Sql.Date(sunday));
         Sqlite("typed-local-date", Sql.LocalDate(leapDay));
         Sqlite("typed-time", Sql.Time(endOfDay));
@@ -128,6 +193,15 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => Sql.Shr(1, -1));
         Expect("KORM-DIALECT-001", () => Render(Sql.Sin(0D), DatabaseFamily.Sqlite));
         Expect("KORM-DIALECT-001", () => Render(Sql.BinaryMd5(bytes), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorAesEncrypt(bytes, bytes), DatabaseFamily.MySql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorPassword("word"), DatabaseFamily.MariaDb));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorEncode(bytes, bytes), DatabaseFamily.MySql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.PostgreSql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.MySql));
+        Expect("KORM-QUERY-002", () => Sql.CubridIncr(Sql.Literal(1, SqlTypes.Int32)));
+        var vendorColumn = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+            Expect("KORM-DIALECT-001", () => Render(Sql.CubridDecr(vendorColumn), family));
         var column = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
         Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.BinaryLength,
             [column.Node], [column.TypeDescriptor], SqlTypes.Int32.Descriptor));
@@ -140,9 +214,10 @@ internal static partial class Program
         Check(total > 0, "Run Scalar/verify.py to compile language methods from the source catalogue.");
         output.WriteEndArray();
 
-        void Sqlite<T>(string id, Field<T> field)
+        void Sqlite<T>(string id, Field<T> field, IDialectRules? rules = null)
         {
-            var writer = Render(field, DatabaseFamily.Sqlite);
+            var writer = new Writer(DatabaseFamily.Sqlite, rules: rules);
+            writer.Visit(field.Node, 0);
             output.WriteStartObject();
             output.WriteString("case", id);
             output.WriteString("sql", writer.Sql);
@@ -166,11 +241,52 @@ internal static partial class Program
         var slots = new HashSet<SlotId>();
         for (int i = 0; i < roles.Length; i++)
         {
-            if (roles[i] == 'F' && f.Arguments[i] is not LiteralNode ||
+            if (roles[i] == 'C' && f.Arguments[i] is not ColumnNode ||
+                roles[i] == 'F' && f.Arguments[i] is not LiteralNode ||
                 roles[i] == 'V' && (f.Arguments[i] is not ParameterNode p || !slots.Add(p.Slot)))
                 throw new InvalidOperationException("Incorrect argument identity at " + operation + "[" + i + "]");
         }
         total++;
+    }
+
+    private static void CheckNumeric<T>(Field<T> field, ArithmeticKind operation, string rhs, SqlType<T> type, ref int total)
+    {
+        if (field.Node is not ArithmeticNode n || n.Operation != operation || n.ResultType != type.Descriptor ||
+            field.TypeDescriptor != type.Descriptor || n.ConversionId is not null)
+            throw new InvalidOperationException("Invalid promoted numeric binding for " + operation);
+        static SqlNode? Unwrap(SqlNode? v) => v is CastNode c ? c.Value : v;
+        var right = Unwrap(n.Right);
+        if (Unwrap(n.Left) is not LiteralNode || rhs == "unary" && right is not null ||
+            rhs == "field" && right is not LiteralNode || rhs == "parameter" && right is not ParameterNode)
+            throw new InvalidOperationException("Invalid numeric operand roles for " + operation);
+        total++;
+    }
+
+    private static void VerifyDurations()
+    {
+        var table = Table.Define(new SqlName(["duration_inputs"]));
+        var p2 = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 2) }, SqlTypes.Timestamp);
+        var p4 = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 4) }, SqlTypes.Timestamp);
+        var a = table.Column("a", p2);
+        var b = table.Column("b", SqlTypes.Nullable(p4));
+        var elapsed = Sql.TimestampDiffNullable(a, b);
+        Check(elapsed.TypeDescriptor == (SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 4) }),
+            "Duration preserves mixed endpoint nullability and maximum precision");
+        var foreign = SqlTypes.Define(SqlTypes.Timestamp.Descriptor with { Id = new("foreign_ts") }, SqlTypes.Timestamp);
+        Expect("KORM-QUERY-002", () => Sql.LocalDateTimeDiff(a, table.Column("other", foreign)));
+        var field = Sql.TimestampDiff(new DateTime(2024, 1, 1), new DateTime(2023, 12, 31));
+        var node = (FunctionNode)field.Node;
+        foreach (var family in new[] { DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+        {
+            Expect("KORM-DIALECT-001", () => Render(field, family));
+            var writer = new Writer(family, rules: new TemporalGrammarRules());
+            writer.Visit(node, 0);
+            int index = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? 1 : 0;
+            Check(writer.Parameters.Count == 2 && writer.Parameters[0].Slot == ((ParameterNode)node.Arguments[index]).Slot &&
+                writer.Parameters[1].Slot == ((ParameterNode)node.Arguments[1 - index]).Slot, "Ordered physical duration parameters");
+            Expect("KORM-DIALECT-001", () => writer.Visit(node with
+                { ResultType = node.ResultType with { Facets = new(Precision: 7) } }, 0));
+        }
     }
 
     private sealed class Arguments(Utf8JsonWriter writer) : IParameterValueVisitor
@@ -205,21 +321,36 @@ internal static partial class Program
         return writer;
     }
 
-    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null) : ISqlWriter
+    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null, bool vendorSettings = false) : ISqlWriter
     {
         private readonly StringBuilder output = new();
         public string Sql => output.ToString();
         public List<ParameterOccurrence> Parameters { get; } = [];
         public SqlProfile Profile { get; } = new(family,
-            family == DatabaseFamily.PostgreSql ? new(18, 0) : new(1, 0),
+            family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.MySql => new(8, 4), DatabaseFamily.MariaDb => new(11, 8), _ => new(3, 45) },
             family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
-            PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty) { Rules = rules };
+            PlaceholderStyle.Named, vendorSettings
+                ? ImmutableDictionary<string, string>.Empty.Add("TimeZone", "UTC").Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
+                : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);
         public void Visit(SqlNode node, int parentPrecedence)
         {
             switch (node)
             {
                 case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); return;
+                case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); return;
+                case CastNode c:
+                    string name = (c.ResultType.Id.Value, family) switch
+                    {
+                        ("int64", DatabaseFamily.PostgreSql) => "BIGINT",
+                        ("int64", DatabaseFamily.Sqlite) => "INTEGER",
+                        ("int64", _) => "SIGNED",
+                        ("float64", DatabaseFamily.PostgreSql) => "DOUBLE PRECISION",
+                        ("float64", DatabaseFamily.Sqlite) => "REAL",
+                        ("float64", _) => "DOUBLE",
+                        _ => throw new InvalidOperationException("Unexpected numeric fixture cast.")
+                    };
+                    Write("CAST("); Visit(c.Value, 0); Write(" AS " + name + ")"); return;
                 case FunctionNode f when ScalarFunctionWriter.TryWrite(f, this): return;
                 default: throw new InvalidOperationException("Unexpected scalar fixture node.");
             }

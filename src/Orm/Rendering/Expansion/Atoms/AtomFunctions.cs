@@ -5,9 +5,23 @@ internal static partial class AtomSqlWriter
     private static bool WriteFunction(SqlNode node, ISqlWriter w)
     {
         if (node is not FunctionNode fn ||
-            fn.Function is not (FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least))
+            fn.Function is not (FunctionId.Decode or FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least))
             return false;
         bool mysql = w.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        if (fn.Function == FunctionId.Decode)
+        {
+            if (fn.Arguments.Length > 4)
+                SqlSemanticBuilder.RequireDuplicable(fn.Arguments[0], "decode.input.repeat", w.Profile);
+            w.Write("CASE");
+            for (int i = 1; i < fn.Arguments.Length - 1; i += 2)
+            {
+                w.Write(" WHEN ("); w.Visit(fn.Arguments[0], 0);
+                w.Write(mysql ? " <=> " : " IS NOT DISTINCT FROM "); w.Visit(fn.Arguments[i], 0);
+                w.Write(") THEN "); w.Visit(fn.Arguments[i + 1], 0);
+            }
+            w.Write(" ELSE "); w.Visit(fn.Arguments[^1], 0); w.Write(" END");
+            return true;
+        }
         if (fn.Function == FunctionId.FieldPosition && (!mysql || fn.Arguments.Length <= 2))
         {
             if (fn.Arguments.Length > 2)

@@ -132,10 +132,12 @@ internal static partial class DmlValidator
                 Assignments(target, update.Assignments, "Update");
                 foreach (var assignment in update.Assignments)
                     QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".Set", allowRootDefault: true);
+                ValidateTail(update.OrderBy, update.Limit, scope, ctes, path);
                 CheckFilter(update.Where, update.AllowAllRows, scope, ctes, path);
                 break;
             case DeleteNode delete:
                 scope = SourceScope(target, delete.Using, ctes, path);
+                ValidateTail(delete.OrderBy, delete.Limit, scope, ctes, path);
                 CheckFilter(delete.Where, delete.AllowAllRows, scope, ctes, path);
                 break;
         }

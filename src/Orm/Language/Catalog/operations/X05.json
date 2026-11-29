@@ -5,6 +5,1508 @@
   "Signatures": [],
   "SourceEntries": [
     {
+      "Id": "boundary.create-function",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/CreateFunctionAsStep.java",
+      "Symbol": "org.jooq.CreateFunctionAsStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "R01",
+        "R03"
+      ],
+      "Evidence": "The public routine-body step contains no type declaration.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.create-procedure",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/CreateProcedureAsStep.java",
+      "Symbol": "org.jooq.CreateProcedureAsStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "R01",
+        "R03"
+      ],
+      "Evidence": "The public routine-body step contains no type declaration.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.create-trigger",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTriggerActionStep.java",
+      "Symbol": "org.jooq.CreateTriggerActionStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "D01",
+        "R03"
+      ],
+      "Evidence": "The public trigger action step contains no type declaration.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.hierarchy.connect-by",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/SelectConnectByConditionStep.java",
+      "Symbol": "org.jooq.SelectConnectByConditionStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q05"
+      ],
+      "Evidence": "The public step has no type declaration; the parser gates CONNECT BY. Hierarchy ordering and cycle semantics require an independent rule.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.hierarchy.start-with",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/SelectStartWithStep.java",
+      "Symbol": "org.jooq.SelectStartWithStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q05"
+      ],
+      "Evidence": "The public step has no type declaration; the parser gates START WITH. Recursive CTE semantics cannot establish full hierarchy equivalence.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.match-recognize",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "Symbol": "MATCH_RECOGNIZE",
+      "Disposition": "absent-in-pin",
+      "RelatedFamilies": [
+        "Q03"
+      ],
+      "Evidence": "The pinned public language exposes no typed construction for this SQL clause.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.model",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "Symbol": "MODEL",
+      "Disposition": "absent-in-pin",
+      "RelatedFamilies": [
+        "Q01"
+      ],
+      "Evidence": "The pinned public language exposes no typed construction for this SQL clause.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.pivot",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/PivotForStep.java",
+      "Symbol": "org.jooq.PivotForStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q03"
+      ],
+      "Evidence": "The public pivot steps have no type declarations and ParserImpl gates PIVOT.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.procedural.declare",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/Declaration.java",
+      "Symbol": "org.jooq.Declaration",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "R03"
+      ],
+      "Evidence": "The public procedural declaration placeholder contains no implementation.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.procedural.if",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/IfThenStep.java",
+      "Symbol": "org.jooq.IfThenStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "R03"
+      ],
+      "Evidence": "The public conditional step contains no type declaration.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.procedural.loop",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/LoopStep.java",
+      "Symbol": "org.jooq.LoopStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "R03"
+      ],
+      "Evidence": "The public loop step contains no type declaration.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.spatial.area",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StArea.java",
+      "Symbol": "org.jooq.impl.StArea",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.asbinary",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StAsBinary.java",
+      "Symbol": "org.jooq.impl.StAsBinary",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.astext",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StAstext.java",
+      "Symbol": "org.jooq.impl.StAstext",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.boundary",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StBoundary.java",
+      "Symbol": "org.jooq.impl.StBoundary",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.centroid",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCentroid.java",
+      "Symbol": "org.jooq.impl.StCentroid",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.contains",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StContains.java",
+      "Symbol": "org.jooq.impl.StContains",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.coveredby",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCoveredBy.java",
+      "Symbol": "org.jooq.impl.StCoveredBy",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.covers",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCovers.java",
+      "Symbol": "org.jooq.impl.StCovers",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.crosses",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCrosses.java",
+      "Symbol": "org.jooq.impl.StCrosses",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.difference",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDifference.java",
+      "Symbol": "org.jooq.impl.StDifference",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.dimension",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDimension.java",
+      "Symbol": "org.jooq.impl.StDimension",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.disjoint",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDisjoint.java",
+      "Symbol": "org.jooq.impl.StDisjoint",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.distance",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDistance.java",
+      "Symbol": "org.jooq.impl.StDistance",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.endpoint",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StEndPoint.java",
+      "Symbol": "org.jooq.impl.StEndPoint",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.equals",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StEquals.java",
+      "Symbol": "org.jooq.impl.StEquals",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.exteriorring",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StExteriorRing.java",
+      "Symbol": "org.jooq.impl.StExteriorRing",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.geometryn",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeometryN.java",
+      "Symbol": "org.jooq.impl.StGeometryN",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.geometrytype",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeometryType.java",
+      "Symbol": "org.jooq.impl.StGeometryType",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.geomfromtext",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeomfromtext.java",
+      "Symbol": "org.jooq.impl.StGeomfromtext",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.geomfromwkb",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeomFromWKB.java",
+      "Symbol": "org.jooq.impl.StGeomFromWKB",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.interiorringn",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StInteriorRingN.java",
+      "Symbol": "org.jooq.impl.StInteriorRingN",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.intersection",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIntersection.java",
+      "Symbol": "org.jooq.impl.StIntersection",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.intersects",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIntersects.java",
+      "Symbol": "org.jooq.impl.StIntersects",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.isclosed",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsClosed.java",
+      "Symbol": "org.jooq.impl.StIsClosed",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.isempty",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsEmpty.java",
+      "Symbol": "org.jooq.impl.StIsEmpty",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.isring",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsRing.java",
+      "Symbol": "org.jooq.impl.StIsRing",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.issimple",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsSimple.java",
+      "Symbol": "org.jooq.impl.StIsSimple",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.isvalid",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsValid.java",
+      "Symbol": "org.jooq.impl.StIsValid",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.length",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StLength.java",
+      "Symbol": "org.jooq.impl.StLength",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.numgeometries",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StNumGeometries.java",
+      "Symbol": "org.jooq.impl.StNumGeometries",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.numinteriorrings",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StNumInteriorRings.java",
+      "Symbol": "org.jooq.impl.StNumInteriorRings",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.numpoints",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StNumPoints.java",
+      "Symbol": "org.jooq.impl.StNumPoints",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.overlaps",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StOverlaps.java",
+      "Symbol": "org.jooq.impl.StOverlaps",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.perimeter",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StPerimeter.java",
+      "Symbol": "org.jooq.impl.StPerimeter",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.pointn",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StPointN.java",
+      "Symbol": "org.jooq.impl.StPointN",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.srid",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StSrid.java",
+      "Symbol": "org.jooq.impl.StSrid",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.startpoint",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StStartPoint.java",
+      "Symbol": "org.jooq.impl.StStartPoint",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.touches",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StTouches.java",
+      "Symbol": "org.jooq.impl.StTouches",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.transform",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StTransform.java",
+      "Symbol": "org.jooq.impl.StTransform",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.union",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StUnion.java",
+      "Symbol": "org.jooq.impl.StUnion",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.within",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StWithin.java",
+      "Symbol": "org.jooq.impl.StWithin",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.x",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StX.java",
+      "Symbol": "org.jooq.impl.StX",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.xmax",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StXMax.java",
+      "Symbol": "org.jooq.impl.StXMax",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.xmin",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StXMin.java",
+      "Symbol": "org.jooq.impl.StXMin",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.y",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StY.java",
+      "Symbol": "org.jooq.impl.StY",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.ymax",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StYMax.java",
+      "Symbol": "org.jooq.impl.StYMax",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.ymin",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StYMin.java",
+      "Symbol": "org.jooq.impl.StYMin",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.z",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StZ.java",
+      "Symbol": "org.jooq.impl.StZ",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.zmax",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StZMax.java",
+      "Symbol": "org.jooq.impl.StZMax",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.spatial.zmin",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StZMin.java",
+      "Symbol": "org.jooq.impl.StZMin",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "E15"
+      ],
+      "Evidence": "The pinned source file has no type body. The jOOQ 3.21 edition table excludes the open-source spatial family. https://www.jooq.org/doc/3.21/manual/sql-building/column-expressions/spatial-functions/",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": [
+        "profile-specific spatial SQL semantics",
+        "provider geometry/geography codec"
+      ]
+    },
+    {
+      "Id": "boundary.synonym",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/Synonym.java",
+      "Symbol": "org.jooq.Synonym",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "D02"
+      ],
+      "Evidence": "The public synonym metadata type is a placeholder in this distribution.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.temporal.period",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/PeriodSpecification.java",
+      "Symbol": "org.jooq.PeriodSpecification",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q03"
+      ],
+      "Evidence": "The public period specification has no type declaration.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.temporal.versions",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/VersionsBetweenAndStep.java",
+      "Symbol": "org.jooq.VersionsBetweenAndStep",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q03"
+      ],
+      "Evidence": "The public versioned-relation step contains no type declaration.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.transform.group-by-index",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Transformations.java",
+      "Symbol": "org.jooq.impl.Transformations.transformGroupByColumnIndex",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q06"
+      ],
+      "Evidence": "The pinned configuration path delegates to requireCommercial. Any Korda equivalent needs its own semantic proof.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.transform.in-limit-derived",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Transformations.java",
+      "Symbol": "org.jooq.impl.Transformations.transformInConditionSubqueryWithLimitToDerivedTable",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q04"
+      ],
+      "Evidence": "The pinned configuration path delegates to requireCommercial. Any Korda equivalent needs its own semantic proof.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.transform.inline-cte",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Transformations.java",
+      "Symbol": "org.jooq.impl.Transformations.transformInlineCTE",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q05"
+      ],
+      "Evidence": "The pinned configuration path delegates to requireCommercial. Any Korda equivalent needs its own semantic proof.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.transform.missing-table-references",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Transformations.java",
+      "Symbol": "org.jooq.impl.Transformations.transformAppendMissingTableReferences",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q02"
+      ],
+      "Evidence": "The pinned configuration path delegates to requireCommercial. Any Korda equivalent needs its own semantic proof.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.transform.qualify-source",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Transformations.java",
+      "Symbol": "org.jooq.impl.Transformations.transformQualify",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q01"
+      ],
+      "Evidence": "The upstream configuration path is commercial. The independently specified Q01 QUALIFY lowering has its own tests and product disposition.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.transform.rownum",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Transformations.java",
+      "Symbol": "org.jooq.impl.Transformations.transformRownum",
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": [
+        "Q09"
+      ],
+      "Evidence": "The pinned configuration path delegates to requireCommercial. Any Korda equivalent needs its own semantic proof.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.unpivot",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "Symbol": "UNPIVOT",
+      "Disposition": "absent-in-pin",
+      "RelatedFamilies": [
+        "Q03"
+      ],
+      "Evidence": "The parser contains the explicit TODO UNPIVOT and has no corresponding typed construction.",
+      "Owner": "ORM-LANGUAGE-EXPANSION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
       "Id": "no-type.impl.StArea",
       "Kind": "no-type-file",
       "File": "jOOQ/src/main/java/org/jooq/impl/StArea.java",

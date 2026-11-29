@@ -12,6 +12,9 @@ internal sealed record AliasNode(SqlNode Expression, string Alias) : SqlNode(Nod
 internal sealed record TableNode(RelationId Relation, SqlName Name, string? Alias,
     ImmutableArray<TableKeyDefinition> Keys) : SqlNode(NodeKind.Table)
 {
+    internal ImmutableArray<ColumnNode> DeclaredColumns { get; init => field = Frozen.Copy(value); } = [];
+    internal bool InsertImageIsFinal { get; init; }
+    internal bool UpdateImageIsFinal { get; init; }
     public ImmutableArray<TableKeyDefinition> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
 

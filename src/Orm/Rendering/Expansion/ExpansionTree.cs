@@ -108,9 +108,12 @@ internal class ExpansionTree
 
     internal SqlNode Children(SqlNode node) => node switch
     {
-        QualifiedAsteriskNode or NoConditionNode => node,
+        QualifiedAsteriskNode or NoConditionNode or DomainValueNode => node,
+        DataChangeDeltaNode n => RewriteDelta(n),
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
+        CollatedNode n => RewriteCollated(n),
+        SqlFragmentTableNode n => RewriteFragmentTable(n),
         SqlFragmentNode n => RewriteFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
         AliasNode n => RewriteAliasNode(n),
@@ -188,10 +191,28 @@ internal class ExpansionTree
         _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
     };
 
+    private DataChangeDeltaNode RewriteDelta(DataChangeDeltaNode node)
+    {
+        var changed = (DmlNode)Visit(node.Mutation);
+        return ReferenceEquals(changed, node.Mutation) ? node : node with { Mutation = changed };
+    }
+
+    private CollatedNode RewriteCollated(CollatedNode node)
+    {
+        var value = Visit(node.Value);
+        return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
+
     private TryCastNode RewriteTryCast(TryCastNode node)
     {
         var value = Visit(node.Value);
         return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
+
+    private SqlFragmentTableNode RewriteFragmentTable(SqlFragmentTableNode node)
+    {
+        var fragment = (SqlFragmentNode)Visit(node.Fragment);
+        return ReferenceEquals(fragment, node.Fragment) ? node : node with { Fragment = fragment };
     }
 
     private SqlFragmentNode RewriteFragment(SqlFragmentNode node)
@@ -520,17 +541,22 @@ internal class ExpansionTree
         var newTarget = (TableNode)Visit(n.Target);
         var newUsing = Map(n.Using, item => Visit(item));
         var newWhere = Optional(n.Where);
+        var newOrder = Map(n.OrderBy, Rewrite);
+        var newLimit = Optional(n.Limit);
         var newReturning = n.Returning is null ? null : (ReturningProjectionNode)Visit(n.Returning);
         var newCtes = Map(n.Ctes, item => (CteDefinitionNode)Visit(item));
         if (ReferenceEquals(newTarget, n.Target) &&
             newUsing == n.Using &&
             ReferenceEquals(newWhere, n.Where) &&
+            newOrder == n.OrderBy && ReferenceEquals(newLimit, n.Limit) &&
             ReferenceEquals(newReturning, n.Returning) &&
             newCtes == n.Ctes) return n;
         return n with {
             Target = newTarget,
             Using = newUsing,
             Where = newWhere,
+            OrderBy = newOrder,
+            Limit = newLimit,
             Returning = newReturning,
             Ctes = newCtes
         };
@@ -1123,12 +1149,15 @@ internal class ExpansionTree
         var newAssignments = Map(n.Assignments, item => Rewrite(item));
         var newFrom = Map(n.From, item => Visit(item));
         var newWhere = Optional(n.Where);
+        var newOrder = Map(n.OrderBy, Rewrite);
+        var newLimit = Optional(n.Limit);
         var newReturning = n.Returning is null ? null : (ReturningProjectionNode)Visit(n.Returning);
         var newCtes = Map(n.Ctes, item => (CteDefinitionNode)Visit(item));
         if (ReferenceEquals(newTarget, n.Target) &&
             newAssignments == n.Assignments &&
             newFrom == n.From &&
             ReferenceEquals(newWhere, n.Where) &&
+            newOrder == n.OrderBy && ReferenceEquals(newLimit, n.Limit) &&
             ReferenceEquals(newReturning, n.Returning) &&
             newCtes == n.Ctes) return n;
         return n with {
@@ -1136,6 +1165,8 @@ internal class ExpansionTree
             Assignments = newAssignments,
             From = newFrom,
             Where = newWhere,
+            OrderBy = newOrder,
+            Limit = newLimit,
             Returning = newReturning,
             Ctes = newCtes
         };

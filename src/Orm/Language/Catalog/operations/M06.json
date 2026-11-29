@@ -1,15 +1,273 @@
 {
   "FormatVersion": 1,
   "FamilyId": "M06",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "statement-collection.block",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Freeze the declared command, expression or statement sequence.",
+      "TypeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "NullRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ConversionRule": "Preserve each result descriptor and declared conversion identity.",
+      "ScopeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ResultShapeRule": "Retain each fixed result shape and positional aliases in source order.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.Block",
+      "Renderer": "Korda.Orm.SqlQueries",
+      "AvailabilityId": "statement-collection.block",
+      "ValidatorIds": [
+        "statement-collection.boundaries"
+      ],
+      "ValuePolicy": "Keep each closed command capture unchanged and snapshot ordered inputs.",
+      "Upstream": "org.jooq.Queries.block",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "Block",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-14",
+        "Returning"
+      ]
+    },
+    {
+      "OperationId": "statement-collection.concat",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [
+        "other"
+      ],
+      "BuilderTransition": "Freeze the declared command, expression or statement sequence.",
+      "TypeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "NullRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ConversionRule": "Preserve each result descriptor and declared conversion identity.",
+      "ScopeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ResultShapeRule": "Retain each fixed result shape and positional aliases in source order.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.Concat",
+      "Renderer": "Korda.Orm.SqlQueries",
+      "AvailabilityId": "statement-collection.concat",
+      "ValidatorIds": [
+        "statement-collection.boundaries"
+      ],
+      "ValuePolicy": "Keep each closed command capture unchanged and snapshot ordered inputs.",
+      "Upstream": "org.jooq.Queries.concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "Concat",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.SqlQueries",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-14",
+        "Returning"
+      ]
+    },
+    {
+      "OperationId": "statement-collection.create",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [
+        "statements"
+      ],
+      "BuilderTransition": "Freeze the declared command, expression or statement sequence.",
+      "TypeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "NullRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ConversionRule": "Preserve each result descriptor and declared conversion identity.",
+      "ScopeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ResultShapeRule": "Retain each fixed result shape and positional aliases in source order.",
+      "SemanticConstructor": "Korda.Orm.Sql.Queries",
+      "Renderer": "Korda.Orm.SqlQueries",
+      "AvailabilityId": "statement-collection.create",
+      "ValidatorIds": [
+        "statement-collection.boundaries"
+      ],
+      "ValuePolicy": "Keep each closed command capture unchanged and snapshot ordered inputs.",
+      "Upstream": "org.jooq.DSLContext.queries, org.jooq.impl.DSL.queries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "Korda.Orm.IStatementPart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-14",
+        "Returning"
+      ]
+    },
+    {
+      "OperationId": "statement-collection.queries",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Freeze the declared command, expression or statement sequence.",
+      "TypeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "NullRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ConversionRule": "Preserve each result descriptor and declared conversion identity.",
+      "ScopeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ResultShapeRule": "Retain each fixed result shape and positional aliases in source order.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.Queries",
+      "Renderer": "Korda.Orm.SqlQueries",
+      "AvailabilityId": "statement-collection.queries",
+      "ValidatorIds": [
+        "statement-collection.boundaries"
+      ],
+      "ValuePolicy": "Keep each closed command capture unchanged and snapshot ordered inputs.",
+      "Upstream": "org.jooq.Queries.queries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IStatementPart[]"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-14",
+        "Returning"
+      ]
+    },
+    {
+      "OperationId": "statement-collection.statements",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Freeze the declared command, expression or statement sequence.",
+      "TypeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "NullRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ConversionRule": "Preserve each result descriptor and declared conversion identity.",
+      "ScopeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ResultShapeRule": "Retain each fixed result shape and positional aliases in source order.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.get_Statements",
+      "Renderer": "Korda.Orm.SqlQueries",
+      "AvailabilityId": "statement-collection.statements",
+      "ValidatorIds": [
+        "statement-collection.boundaries"
+      ],
+      "ValuePolicy": "Keep each closed command capture unchanged and snapshot ordered inputs.",
+      "Upstream": "org.jooq.Queries.$queries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "get_Statements",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IStatementPart>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-14",
+        "Returning"
+      ]
+    },
+    {
+      "OperationId": "statement-collection.stream",
+      "FamilyId": "M06",
+      "NodeKind": "StatementSequence",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Freeze the declared command, expression or statement sequence.",
+      "TypeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "NullRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ConversionRule": "Preserve each result descriptor and declared conversion identity.",
+      "ScopeRule": "Each command keeps a separate captured input and result contract. Preserve source order and duplicates. An anonymous block accepts only explicit nonreturning statement forms.",
+      "ResultShapeRule": "Retain each fixed result shape and positional aliases in source order.",
+      "SemanticConstructor": "Korda.Orm.SqlQueries.QueryStream",
+      "Renderer": "Korda.Orm.SqlQueries",
+      "AvailabilityId": "statement-collection.stream",
+      "ValidatorIds": [
+        "statement-collection.boundaries"
+      ],
+      "ValuePolicy": "Keep each closed command capture unchanged and snapshot ordered inputs.",
+      "Upstream": "org.jooq.Queries.queryStream",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "QueryStream",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-14",
+        "Returning"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.DSLContext.queries.7d49560d5ec4bfe6791db43b",
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "Queries queries(Collection<? extends Query> queries)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.create",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +275,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "Queries queries(Query... queries)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.create",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "Korda.Orm.IStatementPart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -26,8 +301,17 @@
       "DeclaringType": "org.jooq.Queries",
       "File": "jOOQ/src/main/java/org/jooq/Queries.java",
       "Signature": "UnmodifiableList<? extends Query> $queries()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.statements",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "get_Statements",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IStatementPart>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -44,8 +328,17 @@
       "DeclaringType": "org.jooq.Queries",
       "File": "jOOQ/src/main/java/org/jooq/Queries.java",
       "Signature": "Block block()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.block",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "Block",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -53,8 +346,25 @@
       "DeclaringType": "org.jooq.Queries",
       "File": "jOOQ/src/main/java/org/jooq/Queries.java",
       "Signature": "Queries concat(Queries other)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "Concat",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.SqlQueries",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +390,17 @@
       "DeclaringType": "org.jooq.Queries",
       "File": "jOOQ/src/main/java/org/jooq/Queries.java",
       "Signature": "Query @NotNull [] queries()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.queries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IStatementPart[]"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -89,8 +408,17 @@
       "DeclaringType": "org.jooq.Queries",
       "File": "jOOQ/src/main/java/org/jooq/Queries.java",
       "Signature": "Stream<Query> queryStream()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.stream",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueries",
+          "MethodName": "QueryStream",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,8 +426,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Queries queries(Collection<? extends Query> queries)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.create",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -107,12 +452,47 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Queries queries(Query... queries)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "statement-collection.create",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Queries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "Korda.Orm.IStatementPart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlQueries"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.Queries",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Queries.java",
+      "Symbol": "org.jooq.Queries",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AttachableQueryPart",
+        "Iterable<Query>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "renderer.QueriesImpl",
       "Kind": "renderer-candidate",

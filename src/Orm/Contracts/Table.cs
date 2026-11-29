@@ -55,11 +55,38 @@ public sealed class Table : TableLike
     public static Table Define(SqlName name, ImmutableArray<TableKeyDefinition> keys) =>
         new(RelationId.Allocate(), name, null, keys);
     /// <summary>Creates an alias with fresh relation identity and the same declared keys.</summary>
-    public Table As(string alias) =>
-        new(Node with { Relation = RelationId.Allocate(), Alias = SqlName.Segment(alias) });
+    public Table As(string alias)
+    {
+        var relation = RelationId.Allocate();
+        return new(Node with { Relation = relation, Alias = SqlName.Segment(alias),
+            DeclaredColumns = [.. Node.DeclaredColumns.Select(column => column with { Relation = relation })] });
+    }
+
+    /// <summary>Declares all physical columns in schema order for whole-row projections.</summary>
+    public Table WithColumns(params IField[] columns)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        var declaration = ImmutableArray.CreateBuilder<ColumnNode>(columns.Length);
+        foreach (var item in columns)
+        {
+            if (item is not IFieldPayload { Node: ColumnNode column } || column.Relation != Id ||
+                column.Name.Segments.Length != 1 || !names.Add(column.Name.Segments[0]))
+                throw new KordaOrmException("KORM-QUERY-002", nameof(WithColumns), "Expected unique physical columns of the declared table.");
+            declaration.Add(column);
+        }
+        if (declaration.Count == 0)
+            throw new KordaOrmException("KORM-QUERY-002", nameof(WithColumns), "A complete column declaration must be nonempty.");
+        return new(Node with { DeclaredColumns = declaration.MoveToImmutable() });
+    }
+
+    /// <summary>Declares schema evidence that AFTER triggers or rules for the given events cannot change or remove the returned row.</summary>
+    public Table WithFinalRowImage(bool afterInsert, bool afterUpdate) =>
+        new(Node with { InsertImageIsFinal = afterInsert, UpdateImageIsFinal = afterUpdate });
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type) => Column(name, type, null);
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type, string? conversionId) =>
-        new(type, new ColumnNode(Id, new SqlName([name]), type.Descriptor, conversionId), Captured);
+        new(type, new ColumnNode(Id, new SqlName([name]), type.Descriptor, conversionId), Captured,
+            Node.Alias is null ? Node.Name : null);
 }

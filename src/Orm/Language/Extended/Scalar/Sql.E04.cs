@@ -723,4 +723,504 @@ public static partial class Sql
     public static Field<int?> BinaryPositionNullable(Field<byte[]?> source, Field<byte[]?> search, Field<int?> start) =>
         ScalarFunctions.Create(FunctionId.BinaryPosition, SqlTypes.NullableInt32,
             source, search, start);
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorAesDecrypt(byte[] value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorAesDecrypt(Field<byte[]> value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorAesDecrypt(byte[] value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), key);
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorAesDecrypt(Field<byte[]> value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesDecryptNullable(byte[]? value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesDecryptNullable(Field<byte[]?> value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesDecryptNullable(byte[]? value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), key);
+
+    /// <summary>Constructs the SQL VendorAesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesDecryptNullable(Field<byte[]?> value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesDecrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorAesEncrypt(byte[] value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorAesEncrypt(Field<byte[]> value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorAesEncrypt(byte[] value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), key);
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorAesEncrypt(Field<byte[]> value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesEncryptNullable(byte[]? value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesEncryptNullable(Field<byte[]?> value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesEncryptNullable(byte[]? value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), key);
+
+    /// <summary>Constructs the SQL VendorAesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorAesEncryptNullable(Field<byte[]?> value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorAesEncrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorCompress operation.</summary>
+    public static Field<byte[]?> VendorCompress(byte[] value) =>
+        ScalarFunctions.Create(FunctionId.VendorCompress, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorCompress operation.</summary>
+    public static Field<byte[]?> VendorCompress(Field<byte[]> value) =>
+        ScalarFunctions.Create(FunctionId.VendorCompress, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorCompress operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorCompressNullable(byte[]? value) =>
+        ScalarFunctions.Create(FunctionId.VendorCompress, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorCompress operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorCompressNullable(Field<byte[]?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorCompress, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorDecode operation.</summary>
+    public static Field<byte[]> VendorDecode(byte[] value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.Binary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDecode operation.</summary>
+    public static Field<byte[]> VendorDecode(Field<byte[]> value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.Binary,
+            value, ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDecode operation.</summary>
+    public static Field<byte[]> VendorDecode(byte[] value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.Binary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), key);
+
+    /// <summary>Constructs the SQL VendorDecode operation.</summary>
+    public static Field<byte[]> VendorDecode(Field<byte[]> value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.Binary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorDecode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDecodeNullable(byte[]? value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDecode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDecodeNullable(Field<byte[]?> value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDecode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDecodeNullable(byte[]? value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), key);
+
+    /// <summary>Constructs the SQL VendorDecode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDecodeNullable(Field<byte[]?> value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDecode, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorDesDecrypt(byte[] value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorDesDecrypt(Field<byte[]> value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesDecryptNullable(byte[]? value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesDecryptNullable(Field<byte[]?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorDesDecrypt(byte[] value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorDesDecrypt(Field<byte[]> value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorDesDecrypt(byte[] value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), key);
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation.</summary>
+    public static Field<byte[]?> VendorDesDecrypt(Field<byte[]> value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesDecryptNullable(byte[]? value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesDecryptNullable(Field<byte[]?> value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesDecryptNullable(byte[]? value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), key);
+
+    /// <summary>Constructs the SQL VendorDesDecrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesDecryptNullable(Field<byte[]?> value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesDecrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorDesEncrypt(byte[] value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorDesEncrypt(Field<byte[]> value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesEncryptNullable(byte[]? value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesEncryptNullable(Field<byte[]?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorDesEncrypt(byte[] value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorDesEncrypt(Field<byte[]> value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorDesEncrypt(byte[] value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), key);
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation.</summary>
+    public static Field<byte[]?> VendorDesEncrypt(Field<byte[]> value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesEncryptNullable(byte[]? value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesEncryptNullable(Field<byte[]?> value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesEncryptNullable(byte[]? value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), key);
+
+    /// <summary>Constructs the SQL VendorDesEncrypt operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorDesEncryptNullable(Field<byte[]?> value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorDesEncrypt, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorEncode operation.</summary>
+    public static Field<byte[]> VendorEncode(byte[] value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.Binary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorEncode operation.</summary>
+    public static Field<byte[]> VendorEncode(Field<byte[]> value, byte[] key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.Binary,
+            value, ExpressionOperand.Capture(key, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorEncode operation.</summary>
+    public static Field<byte[]> VendorEncode(byte[] value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.Binary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), key);
+
+    /// <summary>Constructs the SQL VendorEncode operation.</summary>
+    public static Field<byte[]> VendorEncode(Field<byte[]> value, Field<byte[]> key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.Binary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorEncode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorEncodeNullable(byte[]? value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorEncode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorEncodeNullable(Field<byte[]?> value, byte[]? key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(key, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorEncode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorEncodeNullable(byte[]? value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), key);
+
+    /// <summary>Constructs the SQL VendorEncode operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorEncodeNullable(Field<byte[]?> value, Field<byte[]?> key) =>
+        ScalarFunctions.Create(FunctionId.VendorEncode, SqlTypes.NullableBinary,
+            value, key);
+
+    /// <summary>Constructs the SQL VendorPassword operation.</summary>
+    public static Field<byte[]> VendorPassword(byte[] value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.Binary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorPassword operation.</summary>
+    public static Field<byte[]> VendorPassword(Field<byte[]> value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.Binary,
+            value);
+
+    /// <summary>Constructs the SQL VendorPassword operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorPasswordNullable(byte[]? value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorPassword operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorPasswordNullable(Field<byte[]?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorPassword operation.</summary>
+    public static Field<string> VendorPassword(string value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL VendorPassword operation.</summary>
+    public static Field<string> VendorPassword(Field<string> value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.Text,
+            value);
+
+    /// <summary>Constructs the SQL VendorPassword operation for nullable operands.</summary>
+    public static Field<string?> VendorPasswordNullable(string? value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL VendorPassword operation for nullable operands.</summary>
+    public static Field<string?> VendorPasswordNullable(Field<string?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorPassword, SqlTypes.NullableText,
+            value);
+
+    /// <summary>Constructs the SQL VendorSha1 operation.</summary>
+    public static Field<byte[]> VendorSha1(byte[] value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.Binary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorSha1 operation.</summary>
+    public static Field<byte[]> VendorSha1(Field<byte[]> value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.Binary,
+            value);
+
+    /// <summary>Constructs the SQL VendorSha1 operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorSha1Nullable(byte[]? value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorSha1 operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorSha1Nullable(Field<byte[]?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorSha1 operation.</summary>
+    public static Field<string> VendorSha1(string value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL VendorSha1 operation.</summary>
+    public static Field<string> VendorSha1(Field<string> value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.Text,
+            value);
+
+    /// <summary>Constructs the SQL VendorSha1 operation for nullable operands.</summary>
+    public static Field<string?> VendorSha1Nullable(string? value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL VendorSha1 operation for nullable operands.</summary>
+    public static Field<string?> VendorSha1Nullable(Field<string?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorSha1, SqlTypes.NullableText,
+            value);
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<byte[]?> VendorSha2(byte[] value, int hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), ExpressionOperand.Capture(hashLength, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<byte[]?> VendorSha2(Field<byte[]> value, int hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(hashLength, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<byte[]?> VendorSha2(byte[] value, Field<int> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary), hashLength);
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<byte[]?> VendorSha2(Field<byte[]> value, Field<int> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            value, hashLength);
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorSha2Nullable(byte[]? value, int? hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), ExpressionOperand.Capture(hashLength, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorSha2Nullable(Field<byte[]?> value, int? hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            value, ExpressionOperand.Capture(hashLength, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorSha2Nullable(byte[]? value, Field<int?> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary), hashLength);
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorSha2Nullable(Field<byte[]?> value, Field<int?> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableBinary,
+            value, hashLength);
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<string?> VendorSha2(string value, int hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(hashLength, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<string?> VendorSha2(Field<string> value, int hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            value, ExpressionOperand.Capture(hashLength, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<string?> VendorSha2(string value, Field<int> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.Text), hashLength);
+
+    /// <summary>Constructs the SQL VendorSha2 operation.</summary>
+    public static Field<string?> VendorSha2(Field<string> value, Field<int> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            value, hashLength);
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<string?> VendorSha2Nullable(string? value, int? hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(hashLength, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<string?> VendorSha2Nullable(Field<string?> value, int? hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            value, ExpressionOperand.Capture(hashLength, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<string?> VendorSha2Nullable(string? value, Field<int?> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), hashLength);
+
+    /// <summary>Constructs the SQL VendorSha2 operation for nullable operands.</summary>
+    public static Field<string?> VendorSha2Nullable(Field<string?> value, Field<int?> hashLength) =>
+        ScalarFunctions.Create(FunctionId.VendorSha2, SqlTypes.NullableText,
+            value, hashLength);
+
+    /// <summary>Constructs the SQL VendorUncompress operation.</summary>
+    public static Field<byte[]?> VendorUncompress(byte[] value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompress, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorUncompress operation.</summary>
+    public static Field<byte[]?> VendorUncompress(Field<byte[]> value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompress, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorUncompress operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorUncompressNullable(byte[]? value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompress, SqlTypes.NullableBinary,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorUncompress operation for nullable operands.</summary>
+    public static Field<byte[]?> VendorUncompressNullable(Field<byte[]?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompress, SqlTypes.NullableBinary,
+            value);
+
+    /// <summary>Constructs the SQL VendorUncompressedLength operation.</summary>
+    public static Field<int> VendorUncompressedLength(byte[] value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompressedLength, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Binary));
+
+    /// <summary>Constructs the SQL VendorUncompressedLength operation.</summary>
+    public static Field<int> VendorUncompressedLength(Field<byte[]> value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompressedLength, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL VendorUncompressedLength operation for nullable operands.</summary>
+    public static Field<int?> VendorUncompressedLengthNullable(byte[]? value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompressedLength, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableBinary));
+
+    /// <summary>Constructs the SQL VendorUncompressedLength operation for nullable operands.</summary>
+    public static Field<int?> VendorUncompressedLengthNullable(Field<byte[]?> value) =>
+        ScalarFunctions.Create(FunctionId.VendorUncompressedLength, SqlTypes.NullableInt32,
+            value);
 }

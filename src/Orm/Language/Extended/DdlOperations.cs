@@ -77,7 +77,8 @@ public static partial class DdlOperations
     private static DdlBuilder<D.Alter, O> AlterAction<O>(DdlBuilder<D.Alter, O> builder, DdlAction action,
         ParameterValues? captures = null)
     {
-        Require(builder.Node.Actions.IsEmpty, "A single-action ALTER already has a selected action.");
+        Require(builder.Node.Actions.IsEmpty || builder.Node.Object == DdlObject.View &&
+            builder.Node.Actions is [DefineView { As: null }], "A single-action ALTER already has a selected action.");
         return With(builder, action, captures);
     }
 
@@ -140,6 +141,7 @@ public static partial class DdlOperations
             _ => false
         };
         if (!valid) throw Invalid("An incomplete or incompatible action cannot form this DDL command.");
+        ValidateDomainScope(complete, node.Object == DdlObject.Domain, node.DeclaredDomainBaseType);
         switch (complete)
         {
             case DefineTable t:

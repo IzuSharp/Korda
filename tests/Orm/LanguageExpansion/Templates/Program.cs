@@ -16,6 +16,7 @@ var children = new[] { SqlTemplatePart.From(first), SqlTemplatePart.From(second)
 var declared = Sql.Fragment(sqlite, "{1} - ({0} + {0}) + length('?{9}') /* ? {4} */", children);
 children[0] = children[1];
 var scalar = declared.AsField(SqlTypes.Int32);
+Check(SqlSemanticBuilder.RelationalFieldType(scalar.Node) == SqlTypes.Int32.Descriptor, "Relational type validation lost the declared field descriptor.");
 var writer = new FixtureWriter(sqlite);
 writer.Visit(scalar.Node, 0);
 Check(writer.Slots.SequenceEqual([secondSlot, firstSlot, firstSlot]), "Physical occurrences lost lexical order or repeated slot identity.");
@@ -30,6 +31,37 @@ Check(nestedWriter.Slots.SequenceEqual(writer.Slots.Concat(writer.Slots)), "Nest
 Reject("KORM-DIALECT-001", () => new FixtureWriter(postgres).Visit(scalar.Node, 0));
 Reject("KORM-DIALECT-001", () => new FixtureWriter(sqlite with { MinimumVersion = new(4, 0) }).Visit(scalar.Node, 0));
 var table = Table.Define(new SqlName(["data"]));
+var shape = ResultShape.Flat([new(0, "value", SqlTypes.Int32.Descriptor)]);
+var tableFragment = Sql.Fragment(sqlite, "(SELECT {0} AS value UNION ALL SELECT {0})", SqlTemplatePart.From(first));
+var relation = tableFragment.AsTable("q\"rows", shape);
+var alias = tableFragment.AsTable("other", shape);
+Check(relation.Id != alias.Id && relation.Shape == shape, "Declared relation aliases reused a lexical ID.");
+var bare = Sql.Fragment(sqlite, "sqlite_schema").AsTable("catalog", ResultShape.Flat([new(0, "name", SqlTypes.Text.Descriptor)]));
+var bareWriter = new FixtureWriter(sqlite);
+bareWriter.Visit(bare.Node, 0);
+Check(bareWriter.ToString() == "sqlite_schema AS \"catalog\"", "A bare table name was wrapped as a scalar expression.");
+File.WriteAllText(args[0] + ".bare", "SELECT count(name) FROM " + bareWriter);
+var sequential = new FixtureWriter(sqlite);
+sequential.Visit(Sql.Fragment(sqlite, ":same - :same", SqlTemplatePart.From(second), SqlTemplatePart.From(first)).AsField(SqlTypes.Int32).Node, 0);
+Check(sequential.Slots.SequenceEqual([secondSlot, firstSlot]), "Repeated named hole text was deduplicated.");
+BadShape(() => tableFragment.AsTable("r", ResultShape.Flat([new(0, "value", SqlTypes.Int32.Descriptor), new(1, "value", SqlTypes.Text.Descriptor)])));
+BadShape(() => tableFragment.AsTable("r", ResultShape.Flat([new(2, "value", SqlTypes.Int32.Descriptor)])));
+var column = relation.Column("value", SqlTypes.Int32);
+QueryValidator.Validate(Sql.Select(column).From(relation).Node);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(column).From(alias).Node));
+Reject("KORM-MAP-002", () => relation.Column("missing", SqlTypes.Int32));
+Reject("KORM-QUERY-002", () => relation.Column("value", SqlTypes.Text));
+Reject("KORM-QUERY-002", () => tableFragment.AsTable("empty", ResultShape.Flat([])));
+var correlated = Sql.Fragment(postgres, "(SELECT {0} AS value)", SqlTemplatePart.From(table.Column("number", SqlTypes.Int32))).AsTable("r", shape);
+var left = Sql.Select(correlated.Column("value", SqlTypes.Int32)).From(table);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(left.CrossJoin(correlated).Node));
+QueryValidator.Validate(left.Join(correlated, Sql.True(), JoinKind.LateralInner).Node);
+var tableWriter = new FixtureWriter(sqlite);
+tableWriter.Visit(relation.Node, 0);
+Check(tableWriter.Slots.SequenceEqual([firstSlot, firstSlot]) && ReferenceEquals(new ExpansionTree().Visit(relation.Node), relation.Node),
+    "Relation fragment lost occurrences or changed on a no-op lowering.");
+Check(tableWriter.ToString() == "(SELECT ?1 AS value UNION ALL SELECT ?2) AS \"q\"\"rows\"", "Incorrect declared relation SQL or alias quoting.");
+File.WriteAllText(args[0] + ".table", "SELECT sum(value) FROM " + tableWriter);
 var foreign = Sql.Fragment(sqlite, "{0}", SqlTemplatePart.From(table.Column("number", SqlTypes.Int32))).AsField(SqlTypes.Int32);
 QueryValidator.Validate(Sql.Select(foreign).From(table).Node);
 Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(foreign).Node));
@@ -78,6 +110,12 @@ static SqlProfile RegisteredProfile(string path, DatabaseFamily family)
 }
 static SqlProfile Profile(DatabaseFamily family) => new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered, ImmutableDictionary<string, string>.Empty);
 static void Check(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
+static void BadShape(Action action)
+{
+    try { action(); }
+    catch (ArgumentException error) when (error.Data["KordaCode"] is string) { return; }
+    throw new InvalidOperationException("Malformed declared shape was accepted.");
+}
 static void Reject(string code, Action action)
 {
     try { action(); }
@@ -94,6 +132,7 @@ internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
     public void Visit(SqlNode node, int precedence)
     {
         if (node is ParameterNode p) Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
+        else if (node is SqlFragmentTableNode relation) SqlFragmentWriter.WriteTable(relation, this);
         else if (node is SqlFragmentNode fragment) SqlFragmentWriter.Write(fragment, this);
         else throw new InvalidOperationException("Unrecognised fixture node.");
     }
@@ -103,6 +142,6 @@ internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
         Slots.Add(slot);
         return "?" + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
-    public string Quote(SqlName name) => throw new NotSupportedException();
+    public string Quote(SqlName name) => string.Join(".", name.Segments.Select(segment => "\"" + segment.Replace("\"", "\"\"") + "\""));
     public override string ToString() => buffer.ToString();
 }

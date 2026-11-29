@@ -50,10 +50,13 @@ static class LoweringTests
         var templateWriter = new LockWriter(Pg);
         Expect(ExpansionSqlWriter.TryWrite(Sql.Fragment(Pg, "1").AsField(SqlTypes.Int32).Node, templateWriter,
             0, ExpansionCatalog.Describe(Pg)) && templateWriter.Text == "(1)", "Trusted fragment dispatch failed.");
+        WindowFrameSql();
         WindowAndDistinct();
         JoinsAndLocks();
+        ValuesAndJoins();
         TableFunctions();
         StarAndPaging();
+        CorrelatedAndSeekValues();
         Quantifiers();
         ProfileAndStages();
         Console.WriteLine("Native SQL expansion checks passed.");
@@ -73,6 +76,50 @@ static class LoweringTests
     }
 
     static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
+
+    static void WindowFrameSql()
+    {
+        var offset = Sql.Param("offset", SqlTypes.Int64);
+        var frame = Sql.Window().OrderBy(Id.Asc()).RowsBetween(WindowBound.Preceding(offset)).And(WindowBound.CurrentRow);
+        var writer = new FrameWriter(Pg);
+        Expect(ExpansionSqlWriter.TryWrite(frame.Node, writer, 0, ExpansionCatalog.Describe(Pg)) &&
+            writer.Text == "ORDER BY \"Id\" ASC ROWS BETWEEN $1 PRECEDING AND CURRENT ROW" &&
+            writer.Occurrences.SequenceEqual([(offset.Id, ParameterValueConstraint.NonNegativeInt64)]),
+            "Frame offset must carry its validated constraint through the active physical writer.");
+        var child = Sql.Window().OrderBy(Id.Asc()).As("base");
+        var derived = Sql.Window(child).Rows(WindowBound.Preceding(1)).As("dependent");
+        var named = new FrameWriter(Pg);
+        WindowSpecificationWriter.WriteDefinitions([derived.Node, child.Node], named);
+        Expect(named.Text.IndexOf("\"base\" AS", StringComparison.Ordinal) < named.Text.IndexOf("\"dependent\" AS", StringComparison.Ordinal) &&
+            named.Text.Contains("\"dependent\" AS (\"base\" ROWS", StringComparison.Ordinal),
+            "Window declaration order and copy semantics must reflect the dependency graph.");
+        var excluded = Sql.Window().OrderBy(Id.Asc()).GroupsBetween(WindowBound.Preceding(1), WindowBound.CurrentRow).Exclude(WindowExclusion.Ties);
+        var sqlite = new FrameWriter(Sqlite);
+        WindowSpecificationWriter.Write(excluded.Node, sqlite);
+        Expect(sqlite.Text.Contains("GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW EXCLUDE TIES", StringComparison.Ordinal),
+            "GROUPS and EXCLUDE must retain peer semantics.");
+        Reject(() => WindowSpecificationWriter.Write(excluded.Node, new FrameWriter(Maria)), "KORM-DIALECT-001");
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_FRAME_SQL") is { } path)
+            File.WriteAllText(path, "WITH x(\"Id\") AS (VALUES (1), (2), (2)), d AS (SELECT \"Id\", " +
+                "SUM(\"Id\") OVER (" + sqlite.Text + ") AS s FROM x) SELECT \"Id\", s FROM d ORDER BY 1, 2;");
+    }
+
+    private sealed class FrameWriter(SqlProfile profile) : ISqlWriter
+    {
+        private readonly System.Text.StringBuilder text = new();
+        public SqlProfile Profile => profile;
+        internal string Text => text.ToString();
+        internal List<(SlotId, ParameterValueConstraint)> Occurrences { get; } = [];
+        public void Write(string value) => text.Append(value);
+        public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+        public void Visit(SqlNode node, int precedence) => Write(Quote(((ColumnNode)node).Name));
+        public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        {
+            Occurrences.Add((slot, constraint));
+            return "$" + Occurrences.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+    }
 
     static void WindowAndDistinct()
     {
@@ -133,6 +180,90 @@ static class LoweringTests
         Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)wait.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
         var left = Sql.Select(AuthorId).From(AuthorTable).Join(Book, filter, JoinKind.Left).ForUpdate(Book);
         Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)left.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
+    }
+
+    static void ValuesAndJoins()
+    {
+        var row = Sql.Row(Sql.Value(2, SqlTypes.Int32), Sql.Value("two", SqlTypes.Text));
+        var inputs = new[] { row, row, Sql.Row(Sql.Value(4, SqlTypes.Int32), Sql.Value("four", SqlTypes.Text)) };
+        var values = Sql.Values(inputs);
+        inputs[0] = null!;
+        Expect(values.Node.Query is SetNode { Operation: SetOperationKind.UnionAll } &&
+            values.Shape.Columns.Select(c => c.Alias).SequenceEqual(["c1", "c2"]), "VALUES lost duplicate-preserving set or positional names.");
+        QueryValidator.Validate(Sql.Select(values.Column("c2", SqlTypes.Text)).From(values).Node);
+        var dynamicRow = Sql.Row(new IField[] { Id, Price });
+        Reject(() => Sql.Values(dynamicRow, Sql.Row(new IField[] { Id })), "KORM-QUERY-002");
+        Reject(() => Sql.Values(Array.Empty<RowExpression<int>>()), "KORM-QUERY-002");
+        var pair = Sql.JoinColumns(Id, AuthorId);
+        var select = Sql.Select(Id).From(Book);
+        var join = select.JoinUsing(AuthorTable, JoinKind.Left, pair);
+        QueryValidator.Validate(join.Node);
+        var part = ((SelectNode)join.Node).Joins.Single();
+        var output = new JoinWriter(Pg);
+        Expect(ExpansionSqlWriter.TryWrite(part, output, 0, ExpansionCatalog.Describe(Pg)) &&
+            output.Text == " LEFT JOIN \"Author\" USING (\"Id\")", "USING must use structural common names.");
+        var foreign = Sql.ForeignKey(Author).References(AuthorTable, AuthorId);
+        var keyed = select.JoinOnKey(AuthorTable, foreign);
+        QueryValidator.Validate(keyed.Node);
+        var resolved = ((SelectNode)keyed.Node).Joins.Single();
+        var keyWriter = new JoinWriter(Pg);
+        JoinClauseWriter.Write(resolved, keyWriter);
+        Expect(keyWriter.Text == " JOIN \"Author\" ON (\"Book\".\"AuthorId\" = \"Author\".\"Id\")" &&
+            resolved.Constraint is { Constraint: RelationJoinConstraint.Key, Keys.Length: 1 },
+            "Foreign-key metadata must resolve both relation identities and generate the correct ON predicate.");
+        QueryValidator.Validate(Sql.Select(AuthorId).From(AuthorTable).JoinOnKey(Book, foreign).Node);
+        Reject(() => select.JoinOnKey(AuthorTable), "KORM-QUERY-002");
+        Reject(() => select.JoinOnKey(AuthorTable, foreign, foreign), "KORM-QUERY-002");
+        Reject(() => select.JoinOnKey(AuthorTable.As("unbound"), foreign), "KORM-QUERY-002");
+        var multiple = Sql.ForeignKey(Author, Id).References(AuthorTable, AuthorId, AuthorTable.Column("BookId", SqlTypes.Int32));
+        var compound = ((SelectNode)select.JoinOnKey(AuthorTable, multiple).Node).Joins.Single().Constraint!;
+        Expect(compound.Keys.Length == 2 && compound.Predicate is JunctionNode { Operation: BooleanKind.And },
+            "Compound ON KEY must preserve declared key order and every equality.");
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_KEY_SQL") is { } keyPath)
+            File.WriteAllText(keyPath, "WITH \"Book\"(\"AuthorId\") AS (VALUES (1), (2)), \"Author\"(\"Id\") AS (VALUES (2), (2)) " +
+                "SELECT COUNT(*) FROM \"Book\"" + keyWriter.Text + ";");
+        Reject(() => select.JoinUsing(AuthorTable, JoinKind.Left, pair, pair), "KORM-QUERY-002");
+        Reject(() => Sql.JoinColumns(Price, AuthorId), "KORM-QUERY-002");
+        Reject(() => Sql.Select(AuthorId).From(AuthorTable).JoinUsing(Book, JoinKind.Inner, pair), "KORM-SCOPE-001");
+        foreach (var kind in new[]{ JoinKind.NaturalInner, JoinKind.NaturalLeft, JoinKind.NaturalRight, JoinKind.NaturalFull, JoinKind.Cross })
+        {
+            Reject(() => select.Join(AuthorTable, Sql.True(), kind), "KORM-QUERY-002");
+            if (kind == JoinKind.Cross) continue;
+            var natural = select.NaturalJoin(AuthorTable, kind);
+            QueryValidator.Validate(natural.Node);
+            var writer = new JoinWriter(Sqlite);
+            var node = ((SelectNode)natural.Node).Joins.Single();
+            JoinClauseWriter.Write(node, writer);
+            Expect(writer.Text.StartsWith(" NATURAL ", StringComparison.Ordinal), "Natural join carried an ON clause.");
+            if (kind == JoinKind.NaturalFull) Reject(() => JoinClauseWriter.Write(node, new JoinWriter(Maria)), "KORM-DIALECT-001");
+        }
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_JOIN_SQL") is { } path)
+            File.WriteAllText(path, "WITH \"Book\"(\"Id\") AS (VALUES (1), (2)), \"Author\"(\"Id\") AS (VALUES (2), (2)) " +
+                "SELECT \"Book\".\"Id\", COUNT(\"Author\".\"Id\") FROM \"Book\"" + output.Text + " GROUP BY \"Book\".\"Id\" ORDER BY 1;");
+    }
+
+    private sealed class JoinWriter(SqlProfile profile) : ISqlWriter
+    {
+        private readonly System.Text.StringBuilder text = new();
+        internal string Text => text.ToString();
+        public SqlProfile Profile => profile;
+        public void Write(string value) => text.Append(value);
+        public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+        public void Visit(SqlNode child, int precedence)
+        {
+            switch (child)
+            {
+                case TableNode table: Write(Quote(table.Name)); break;
+                case ColumnNode column:
+                    Write(Quote(column.Relation == Book.Id ? Book.Node.Name : AuthorTable.Node.Name));
+                    Write("."); Write(Quote(column.Name)); break;
+                case CompareNode { Comparison: ComparisonKind.Eq } eq:
+                    Write("("); Visit(eq.Left, 0); Write(" = "); Visit(eq.Right, 0); Write(")"); break;
+                default: throw new InvalidOperationException();
+            }
+        }
+        public void VisitCore(SqlNode child, int precedence) => Visit(child, precedence);
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) => throw new InvalidOperationException();
     }
 
     static void TableFunctions()
@@ -220,6 +351,60 @@ static class LoweringTests
         var setRange = (SelectNode)Before(set.SeekAfter(Sql.Value(1, SqlTypes.Int32)).Node, Pg);
         Expect(setRange.From is DerivedTableNode { Query: SetNode }, "A compound cursor must page the set result.");
         QueryValidator.Validate(setRange);
+    }
+
+    static void CorrelatedAndSeekValues()
+    {
+        var left = Sql.Select(Id).From(Book).Limit(1);
+        var right = Sql.Select(AuthorId).From(AuthorTable).Limit(1);
+        var plain = left.Compare(ComparisonKind.Eq, right);
+        Expect(plain.Node is CompareNode { Left: ScalarSubqueryNode l, Right: ScalarSubqueryNode r } &&
+            l.ResultType == SqlTypes.NullableInt32.Descriptor && r.ResultType == l.ResultType,
+            "An empty scalar query must contribute nullable operands on both sides of a comparison.");
+        QueryValidator.Validate(Sql.Select(Sql.Literal(1, SqlTypes.Int32)).Where(plain).Node);
+        var quantified = left.Compare(ComparisonKind.Gt, Sql.Any(right));
+        Expect(quantified.Node is QuantifiedComparisonNode { Source: ComparisonSource.Query, Left: ScalarSubqueryNode },
+            "A scalar SELECT with ANY must retain both original query boundaries.");
+        Expect(left.Compare(ComparisonKind.Ge, Id).Node is CompareNode { Left: ScalarSubqueryNode, Right: ColumnNode },
+            "A typed field must retain its original correlation identity.");
+        Reject(() => new QueryScalarWriter(Sqlite).Visit(Sql.Scalar(Sql.Select(Id).From(Book)).Node, 0), "KORM-DIALECT-006");
+        var expected = Sql.Scalar(right.LimitLiteral(1));
+        var writer = new QueryScalarWriter(Sqlite);
+        writer.Visit(expected.Node, 0);
+        Expect(writer.Text == "(SELECT 1)", "The scalar must produce one parenthesized SQL subquery.");
+        var exists = new QueryScalarWriter(Pg);
+        exists.Visit(Sql.Exists(left).Node, 0);
+        Expect(exists.Text == "EXISTS (SELECT 1)", "EXISTS must preserve its query grouping.");
+
+        var page = Sql.Select(Id, Price).From(Book).OrderBy(Id.Asc(), Price.Desc());
+        var sought = page.SeekAfter(2, 4);
+        var keys = ((SelectNode)sought.Node).Seek!.Keys;
+        Expect(keys is [ParameterNode a, ParameterNode b] && a.Slot != b.Slot, "Raw cursor components need distinct captured slots.");
+        var mixed = page.SeekBefore(2, Id);
+        Expect(((SelectNode)mixed.Node).Seek!.Keys[1] == Id.Node, "A typed field cannot become an erased CLR capture.");
+        Reject(() => page.SeekAfter("2", "4"), "KORM-QUERY-002");
+        Reject(() => page.SeekValues(false, 2), "KORM-QUERY-002");
+        var dynamic = page.SeekValues(false, 2, 4);
+        Expect(((SelectNode)dynamic.Node).Seek!.Keys.Length == 2, "Runtime-degree cursor must consume the declared order.");
+        var unprojected = Sql.Select(Id).From(Book).OrderBy(Price.Asc());
+        Expect(((SelectNode)unprojected.SeekAfter(3).Node).Seek!.Keys[0] is ParameterNode, "Nonprojected predefined order type should bind.");
+        Reject(() => unprojected.SeekValues(false, 3), "KORM-TYPE-003");
+    }
+
+    private sealed class QueryScalarWriter(SqlProfile profile) : ISqlWriter
+    {
+        private readonly System.Text.StringBuilder text = new();
+        public SqlProfile Profile => profile;
+        internal string Text => text.ToString();
+        public void Write(string value) => text.Append(value);
+        public void Visit(SqlNode node, int precedence)
+        {
+            if (node is QueryNode) Write("SELECT 1");
+            else if (!ExpansionSqlWriter.TryWrite(node, this, precedence, ExpansionCatalog.Describe(profile))) throw new InvalidOperationException();
+        }
+        public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
+        public string Quote(SqlName name) => throw new InvalidOperationException();
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) => throw new InvalidOperationException();
     }
 
     static void Quantifiers()

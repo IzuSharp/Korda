@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 /// <summary>Keyset pagination using the direction, identity and NULL policy of each ORDER BY key.</summary>
-public static class SeekOperations
+public static partial class SeekOperations
 {
     /// <summary>Starts strictly after the specified ordered values.</summary>
     public static Query<T> Seek<T>(this Query<T> query, params IField[] values) => SeekAfter(query, values);

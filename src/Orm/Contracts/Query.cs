@@ -1,8 +1,12 @@
 namespace Korda.Orm;
 
 /// <summary>A typed immutable query expression.</summary>
-public sealed class Query<TRow>
+public sealed class Query<TRow> : IStatementPart
 {
+    SqlNode IStatementPart.StatementNode => Node;
+    ParameterValues IStatementPart.StatementCaptures => Captured;
+    ResultShape? IStatementPart.DeclaredResult => Projection.Shape;
+
     /// <summary>The fields and shape produced by this operation.</summary>
     public Projection<TRow> Projection { get; }
     internal QueryNode Node { get; }

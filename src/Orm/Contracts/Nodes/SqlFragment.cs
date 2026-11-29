@@ -12,3 +12,6 @@ internal sealed record SqlFragmentNode(SqlProfile Profile, ImmutableArray<string
     public ImmutableArray<int> Slots { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Slots);
     public ImmutableArray<SqlNode> Children { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Children);
 }
+
+internal sealed record SqlFragmentTableNode(SqlFragmentNode Fragment, RelationId Relation, string Alias, ResultShape Shape)
+    : SqlNode(NodeKind.SqlFragmentTable);

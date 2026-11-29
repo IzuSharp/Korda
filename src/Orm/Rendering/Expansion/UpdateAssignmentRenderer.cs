@@ -34,7 +34,9 @@ internal static class UpdateAssignmentRenderer
 
         void Scalar(AssignmentNode assignment)
         {
-            writer.Write(writer.Quote(assignment.Target.Name));
+            if (!command.From.IsEmpty && writer.Profile.Family is (DatabaseFamily.MySql or DatabaseFamily.MariaDb))
+                writer.Visit(assignment.Target, 0);
+            else writer.Write(writer.Quote(assignment.Target.Name));
             writer.Write(" = ");
             if (assignment.Value is QueryNode query) Subquery(query);
             else writer.Visit(assignment.Value, 0);

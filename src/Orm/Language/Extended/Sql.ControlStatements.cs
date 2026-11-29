@@ -21,18 +21,42 @@ public sealed class RoutineParameter<T>
     /// <summary>Gets the exact SQL and CLR descriptor.</summary>
     public SqlType<T> Type { get; }
     /// <summary>Gets the declared direction.</summary>
-    public RoutineParameterMode Mode { get; }
+    public RoutineParameterMode Mode => Metadata.Mode;
+    /// <summary>Gets the metadata consumed by routine registration and catalogue generation.</summary>
+    public RoutineParameterMetadata Metadata { get; }
+    /// <summary>Gets whether the declaration supplies a default value.</summary>
+    public bool IsDefaulted => Metadata.IsDefaulted;
+    /// <summary>Gets whether the source declaration was unnamed.</summary>
+    public bool IsUnnamed => Metadata.IsUnnamed;
 
-    internal RoutineParameter(SqlName name, SqlType<T> type, RoutineParameterMode mode) =>
-        (Name, Type, Mode) = (name ?? throw new ArgumentNullException(nameof(name)), type ?? throw new ArgumentNullException(nameof(type)), mode);
+    internal RoutineParameter(SqlName name, SqlType<T> type, RoutineParameterMode mode)
+    {
+        Name = name ?? throw new ArgumentNullException(nameof(name));
+        Type = type ?? throw new ArgumentNullException(nameof(type));
+        Metadata = new(name, type.Descriptor, mode, false, false);
+    }
 }
 
 /// <summary>A static SQL statement that can be composed into an anonymous block.</summary>
-public class SqlStatement
+public class SqlStatement : IStatementPart
 {
+    SqlNode IStatementPart.StatementNode => Node;
+    ParameterValues IStatementPart.StatementCaptures => Captured;
+    ResultShape? IStatementPart.DeclaredResult => null;
+
     internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }
     internal SqlStatement(SqlNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+}
+
+/// <summary>An immutable anonymous block and the original ordered statement handles it contains.</summary>
+public sealed class SqlBlock : SqlStatement
+{
+    /// <summary>Gets the ordered statements with their own original captures.</summary>
+    public ImmutableArray<SqlStatement> Statements { get; }
+
+    internal SqlBlock(StatementBlockNode node, ParameterValues captured, ImmutableArray<SqlStatement> statements)
+        : base(node, captured) => Statements = statements;
 }
 
 /// <summary>A rollback statement with an optional savepoint target.</summary>
@@ -136,20 +160,22 @@ public static partial class Sql
     public static SqlStatement Statement(Mutation mutation) => new(mutation.Node, mutation.Captured);
 
     /// <summary>Constructs one anonymous SQL block containing the supplied statements in source order.</summary>
-    public static SqlStatement Begin(params SqlStatement[] statements) => Begin((IEnumerable<SqlStatement>)statements);
+    public static SqlBlock Begin(params SqlStatement[] statements) => Begin((IEnumerable<SqlStatement>)statements);
 
     /// <summary>Freezes a single enumeration of static statements into an anonymous block.</summary>
-    public static SqlStatement Begin(IEnumerable<SqlStatement> statements)
+    public static SqlBlock Begin(IEnumerable<SqlStatement> statements)
     {
         ArgumentNullException.ThrowIfNull(statements);
         var nodes = ImmutableArray.CreateBuilder<SqlNode>();
+        var handles = ImmutableArray.CreateBuilder<SqlStatement>();
         var captures = ParameterValues.Empty;
         foreach (var statement in statements)
         {
             ArgumentNullException.ThrowIfNull(statement);
             nodes.Add(statement.Node);
+            handles.Add(statement);
             captures = ParameterValues.MergeCaptured(captures, statement.Captured);
         }
-        return new(new StatementBlockNode(nodes.ToImmutable()), captures);
+        return new(new StatementBlockNode(nodes.ToImmutable()), captures, handles.ToImmutable());
     }
 }

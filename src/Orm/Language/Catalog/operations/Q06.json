@@ -1289,12 +1289,46 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.SelectGroupByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectGroupByStep.java",
+      "Symbol": "org.jooq.SelectGroupByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectHavingStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.Cube",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Cube",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "GroupField",
+        "UOperator1<UnmodifiableList<? extends FieldOrRow>, Cube>"
+      ]
     },
     {
       "Id": "qom.EmptyGroupingSet",
@@ -1302,7 +1336,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.EmptyGroupingSet",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "GroupField",
+        "UEmpty"
+      ]
     },
     {
       "Id": "qom.GroupingSets",
@@ -1310,7 +1349,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.GroupingSets",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "GroupField",
+        "UOperator1<UnmodifiableList<? extends UnmodifiableList<? extends FieldOrRow>>, GroupingSets>"
+      ]
     },
     {
       "Id": "qom.Rollup",
@@ -1318,7 +1362,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Rollup",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "GroupField",
+        "UOperator1<UnmodifiableList<? extends FieldOrRow>, Rollup>"
+      ]
     },
     {
       "Id": "renderer.Cube",

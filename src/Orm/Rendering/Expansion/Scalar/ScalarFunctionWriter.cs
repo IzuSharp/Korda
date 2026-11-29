@@ -8,10 +8,11 @@ internal static class ScalarFunctionWriter
     // A missing grammar within an owned operation fails closed before visiting any operand.
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (TemporalPartWriter.TryWrite(node, writer)) return true;
         if (ScalarFunctions.Signature(node.Function) is not { } spec) return false;
         var args = node.Arguments;
         var family = writer.Profile.Family;
-        if (args.Length < spec.MinimumArguments || args.Length > spec.Inputs.Length || node.Distinct)
+        if (args.Length < spec.MinimumArguments || !spec.Variadic && args.Length > spec.Inputs.Length || node.Distinct)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "Invalid scalar function argument list.");
         bool postgres = family == DatabaseFamily.PostgreSql;
         bool sqlite = family == DatabaseFamily.Sqlite;
@@ -52,6 +53,29 @@ internal static class ScalarFunctionWriter
 
         switch (node.Function)
         {
+            case FunctionId.VendorAesDecrypt or FunctionId.VendorAesEncrypt when mysql:
+                if (!writer.Profile.Settings.TryGetValue("block_encryption_mode", out var mode) || mode != "aes-128-ecb")
+                    throw Unimplemented();
+                Call(node.Function == FunctionId.VendorAesEncrypt ? "AES_ENCRYPT" : "AES_DECRYPT"); break;
+            case FunctionId.VendorCompress or FunctionId.VendorUncompress or FunctionId.VendorUncompressedLength when mysql:
+                if (!writer.Profile.Settings.TryGetValue("have_compress", out var compression) || compression != "YES") throw Unimplemented();
+                Call(node.Function switch { FunctionId.VendorCompress => "COMPRESS", FunctionId.VendorUncompress => "UNCOMPRESS", _ => "UNCOMPRESSED_LENGTH" }); break;
+            case FunctionId.VendorDesDecrypt or FunctionId.VendorDesEncrypt when family == DatabaseFamily.MariaDb:
+                Call(node.Function == FunctionId.VendorDesDecrypt ? "DES_DECRYPT" : "DES_ENCRYPT"); break;
+            case FunctionId.VendorDecode or FunctionId.VendorEncode when family == DatabaseFamily.MariaDb:
+                Call(node.Function == FunctionId.VendorDecode ? "DECODE" : "ENCODE"); break;
+            case FunctionId.VendorPassword when family == DatabaseFamily.MariaDb:
+                if (!writer.Profile.Settings.TryGetValue("old_passwords", out var oldPasswords) || oldPasswords != "0")
+                    throw Unimplemented();
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql("CAST(");
+                Call("PASSWORD");
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql(" AS BINARY)");
+                break;
+            case FunctionId.VendorSha1 or FunctionId.VendorSha2 when mysql:
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql("CAST(");
+                Call(node.Function == FunctionId.VendorSha1 ? "SHA1" : "SHA2");
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql(" AS BINARY)");
+                break;
             case FunctionId.Acos: Call("ACOS"); break;
             case FunctionId.Asin: Call("ASIN"); break;
             case FunctionId.Atan: Call("ATAN"); break;
@@ -143,8 +167,29 @@ internal static class ScalarFunctionWriter
             case FunctionId.Lower: Call("LOWER"); break;
             case FunctionId.Upper: Call("UPPER"); break;
             case FunctionId.Md5 when !sqlite: Call("MD5"); break;
+            case FunctionId.ConcatWs when sqlite:
+                // SQLite 3.45's native CONCAT_WS skips empty strings as well as NULL.
+                Sql("(WITH ws_sep(s) AS MATERIALIZED (SELECT "); Arg(0);
+                Sql("), ws_values(i, v) AS MATERIALIZED (VALUES ");
+                for (int i = 1; i < args.Length; i++)
+                {
+                    if (i != 1) Sql(", ");
+                    Sql("("); Sql(i.ToString(System.Globalization.CultureInfo.InvariantCulture)); Sql(", "); Arg(i); Sql(")");
+                }
+                Sql(") SELECT CASE WHEN s IS NULL THEN NULL ELSE COALESCE(GROUP_CONCAT(v, s ORDER BY i), '') END FROM ws_sep CROSS JOIN ws_values)");
+                break;
+            case FunctionId.ConcatWs: Call("CONCAT_WS"); break;
+            case FunctionId.Concat when args.IsEmpty: Sql("NULL"); break;
+            case FunctionId.Concat when args.Length == 1: Arg(0); break;
+            case FunctionId.Concat when mysql: Call("CONCAT"); break;
             case FunctionId.Concat:
-                if (mysql) Call("CONCAT"); else Binary(" || "); break;
+                Sql("(");
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (i != 0) Sql(" || ");
+                    Arg(i);
+                }
+                Sql(")"); break;
             case FunctionId.SplitPart when postgres: Call("SPLIT_PART"); break;
             case FunctionId.SubstringIndex when mysql: Call("SUBSTRING_INDEX"); break;
             case FunctionId.Translate when postgres: Call("TRANSLATE"); break;
