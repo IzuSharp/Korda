@@ -27,7 +27,7 @@ public sealed class CteReference<T> : TableLike
         : base(node.Relation, node, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
-        ProjectedColumn.Create(Id, Shape, Captured, alias, type);
+        ProjectedColumn.Create(this, Node.Alias, Shape, alias, type);
 }
 
 /// <summary>An aliased subquery whose columns retain their projected types.</summary>
@@ -40,18 +40,19 @@ public sealed class DerivedTable<T> : TableLike
         : base(node.Relation, node, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
-        ProjectedColumn.Create(Id, Shape, Captured, alias, type);
+        ProjectedColumn.Create(this, Node.Alias, Shape, alias, type);
 }
 
 internal static class ProjectedColumn
 {
-    internal static Field<T> Create<T>(RelationId relation, ResultShape shape, ParameterValues captured,
+    internal static Field<T> Create<T>(TableLike owner, string qualifier, ResultShape shape,
         string alias, SqlType<T> type)
     {
         var column = shape.RequireColumn(alias);
         if (column.Type != type.Descriptor)
             throw new KordaOrmException("KORM-QUERY-002", "Column", "Projection type differs from the requested column type.");
-        return new(type, new ColumnNode(relation, new SqlName([alias]), column.Type, column.ConversionId), captured);
+        return new(type, new ColumnNode(owner.Id, new SqlName([alias]), column.Type, column.ConversionId),
+            owner.Captured, null, owner, new SqlName([qualifier]));
     }
 }
 

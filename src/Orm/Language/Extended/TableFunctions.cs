@@ -13,7 +13,7 @@ public sealed class TableFunction : TableLike
         Shape = ResultShape.Flat(node.Columns);
 
     /// <summary>Resolves a typed column of this function in its current scope.</summary>
-    public Field<T> Column<T>(string name, SqlType<T> type) => ProjectedColumn.Create(Id, Shape, Captured, name, type);
+    public Field<T> Column<T>(string name, SqlType<T> type) => ProjectedColumn.Create(this, Node.Alias, Shape, name, type);
 
     /// <summary>Creates a new relation identity with a new alias and optionally renamed columns.</summary>
     public TableFunction As(string alias, params string[] columns)
