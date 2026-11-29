@@ -82,15 +82,7 @@ public static class GroupingOperations
     public static ImmutableArray<IGroupField> GetGroupBy<T>(this Query<T> query)
     {
         var keys = SqlSemanticBuilder.GroupFields(query.Node);
-        return [.. keys.Select(key => (IGroupField)new GroupField(key, query.Captured.SelectCaptured(GroupSlots(key))))];
-    }
-
-    private static IEnumerable<SlotId> GroupSlots(SqlNode key)
-    {
-        if (key is ParameterNode p) yield return p.Slot;
-        if (key is InNode list) yield return list.ListSlot;
-        foreach (var child in QueryExpressions.Children(key))
-            foreach (var slot in GroupSlots(child)) yield return slot;
+        return [.. keys.Select(key => (IGroupField)new GroupField(key, query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(key))))];
     }
 
     /// <summary>Reads whether the SELECT eliminates duplicate grouping sets.</summary>
