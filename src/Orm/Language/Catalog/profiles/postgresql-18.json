@@ -10917,7 +10917,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.interval-day-second.exact.v1"
       ],
@@ -10934,7 +10934,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.interval-day-second.exact.v1"
       ],
@@ -28908,7 +28908,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentOffsetDateTime",
+      "AvailabilityId": "scalar.currentOffsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "postgresql.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -28923,7 +28939,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.timetz.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -29631,7 +29647,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.offsetDateTime",
+      "AvailabilityId": "scalar.offsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "postgresql.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29646,7 +29678,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.timetz.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -30174,7 +30206,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.timetz.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -30192,7 +30224,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.timetz.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -30210,7 +30242,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.timetz.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -31376,7 +31408,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.timetz.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -31412,7 +31444,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "postgresql.timetz.exact-provider-pending",
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],

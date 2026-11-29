@@ -10926,7 +10926,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "mysql.interval-day-second.micros.v1"
       ],
@@ -10943,7 +10943,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "mysql.interval-day-second.micros.v1"
       ],
@@ -28856,7 +28856,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.utc-instant.exact-provider-pending",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -28917,7 +28917,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentOffsetDateTime",
+      "AvailabilityId": "scalar.currentOffsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29638,7 +29654,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mysql.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.offsetDateTime",
+      "AvailabilityId": "scalar.offsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mysql.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -30309,14 +30341,15 @@
     {
       "OperationId": "scalar.translate",
       "AvailabilityId": "scalar.translate",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
-        "scalar.result"
+        "scalar.result",
+        "scalar.translate.complete-recursion-or-structural-map"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.translate.mysql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

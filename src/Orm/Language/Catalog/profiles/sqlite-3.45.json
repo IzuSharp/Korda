@@ -10917,7 +10917,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "sqlite.interval-day-second.micros.v1"
       ],
@@ -10934,7 +10934,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "sqlite.interval-day-second.micros.v1"
       ],
@@ -28486,7 +28486,7 @@
     {
       "OperationId": "scalar.binaryMd5",
       "AvailabilityId": "scalar.binaryMd5",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -28494,7 +28494,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.digest.md5-unavailable",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29071,7 +29071,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.utc-instant.exact-provider-pending",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29132,7 +29132,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentOffsetDateTime",
+      "AvailabilityId": "scalar.currentOffsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29743,7 +29759,7 @@
     {
       "OperationId": "scalar.md5",
       "AvailabilityId": "scalar.md5",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -29751,7 +29767,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.digest.md5-unavailable",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29917,7 +29933,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.offsetDateTime",
+      "AvailabilityId": "scalar.offsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -30060,7 +30092,7 @@
     {
       "OperationId": "scalar.regexpReplaceAll",
       "AvailabilityId": "scalar.regexpReplaceAll",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -30068,14 +30100,14 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.regex.replacement-unavailable",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "scalar.regexpReplaceFirst",
       "AvailabilityId": "scalar.regexpReplaceFirst",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -30083,7 +30115,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "sqlite.regex.replacement-unavailable",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -30730,7 +30762,7 @@
     {
       "OperationId": "scalar.trunc",
       "AvailabilityId": "scalar.trunc",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -30738,6 +30770,22 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": "sqlite.numeric-trunc.decimal-places",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.trunc",
+      "AvailabilityId": "scalar.trunc.integer-part",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "scalar.trunc.single-binary64"
+      ],
+      "LoweringRuleId": "scalar.trunc.integer-part.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

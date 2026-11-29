@@ -10929,7 +10929,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mariadb.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "mariadb.interval-day-second.micros.v1"
       ],
@@ -10946,7 +10946,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mariadb.interval-day-second.exact-provider-pending",
       "RequiredCodecIds": [
         "mariadb.interval-day-second.micros.v1"
       ],
@@ -28871,7 +28871,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mariadb.utc-instant.exact-provider-pending",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -28932,7 +28932,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mariadb.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentOffsetDateTime",
+      "AvailabilityId": "scalar.currentOffsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mariadb.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29655,7 +29671,23 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mariadb.utc-instant.exact-provider-and-session-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.offsetDateTime",
+      "AvailabilityId": "scalar.offsetDateTime.original-offset",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "mariadb.temporal.original-offset-not-stored",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29797,7 +29829,7 @@
     {
       "OperationId": "scalar.regexpReplaceFirst",
       "AvailabilityId": "scalar.regexpReplaceFirst",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -29805,7 +29837,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mariadb.regex.replacement-occurrence-unavailable",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -30330,15 +30362,27 @@
     {
       "OperationId": "scalar.translate",
       "AvailabilityId": "scalar.translate",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
-        "scalar.result"
+        "scalar.result",
+        "scalar.translate.complete-recursion-or-structural-map"
       ],
+      "LoweringRuleId": "scalar.translate.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.translate",
+      "AvailabilityId": "scalar.translate.correlated-dynamic-map",
+      "State": "Unsupported",
+      "ValidatorIds": [],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "mariadb.translate.correlated-dynamic-map",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
