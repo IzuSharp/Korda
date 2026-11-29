@@ -83,18 +83,19 @@ internal static class DocumentProfileCases
                     Sql.JsonbArrayAgg(nil).AbsentOnNull().Node, Sql.XmlAgg(xml, SqlTypes.NullableReference(xmlType)).OrderBy(two.Desc()).Node]);
             if (family == DatabaseFamily.MariaDb)
             {
-                Reject("KORM-DIALECT-001", () => w.Render(aggregate[0]));
+                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonArrayAggDistinct(one).Node));
                 var table = Table.Define(Sql.Name("matrix_text"));
                 var key = table.Column("k", SqlTypes.Text);
                 var value = table.Column("v", SqlTypes.Text);
-                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonObjectAgg(key, value).Node));
+                MariaJsonCases.Run(directory, profile);
+                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonArrayAgg(Sql.Function(scalarName, declaredScalar, two)).Node));
                 var query = Sql.Select(value.As("v")).From(table).OrderBy(key.Asc()).LimitLiteral(1);
                 File.WriteAllText(Path.Combine(directory, "mariadb-safe-json.sql"), "SELECT " +
                     string.Join(", ", new SqlNode[] { Sql.JsonArray(query).Node, Sql.JsonArray(query.LimitLiteral(0)).Node,
                         Sql.JsonArray(Sql.Select(nil)).NullOnNull().Node, Sql.JsonArray(Sql.Select(nil)).AbsentOnNull().Node }
                         .Select(w.Render)) + ";");
             }
-            else File.WriteAllText(Path.Combine(directory, label + "-aggregate-profiles.sql"),
+            File.WriteAllText(Path.Combine(directory, label + "-aggregate-profiles.sql"),
                 "SELECT " + string.Join(", ", aggregate.Select(w.Render)) + " FROM matrix_rows;");
         }
 

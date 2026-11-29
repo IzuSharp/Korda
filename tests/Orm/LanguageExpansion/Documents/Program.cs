@@ -137,6 +137,10 @@ internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
             case ColumnNode column: Write(Quote(column.Name)); break;
             case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
             case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
+            case NamedFunctionNode { CapabilityId: "fixture.tick" } named:
+                var capabilities = new DialectCapabilitySet("fixtures", "1", Profile,
+                    [new("function.scalar", named.CapabilityId, SqlCapabilityState.Native, [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any)]);
+                NamedFunctionWriter.Write(named, capabilities, this); break;
             case JsonConstructionNode json: JsonFunctionWriter.Write(json, this); break;
             case XmlConstructionNode xml: XmlFunctionWriter.Write(xml, this); break;
             case AggregateCallNode aggregate: DocumentAggregateWriter.Write(aggregate, this); break;

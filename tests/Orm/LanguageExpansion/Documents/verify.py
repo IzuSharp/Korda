@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import maria_json
 import os
 import platform
 import shlex
@@ -109,6 +110,11 @@ def verify_mysql(client, family, version, directory):
                (directory / (family + "-routines.sql")).read_text()) == "3"
     document_profiles(family, run((directory / (family + "-document-profiles.sql")).read_text()).split("\t"))
     if family == "mariadb":
+        maria_json.verify(client, run, directory)
+        model = [json.loads(v) for v in run(json_model_sql(directory, family)).split("\t")]
+        assert model == [[3, 3, 2, None], [3, 3, 2], []], model
+        aggregate_profiles(family, run("WITH matrix_rows(n) AS (SELECT 1 UNION ALL SELECT 2) " +
+                                       (directory / "mariadb-aggregate-profiles.sql").read_text()).split("\t"))
         safe = run("SET SESSION group_concat_max_len=4; WITH matrix_text(k,v) AS " +
                    "(SELECT 'k1', REPEAT('a',4000) UNION ALL SELECT 'k2', REPEAT('b',4000)) " +
                    (directory / "mariadb-safe-json.sql").read_text())

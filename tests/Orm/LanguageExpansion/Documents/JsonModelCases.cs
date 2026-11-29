@@ -59,7 +59,7 @@ internal static class JsonModelCases
             Sql.JsonbOrNull("null")!.Value.JsonData() == "null" && Sql.Jsonb(" { \"k\" : 1 } ").JsonData() == " { \"k\" : 1 } ", "strict lexical carrier policies");
         Reject(() => Sql.Json("{ invalid"));
         Reject(() => Sql.Jsonb("1 2"));
-        var setups = new[] { (pg, "postgres"), (sqlite, "sqlite"), (pg with { Family = DatabaseFamily.MySql }, "mysql") };
+        var setups = new[] { (pg, "postgres"), (sqlite, "sqlite"), (pg with { Family = DatabaseFamily.MySql }, "mysql"), (pg with { Family = DatabaseFamily.MariaDb }, "mariadb") };
         foreach (var (profile, name) in setups)
         {
             var writer = new TestWriter(profile);
@@ -68,7 +68,6 @@ internal static class JsonModelCases
                 sql.AddRange([writer.Render(jsonb.Node), writer.Render(active.Node), writer.Render(emptyObject.Node), writer.Render(Sql.JsonArray(data.Where(Sql.False())).Node)]);
             File.WriteAllText(Path.Combine(directory, name + "-json-model.sql"), "SELECT " + string.Join(", ", sql) + ";");
         }
-        Reject(() => new TestWriter(pg with { Family = DatabaseFamily.MariaDb }).Render(values.Node));
         Reject(() => new TestWriter(sqlite).Render(jsonb.Node));
     }
 
