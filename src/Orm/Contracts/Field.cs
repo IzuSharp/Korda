@@ -24,6 +24,7 @@ internal interface IFieldPayload
     SqlNode Node { get; }
     ParameterValues Captured { get; }
     SqlName? PhysicalColumnOwner { get; }
+    IField WithExpression(SqlNode node, ParameterValues captured);
     IField RebindProjectedColumn(RelationId relation, ResultColumn column);
     IField CaptureInput(object? input, IFieldInputFactory factory);
     IField CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory);
@@ -47,6 +48,8 @@ public sealed class Field<T> : IField, IFieldPayload
     ParameterValues IFieldPayload.Captured => Captured;
     SqlName? IFieldPayload.PhysicalColumnOwner => PhysicalColumnOwner;
     private SqlName? PhysicalColumnOwner { get; }
+
+    IField IFieldPayload.WithExpression(SqlNode expression, ParameterValues captured) => new Field<T>(Type,expression,captured);
 
     IField IFieldPayload.RebindProjectedColumn(RelationId relation, ResultColumn column)
     {

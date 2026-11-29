@@ -23,7 +23,7 @@ internal static partial class QueryExpressions
         if (Equals(left, right)) return true;
         bool metadata = (left, right) switch
         {
-            (SqlFragmentNode a, SqlFragmentNode b) => a.Profile == b.Profile && a.ResultType == b.ResultType &&
+            (SqlFragmentNode a, SqlFragmentNode b) => a.Profile == b.Profile && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId &&
                 a.TextSegments.SequenceEqual(b.TextSegments, StringComparer.Ordinal),
             (ColumnNode a, ColumnNode b) => a.Relation == b.Relation && a.Type == b.Type &&
                 a.ConversionId == b.ConversionId && a.Name.Segments.SequenceEqual(b.Name.Segments, StringComparer.Ordinal),
@@ -75,6 +75,9 @@ internal static partial class QueryExpressions
         ParameterNode or DomainValueNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
             or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
         TryCastNode n => [n.Value],
+        SqlFragmentCommandNode n => [n.Fragment],
+        SqlFragmentStorageNode n => [n.Fragment],
+        SqlPartListNode n => n.Parts,
         SqlFragmentTableNode n => [n.Fragment],
         SqlFragmentQueryNode n => [n.Fragment],
         SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),

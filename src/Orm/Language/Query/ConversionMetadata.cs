@@ -7,6 +7,7 @@ internal static partial class SqlSemanticBuilder
     {
         AliasNode node => EffectiveConversion(node.Expression),
         ColumnNode node => node.ConversionId,
+        SqlFragmentNode node => node.ConversionId,
         CastNode node => node.ConversionId,
         TryCastNode node => node.ConversionId,
         CollatedNode node => EffectiveConversion(node.Value),

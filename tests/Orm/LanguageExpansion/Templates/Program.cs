@@ -89,6 +89,12 @@ foreach (var bad in new[] { "{2}", "1", "{-1}", "{unknown-token}", "'unterminate
 Reject("KORM-MODEL-001", () => Sql.Fragment(postgres, "$x$ ?", SqlTemplatePart.From(first)));
 Reject("KORM-MODEL-001", () => Sql.Fragment(mysql, "/*! {0} */", SqlTemplatePart.From(first)));
 Reject("KORM-MODEL-001", () => Sql.Fragment(sqlite, "?"));
+foreach (var item in new[] { ("postgresql-18",DatabaseFamily.PostgreSql),("sqlite-3.45",DatabaseFamily.Sqlite),
+    ("mysql-8.4",DatabaseFamily.MySql),("mariadb-11.8",DatabaseFamily.MariaDb) })
+{
+    var profile = RegisteredProfile(Path.Combine(args[1], item.Item1 + ".json"), item.Item2);
+    RoleCases.Run(profile, args[0] + "." + item.Item1);
+}
 Console.WriteLine("Declared SQL preserved literal text, physical parameter order, typed scope and exact profile.");
 
 void AssertSubstitution(SqlProfile profile, string sql, string expected)
@@ -104,7 +110,7 @@ static SqlProfile RegisteredProfile(string path, DatabaseFamily family)
     var settings = domain.GetProperty("RequiredSettings").EnumerateObject().ToImmutableDictionary(
         item => item.Name, item => (item.Value.ValueKind == JsonValueKind.Array ? item.Value[0] : item.Value).GetString()!);
     var profile = new SqlProfile(family, Version.Parse(domain.GetProperty("MinimumVersion").GetString()!),
-        Version.Parse(domain.GetProperty("MaximumExclusive").GetString()!), PlaceholderStyle.Named, settings);
+        Version.Parse(domain.GetProperty("MaximumExclusive").GetString()!), Enum.Parse<PlaceholderStyle>(domain.GetProperty("Placeholders").GetString()!), settings);
     _ = ExpansionCatalog.Describe(profile);
     return profile;
 }
@@ -123,7 +129,7 @@ static void Reject(string code, Action action)
     throw new InvalidOperationException("Missing diagnostic " + code);
 }
 
-internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
+internal sealed class FixtureWriter(SqlProfile profile, bool registered = false) : ISqlWriter
 {
     private readonly StringBuilder buffer = new();
     internal List<SlotId> Slots { get; } = [];
@@ -131,6 +137,8 @@ internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
     public void Write(string sql) => buffer.Append(sql);
     public void Visit(SqlNode node, int precedence)
     {
+        if (registered && ExpansionSqlWriter.TryWrite(node, this, precedence, ExpansionCatalog.Describe(profile))) return;
+        if (node is LiteralNode { Value: TypedLiteral.IntegerValue n }) { Write(n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)); return; }
         if (node is ParameterNode p) Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
         else if (node is SqlFragmentTableNode relation) SqlFragmentWriter.WriteTable(relation, this);
         else if (node is SqlFragmentNode fragment) SqlFragmentWriter.Write(fragment, this);
@@ -140,8 +148,13 @@ internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
     public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
     {
         Slots.Add(slot);
-        return "?" + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        string n = Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return !registered ? "?" + n : profile.Family == DatabaseFamily.PostgreSql ? "$" + n : "@p" + n;
     }
-    public string Quote(SqlName name) => string.Join(".", name.Segments.Select(segment => "\"" + segment.Replace("\"", "\"\"") + "\""));
+    public string Quote(SqlName name)
+    {
+        var quote = registered && profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "`" : "\"";
+        return string.Join(".", name.Segments.Select(segment => quote + segment.Replace(quote, quote + quote) + quote));
+    }
     public override string ToString() => buffer.ToString();
 }

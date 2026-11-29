@@ -8,9 +8,9 @@ namespace Korda.Orm;
 
 internal static partial class SqlFragmentLexer
 {
-    internal static SqlFragmentNode Parse(SqlProfile profile, string text, ImmutableArray<SqlNode> children, bool requireQuery = false)
+    internal static SqlFragmentNode Parse(SqlProfile profile, string text, ImmutableArray<SqlNode> children, bool requireQuery = false, bool raw = false)
     {
-        var lexer = new Scanner(profile, text, children.Length, requireQuery);
+        var lexer = new Scanner(profile, text, children.Length, requireQuery, raw);
         lexer.Read();
         var fragment = new SqlFragmentNode(profile, lexer.TextSegments.ToImmutable(), lexer.Slots.ToImmutable(), children, null)
             { HasResultQueryRole = lexer.HasResultQueryRole };
@@ -26,17 +26,19 @@ internal static partial class SqlFragmentLexer
         private readonly bool postgres, mysql, sqlite, stringBackslashes, ansiQuotes;
         private readonly bool[] used;
         private readonly StringBuilder literal = new();
-        private readonly bool requireQuery;
+        private readonly bool requireQuery, raw;
+        private bool trailingLineComment;
         private int position, nextChild, literalStart, queryDepth;
         private bool started, withClause, mainSelect, invalidQuery, openedGroup, groupStart;
         internal bool HasResultQueryRole => mainSelect && !invalidQuery && queryDepth == 0;
         internal ImmutableArray<string>.Builder TextSegments { get; } = ImmutableArray.CreateBuilder<string>();
         internal ImmutableArray<int>.Builder Slots { get; } = ImmutableArray.CreateBuilder<int>();
 
-        internal Scanner(SqlProfile profile, string text, int childCount, bool requireQuery)
+        internal Scanner(SqlProfile profile, string text, int childCount, bool requireQuery, bool raw)
         {
             this.text = text;
             this.requireQuery = requireQuery;
+            this.raw = raw;
             used = new bool[childCount];
             postgres = profile.Family == DatabaseFamily.PostgreSql;
             mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
@@ -76,10 +78,18 @@ internal static partial class SqlFragmentLexer
                 else if (sqlite && c == '[') SkipQuote(']', false);
                 else if (postgres && c == '$' && TryDollarString()) continue;
                 else if (postgres && Start("@?")) position += 2;
+                else if (c == '?' && raw && postgres)
+                {
+                    // PostgreSQL's question mark (alone or with a suffix) is an operator in literal SQL text.
+                    position++;
+                }
+                else if (c == '?' && raw) throw Error("A literal-only SQL part cannot bind a native parameter.");
                 else if (c == '?') Question();
                 else if (c == ':' && At(position + 1) == ':') position += 2;
+                else if (c == ':' && IdentifierPart(At(position + 1)) && raw)
+                    throw Error("A literal-only SQL part cannot bind a parameter.");
                 else if (c == ':' && IdentifierPart(At(position + 1))) Named();
-                else if (c == '{') Brace();
+                else if (c == '{' && !raw) Brace();
                 else if (c == ';' && requireQuery) throw InvalidQuery();
                 else if (c is '\0' or ';') throw Error("A fragment requires a single SQL expression.");
                 else if ((c is '@' or '$') && (IdentifierStart(At(position + 1)) || char.IsAsciiDigit(At(position + 1))))
@@ -133,6 +143,11 @@ internal static partial class SqlFragmentLexer
             while (position < text.Length && text[position] is not ('\n' or '\r')) position++;
             if (position == text.Length)
             {
+                if (raw)
+                {
+                    trailingLineComment = true;
+                    return;
+                }
                 FlushText();
                 literal.Append('\n'); // Terminate the comment before the surrounding expression's closing parenthesis.
             }

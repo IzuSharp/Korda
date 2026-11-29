@@ -75,6 +75,21 @@ internal static class ExpansionSqlWriter
             SqlFragmentWriter.WriteTable(tableFragment, writer);
             return true;
         }
+        if (node is SqlFragmentCommandNode command)
+        {
+            SqlFragmentWriter.WriteComplete(command.Fragment, writer);
+            return true;
+        }
+        if (node is SqlFragmentStorageNode storage)
+        {
+            SqlFragmentWriter.WriteComplete(storage.Fragment, writer);
+            return true;
+        }
+        if (node is SqlPartListNode parts)
+        {
+            SqlFragmentWriter.WriteParts(parts, writer);
+            return true;
+        }
         if (node is SqlFragmentNode fragment)
         {
             SqlFragmentWriter.Write(fragment, writer);
