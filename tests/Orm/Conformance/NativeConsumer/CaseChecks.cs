@@ -21,9 +21,8 @@ internal static class CaseChecks
         if (item.ExpectedDiagnostic.ValueKind == JsonValueKind.Object)
         {
             var error = item.ExpectedDiagnostic.Deserialize(CaseJsonContext.Default.DatabaseError)!;
-            if (error.Category is "*" or "any" || error.DriverCodes.Length == 0 ||
-                error.DriverCodes.Any(s => string.IsNullOrWhiteSpace(s) || s is "*" or "any"))
-                throw new InvalidDataException("Database error requires an exact category and driver code set.");
+            if (error.Category != "cardinality-violation" || !error.DriverCodes.SequenceEqual(["21000"]))
+                throw new InvalidDataException("Unregistered database error category or driver code set.");
         }
         if (item.ExpectedDiagnostic.ValueKind != JsonValueKind.Null && item.ExpectedRows.Length != 0)
             throw new InvalidDataException("A failed operation cannot have successful result rows.");
@@ -49,6 +48,9 @@ internal static class CaseChecks
                 throw new InvalidDataException("Missing SQL, expected diagnostic or reviewed non-language disposition.");
         }
         Columns(item.Result);
+        if (item.FloatTolerance is double epsilon && (!double.IsFinite(epsilon) || epsilon < 0 ||
+            !item.Result.Any(ContainsFloatingColumn)))
+            throw new InvalidDataException("Floating tolerance requires a finite threshold and a floating-point result.");
         if (item.RowComparison is { } ordering &&
             (ordering.KeyOrdinals.Any(k => k < 0 || k >= item.Result.Length) ||
              (ordering.Mode == "bag") != (ordering.KeyOrdinals.Length == 0)))
@@ -110,6 +112,9 @@ internal static class CaseChecks
         }
         else Comparison.ValidateValue(value);
     }
+
+    private static bool ContainsFloatingColumn(ColumnSpec column) => column.SqlType == "double" ||
+        column.SqlType is "array<double>" or "array<double?>" || (column.Nested?.Any(ContainsFloatingColumn) ?? false);
 
     private static void Columns(ColumnSpec[] columns)
     {

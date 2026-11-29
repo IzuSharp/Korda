@@ -44,10 +44,10 @@ internal static class MutationChecks
             bag.RowComparison, bag.FloatTolerance, bag.Result);
         Reject("rows", () => Comparison.Rows(bag.ExpectedRows, [[new ArrayValue(members.Value[..^1])]],
             bag.RowComparison, bag.FloatTolerance, bag.Result));
-        using var err = System.Text.Json.JsonDocument.Parse("""{"category":"constraint","driverCodes":["23505"]}""");
-        Comparison.Diagnostic(err.RootElement, "constraint", "23505");
-        Reject("diagnostic", () => Comparison.Diagnostic(err.RootElement, "constraint", "23503"));
-        Reject("diagnostic", () => Comparison.Diagnostic(err.RootElement, "syntax", "23505"));
+        var duplicateSource = cases["ORACLE-EXTRA-MERGE-CARDINALITY"];
+        Comparison.Diagnostic(duplicateSource.ExpectedDiagnostic, "cardinality-violation", "21000");
+        Reject("diagnostic", () => Comparison.Diagnostic(duplicateSource.ExpectedDiagnostic, "cardinality-violation", "23503"));
+        Reject("diagnostic", () => Comparison.Diagnostic(duplicateSource.ExpectedDiagnostic, "syntax", "21000"));
     }
 
     private static void LexicalControls()

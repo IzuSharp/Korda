@@ -443,8 +443,9 @@
       "type": "object",
       "properties": {
         "category": {
-          "type": "string",
-          "minLength": 1
+          "enum": [
+            "cardinality-violation"
+          ]
         },
         "driverCodes": {
           "type": "array",

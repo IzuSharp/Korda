@@ -33,7 +33,7 @@ internal static class FixtureCatalog
             }
         foreach (var extra in new[] { "QUALIFY", "ANTI", "FILTER-SUM", "FILTER-EMPTY", "GROUPS", "GROUPS-UNSUPPORTED",
             "QUANTIFIER-NULL", "QUANTIFIER-EMPTY", "JSON-KINDS", "MERGE-UNSUPPORTED", "JSONTABLE-UNSUPPORTED",
-            "XMLTABLE-UNSUPPORTED", "ARRAY-UNSUPPORTED", "NESTED-DUPLICATE", "EMPTY-READER" })
+            "XMLTABLE-UNSUPPORTED", "ARRAY-UNSUPPORTED", "NESTED-DUPLICATE", "EMPTY-READER", "MERGE-CARDINALITY" })
             result.Add("ORACLE-EXTRA-" + extra, "extra-" + extra.ToLowerInvariant());
         return result;
     }
