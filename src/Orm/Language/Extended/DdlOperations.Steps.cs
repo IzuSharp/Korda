@@ -236,6 +236,49 @@ public static partial class DdlOperations
     internal static ColumnNode ColumnNodeOf(IField field) => field is IFieldPayload { Node: ColumnNode c } ? c
         : throw Invalid("A declared column is required here.");
 
+    /// <summary>Defines enum labels from an ordered, nonempty set of typed text expressions.</summary>
+    public static DdlBuilder<D.Create, D.Type> AsEnum(this DdlBuilder<D.Create, D.Type> b, Field<string> first, params Field<string>[] rest) =>
+        b.AsEnum(rest.Prepend(first));
+
+    /// <summary>Freezes the enum label expressions in enumeration order.</summary>
+    public static DdlBuilder<D.Create, D.Type> AsEnum(this DdlBuilder<D.Create, D.Type> b, IEnumerable<Field<string>> labels)
+    {
+        Require(b.Node.Actions.IsEmpty, "A type representation was already selected.");
+        var nodes = ImmutableArray.CreateBuilder<SqlNode>();
+        var captures = b.Captured;
+        foreach (var label in labels)
+        {
+            nodes.Add(EnumLabel(label));
+            captures = ParameterValues.MergeCaptured(captures, label.Captured);
+        }
+        return new(b.Node with { Actions = [new DefineEnumExpressions(nodes.ToImmutable())] }, captures);
+    }
+
+    private static SqlNode EnumLabel(Field<string> label)
+    {
+        ArgumentNullException.ThrowIfNull(label);
+        Require(label.TypeDescriptor.Id.Value == "text", "An enum label requires a text expression.");
+        return label.Node;
+    }
+
+    /// <summary>Adds an enum label using a typed text expression.</summary>
+    public static DdlBuilder<D.Alter, D.Type> AddValue(this DdlBuilder<D.Alter, D.Type> b, Field<string> value) =>
+        AlterAction(b, new AddEnumExpression(EnumLabel(value)), value.Captured);
+
+    /// <summary>Selects an enum label expression for renaming.</summary>
+    public static DdlBuilder<D.Alter, D.Type> RenameValue(this DdlBuilder<D.Alter, D.Type> b, Field<string> label) =>
+        AlterAction(b, new PendingDdlSelection(DdlSelection.RenameEnumValue, null, null, DdlExistence.Default)
+            { LabelExpression = EnumLabel(label) }, label.Captured);
+
+    /// <summary>Completes a rename using a typed text expression.</summary>
+    public static DdlBuilder<D.Alter, D.Type> To(this DdlBuilder<D.Alter, D.Type> b, Field<string> label)
+    {
+        var pending = State<PendingDdlSelection>(b.Node);
+        Require(pending.Selection == DdlSelection.RenameEnumValue, "A label rename must precede To.");
+        var oldLabel = pending.LabelExpression ?? SqlSemanticBuilder.Literal(new TypedLiteral.TextValue(pending.Label!), SqlTypes.Text.Descriptor);
+        return With(b, new RenameEnumExpression(oldLabel, EnumLabel(label)), label.Captured);
+    }
+
     /// <summary>Sets an index target and its ordered unqualified column identifiers.</summary>
     public static DdlBuilder<D.Create, D.Index> On(this DdlBuilder<D.Create, D.Index> b, SqlName table, params SqlName[] columns)
     {

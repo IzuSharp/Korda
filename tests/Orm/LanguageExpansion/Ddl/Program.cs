@@ -164,6 +164,26 @@ internal static class Program
         var refN = fkN.References(author, Enumerable.Range(0, 23).Select(i => (IField)author.Column("r" + i, SqlTypes.Int32)));
         Check(refN.Node.ReferencedTypes.Length == 23, "Variable-degree typed foreign key");
         Reject(() => fkN.References(author, new IField[] { authorId }));
+        var visited = new List<IField>();
+        var twoFields = Sql.Select(id, price).From(book);
+        var dynamicNames = Sql.CreateView("new_view", field =>
+        {
+            visited.Add(field);
+            return ReferenceEquals(field, id) ? "book_id" : "book_price";
+        });
+        Check(visited.Count == 0, "View naming callback ran before As");
+        var firstView = dynamicNames.As(twoFields);
+        var secondView = dynamicNames.As(twoFields);
+        Check(visited.SequenceEqual([id, price, id, price]) && firstView.ViewOutputName is null && secondView.ViewOutputName is null &&
+            firstView.ToCommand().Node.Actions is [DefineView { OutputNames: [{ Segments: ["book_id"] }, { Segments: ["book_price"] }] }],
+            "View callback order, immutable branch reuse and release after As");
+        var sentinel = new InvalidOperationException("name failure");
+        int namesVisited = 0;
+        var failingNames = Sql.CreateView("v", _ => { namesVisited++; throw sentinel; });
+        try { failingNames.As(twoFields); throw new InvalidOperationException("Expected naming callback failure"); }
+        catch (InvalidOperationException e) when (ReferenceEquals(e, sentinel)) { }
+        Check(namesVisited == 1, "Naming failure must precede later projection field evaluation");
+
         var routine = Sql.InOut("setting", SqlTypes.NullableText);
         Check(routine.Mode == RoutineParameterMode.InputOutput && routine.Type.Descriptor == SqlTypes.NullableText.Descriptor, "Routine direction and type");
         var slot = new Param<long>("setting", SqlTypes.Int64);
@@ -174,6 +194,7 @@ internal static class Program
             parameter.Slot == slot.Id, "Ordered control graph with original slot identity");
         Check(Sql.Begin().Node is StatementBlockNode { Statements.IsEmpty: true }, "Explicit empty anonymous block");
         Check(Sql.Begin(Sql.Statement(ctas), Sql.NullStatement()).Node is StatementBlockNode { Statements.Length: 2 }, "Completed DDL in block");
+        RenderCases.Run();
         Console.WriteLine("DDL state, scope, options, control and routine metadata verified.");
     }
 }

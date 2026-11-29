@@ -127,7 +127,10 @@ public static partial class DdlOperations
     {
         var pending = State<PendingDdlSelection>(b.Node);
         Require(pending.Selection == DdlSelection.RenameEnumValue, "A label rename must precede To.");
-        return With(b, new RenameEnumLabel(pending.Label!, newLabel ?? throw new ArgumentNullException(nameof(newLabel))));
+        ArgumentNullException.ThrowIfNull(newLabel);
+        return pending.LabelExpression is { } expression
+            ? With(b, new RenameEnumExpression(expression, SqlSemanticBuilder.Literal(new TypedLiteral.TextValue(newLabel), SqlTypes.Text.Descriptor)))
+            : With(b, new RenameEnumLabel(pending.Label!, newLabel));
     }
 
     /// <summary>Qualifies an index rename with an owning table.</summary>

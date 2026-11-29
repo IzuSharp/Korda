@@ -24,6 +24,14 @@
           "Korda.Orm.Types": "[0.1.0-preview.1, )"
         }
       },
+      "korda.orm.rendering": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
       "korda.orm.types": {
         "type": "Project",
         "dependencies": {
