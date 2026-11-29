@@ -63,7 +63,7 @@
     },
     {
       "Path": "operations/D06.json",
-      "Sha256": "a0bd0cac226ab8a223feb20ed777941aceed94f0b7f281f159446bb0e29f745b"
+      "Sha256": "730d65d4a3e909fc3211384cc8cac86409bd1dffb263edbe47152dff1b0626d0"
     },
     {
       "Path": "operations/D07.json",
@@ -99,7 +99,7 @@
     },
     {
       "Path": "operations/E05.json",
-      "Sha256": "f411efe043e550196b8ae4e5c62dfb728f7fa79de1deffba05c77d8eb4db70a8"
+      "Sha256": "0ae74fe53ae1c08e12e35500af9f3b52fa43028be2bd4ed1a46c84ec493f779b"
     },
     {
       "Path": "operations/E06.json",
@@ -167,7 +167,7 @@
     },
     {
       "Path": "operations/N01.json",
-      "Sha256": "52bd96982d9518bd40567b786793a2c367db4ecd31390553dc1fadf212cd58df"
+      "Sha256": "39f4744482764321f2859140285ff87002f6003b4b57a2d1af7ba90e06b6ac2a"
     },
     {
       "Path": "operations/N02.json",
@@ -179,7 +179,7 @@
     },
     {
       "Path": "operations/N04.json",
-      "Sha256": "8cc30b0d2f832737681afe60a5bdbbf2da5f082afddb5488254d7a1b0ab9ca7c"
+      "Sha256": "28baf1441c73486f9e704b6d460c75c78593b98299d68fc675acd79b59110c3c"
     },
     {
       "Path": "operations/N05.json",
@@ -259,19 +259,19 @@
     },
     {
       "Path": "profiles/mariadb-11.8.json",
-      "Sha256": "b971e57f240f7eee8c4cd86e7b78f28bcf182ec29ccad7d608b2a20cc0da4fb2"
+      "Sha256": "b762de98519798bd5903dadf9ddf60b405b67522e222068ecfe6b14c2b0c58bc"
     },
     {
       "Path": "profiles/mysql-8.4.json",
-      "Sha256": "fc52b23c48d22ac5cf6dfc64ed2a865eee209cc200e2ab0c4f906e86c966e3e0"
+      "Sha256": "a56d11a6fc3d09448c855d3ed8e82f5fa8755df95edf233378b58b5cbc2d6dcd"
     },
     {
       "Path": "profiles/postgresql-18.json",
-      "Sha256": "c99dba3523d57109e9798e3b994a2f597f6d3812fbfa980c2759e122d8359909"
+      "Sha256": "119d3bb2607abb607656ea520da81e4e6b2f18556c749b7528539504e231fc9c"
     },
     {
       "Path": "profiles/sqlite-3.45.json",
-      "Sha256": "f4d05a08c73b9c4b94a1ad5970aac75574c2c794722dcd4889e4dd0f0689f578"
+      "Sha256": "454039cc3740ce2aa30962ce7d2538a38609101b259a58edc1049704d9d98086"
     }
   ]
 }

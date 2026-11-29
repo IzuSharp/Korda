@@ -4618,6 +4618,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "composite.hierarchy",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "composite.member",
       "AvailabilityId": "default",
       "State": "Unsupported",
@@ -4627,6 +4640,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "nested.postgresql-type",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "composite.path",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -11842,6 +11868,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "nested.optional-row",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "nested.presence"
+      ],
+      "LoweringRuleId": "nested.positional-json",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "nested.row",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -12801,6 +12840,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "nested.variant-admission-pending",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "row.static-mapping",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.mapping"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -15350,6 +15402,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "sequence.declaration",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "sequence.next",
       "AvailabilityId": "default",
       "State": "Unsupported",
@@ -15359,6 +15424,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "nested.postgresql-type",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "sequence.next-values",
+      "AvailabilityId": "default",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "sequence.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "nested.variant-admission-pending",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -15597,6 +15675,74 @@
       "LoweringRuleId": "temporal.dateSub.sqlite",
       "Phase": "Dialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.extract",
+      "AvailabilityId": "temporal.extract",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "extract.input-unit",
+        "extract.numeric-result",
+        "extract.profile",
+        "extract.utc-session",
+        "extract.closed-unit-result"
+      ],
+      "LoweringRuleId": "temporal.extract.sqlite",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.extract",
+      "AvailabilityId": "temporal.extract.timetz",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "extract.input-unit",
+        "extract.numeric-result",
+        "extract.profile",
+        "extract.utc-session",
+        "extract.closed-unit-result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "timetz.offset-preservation-unavailable",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.extractLarge",
+      "AvailabilityId": "temporal.extractLarge",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "extract.input-unit",
+        "extract.numeric-result",
+        "extract.profile",
+        "extract.utc-session",
+        "extract.closed-unit-result"
+      ],
+      "LoweringRuleId": "temporal.extractLarge.sqlite",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.extractLarge",
+      "AvailabilityId": "temporal.extractLarge.timetz",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "extract.input-unit",
+        "extract.numeric-result",
+        "extract.profile",
+        "extract.utc-session",
+        "extract.closed-unit-result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "timetz.offset-preservation-unavailable",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
