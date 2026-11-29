@@ -1177,29 +1177,6 @@
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.JoinOperations",
-          "MethodName": "DivideBy",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "dividend",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "divisor",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DivideByOnStep"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
           "MethodName": "Returning",
           "GenericArity": 1,
@@ -1224,17 +1201,16 @@
       ],
       "NodeKind": "Select",
       "OrderedChildRoles": [
-        "dividend",
-        "divisor",
-        "on",
-        "returning"
+        "division predicate",
+        "ordered returning projection",
+        "derived alias"
       ],
       "BuilderTransition": "DivideByCondition.Returning",
       "TypeRule": "DISTINCT returning keys over the dividend; two correlated NOT EXISTS tests preserve duplicate/empty divisor and SQL NULL equality semantics.",
       "NullRule": "DISTINCT returning keys over the dividend; two correlated NOT EXISTS tests preserve duplicate/empty divisor and SQL NULL equality semantics.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
       "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "Return a freshly aliased table with the declared projection.",
+      "ResultShapeRule": "Expose distinct dividend groups that match every divisor row as an aliased derived table.",
       "SemanticConstructor": "Korda.Orm.DivideByCondition.Returning",
       "Renderer": "Korda.Orm.SubqueryWriter.Exists",
       "AvailabilityId": "default",
@@ -1363,27 +1339,25 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "NodeKind": "Select",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "dividend",
-        "divisor",
-        "on",
-        "returning"
+        "division stage",
+        "match predicate"
       ],
-      "BuilderTransition": "DivideByOnStep.On",
-      "TypeRule": "A typed three-valued predicate identifies matching dividend and divisor rows.",
-      "NullRule": "A typed three-valued predicate identifies matching dividend and divisor rows.",
+      "BuilderTransition": "DivideByCondition..ctor",
+      "TypeRule": "Attach the initial match predicate and retain both original relations.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "Return a freshly aliased table with the declared projection.",
-      "SemanticConstructor": "Korda.Orm.DivideByOnStep.On",
-      "Renderer": "Korda.Orm.SubqueryWriter.Exists",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Attach the initial match predicate and retain both original relations.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition..ctor",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
@@ -1486,7 +1460,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DivideByCondition"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "division predicate",
+        "additional predicate"
+      ],
+      "BuilderTransition": "DivideByCondition.And",
+      "TypeRule": "Return a division stage combining its match predicate with And in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with And in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.And",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-predicate.and-exists",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
@@ -1503,6 +1506,51 @@
           ],
           "ReturnType": "Korda.Orm.DivideByCondition"
         },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DivideByCondition",
+          "MethodName": "AndExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DivideByCondition"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "division predicate",
+        "existence source"
+      ],
+      "BuilderTransition": "DivideByCondition.AndExists",
+      "TypeRule": "Return a division stage combining its match predicate with AndExists in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with AndExists in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.AndExists",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-predicate.and-not",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
@@ -1550,7 +1598,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DivideByCondition"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "division predicate",
+        "additional predicate"
+      ],
+      "BuilderTransition": "DivideByCondition.AndNot",
+      "TypeRule": "Return a division stage combining its match predicate with AndNot in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with AndNot in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.AndNot",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-predicate.and-not-exists",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
@@ -1567,6 +1644,51 @@
           ],
           "ReturnType": "Korda.Orm.DivideByCondition"
         },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DivideByCondition",
+          "MethodName": "AndNotExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DivideByCondition"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "division predicate",
+        "existence source"
+      ],
+      "BuilderTransition": "DivideByCondition.AndNotExists",
+      "TypeRule": "Return a division stage combining its match predicate with AndNotExists in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with AndNotExists in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.AndNotExists",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-predicate.or",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
@@ -1660,7 +1782,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DivideByCondition"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "division predicate",
+        "additional predicate"
+      ],
+      "BuilderTransition": "DivideByCondition.Or",
+      "TypeRule": "Return a division stage combining its match predicate with Or in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with Or in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.Or",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-predicate.or-exists",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
@@ -1677,6 +1828,51 @@
           ],
           "ReturnType": "Korda.Orm.DivideByCondition"
         },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DivideByCondition",
+          "MethodName": "OrExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DivideByCondition"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "division predicate",
+        "existence source"
+      ],
+      "BuilderTransition": "DivideByCondition.OrExists",
+      "TypeRule": "Return a division stage combining its match predicate with OrExists in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with OrExists in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.OrExists",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-predicate.or-not",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
@@ -1724,7 +1920,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.DivideByCondition"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "division predicate",
+        "additional predicate"
+      ],
+      "BuilderTransition": "DivideByCondition.OrNot",
+      "TypeRule": "Return a division stage combining its match predicate with OrNot in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with OrNot in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.OrNot",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-predicate.or-not-exists",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DivideByCondition",
@@ -1734,54 +1959,6 @@
             {
               "Name": "source",
               "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DivideByCondition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DivideByCondition",
-          "MethodName": "AndExists",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DivideByCondition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DivideByCondition",
-          "MethodName": "AndNotExists",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DivideByCondition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DivideByCondition",
-          "MethodName": "OrExists",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.Query`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1806,27 +1983,77 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "NodeKind": "Select",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "dividend",
-        "divisor",
-        "on",
-        "returning"
+        "division predicate",
+        "existence source"
       ],
-      "BuilderTransition": "DivideByCondition.And",
-      "TypeRule": "AND/OR, SQL negation and existence conditions extend the frozen division predicate.",
-      "NullRule": "AND/OR, SQL negation and existence conditions extend the frozen division predicate.",
+      "BuilderTransition": "DivideByCondition.OrNotExists",
+      "TypeRule": "Return a division stage combining its match predicate with OrNotExists in caller order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "Return a freshly aliased table with the declared projection.",
-      "SemanticConstructor": "Korda.Orm.DivideByCondition.And",
-      "Renderer": "Korda.Orm.SubqueryWriter.Exists",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a division stage combining its match predicate with OrNotExists in caller order.",
+      "SemanticConstructor": "Korda.Orm.DivideByCondition.OrNotExists",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.divide-start",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinOperations",
+          "MethodName": "DivideBy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "dividend",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "divisor",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DivideByOnStep"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "dividend",
+        "divisor"
+      ],
+      "BuilderTransition": "DivideByOnStep..ctor",
+      "TypeRule": "The dividend and divisor form a division stage that awaits its match predicate.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "The dividend and divisor form a division stage that awaits its match predicate.",
+      "SemanticConstructor": "Korda.Orm.DivideByOnStep..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
@@ -4449,15 +4676,35 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlConstraint"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.InverseForeignKey",
-          "MethodName": "GetForeignKeyFields",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "inverse foreign key"
+      ],
+      "BuilderTransition": "InverseForeignKey.GetForeignKey",
+      "TypeRule": "Return the original forward foreign-key constraint.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return the original forward foreign-key constraint.",
+      "SemanticConstructor": "Korda.Orm.InverseForeignKey.GetForeignKey",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.inverse-key.copied-fields",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.InverseForeignKey",
@@ -4469,22 +4716,58 @@
       ],
       "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "declared-metadata"
+        "inverse foreign key"
       ],
-      "BuilderTransition": "InverseForeignKey.GetForeignKeyFields",
-      "TypeRule": "Immutable child descriptors and the completed forward key.",
-      "NullRule": "Immutable child descriptors and the completed forward key.",
+      "BuilderTransition": "InverseForeignKey.GetForeignKeyFieldsArray",
+      "TypeRule": "Return an independently allocated array of the ordered child column operands.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "Closed metadata is inspectable independently of query execution.",
-      "SemanticConstructor": "Korda.Orm.InverseForeignKey.GetForeignKeyFields",
-      "Renderer": "closed-metadata",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return an independently allocated array of the ordered child column operands.",
+      "SemanticConstructor": "Korda.Orm.InverseForeignKey.GetForeignKeyFieldsArray",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.inverse-key.ordered-fields",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.InverseForeignKey",
+          "MethodName": "GetForeignKeyFields",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "inverse foreign key"
+      ],
+      "BuilderTransition": "InverseForeignKey.GetForeignKeyFields",
+      "TypeRule": "Return the frozen child column operands in declaration order.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return the frozen child column operands in declaration order.",
+      "SemanticConstructor": "Korda.Orm.InverseForeignKey.GetForeignKeyFields",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
@@ -4492,6 +4775,50 @@
     },
     {
       "OperationId": "join.kind-metadata",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinKindMetadata",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlKeyword"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "join kind"
+      ],
+      "BuilderTransition": "JoinKindMetadata.ToKeyword",
+      "TypeRule": "Return the keyword spelling using the requested optional-token policy.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return the keyword spelling using the requested optional-token policy.",
+      "SemanticConstructor": "Korda.Orm.JoinKindMetadata.ToKeyword",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.kind-metadata.correlated",
       "FamilyId": "Q02",
       "CSharpMethods": [
         {
@@ -4509,39 +4836,35 @@
             }
           ],
           "ReturnType": "System.Boolean"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.JoinKindMetadata",
-          "MethodName": "Qualified",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "kind",
-              "Type": "Korda.Orm.JoinKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Boolean"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.JoinKindMetadata",
-          "MethodName": "ToKeyword",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "kind",
-              "Type": "Korda.Orm.JoinKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlKeyword"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "join kind"
+      ],
+      "BuilderTransition": "JoinKindMetadata.Correlated",
+      "TypeRule": "Report whether preceding relations are visible to the right operand through APPLY.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Report whether preceding relations are visible to the right operand through APPLY.",
+      "SemanticConstructor": "Korda.Orm.JoinKindMetadata.Correlated",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.kind-metadata.optional-keywords",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinKindMetadata",
@@ -4564,7 +4887,80 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlKeyword"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "join kind",
+        "include optional keywords"
+      ],
+      "BuilderTransition": "JoinKindMetadata.ToKeyword",
+      "TypeRule": "Return the keyword spelling using the requested optional-token policy.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return the keyword spelling using the requested optional-token policy.",
+      "SemanticConstructor": "Korda.Orm.JoinKindMetadata.ToKeyword",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.kind-metadata.qualified",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinKindMetadata",
+          "MethodName": "Qualified",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "join kind"
+      ],
+      "BuilderTransition": "JoinKindMetadata.Qualified",
+      "TypeRule": "Report whether an ON or USING qualification is valid.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Report whether an ON or USING qualification is valid.",
+      "SemanticConstructor": "Korda.Orm.JoinKindMetadata.Qualified",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.kind-metadata.sql",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinKindMetadata",
@@ -4584,22 +4980,22 @@
       ],
       "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "declared-metadata"
+        "join kind"
       ],
-      "BuilderTransition": "JoinKindMetadata.ToKeyword",
-      "TypeRule": "Fixed grammar, optional INNER/OUTER tokens, qualification and correlation.",
-      "NullRule": "Fixed grammar, optional INNER/OUTER tokens, qualification and correlation.",
+      "BuilderTransition": "JoinKindMetadata.ToSql",
+      "TypeRule": "Return the canonical text spelling.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "Closed metadata is inspectable independently of query execution.",
-      "SemanticConstructor": "Korda.Orm.JoinKindMetadata.ToKeyword",
-      "Renderer": "closed-metadata",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return the canonical text spelling.",
+      "SemanticConstructor": "Korda.Orm.JoinKindMetadata.ToSql",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
@@ -6028,22 +6424,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
-          "MethodName": "GetHint",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "table",
-              "Type": "Korda.Orm.JoinedTable",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Nullable`1<Korda.Orm.JoinHint>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.JoinModel",
           "MethodName": "WithHint",
           "GenericArity": 0,
           "Parameters": [
@@ -6065,17 +6445,17 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "NodeKind": "Join",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "joined-table",
-        "structural-operand"
+        "joined table",
+        "optional algorithm hint"
       ],
       "BuilderTransition": "JoinModel.WithHint",
-      "TypeRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
-      "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
+      "TypeRule": "Return a new joined table with the replacement optional algorithm hint.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "Read or replace the stored typed join role. The completed query applies the renderer rules for its physical join kind.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a new joined table with the replacement optional algorithm hint.",
       "SemanticConstructor": "Korda.Orm.JoinModel.WithHint",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
@@ -6083,20 +6463,20 @@
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
       ]
     },
     {
-      "OperationId": "join.model-on",
+      "OperationId": "join.model-hint.read",
       "FamilyId": "Q02",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
-          "MethodName": "GetOn",
+          "MethodName": "GetHint",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -6107,8 +6487,36 @@
               "Optional": false
             }
           ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
+          "ReturnType": "System.Nullable`1<Korda.Orm.JoinHint>"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table"
+      ],
+      "BuilderTransition": "JoinModel.GetHint",
+      "TypeRule": "Read the stored optional algorithm hint.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Read the stored optional algorithm hint.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.GetHint",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-on",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
@@ -6133,25 +6541,69 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "NodeKind": "Join",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "joined-table",
-        "structural-operand"
+        "joined table",
+        "predicate"
       ],
       "BuilderTransition": "JoinModel.WithOn",
-      "TypeRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
-      "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
+      "TypeRule": "Return a new joined table with the replacement predicate.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "The left/right table and ON/USING alternatives remain structurally distinct.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a new joined table with the replacement predicate.",
       "SemanticConstructor": "Korda.Orm.JoinModel.WithOn",
-      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-on.read",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinModel",
+          "MethodName": "GetOn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.JoinedTable",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table"
+      ],
+      "BuilderTransition": "JoinModel.GetOn",
+      "TypeRule": "Read the stored predicate.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Read the stored predicate.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.GetOn",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
@@ -6161,38 +6613,6 @@
       "OperationId": "join.model-partition",
       "FamilyId": "Q02",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.JoinModel",
-          "MethodName": "GetPartitionBy1",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "table",
-              "Type": "Korda.Orm.JoinedTable",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.JoinModel",
-          "MethodName": "GetPartitionBy2",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "table",
-              "Type": "Korda.Orm.JoinedTable",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
@@ -6215,7 +6635,124 @@
             }
           ],
           "ReturnType": "Korda.Orm.JoinedTable"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table",
+        "ordered partition fields"
+      ],
+      "BuilderTransition": "JoinModel.WithPartitionBy1",
+      "TypeRule": "Return a new joined table with the replacement ordered partition fields left operand.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a new joined table with the replacement ordered partition fields left operand.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.WithPartitionBy1",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-partition.read-left",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinModel",
+          "MethodName": "GetPartitionBy1",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.JoinedTable",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table"
+      ],
+      "BuilderTransition": "JoinModel.GetPartitionBy1",
+      "TypeRule": "Read the stored ordered partition fields left operand.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Read the stored ordered partition fields left operand.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.GetPartitionBy1",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-partition.read-right",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinModel",
+          "MethodName": "GetPartitionBy2",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.JoinedTable",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table"
+      ],
+      "BuilderTransition": "JoinModel.GetPartitionBy2",
+      "TypeRule": "Read the stored ordered partition fields right operand.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Read the stored ordered partition fields right operand.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.GetPartitionBy2",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-partition.replace-right",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
@@ -6240,25 +6777,25 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "NodeKind": "Join",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "joined-table",
-        "structural-operand"
+        "joined table",
+        "ordered partition fields"
       ],
-      "BuilderTransition": "JoinModel.WithPartitionBy1",
-      "TypeRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
-      "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
+      "BuilderTransition": "JoinModel.WithPartitionBy2",
+      "TypeRule": "Return a new joined table with the replacement ordered partition fields right operand.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "Read or replace the stored typed join role. The completed query applies the renderer rules for its physical join kind.",
-      "SemanticConstructor": "Korda.Orm.JoinModel.WithPartitionBy1",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a new joined table with the replacement ordered partition fields right operand.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.WithPartitionBy2",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
@@ -6268,22 +6805,6 @@
       "OperationId": "join.model-table1",
       "FamilyId": "Q02",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.JoinModel",
-          "MethodName": "GetTable1",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "table",
-              "Type": "Korda.Orm.JoinedTable",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableLike"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
@@ -6308,38 +6829,38 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "NodeKind": "Join",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "joined-table",
-        "structural-operand"
+        "joined table",
+        "left relation"
       ],
       "BuilderTransition": "JoinModel.WithTable1",
-      "TypeRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
-      "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
+      "TypeRule": "Return a new joined table with the replacement left relation.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "The left/right table and ON/USING alternatives remain structurally distinct.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a new joined table with the replacement left relation.",
       "SemanticConstructor": "Korda.Orm.JoinModel.WithTable1",
-      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
       ]
     },
     {
-      "OperationId": "join.model-table2",
+      "OperationId": "join.model-table1.read",
       "FamilyId": "Q02",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
-          "MethodName": "GetTable2",
+          "MethodName": "GetTable1",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -6351,7 +6872,35 @@
             }
           ],
           "ReturnType": "Korda.Orm.TableLike"
-        },
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table"
+      ],
+      "BuilderTransition": "JoinModel.GetTable1",
+      "TypeRule": "Read the stored left relation.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Read the stored left relation.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.GetTable1",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-table2",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
@@ -6376,38 +6925,38 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "NodeKind": "Join",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "joined-table",
-        "structural-operand"
+        "joined table",
+        "right relation"
       ],
       "BuilderTransition": "JoinModel.WithTable2",
-      "TypeRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
-      "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
+      "TypeRule": "Return a new joined table with the replacement right relation.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "The left/right table and ON/USING alternatives remain structurally distinct.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a new joined table with the replacement right relation.",
       "SemanticConstructor": "Korda.Orm.JoinModel.WithTable2",
-      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
       ]
     },
     {
-      "OperationId": "join.model-using",
+      "OperationId": "join.model-table2.read",
       "FamilyId": "Q02",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
-          "MethodName": "GetUsing",
+          "MethodName": "GetTable2",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -6418,8 +6967,36 @@
               "Optional": false
             }
           ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
-        },
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table"
+      ],
+      "BuilderTransition": "JoinModel.GetTable2",
+      "TypeRule": "Read the stored right relation.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Read the stored right relation.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.GetTable2",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-using",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.JoinModel",
@@ -6444,25 +7021,69 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "NodeKind": "Join",
+      "NodeKind": "StaticMetadata",
       "OrderedChildRoles": [
-        "joined-table",
-        "structural-operand"
+        "joined table",
+        "ordered column pairs"
       ],
       "BuilderTransition": "JoinModel.WithUsing",
-      "TypeRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
-      "NullRule": "Read or immutably replace the named structural operand. Retain only parameter slots reachable in the rebuilt join.",
+      "TypeRule": "Return a new joined table with the replacement ordered column pairs.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
       "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
-      "ScopeRule": "Use original relation identities and lexical scopes; declared aliases hide their contained bindings.",
-      "ResultShapeRule": "The left/right table and ON/USING alternatives remain structurally distinct.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Return a new joined table with the replacement ordered column pairs.",
       "SemanticConstructor": "Korda.Orm.JoinModel.WithUsing",
-      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "scope.lexical",
         "relation.shape"
       ],
-      "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "join.model-using.read",
+      "FamilyId": "Q02",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinModel",
+          "MethodName": "GetUsing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.JoinedTable",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "joined table"
+      ],
+      "BuilderTransition": "JoinModel.GetUsing",
+      "TypeRule": "Read the stored ordered column pairs.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Preserve physical SQL descriptors and declared column conversions.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Read the stored ordered column pairs.",
+      "SemanticConstructor": "Korda.Orm.JoinModel.GetUsing",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
@@ -9511,7 +10132,7 @@
       "NullRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
       "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
       "ScopeRule": "Sources bind fresh relation identities; left, right and nested lexical scopes remain distinct.",
-      "ResultShapeRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "ResultShapeRule": "The completed join preserves multiplicity and projects each common column once under SQL USING rules.",
       "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.JoinUsing",
       "Renderer": "Korda.Orm.JoinClauseWriter.Write",
       "AvailabilityId": "default",
@@ -9701,7 +10322,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
-        },
+        }
+      ],
+      "Fixtures": [
+        "JOIN-USING"
+      ]
+    },
+    {
+      "OperationId": "join.using-column-pair",
+      "FamilyId": "Q02",
+      "NodeKind": "StaticMetadata",
+      "OrderedChildRoles": [
+        "left field",
+        "right field"
+      ],
+      "BuilderTransition": "JoinColumnPair..ctor",
+      "TypeRule": "Pair corresponding columns of different relations with matching name, SQL type and effective conversion.",
+      "NullRule": "Preserve optional model members and the declared nullability of every field.",
+      "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
+      "ScopeRule": "Retain the declared relation identities and lexical scope of stored operands.",
+      "ResultShapeRule": "Pair corresponding columns of different relations with matching name, SQL type and effective conversion.",
+      "SemanticConstructor": "Korda.Orm.JoinColumnPair..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
+      "Upstream": "org.jooq.impl.JoinTable",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -9727,7 +10377,7 @@
         }
       ],
       "Fixtures": [
-        "JOIN-USING"
+        "tests/Orm/LanguageExpansion/Joins/verify.py"
       ]
     }
   ],
@@ -9951,7 +10601,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep andExists(TableLike<?> select)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.and-exists",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -9993,7 +10643,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep andNot(Condition condition)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.and-not",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10019,7 +10669,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep andNot(Field<Boolean> condition)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.and-not",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10061,7 +10711,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep andNotExists(TableLike<?> select)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.and-not-exists",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10103,7 +10753,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep or(String sql, QueryPart... parts)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10143,7 +10793,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep or(SQL sql)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10169,7 +10819,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep or(Condition condition)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10195,7 +10845,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep or(String sql)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10235,7 +10885,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep or(String sql, Object... bindings)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10275,7 +10925,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep or(Field<Boolean> condition)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10317,7 +10967,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep orExists(TableLike<?> select)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or-exists",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10359,7 +11009,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep orNot(Condition condition)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or-not",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10385,7 +11035,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep orNot(Field<Boolean> condition)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or-not",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10427,7 +11077,7 @@
       "DeclaringType": "org.jooq.DivideByOnConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
       "Signature": "DivideByOnConditionStep orNotExists(TableLike<?> select)",
-      "OperationId": "join.divide-predicate",
+      "OperationId": "join.divide-predicate.or-not-exists",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10794,7 +11444,7 @@
       "DeclaringType": "org.jooq.InverseForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/InverseForeignKey.java",
       "Signature": "List<TableField<CHILD, ?>> getForeignKeyFields()",
-      "OperationId": "join.inverse-key",
+      "OperationId": "join.inverse-key.ordered-fields",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10813,7 +11463,7 @@
       "DeclaringType": "org.jooq.InverseForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/InverseForeignKey.java",
       "Signature": "TableField<CHILD, ?> @NotNull [] getForeignKeyFieldsArray()",
-      "OperationId": "join.inverse-key",
+      "OperationId": "join.inverse-key.copied-fields",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10832,7 +11482,7 @@
       "DeclaringType": "org.jooq.JoinType",
       "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
       "Signature": "boolean correlated()",
-      "OperationId": "join.kind-metadata",
+      "OperationId": "join.kind-metadata.correlated",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10859,7 +11509,7 @@
       "DeclaringType": "org.jooq.JoinType",
       "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
       "Signature": "boolean qualified()",
-      "OperationId": "join.kind-metadata",
+      "OperationId": "join.kind-metadata.qualified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10913,7 +11563,7 @@
       "DeclaringType": "org.jooq.JoinType",
       "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
       "Signature": "Keyword toKeyword(boolean includeOptionalKeywords)",
-      "OperationId": "join.kind-metadata",
+      "OperationId": "join.kind-metadata.optional-keywords",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -10947,7 +11597,7 @@
       "DeclaringType": "org.jooq.JoinType",
       "File": "jOOQ/src/main/java/org/jooq/JoinType.java",
       "Signature": "String toSQL()",
-      "OperationId": "join.kind-metadata",
+      "OperationId": "join.kind-metadata.sql",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -19011,7 +19661,7 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "DivideByOnStep divideBy(Table<?> divisor)",
-      "OperationId": "join.divide-by",
+      "OperationId": "join.divide-start",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25165,7 +25815,7 @@
       "DeclaringType": "org.jooq.impl.QOM.FullJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-left",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25192,7 +25842,7 @@
       "DeclaringType": "org.jooq.impl.QOM.FullJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25219,7 +25869,7 @@
       "DeclaringType": "org.jooq.impl.QOM.FullJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "FullJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.replace-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25253,7 +25903,7 @@
       "DeclaringType": "org.jooq.impl.QOM.JoinTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "JoinHint $hint()",
-      "OperationId": "join.model-hint",
+      "OperationId": "join.model-hint.read",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25314,7 +25964,7 @@
       "DeclaringType": "org.jooq.impl.QOM.JoinTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table1()",
-      "OperationId": "join.model-table1",
+      "OperationId": "join.model-table1.read",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25409,7 +26059,7 @@
       "DeclaringType": "org.jooq.impl.QOM.JoinTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table2()",
-      "OperationId": "join.model-table2",
+      "OperationId": "join.model-table2.read",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25436,7 +26086,7 @@
       "DeclaringType": "org.jooq.impl.QOM.LeftJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "LeftJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.replace-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25470,7 +26120,7 @@
       "DeclaringType": "org.jooq.impl.QOM.LeftJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25531,7 +26181,7 @@
       "DeclaringType": "org.jooq.impl.QOM.NaturalFullJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-left",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25558,7 +26208,7 @@
       "DeclaringType": "org.jooq.impl.QOM.NaturalFullJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "NaturalFullJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.replace-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25592,7 +26242,7 @@
       "DeclaringType": "org.jooq.impl.QOM.NaturalFullJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25619,7 +26269,7 @@
       "DeclaringType": "org.jooq.impl.QOM.NaturalLeftJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy2()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25646,7 +26296,7 @@
       "DeclaringType": "org.jooq.impl.QOM.NaturalLeftJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "NaturalLeftJoin<R> $partitionBy2(Collection<? extends Field<?>> partitionBy2)",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.replace-right",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25714,7 +26364,7 @@
       "DeclaringType": "org.jooq.impl.QOM.NaturalRightJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-left",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25775,7 +26425,7 @@
       "DeclaringType": "org.jooq.impl.QOM.QualifiedJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $on()",
-      "OperationId": "join.model-on",
+      "OperationId": "join.model-on.read",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25802,7 +26452,7 @@
       "DeclaringType": "org.jooq.impl.QOM.QualifiedJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $using()",
-      "OperationId": "join.model-using",
+      "OperationId": "join.model-using.read",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -25863,7 +26513,7 @@
       "DeclaringType": "org.jooq.impl.QOM.RightJoin",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $partitionBy1()",
-      "OperationId": "join.model-partition",
+      "OperationId": "join.model-partition.read-left",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
