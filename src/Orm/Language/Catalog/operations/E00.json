@@ -313,7 +313,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy",
+      "SemanticConstructor": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy|Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderByReference",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.withinGroupOrderBy.deferred",
       "ValidatorIds": [
@@ -431,7 +431,7 @@
       "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Retain the originating field, its declared type and only its referenced slots.",
-      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.From",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.From|Korda.Orm.SqlFieldOperand.get_Type|Korda.Orm.SqlFieldOperand.get_ConversionId",
       "Renderer": "Korda.Orm.SqlFieldOperand.From",
       "AvailabilityId": "model.e00.field-model",
       "ValidatorIds": [
@@ -455,6 +455,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "get_Type",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "get_ConversionId",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
         }
       ],
       "Fixtures": [
@@ -721,7 +737,7 @@
       "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Check projected degree, descriptor, conversion and mapped output before recovering the query.",
-      "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsQuery",
+      "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsQuery|Korda.Orm.SqlQueryOperand.get_Columns",
       "Renderer": "Korda.Orm.SqlQueryOperand.AsQuery",
       "AvailabilityId": "model.e00.query-witness",
       "ValidatorIds": [
@@ -745,6 +761,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueryOperand",
+          "MethodName": "get_Columns",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.ResultColumn>"
         }
       ],
       "Fixtures": [
@@ -807,7 +831,7 @@
       "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Recover the typed sort field with its declared order and NULL placement.",
-      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort|Korda.Orm.SqlSortOperand.get_Field|Korda.Orm.SqlSortOperand.get_Direction|Korda.Orm.SqlSortOperand.get_Nulls",
       "Renderer": "Korda.Orm.SqlSortOperand.AsSort",
       "AvailabilityId": "model.e00.sort-witness",
       "ValidatorIds": [
@@ -831,6 +855,30 @@
             }
           ],
           "ReturnType": "Korda.Orm.SortField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Direction",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SortDirection"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Nulls",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.NullOrder"
         }
       ],
       "Fixtures": [

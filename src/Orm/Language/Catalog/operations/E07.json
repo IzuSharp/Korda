@@ -671,7 +671,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar|Korda.Orm.SqlSemanticBuilder.Function",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.count.asterisk",
       "ValidatorIds": [
@@ -818,7 +818,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar|Korda.Orm.SqlSemanticBuilder.Function",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.countDistinct.asterisk",
       "ValidatorIds": [
@@ -1317,7 +1317,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall|Korda.Orm.Sql.Count",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.countLarge",
       "ValidatorIds": [
@@ -1369,7 +1369,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar|Korda.Orm.SqlSemanticBuilder.AggregateCall",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.countLarge.asterisk",
       "ValidatorIds": [
@@ -1516,7 +1516,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.Sql.CountStar",
+      "SemanticConstructor": "Korda.Orm.Sql.CountStar|Korda.Orm.SqlSemanticBuilder.AggregateCall",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.countLargeDistinct.asterisk",
       "ValidatorIds": [

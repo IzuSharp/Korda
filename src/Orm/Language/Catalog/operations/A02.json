@@ -1147,7 +1147,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.Sql.Param",
+      "SemanticConstructor": "Korda.Orm.Sql.Param|Korda.Orm.SqlArrayType`2.Value",
       "Renderer": "Korda.Orm.SqlSemanticBuilder",
       "AvailabilityId": "atom.a02.param",
       "ValidatorIds": [
@@ -1379,7 +1379,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.Sql.Value",
+      "SemanticConstructor": "Korda.Orm.Sql.Value|Korda.Orm.Compilation.CompiledSqlValues.FromCaptured|Korda.Orm.SqlArrayType`2.Value",
       "Renderer": "Korda.Orm.SqlSemanticBuilder",
       "AvailabilityId": "atom.a02.value",
       "ValidatorIds": [

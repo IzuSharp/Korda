@@ -626,7 +626,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.WindowedAggregateOperations.MaxOver",
+      "SemanticConstructor": "Korda.Orm.WindowedAggregateOperations.MaxOver|Korda.Orm.WindowedAggregateOperations.MaxOverReference",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.maxOver.alias",
       "ValidatorIds": [
@@ -723,7 +723,7 @@
       "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
       "ScopeRule": "Children retain their source relation and grouping or window phase.",
       "ResultShapeRule": "One typed scalar result.",
-      "SemanticConstructor": "Korda.Orm.WindowedAggregateOperations.MinOver",
+      "SemanticConstructor": "Korda.Orm.WindowedAggregateOperations.MinOver|Korda.Orm.WindowedAggregateOperations.MinOverReference",
       "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
       "AvailabilityId": "aggregate.minOver.alias",
       "ValidatorIds": [
