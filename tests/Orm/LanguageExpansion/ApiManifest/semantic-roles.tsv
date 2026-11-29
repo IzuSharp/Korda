@@ -392,3 +392,6 @@ Q02	join.model-partition join.model-partition.replace-right	joined table|ordered
 Q02	join.model-on	joined table|predicate
 Q02	join.model-table2	joined table|right relation
 Q02	join.using-column-pair	left field|right field
+A00	model.a00.inspect-sample	sample|size type|seed type
+A00	model.a00.inspect-json-query	value|base type|document type|path type
+A00	model.a00.inspect-json-value	value|base type|document type|path type

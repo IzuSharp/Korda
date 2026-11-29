@@ -162,6 +162,199 @@
       ]
     },
     {
+      "OperationId": "model.a00.inspect-json-query",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "value",
+        "base type",
+        "document type",
+        "path type"
+      ],
+      "BuilderTransition": "Expose the six ordered JSON_QUERY operands and a constructor that rebuilds the same SQL operation.",
+      "TypeRule": "Check each supplied SQL type witness against its original field before returning the typed tuple.",
+      "NullRule": "Represent omitted optional operands as null and preserve SQL NULL field operands.",
+      "ConversionRule": "Keep each field and its SQL conversion unchanged until an explicit typed replacement.",
+      "ScopeRule": "Retain the original lexical relation, field and parameter identities in the extracted model.",
+      "ResultShapeRule": "Expose the existing result type with a typed constructor for the inspected operation.",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel`2..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.inspect-json-query",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Keep captured values with their original operands and validate replacements when the constructor runs.",
+      "Upstream": "org.jooq.impl.QOM.JSONQuery typed model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.StructuredOperatorModels",
+          "MethodName": "GetJsonQueryOperator",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "baseType",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "documentType",
+              "Type": "Korda.Orm.SqlType`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pathType",
+              "Type": "Korda.Orm.SqlType`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<Korda.Orm.SqlType`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>,Korda.Orm.JsonPathOutcome,Korda.Orm.JsonPathOutcome,Korda.Orm.SqlType`1<!!0>>,Korda.Orm.Field`1<!!0>>"
+        }
+      ],
+      "Fixtures": [
+        "Operands/OperatorModels.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "model.a00.inspect-json-value",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "value",
+        "base type",
+        "document type",
+        "path type"
+      ],
+      "BuilderTransition": "Expose the eight ordered JSON_VALUE operands and a constructor that rebuilds the same SQL operation.",
+      "TypeRule": "Check each supplied SQL type witness against its original field before returning the typed tuple.",
+      "NullRule": "Represent omitted optional operands as null and preserve SQL NULL field operands.",
+      "ConversionRule": "Keep each field and its SQL conversion unchanged until an explicit typed replacement.",
+      "ScopeRule": "Retain the original lexical relation, field and parameter identities in the extracted model.",
+      "ResultShapeRule": "Expose the existing result type with a typed constructor for the inspected operation.",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel`2..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.inspect-json-value",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Keep captured values with their original operands and validate replacements when the constructor runs.",
+      "Upstream": "org.jooq.impl.QOM.JSONValue typed model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.StructuredOperatorModels",
+          "MethodName": "GetJsonValueOperator",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "baseType",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "documentType",
+              "Type": "Korda.Orm.SqlType`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "pathType",
+              "Type": "Korda.Orm.SqlType`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<Korda.Orm.SqlType`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>,Korda.Orm.JsonPathOutcome,Korda.Orm.JsonPathOutcome,Korda.Orm.Field`1<!!0>,Korda.Orm.Field`1<!!0>,System.ValueTuple`1<Korda.Orm.SqlType`1<!!0>>>,Korda.Orm.Field`1<!!0>>"
+        }
+      ],
+      "Fixtures": [
+        "Operands/OperatorModels.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "model.a00.inspect-sample",
+      "FamilyId": "A00",
+      "NodeKind": "Immutable SQL operator model",
+      "OrderedChildRoles": [
+        "sample",
+        "size type",
+        "seed type"
+      ],
+      "BuilderTransition": "Expose the five ordered sample operands and a constructor that rebuilds the same SQL operation.",
+      "TypeRule": "Check each supplied SQL type witness against its original field before returning the typed tuple.",
+      "NullRule": "Represent omitted optional operands as null and preserve SQL NULL field operands.",
+      "ConversionRule": "Keep each field and its SQL conversion unchanged until an explicit typed replacement.",
+      "ScopeRule": "Retain the original lexical relation, field and parameter identities in the extracted model.",
+      "ResultShapeRule": "Expose the existing result type with a typed constructor for the inspected operation.",
+      "SemanticConstructor": "Korda.Orm.SqlOperatorModel`2..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.a00.inspect-sample",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Keep captured values with their original operands and validate replacements when the constructor runs.",
+      "Upstream": "org.jooq.impl.QOM.SampleTable typed model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.StructuredOperatorModels",
+          "MethodName": "GetSampleOperator",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "sample",
+              "Type": "Korda.Orm.SampleTable",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sizeType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "seedType",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<Korda.Orm.TableLike,Korda.Orm.Field`1<!!0>,System.Nullable`1<Korda.Orm.SampleMethod>,System.Nullable`1<Korda.Orm.SampleSizeType>,Korda.Orm.Field`1<!!1>>,Korda.Orm.SampleTable>"
+        }
+      ],
+      "Fixtures": [
+        "Operands/OperatorModels.cs#Run"
+      ]
+    },
+    {
       "OperationId": "model.a00.query-operand.columns",
       "FamilyId": "A00",
       "NodeKind": "Model",

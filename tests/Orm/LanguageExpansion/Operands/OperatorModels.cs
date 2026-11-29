@@ -58,6 +58,9 @@ internal static class OperatorModels
         var originalValue = Sql.JsonValue(doc, docPath);
         var value = originalValue.Returning(SqlTypes.Int32).DefaultOnEmpty(Sql.Literal(8));
         var eight = value.GetJsonValueOperator(originalValue.Type, doc.Type, SqlTypes.Text);
+        CheckWrongWitness(() => source.TableSample(50L).GetSampleOperator(SqlTypes.Text, SqlTypes.Int32));
+        CheckWrongWitness(() => query.GetJsonQueryOperator(query.Type, doc.Type, SqlTypes.Int32));
+        CheckWrongWitness(() => value.GetJsonValueOperator(originalValue.Type, SqlTypes.Int64, SqlTypes.Text));
         var args = (eight.GetArg1(), eight.GetArg2(), eight.GetArg3(), JsonPathOutcome.Null, JsonPathOutcome.Value,
             (Field<int>?)null, Sql.Value(12, SqlTypes.Int32), eight.GetArg8());
         var changed = eight.GetConstructor()(args);
@@ -78,4 +81,12 @@ internal static class OperatorModels
         }
         catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002") { }
     }
+
+    private static void CheckWrongWitness(Action inspect)
+    {
+        try { inspect(); }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-003") { return; }
+        throw new InvalidOperationException("Structured operator inspection accepted an incompatible SQL type.");
+    }
+
 }

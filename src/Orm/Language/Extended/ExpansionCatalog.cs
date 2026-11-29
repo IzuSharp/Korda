@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "b4d71bdc8186498998e98051c9a0bf57b9691df528eb701eb94cbd41b9153dc6";
+    internal const string Hash = "f6853a9ab6b3bd60a223510e5cab1a76ae2f6840f6151bbc438046b121c27b54";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2735,6 +2735,12 @@ internal static class ExpansionCatalog
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.field-operand.typed", "model.a00.field-operand.typed", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-query", "model.a00.inspect-json-query", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-value", "model.a00.inspect-json-value", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-sample", "model.a00.inspect-sample", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.query-operand.columns", "model.a00.query-operand.columns", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.sqlmodellist.at", "model.a00.sqlmodellist.at", SqlCapabilityState.Native,
@@ -8846,6 +8852,12 @@ internal static class ExpansionCatalog
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.field-operand.typed", "model.a00.field-operand.typed", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-query", "model.a00.inspect-json-query", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-value", "model.a00.inspect-json-value", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-sample", "model.a00.inspect-sample", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.query-operand.columns", "model.a00.query-operand.columns", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.sqlmodellist.at", "model.a00.sqlmodellist.at", SqlCapabilityState.Native,
@@ -15066,6 +15078,12 @@ internal static class ExpansionCatalog
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.field-operand.typed", "model.a00.field-operand.typed", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-query", "model.a00.inspect-json-query", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-value", "model.a00.inspect-json-value", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-sample", "model.a00.inspect-sample", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.query-operand.columns", "model.a00.query-operand.columns", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.sqlmodellist.at", "model.a00.sqlmodellist.at", SqlCapabilityState.Native,
@@ -21209,6 +21227,12 @@ internal static class ExpansionCatalog
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.field-operand.typed", "model.a00.field-operand.typed", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-query", "model.a00.inspect-json-query", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-json-value", "model.a00.inspect-json-value", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("model.a00.inspect-sample", "model.a00.inspect-sample", SqlCapabilityState.Native,
+            ["operator.arity", "operator.operand-type", "operator.registered-constructor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.query-operand.columns", "model.a00.query-operand.columns", SqlCapabilityState.Native,
             ["model.a00.operands"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("model.a00.sqlmodellist.at", "model.a00.sqlmodellist.at", SqlCapabilityState.Native,

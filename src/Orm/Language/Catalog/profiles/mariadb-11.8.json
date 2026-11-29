@@ -18766,6 +18766,51 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.a00.inspect-json-query",
+      "AvailabilityId": "model.a00.inspect-json-query",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.inspect-json-value",
+      "AvailabilityId": "model.a00.inspect-json-value",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.a00.inspect-sample",
+      "AvailabilityId": "model.a00.inspect-sample",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.a00.query-operand.columns",
       "AvailabilityId": "model.a00.query-operand.columns",
       "State": "Native",
