@@ -6,11 +6,13 @@ namespace Korda.Orm;
 // The active dialect writer retains control of expression rendering and bind occurrences.
 internal static class GroupingRenderer
 {
-    internal static void WriteClause(ImmutableArray<SqlNode> keys, ISqlWriter writer)
+    internal static void WriteClause(ImmutableArray<SqlNode> keys, ISqlWriter writer, bool distinct = false)
     {
+        if (distinct && writer.Profile.Family != DatabaseFamily.PostgreSql)
+            throw Unsupported(writer.Profile, "GroupByDistinct");
         foreach (var key in keys.OfType<GroupingNode>())
             Validate(key, keys.Length, writer.Profile);
-        writer.Write("GROUP BY ");
+        writer.Write(distinct ? "GROUP BY DISTINCT " : "GROUP BY ");
         for (int i = 0; i < keys.Length; i++)
         {
             if (i != 0) writer.Write(", ");

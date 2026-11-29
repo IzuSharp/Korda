@@ -22,7 +22,7 @@ def main():
         if len(sys.argv) > 1:
             result = subprocess.run([*sys.argv[1:], "-X", "-At", "-v", "ON_ERROR_STOP=1"],
                                     input=sql.read_text(), text=True, capture_output=True, check=True)
-            if result.stdout.splitlines() != ["1|2|0", "2|1|0", "|3|1"]:
+            if result.stdout.splitlines() != ["1|2|0", "2|1|0", "|3|1", "4", "3"]:
                 raise RuntimeError(f"Unexpected PostgreSQL subtotal rows: {result.stdout!r}")
             print("PostgreSQL returned two groups and a three-row grand total with the expected grouping masks.")
 

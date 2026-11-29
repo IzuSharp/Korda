@@ -75,6 +75,7 @@ internal sealed record SelectNode(
     LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
 {
     internal SeekNode? Seek { get; init; }
+    internal bool GroupByDistinct { get; init; }
 
     /// <summary>The fields and shape produced by this operation.</summary>
     public ImmutableArray<ProjectionItem> Projection { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Projection);
