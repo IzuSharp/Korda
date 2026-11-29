@@ -19,7 +19,8 @@ import compatibility as compat
 def validate(folder, plan, version, module):
     tree = git("rev-parse", "HEAD^{tree}").decode().strip()
     record = compat.read_json(folder / "release.json")
-    identities = load_catalog().packages
+    catalog = load_catalog()
+    identities = catalog.packages
     if module not in set(plan["public_checks"] + plan["module_packages"]):
         raise ValueError("Module is outside the release plan")
     expected = {identities[module]}
@@ -30,6 +31,10 @@ def validate(folder, plan, version, module):
         or record["source_dirty"] is not False
     ):
         raise ValueError("Provider artifact is for a different source tree")
+    if "package_manifest" in catalog.modules[module]:
+        from orm_package_job import validate_release
+
+        return validate_release(folder, catalog, ROOT, module, plan, version, record["source_commit"])
     packages = {p["id"]: p for p in record["packages"]}
     if not expected or set(packages) != expected or len(packages) != len(record["packages"]):
         raise ValueError("Provider selection differs from the main release plan")

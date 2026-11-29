@@ -3,12 +3,14 @@
 import argparse
 import json
 import os
+import signal
 import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
 
 from catalog import ROOT, git, load_catalog
+from orm_package_job import execute as execute_owned, stage_owned_dependencies
 
 OUT = ROOT / "artifacts/public"
 
@@ -17,13 +19,34 @@ def command(argv, env):
     subprocess.run(argv, cwd=ROOT, env=os.environ | env, check=True)
 
 
+def owned_command(argv, env):
+    # Cancellation must stop the pack/consumer and any compiler processes it owns.
+    with subprocess.Popen(argv, cwd=ROOT, env=os.environ | env, start_new_session=True) as child:
+        try:
+            result = child.wait()
+        except BaseException:
+            try:
+                os.killpg(child.pid, signal.SIGTERM)
+                child.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            raise
+        if result:
+            raise subprocess.CalledProcessError(result, argv)
+
+
 def consume(spec, env):
     with tempfile.TemporaryDirectory(prefix="korda-consumer-") as cache:
         command(spec["consume"], env | {"NUGET_PACKAGES": cache})
 
 
 def execute(action, name, plan, version):
-    spec = load_catalog().modules[name]
+    catalog = load_catalog()
+    spec = catalog.modules[name]
+    if "package_manifest" in spec:
+        return execute_owned(OUT, action, catalog, ROOT, name, plan, version, git, owned_command)
     env = {"NW_MODULE": name, "NW_VERSION": version}
     if action == "public":
         if name not in plan["module_packages"]:
