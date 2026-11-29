@@ -218,6 +218,745 @@
       ]
     },
     {
+      "OperationId": "scalar.bitCount",
+      "FamilyId": "E02",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.bitCount",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.bitCount",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCount",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCount",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCountNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCountNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E02"
+      ]
+    },
+    {
+      "OperationId": "scalar.bitGet",
+      "FamilyId": "E02",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "bit"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32, int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.bitGet",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.bitGet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E02"
+      ]
+    },
+    {
+      "OperationId": "scalar.bitNand",
+      "FamilyId": "E02",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "other"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32, int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.bitNand",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.bitNand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E02"
+      ]
+    },
+    {
+      "OperationId": "scalar.bitNor",
+      "FamilyId": "E02",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "other"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32, int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.bitNor",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.bitNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E02"
+      ]
+    },
+    {
       "OperationId": "scalar.bitNot",
       "FamilyId": "E02",
       "NodeKind": "Function",
@@ -512,6 +1251,917 @@
             },
             {
               "Name": "right",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E02"
+      ]
+    },
+    {
+      "OperationId": "scalar.bitSet",
+      "FamilyId": "E02",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "bit",
+        "newValue"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32, int32, int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "Result may be NULL even for non-NULL operands.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.bitSet",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.bitSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E02"
+      ]
+    },
+    {
+      "OperationId": "scalar.bitXNor",
+      "FamilyId": "E02",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "other"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(int32, int32) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.bitXNor",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.bitXNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
               "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
               "RefKind": "none",
               "Params": false,
@@ -1290,8 +2940,55 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> bitNand(Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1299,8 +2996,55 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> bitNand(T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1308,8 +3052,55 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> bitNor(T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1317,8 +3108,55 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> bitNor(Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1480,8 +3318,55 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> bitXNor(Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitXNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1489,8 +3374,55 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> bitXNor(T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitXNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2058,8 +3990,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> bitCount(Field<? extends Number> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitCount",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCount",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCountNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2067,8 +4032,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> bitCount(Number value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitCount",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCount",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitCountNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2076,8 +4074,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitGet(Field<T> value, int bit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitGet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2085,8 +4130,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitGet(Field<T> value, Field<? extends Number> bit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitGet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitGetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2094,8 +4186,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNand(T arg1, T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2103,8 +4242,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNand(T arg1, Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2112,8 +4298,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNand(Field<T> arg1, T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2121,8 +4354,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNand(Field<T> arg1, Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNand",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNandNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2130,8 +4410,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNor(T arg1, T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2139,8 +4466,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNor(Field<T> arg1, Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2148,8 +4522,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNor(Field<T> arg1, T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2157,8 +4578,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitNor(T arg1, Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2474,8 +4942,69 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, Field<? extends Number> bit, Field<T> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2483,8 +5012,69 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, Field<? extends Number> bit, T newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2492,8 +5082,69 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, int bit, Field<T> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2501,8 +5152,69 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, int bit, T newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newValue",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2510,8 +5222,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, Field<? extends Number> bit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2519,8 +5278,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitSet(Field<T> value, int bit)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitSet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSet",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitSetNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bit",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2528,8 +5334,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitXNor(T arg1, T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitXNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2537,8 +5390,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitXNor(Field<T> arg1, Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitXNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2546,8 +5446,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitXNor(T arg1, Field<T> arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitXNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2555,8 +5502,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T extends Number> Field<T> bitXNor(Field<T> arg1, T arg2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.bitXNor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BitXNorNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "System.Nullable`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

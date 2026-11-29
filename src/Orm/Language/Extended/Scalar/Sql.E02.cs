@@ -223,4 +223,304 @@ public static partial class Sql
     public static Field<int?> ShrNullable(Field<int?> value, Field<int?> count) =>
         ScalarFunctions.Create(FunctionId.Shr, SqlTypes.NullableInt32,
             value, count);
+
+    /// <summary>Constructs the SQL BitNand operation.</summary>
+    public static Field<int> BitNand(int value, int other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), ExpressionOperand.Capture(other, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitNand operation.</summary>
+    public static Field<int> BitNand(Field<int> value, int other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.Int32,
+            value, ExpressionOperand.Capture(other, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitNand operation.</summary>
+    public static Field<int> BitNand(int value, Field<int> other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), other);
+
+    /// <summary>Constructs the SQL BitNand operation.</summary>
+    public static Field<int> BitNand(Field<int> value, Field<int> other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.Int32,
+            value, other);
+
+    /// <summary>Constructs the SQL BitNand operation for nullable operands.</summary>
+    public static Field<int?> BitNandNullable(int? value, int? other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), ExpressionOperand.Capture(other, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitNand operation for nullable operands.</summary>
+    public static Field<int?> BitNandNullable(Field<int?> value, int? other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(other, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitNand operation for nullable operands.</summary>
+    public static Field<int?> BitNandNullable(int? value, Field<int?> other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), other);
+
+    /// <summary>Constructs the SQL BitNand operation for nullable operands.</summary>
+    public static Field<int?> BitNandNullable(Field<int?> value, Field<int?> other) =>
+        ScalarFunctions.Create(FunctionId.BitNand, SqlTypes.NullableInt32,
+            value, other);
+
+    /// <summary>Constructs the SQL BitNor operation.</summary>
+    public static Field<int> BitNor(int value, int other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), ExpressionOperand.Capture(other, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitNor operation.</summary>
+    public static Field<int> BitNor(Field<int> value, int other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.Int32,
+            value, ExpressionOperand.Capture(other, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitNor operation.</summary>
+    public static Field<int> BitNor(int value, Field<int> other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), other);
+
+    /// <summary>Constructs the SQL BitNor operation.</summary>
+    public static Field<int> BitNor(Field<int> value, Field<int> other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.Int32,
+            value, other);
+
+    /// <summary>Constructs the SQL BitNor operation for nullable operands.</summary>
+    public static Field<int?> BitNorNullable(int? value, int? other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), ExpressionOperand.Capture(other, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitNor operation for nullable operands.</summary>
+    public static Field<int?> BitNorNullable(Field<int?> value, int? other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(other, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitNor operation for nullable operands.</summary>
+    public static Field<int?> BitNorNullable(int? value, Field<int?> other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), other);
+
+    /// <summary>Constructs the SQL BitNor operation for nullable operands.</summary>
+    public static Field<int?> BitNorNullable(Field<int?> value, Field<int?> other) =>
+        ScalarFunctions.Create(FunctionId.BitNor, SqlTypes.NullableInt32,
+            value, other);
+
+    /// <summary>Constructs the SQL BitXNor operation.</summary>
+    public static Field<int> BitXNor(int value, int other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), ExpressionOperand.Capture(other, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitXNor operation.</summary>
+    public static Field<int> BitXNor(Field<int> value, int other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.Int32,
+            value, ExpressionOperand.Capture(other, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitXNor operation.</summary>
+    public static Field<int> BitXNor(int value, Field<int> other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), other);
+
+    /// <summary>Constructs the SQL BitXNor operation.</summary>
+    public static Field<int> BitXNor(Field<int> value, Field<int> other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.Int32,
+            value, other);
+
+    /// <summary>Constructs the SQL BitXNor operation for nullable operands.</summary>
+    public static Field<int?> BitXNorNullable(int? value, int? other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), ExpressionOperand.Capture(other, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitXNor operation for nullable operands.</summary>
+    public static Field<int?> BitXNorNullable(Field<int?> value, int? other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(other, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitXNor operation for nullable operands.</summary>
+    public static Field<int?> BitXNorNullable(int? value, Field<int?> other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), other);
+
+    /// <summary>Constructs the SQL BitXNor operation for nullable operands.</summary>
+    public static Field<int?> BitXNorNullable(Field<int?> value, Field<int?> other) =>
+        ScalarFunctions.Create(FunctionId.BitXNor, SqlTypes.NullableInt32,
+            value, other);
+
+    /// <summary>Constructs the SQL BitGet operation.</summary>
+    public static Field<int> BitGet(int value, int bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitGet operation.</summary>
+    public static Field<int> BitGet(Field<int> value, int bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.Int32,
+            value, ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitGet operation.</summary>
+    public static Field<int> BitGet(int value, Field<int> bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), bit);
+
+    /// <summary>Constructs the SQL BitGet operation.</summary>
+    public static Field<int> BitGet(Field<int> value, Field<int> bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.Int32,
+            value, bit);
+
+    /// <summary>Constructs the SQL BitGet operation for nullable operands.</summary>
+    public static Field<int?> BitGetNullable(int? value, int? bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitGet operation for nullable operands.</summary>
+    public static Field<int?> BitGetNullable(Field<int?> value, int? bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.NullableInt32,
+            value, ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitGet operation for nullable operands.</summary>
+    public static Field<int?> BitGetNullable(int? value, Field<int?> bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), bit);
+
+    /// <summary>Constructs the SQL BitGet operation for nullable operands.</summary>
+    public static Field<int?> BitGetNullable(Field<int?> value, Field<int?> bit) =>
+        ScalarFunctions.Create(FunctionId.BitGet, SqlTypes.NullableInt32,
+            value, bit);
+
+    /// <summary>Constructs the SQL BitCount operation.</summary>
+    public static Field<int> BitCount(int value) =>
+        ScalarFunctions.Create(FunctionId.BitCount, SqlTypes.Int32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitCount operation.</summary>
+    public static Field<int> BitCount(Field<int> value) =>
+        ScalarFunctions.Create(FunctionId.BitCount, SqlTypes.Int32,
+            value);
+
+    /// <summary>Constructs the SQL BitCount operation for nullable operands.</summary>
+    public static Field<int?> BitCountNullable(int? value) =>
+        ScalarFunctions.Create(FunctionId.BitCount, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitCount operation for nullable operands.</summary>
+    public static Field<int?> BitCountNullable(Field<int?> value) =>
+        ScalarFunctions.Create(FunctionId.BitCount, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(int value, int bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(Field<int> value, int bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(int value, Field<int> bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), bit);
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(Field<int> value, Field<int> bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, bit);
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(int? value, int? bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(Field<int?> value, int? bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, ScalarFunctions.ShiftCount(bit));
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(int? value, Field<int?> bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), bit);
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(Field<int?> value, Field<int?> bit) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, bit);
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(int value, int bit, int newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), ScalarFunctions.ShiftCount(bit), ExpressionOperand.Capture(newValue, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(Field<int> value, int bit, int newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, ScalarFunctions.ShiftCount(bit), ExpressionOperand.Capture(newValue, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(int value, Field<int> bit, int newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), bit, ExpressionOperand.Capture(newValue, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(Field<int> value, Field<int> bit, int newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, bit, ExpressionOperand.Capture(newValue, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(int value, int bit, Field<int> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), ScalarFunctions.ShiftCount(bit), newValue);
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(Field<int> value, int bit, Field<int> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, ScalarFunctions.ShiftCount(bit), newValue);
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(int value, Field<int> bit, Field<int> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Int32), bit, newValue);
+
+    /// <summary>Constructs the SQL BitSet operation.</summary>
+    public static Field<int?> BitSet(Field<int> value, Field<int> bit, Field<int> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, bit, newValue);
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(int? value, int? bit, int? newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), ScalarFunctions.ShiftCount(bit), ExpressionOperand.Capture(newValue, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(Field<int?> value, int? bit, int? newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, ScalarFunctions.ShiftCount(bit), ExpressionOperand.Capture(newValue, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(int? value, Field<int?> bit, int? newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), bit, ExpressionOperand.Capture(newValue, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(Field<int?> value, Field<int?> bit, int? newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, bit, ExpressionOperand.Capture(newValue, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(int? value, int? bit, Field<int?> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), ScalarFunctions.ShiftCount(bit), newValue);
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(Field<int?> value, int? bit, Field<int?> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, ScalarFunctions.ShiftCount(bit), newValue);
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(int? value, Field<int?> bit, Field<int?> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableInt32), bit, newValue);
+
+    /// <summary>Constructs the SQL BitSet operation for nullable operands.</summary>
+    public static Field<int?> BitSetNullable(Field<int?> value, Field<int?> bit, Field<int?> newValue) =>
+        ScalarFunctions.Create(FunctionId.BitSet, SqlTypes.NullableInt32,
+            value, bit, newValue);
 }

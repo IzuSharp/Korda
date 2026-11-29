@@ -43,7 +43,10 @@ internal static class ScalarFunctionWriter
 
         // SQLite's math extension is optional. The maintained baseline profile does
         // not guarantee it, even when the workstation's own SQLite happens to have it.
-        if (sqlite && spec.Result == ScalarType.Float64) throw Unimplemented();
+        if (sqlite && (spec.Result == ScalarType.Float64 && node.Function is not
+                (FunctionId.Minus or FunctionId.Neg or FunctionId.Abs or FunctionId.Square or FunctionId.Round) ||
+                node.Function is FunctionId.Cot or FunctionId.Sign or FunctionId.WidthBucket))
+            throw Unimplemented();
 
         switch (node.Function)
         {
@@ -68,6 +71,148 @@ internal static class ScalarFunctionWriter
             case FunctionId.Ceil: Call("CEIL"); break;
             case FunctionId.Floor: Call("FLOOR"); break;
             case FunctionId.Pi: Call("PI"); break;
+            case FunctionId.Abs: Call("ABS"); break;
+            case FunctionId.Minus:
+            case FunctionId.Neg: Sql("(-"); Arg(0); Sql(")"); break;
+            case FunctionId.E: Sql("EXP(1.0)"); break;
+            case FunctionId.Tau: Sql("(2.0 * PI())"); break;
+            case FunctionId.Rand: Sql(postgres ? "RANDOM()" : "RAND()"); break;
+            case FunctionId.Sign: Call("SIGN"); break;
+            case FunctionId.Deg: Call("DEGREES"); break;
+            case FunctionId.Rad: Call("RADIANS"); break;
+            case FunctionId.Cot: Call("COT"); break;
+            case FunctionId.Acot: Sql("((PI() / 2.0) - ATAN("); Arg(0); Sql("))"); break;
+            case FunctionId.Cbrt when postgres: Call("CBRT"); break;
+            case FunctionId.Coth when postgres: Sql("(1.0 / TANH("); Arg(0); Sql("))"); break;
+            case FunctionId.Acoth when postgres: Sql("ATANH(1.0 / "); Arg(0); Sql(")"); break;
+            case FunctionId.Root: Sql("POWER("); Arg(0); Sql(", (1.0 / "); Arg(1); Sql("))"); break;
+            case FunctionId.Log: Sql("(LN("); Arg(0); Sql(") / LN("); Arg(1); Sql("))"); break;
+            case FunctionId.Square when sqlite:
+                Materialized("a * a"); break;
+            case FunctionId.Square: Sql("POWER("); Arg(0); Sql(", 2)"); break;
+            case FunctionId.Round when postgres && args.Length == 2:
+                Sql("CAST(ROUND(CAST("); Arg(0); Sql(" AS NUMERIC), "); Arg(1); Sql(") AS DOUBLE PRECISION)"); break;
+            case FunctionId.Round: Call("ROUND"); break;
+            case FunctionId.Trunc when postgres:
+                if (args.Length == 1) Call("TRUNC");
+                else { Sql("CAST(TRUNC(CAST("); Arg(0); Sql(" AS NUMERIC), "); Arg(1); Sql(") AS DOUBLE PRECISION)"); }
+                break;
+            case FunctionId.Trunc when mysql:
+                Sql("TRUNCATE("); Arg(0); Sql(", "); if (args.Length == 2) Arg(1); else Sql("0"); Sql(")"); break;
+            case FunctionId.WidthBucket when postgres: Call("WIDTH_BUCKET"); break;
+            case FunctionId.BitNand:
+            case FunctionId.BitNor:
+            case FunctionId.BitXNor:
+                if (node.Function == FunctionId.BitXNor && sqlite) { Materialized("~((a | b) - (a & b))"); break; }
+                if (mysql) Sql("CAST(");
+                Sql("(~"); Binary(node.Function switch { FunctionId.BitNand => " & ", FunctionId.BitNor => " | ", _ => postgres ? " # " : " ^ " });
+                Sql(")"); if (mysql) Sql(" AS SIGNED)"); break;
+            case FunctionId.BitGet:
+                Sql("(("); Arg(0); Sql(" >> "); Arg(1); Sql(") & 1)"); break;
+            case FunctionId.BitSet when sqlite:
+                var setBit = SignedInt32("a | (1 << b)");
+                var clearBit = SignedInt32("a & ~(1 << b)");
+                Materialized(args.Length == 2 ? setBit : "CASE c WHEN 0 THEN " + clearBit + " WHEN 1 THEN " + setBit + " END"); break;
+            case FunctionId.BitSet when postgres:
+                if (args.Length == 2) { Sql("("); Arg(0); Sql(" | (1 << "); Arg(1); Sql("))"); }
+                else
+                {
+                    RequireRepeat(0, 1);
+                    Sql("(CASE "); Arg(2); Sql(" WHEN 0 THEN ("); Arg(0); Sql(" & ~(1 << "); Arg(1);
+                    Sql(")) WHEN 1 THEN ("); Arg(0); Sql(" | (1 << "); Arg(1); Sql(")) END)");
+                }
+                break;
+            case FunctionId.BitCount when postgres:
+                Sql("CAST(BIT_COUNT(CAST("); Arg(0); Sql(" AS BIT(32))) AS INTEGER)"); break;
+            case FunctionId.BitCount when mysql:
+                Sql("BIT_COUNT("); Arg(0); Sql(" & 4294967295)"); break;
+            case FunctionId.BitCount when sqlite:
+                Sql("(WITH RECURSIVE bits(n, total) AS (SELECT ("); Arg(0);
+                Sql(" & 4294967295), 0 UNION ALL SELECT (n & (n - 1)), total + 1 FROM bits WHERE n > 0) SELECT total FROM bits WHERE n = 0)"); break;
+            case FunctionId.Ascii when !sqlite: Call("ASCII"); break;
+            case FunctionId.BitLength when sqlite: Sql("("); Call("OCTET_LENGTH"); Sql(" * 8)"); break;
+            case FunctionId.BitLength: Call("BIT_LENGTH"); break;
+            case FunctionId.Chr: Call(postgres ? "CHR" : "CHAR"); break;
+            case FunctionId.Space when mysql: Call("SPACE"); break;
+            case FunctionId.Space when postgres: Sql("REPEAT(' ', "); Arg(0); Sql(")"); break;
+            case FunctionId.Left when !sqlite: Call("LEFT"); break;
+            case FunctionId.Right when !sqlite: Call("RIGHT"); break;
+            case FunctionId.Repeat when !sqlite: Call("REPEAT"); break;
+            case FunctionId.Lower: Call("LOWER"); break;
+            case FunctionId.Upper: Call("UPPER"); break;
+            case FunctionId.Md5 when !sqlite: Call("MD5"); break;
+            case FunctionId.Concat:
+                if (mysql) Call("CONCAT"); else Binary(" || "); break;
+            case FunctionId.SplitPart when postgres: Call("SPLIT_PART"); break;
+            case FunctionId.SubstringIndex when mysql: Call("SUBSTRING_INDEX"); break;
+            case FunctionId.Translate when postgres: Call("TRANSLATE"); break;
+            case FunctionId.Lpad when !sqlite:
+            case FunctionId.Rpad when !sqlite:
+                Sql(node.Function == FunctionId.Lpad ? "LPAD(" : "RPAD(");
+                Arg(0); Sql(", "); Arg(1); Sql(", "); if (args.Length == 3) Arg(2); else Sql("' '"); Sql(")"); break;
+            case FunctionId.RegexpReplaceAll when postgres:
+                Sql("REGEXP_REPLACE("); Arg(0); Sql(", "); Arg(1); Sql(", "); Arg(2); Sql(", 'g')"); break;
+            case FunctionId.RegexpReplaceAll when mysql: Call("REGEXP_REPLACE"); break;
+            case FunctionId.RegexpReplaceFirst when postgres: Call("REGEXP_REPLACE"); break;
+            case FunctionId.RegexpReplaceFirst when family == DatabaseFamily.MySql:
+                Sql("REGEXP_REPLACE("); Arg(0); Sql(", "); Arg(1); Sql(", "); Arg(2); Sql(", 1, 1)"); break;
+            case FunctionId.ToHex when postgres: Call("TO_HEX"); break;
+            case FunctionId.Position:
+            case FunctionId.BinaryPosition:
+                if (mysql)
+                {
+                    Sql("LOCATE("); Arg(1); Sql(", "); Arg(0); if (args.Length == 3) { Sql(", "); Arg(2); } Sql(")");
+                }
+                else if (sqlite && args.Length == 3)
+                    Materialized("CASE INSTR(SUBSTR(a, c), b) WHEN 0 THEN 0 ELSE INSTR(SUBSTR(a, c), b) + c - 1 END");
+                else if (sqlite) Call("INSTR");
+                else if (args.Length == 2) { Sql("POSITION("); Arg(1); Sql(" IN "); Arg(0); Sql(")"); }
+                else
+                {
+                    RequireRepeat(0, 1, 2);
+                    void Locate() { Sql("POSITION("); Arg(1); Sql(" IN SUBSTRING("); Arg(0); Sql(", "); Arg(2); Sql("))"); }
+                    Sql("(CASE "); Locate(); Sql(" WHEN 0 THEN 0 ELSE "); Locate(); Sql(" + "); Arg(2); Sql(" - 1 END)");
+                }
+                break;
+            case FunctionId.BinaryLtrim when postgres: Call("LTRIM"); break;
+            case FunctionId.BinaryRtrim when postgres: Call("RTRIM"); break;
+            case FunctionId.BinaryTrim when postgres: Call("BTRIM"); break;
+            case FunctionId.BinaryLtrim when sqlite:
+            case FunctionId.BinaryRtrim when sqlite:
+            case FunctionId.BinaryTrim when sqlite:
+                // Work on single-byte substrings. SQLite's text TRIM cannot preserve arbitrary bytes.
+                Sql("(WITH RECURSIVE v(a, b) AS MATERIALIZED (SELECT "); Arg(0); Sql(", "); Arg(1); Sql("), ");
+                Sql("l(i) AS (SELECT 1");
+                if (node.Function != FunctionId.BinaryRtrim)
+                    Sql(" UNION ALL SELECT i + 1 FROM l, v WHERE i <= LENGTH(a) AND INSTR(b, SUBSTR(a, i, 1)) > 0");
+                Sql("), r(j) AS (SELECT LENGTH(a) FROM v");
+                if (node.Function != FunctionId.BinaryLtrim)
+                    Sql(" UNION ALL SELECT j - 1 FROM r, v WHERE j > 0 AND INSTR(b, SUBSTR(a, j, 1)) > 0");
+                Sql(") SELECT CASE WHEN b IS NULL THEN NULL ELSE SUBSTR(a, (SELECT MAX(i) FROM l), ");
+                Sql("MAX(0, (SELECT MIN(j) FROM r) - (SELECT MAX(i) FROM l) + 1)) END FROM v)");
+                break;
+            case FunctionId.Overlay:
+            case FunctionId.BinaryOverlay:
+                if (postgres)
+                {
+                    Sql("OVERLAY("); Arg(0); Sql(" PLACING "); Arg(1); Sql(" FROM "); Arg(2);
+                    if (args.Length == 4) { Sql(" FOR "); Arg(3); } Sql(")");
+                }
+                else if (sqlite)
+                {
+                    string suffix = "SUBSTR(a, c + " + (args.Length == 4 ? "d" : "LENGTH(b)") + ")";
+                    var concat = "SUBSTR(a, 1, c - 1) || b || " + suffix;
+                    Materialized(node.Function == FunctionId.BinaryOverlay ? "CAST(" + concat + " AS BLOB)" : concat);
+                }
+                else
+                {
+                    if (args.Length == 3) RequireRepeat(1);
+                    Sql("INSERT("); Arg(0); Sql(", "); Arg(2); Sql(", ");
+                    if (args.Length == 4) Arg(3);
+                    else { Sql(node.Function == FunctionId.BinaryOverlay ? "OCTET_LENGTH(" : "CHAR_LENGTH("); Arg(1); Sql(")"); }
+                    Sql(", "); Arg(1); Sql(")");
+                }
+                break;
             case FunctionId.BitAnd: SignedBits(" & "); break;
             case FunctionId.BitOr: SignedBits(" | "); break;
             case FunctionId.BitXor when postgres: Binary(" # "); break;
@@ -171,6 +316,23 @@ internal static class ScalarFunctionWriter
             default: throw Unimplemented();
         }
         return true;
+
+        static string SignedInt32(string expression) =>
+            "(((((" + expression + ") & 4294967295) + 2147483648) & 4294967295) - 2147483648)";
+
+        void RequireRepeat(params int[] indices)
+        {
+            if (indices.Any(i => !SqlSemanticBuilder.Effects(args[i]).CanDuplicate)) throw Unimplemented();
+        }
+
+        void Materialized(string expression)
+        {
+            // Evaluate each SQL child once even if the emulation uses its value several times.
+            Sql("(WITH scalar_args("); Sql(args.Length switch { 1 => "a", 2 => "a, b", 3 => "a, b, c", 4 => "a, b, c, d",
+                _ => throw Unimplemented() }); Sql(") AS MATERIALIZED (SELECT ");
+            for (int i = 0; i < args.Length; ++i) { if (i > 0) Sql(", "); Arg(i); }
+            Sql(") SELECT "); Sql(expression); Sql(" FROM scalar_args)");
+        }
 
         void UuidText() =>
             Sql("SUBSTR(v, 1, 8) || '-' || SUBSTR(v, 9, 4) || '-' || SUBSTR(v, 13, 4) || '-' || SUBSTR(v, 17, 4) || '-' || SUBSTR(v, 21, 12)");
