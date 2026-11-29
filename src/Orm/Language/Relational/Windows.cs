@@ -1,3 +1,5 @@
+// Independent SQL semantics informed by jOOQ 3.21.10 (Apache-2.0),
+// WindowSpecificationImpl.accept and AbstractWindowFunction at 3c58109e7ab69772de75e640852935ee7e284177.
 using System.Collections.Immutable;
 
 namespace Korda.Orm;
