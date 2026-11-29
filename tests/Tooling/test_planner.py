@@ -186,6 +186,13 @@ class RoutingTests(unittest.TestCase):
         self.assertLessEqual(images, self.actions(explicit))
         self.assertNotIn("manual.migration", self.actions(explicit))
 
+    def test_oracle_java_uses_scoped_codeql_and_no_database(self):
+        plan = self.plan("eng/orm-oracle/src/main/java/korda/oracle/OracleMain.java")
+        self.assertEqual(plan["languages"], ["java-kotlin"])
+        self.assertEqual(plan["modules"], ["orm-oracle"])
+        self.assertEqual(plan["actions"], {})
+        self.assertEqual(plan["module_packages"], [])
+
     def test_new_language_and_module_do_not_select_database(self):
         graph = Catalog(
             {
