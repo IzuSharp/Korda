@@ -50,7 +50,7 @@ internal static partial class DmlValidator
         if (node is DeleteNode { Using.IsEmpty: false } && family == DatabaseFamily.Sqlite)
             throw Unsupported(profile, "KORM-DIALECT-001", "DeleteUsing");
         if (node is UpdateNode update && duplicateKey)
-            CheckOldRowReferences(update.Assignments, profile);
+            CheckOldRowReferences(ScalarAssignments(update.Assignments, profile), profile);
         if (node is InsertNode { Conflict: { } conflict } insert)
             CheckConflictProfile(insert, conflict, profile);
     }
@@ -81,7 +81,38 @@ internal static partial class DmlValidator
         }
     }
 
-    private static void CheckOldRowReferences(ImmutableArray<AssignmentNode> assignments, SqlProfile profile)
+    // Row-valued SELECT must be evaluated once per target row. Never duplicate a general
+    // query across output columns: volatile expressions, cardinality and locks are observable.
+    internal static IEnumerable<AssignmentNode> ScalarAssignments(IEnumerable<UpdateAssignment> assignments, SqlProfile profile)
+    {
+        foreach (var assignment in assignments)
+        {
+            if (assignment is AssignmentNode scalar)
+            {
+                yield return scalar;
+                continue;
+            }
+            var row = (RowAssignmentNode)assignment;
+            var columns = AssignedColumns(row).ToArray();
+            if (row.Value is RowValueNode values)
+                for (int i = 0; i < columns.Length; i++)
+                    yield return new(columns[i], values.Items[i]);
+            else if (columns.Length == 1)
+                yield return new(columns[0], row.Value);
+            else if (row.Value is SelectNode { From: null, Where: null, Having: null, Qualify: null,
+                Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true, OrderBy.IsEmpty: true,
+                Limit: null, Offset: null, Ctes.IsEmpty: true, Seek: null, LockClause: null,
+                Distinct.Kind: SelectDistinctKind.All } select &&
+                select.Projection.All(item => item.Expression is ParameterNode or LiteralNode))
+            {
+                for (int i = 0; i < columns.Length; i++)
+                    yield return new(columns[i], select.Projection[i].Expression);
+            }
+            else throw Unsupported(profile, "KORM-DIALECT-001", "UpdateRowQuerySingleEvaluation");
+        }
+    }
+
+    private static void CheckOldRowReferences(IEnumerable<AssignmentNode> assignments, SqlProfile profile)
     {
         var written = assignments.Select(a => a.Target.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
         foreach (var assignment in assignments)
