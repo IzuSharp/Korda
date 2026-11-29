@@ -4,6 +4,7 @@ using Korda.Orm;
 if (RuntimeFeature.IsDynamicCodeSupported)
     throw new InvalidOperationException("Rows must be checked using Native AOT.");
 
+RowAliasChecks.Run();
 var table = Table.Define(new SqlName(["measurements"]));
 IField[] fields = Enumerable.Range(1, 23)
     .Select(i => (IField)table.Column($"c{i}", SqlTypes.Int32)).ToArray();
@@ -52,4 +53,18 @@ static void Reject(string code, Action action)
     catch (KordaOrmException error) when (error.Code == code) { return; }
     catch (ArgumentException error) when (Equals(error.Data["KordaCode"], code)) { return; }
     throw new InvalidOperationException("Expected " + code);
+}
+
+internal static partial class RowAliasChecks
+{
+    internal static void Run() => Exercise();
+    static partial void Exercise();
+
+    private static void Check(Condition included, Condition excluded, RowValueNode value, int degree)
+    {
+        if (included.Node is not TruthNode { Value: false } || excluded.Node is not TruthNode { Value: true } ||
+            value.Items.Length != degree || value.Items.Any(member => member is not ParameterNode) ||
+            value.Items.Cast<ParameterNode>().Select(member => member.Slot).Distinct().Count() != degree)
+            throw new InvalidOperationException("Empty row membership or positional record capture lost its semantics.");
+    }
 }

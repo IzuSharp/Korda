@@ -1248,6 +1248,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Param`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlArrayType`2",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
       "Fixtures": [
@@ -2137,6 +2153,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlArrayType`2",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
       "Fixtures": [

@@ -154,6 +154,30 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComposite`1",
+          "MethodName": "Constructor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeConstructor`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
       "Fixtures": [
@@ -253,6 +277,22 @@
             }
           ],
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlCompositeDeclaration>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CompositeHierarchy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "declarations",
+              "Type": "System.ValueTuple`2<Korda.Orm.SqlCompositeDeclaration,Korda.Orm.SqlCompositeDeclaration>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeHierarchy"
         }
       ],
       "Fixtures": [
@@ -404,6 +444,83 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.TableLike"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CompositePath",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlComposite`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositePath`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+          "MethodName": "Member",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlComposite`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attribute",
+              "Type": "Korda.Orm.SqlCompositeAttribute`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositePath`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+          "MethodName": "get_Path",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositePath"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
       "Fixtures": [
@@ -604,6 +721,57 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "WithOptions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "increment",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "min",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "max",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "cache",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "cycle",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!0>"
         }
       ],
       "Fixtures": [

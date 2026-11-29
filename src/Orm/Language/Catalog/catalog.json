@@ -19,7 +19,7 @@
     },
     {
       "Path": "operations/A02.json",
-      "Sha256": "aeb140b6824d5d9a5b1ce3de43d9aa618c87d79c86887436fc8def0401baf930"
+      "Sha256": "00f32e9853642160d2d92104297ce4e97a128726ae73098c899529437072f53c"
     },
     {
       "Path": "operations/A03.json",
@@ -127,11 +127,11 @@
     },
     {
       "Path": "operations/E12.json",
-      "Sha256": "a067ed766c79560b0ca45eb36ac6fbc0bf41a9918f1202eb8107b228140671df"
+      "Sha256": "61d5d5f25be597b8bc253a0a804f164ca18d67f9dd443f74e93b35e724a4dd06"
     },
     {
       "Path": "operations/E13.json",
-      "Sha256": "1a41c39c4cec9a26251d1f20932a4dd0271d6fb2e547f9c189acc71fdc5f8204"
+      "Sha256": "663039607bf2831408df49b9252286a3f9eac978631b3494e0d48dd2c67f45aa"
     },
     {
       "Path": "operations/E14.json",
@@ -167,19 +167,19 @@
     },
     {
       "Path": "operations/N01.json",
-      "Sha256": "3666a7ff12671e120818f512a512b98835f2750b7b2a45cc62e92461f18c831d"
+      "Sha256": "27ac70c4eb0c4a8eef502bfcf813af686f3c9eede9e0d53b5a4cca9502aa1a7f"
     },
     {
       "Path": "operations/N02.json",
-      "Sha256": "d59110d62dc8c3d5393e6a00a1543aeb454119024eaf77713a568e66b397a202"
+      "Sha256": "54cc37f4da683ccc6074ac615e9c6b6941e8c99852d7b2d0f3c2be472531494a"
     },
     {
       "Path": "operations/N03.json",
-      "Sha256": "0b71f1823bcd453cbbc9263b6c32b71e0ecee2575347a74c295e79622c88bdc8"
+      "Sha256": "8e5c3cdc9b9e1b7492d528fd2e486ea4523595c8a34b667b94b400f89b59a176"
     },
     {
       "Path": "operations/N04.json",
-      "Sha256": "14a76da720de1833d61df9e6948ca28e284328e8f03c6f86ee96fff669df3c00"
+      "Sha256": "7473d1f140b604c9a865e1008f81772b07b89d970df395a037f22bf57cc9e52a"
     },
     {
       "Path": "operations/N05.json",
@@ -187,7 +187,7 @@
     },
     {
       "Path": "operations/Q01.json",
-      "Sha256": "96810d356b9657b9140024239c73edea44fb6b94c6eb5c8d33599727fae1a907"
+      "Sha256": "66b897f218bfa34e2d44087cd5ae49b92c291bb3f5b7c2ce18b9ebef81735d52"
     },
     {
       "Path": "operations/Q02.json",
@@ -195,7 +195,7 @@
     },
     {
       "Path": "operations/Q03.json",
-      "Sha256": "8add93eead79a61ad6b430d21e5dd3b6c34ac697e5c3a342b93cc083c39e93cf"
+      "Sha256": "7a21e18e0c5026c89dc99064ee3e77e183195eba2ba9a081ef97b762bb385714"
     },
     {
       "Path": "operations/Q04.json",
@@ -203,7 +203,7 @@
     },
     {
       "Path": "operations/Q05.json",
-      "Sha256": "f50406700f9f0c23d84ca9078f251a91adaa89c6caba364edb4720093751917c"
+      "Sha256": "de73e2d0df823d65c70d93c1c1b517bbe58708c14714a01004e1507fac810fe7"
     },
     {
       "Path": "operations/Q06.json",
