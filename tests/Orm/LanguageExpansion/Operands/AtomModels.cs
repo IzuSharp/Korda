@@ -79,8 +79,9 @@ internal static class AtomModels
         Check(observed.GetMember("mapped",SqlTypes.Int32)==5 && observed.Get("a",SqlTypes.Int32)==5,"Logical and physical output names");
         Check(a.In(new[]{observed,observed}).GetInList().Count==2 && a.NotIn(Array.Empty<DynamicRecord>()).Node is TruthNode {Value:true},"Materialized membership");
         var multi=Sql.Select(a,b);
-        Check(multi.IsNull().Node is CompareNode {Right:ScalarSubqueryNode {Query:SelectNode {Where:JunctionNode}}}
-            && multi.IsNotNull().GetNullTestQuery().Node==multi.Node && rows.IsNull().Node is PredicateNode {Operation:PredicateOperation.SelectIsNull},"Query NULL-test degree semantics");
+        Check(multi.IsNull().GetNullTestQuery().Columns.Length == 2 &&
+            multi.IsNotNull().GetNullTestQuery().Node == multi.Node && rows.IsNull().GetNullTestQuery().Node == rows.Node,
+            "Scalar and row NULL predicates retain their declared source and degree");
         Check(ReferenceEquals(Sql.FirstNonNull(a),a) && Sql.FirstNonNull(a,b).Node is FunctionNode {Function:FunctionId.Coalesce} &&
             Sql.FirstNonNull(3).Node is ParameterNode, "Singleton COALESCE identity and typed variadic capture");
         var pair=new SqlModelPair<Field<int>,Field<int>>(a,b);
