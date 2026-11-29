@@ -61,6 +61,7 @@ foreach (var operation in new[] { Sql.ArrayAnyMatch(array, source, Sql.Lambda(ot
     var result = ArrayLambdaLowering.Lower((FunctionNode)operation.Node, new ExpansionNames(operation.Node), pg);
     Check(Descendants(result).OfType<ExistsNode>().Count() == 1, "matching uses one quantified input");
 }
+DocumentCases.Run(args[0], pg, sqlite);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
 static IEnumerable<SqlNode> Descendants(SqlNode node)
@@ -90,12 +91,25 @@ internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
     public string Quote(SqlName name) => string.Join('.', name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
     public void Visit(SqlNode node, int parentPrecedence)
     {
-        if (node is LiteralNode { Value: TypedLiteral.IntegerValue integer }) text.Append(integer.Value);
-        else if (node is FunctionNode function) ArrayFunctionWriter.Write(function, this);
-        else throw new InvalidOperationException("Unexpected child " + node.Kind);
+        switch (node)
+        {
+            case LiteralNode { Value: TypedLiteral.IntegerValue number }: text.Append(number.Value); break;
+            case LiteralNode { Value: TypedLiteral.TextValue str }: text.Append("'").Append(str.Value.Replace("'", "''")).Append("'"); break;
+            case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
+            case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
+            case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
+            case JsonConstructionNode json: JsonFunctionWriter.Write(json, this); break;
+            case XmlConstructionNode xml: XmlFunctionWriter.Write(xml, this); break;
+            case AggregateCallNode aggregate: DocumentAggregateWriter.Write(aggregate, this); break;
+            case PredicateNode predicate: DocumentPredicateWriter.Write(predicate, this); break;
+            case FunctionNode { Function: FunctionId.Xmlcomment or FunctionId.Xmlconcat } function: XmlFunctionWriter.Write(function, this); break;
+            case FunctionNode function: ArrayFunctionWriter.Write(function, this); break;
+            default: throw new InvalidOperationException("Unexpected child " + node.Kind);
+        }
     }
     public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
     public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
         => throw new InvalidOperationException("Unexpected parameter.");
+    internal string Render(SqlNode node) { Visit(node, 0); return Take(); }
     internal string Take() { var result = text.ToString(); text.Clear(); return result; }
 }

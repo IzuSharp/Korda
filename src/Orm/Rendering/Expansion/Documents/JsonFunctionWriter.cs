@@ -1,0 +1,192 @@
+namespace Korda.Orm;
+
+// jOOQ 3.21.10 JSONArray, JSONObject, JSONGetAttribute/Element and JSONExists.accept
+// at 3c58109e7ab69772de75e640852935ee7e284177. The SQL visitor retains child parameter
+// occurrences. A member key is a string value, never an interpolated JSON path fragment.
+internal static class JsonFunctionWriter
+{
+    internal static string ReturningType(SqlTypeDescriptor type) => type.Id.Value switch
+    {
+        "json" => "json", "pg.jsonb" => "jsonb", "text" => "text", "boolean" => "boolean", "int16" => "smallint",
+        "int32" => "integer", "int64" => "bigint", "float64" => "double precision",
+        _ => throw new KordaOrmException("KORM-DIALECT-001", "json.returning.type", "The SQL/JSON RETURNING type has no implemented profile spelling.")
+    };
+
+    internal static void Write(JsonConstructionNode node, ISqlWriter writer)
+    {
+        var family = writer.Profile.Family;
+        bool pg = family == DatabaseFamily.PostgreSql;
+        bool sqlite = family == DatabaseFamily.Sqlite;
+        bool mysql = family == DatabaseFamily.MySql;
+        var op = node.Operation;
+        bool binary = op is FunctionId.JsonbArray or FunctionId.JsonbObject or FunctionId.JsonbGetAttribute or
+            FunctionId.JsonbGetAttributeAsText or FunctionId.JsonbGetElement or FunctionId.JsonbGetElementAsText or
+            FunctionId.JsonbArrayLength or FunctionId.JsonbExists or FunctionId.JsonbKeyExists or FunctionId.JsonbQuery or
+            FunctionId.JsonbValue or FunctionId.JsonbSet or FunctionId.JsonbReplace or FunctionId.JsonbRemove or
+            FunctionId.JsonbInsert or FunctionId.JsonbKeys;
+        if (binary && !pg) throw Unsupported("jsonb.type");
+        bool options = node.Wrapper != JsonWrapper.Default || node.OnEmpty.Policy != DocumentOnOutcome.Default ||
+            node.OnError.Policy != DocumentOnOutcome.Default || node.Returning is not null;
+        if (op is FunctionId.JsonArray or FunctionId.JsonbArray or FunctionId.JsonObject or FunctionId.JsonbObject)
+        {
+            WriteConstructor();
+            return;
+        }
+        if (options && (!pg || op is not (FunctionId.JsonValue or FunctionId.JsonbValue or FunctionId.JsonQuery or FunctionId.JsonbQuery)))
+            throw Unsupported("json.path.options");
+        switch (op)
+        {
+            case FunctionId.JsonGetAttribute: case FunctionId.JsonbGetAttribute: Extract(false, false); return;
+            case FunctionId.JsonGetAttributeAsText: case FunctionId.JsonbGetAttributeAsText: Extract(false, true); return;
+            case FunctionId.JsonGetElement: case FunctionId.JsonbGetElement: Extract(true, false); return;
+            case FunctionId.JsonGetElementAsText: case FunctionId.JsonbGetElementAsText: Extract(true, true); return;
+            case FunctionId.JsonArrayLength: case FunctionId.JsonbArrayLength:
+                Call(pg ? binary ? "jsonb_array_length" : "json_array_length" : sqlite ? "json_array_length" : "JSON_LENGTH"); return;
+            case FunctionId.JsonExists: case FunctionId.JsonbExists:
+                if (pg) { writer.Write("jsonb_path_exists(CAST("); Arg(0); writer.Write(" AS jsonb), CAST("); Arg(1); writer.Write(" AS jsonpath))"); }
+                else if (sqlite) { writer.Write("(json_type("); Arg(0); writer.Write(", "); Arg(1); writer.Write(") IS NOT NULL)"); }
+                else if (mysql) { writer.Write("JSON_CONTAINS_PATH("); Arg(0); writer.Write(", 'one', "); Arg(1); writer.Write(")"); }
+                else Call("JSON_EXISTS");
+                return;
+            case FunctionId.JsonKeyExists: case FunctionId.JsonbKeyExists:
+                if (pg) { writer.Write("(CAST("); Arg(0); writer.Write(" AS jsonb) ? "); Arg(1); writer.Write(")"); }
+                else if (sqlite) { writer.Write("("); SqliteMember(false); writer.Write(" IS NOT NULL)"); }
+                else { writer.Write("JSON_CONTAINS_PATH("); Arg(0); writer.Write(", 'one', "); Path(false); writer.Write(")"); }
+                return;
+            case FunctionId.JsonQuery: case FunctionId.JsonbQuery:
+            case FunctionId.JsonValue: case FunctionId.JsonbValue:
+                bool query = op is FunctionId.JsonQuery or FunctionId.JsonbQuery;
+                if (pg)
+                {
+                    writer.Write(query ? "JSON_QUERY(" : "JSON_VALUE(");
+                    Arg(0); writer.Write(", "); Arg(1);
+                    ReturnType(node.Returning ?? node.ResultType);
+                    if (node.Wrapper != JsonWrapper.Default)
+                        writer.Write(node.Wrapper switch { JsonWrapper.Without => " WITHOUT WRAPPER", JsonWrapper.Conditional => " WITH CONDITIONAL WRAPPER",
+                            JsonWrapper.Unconditional => " WITH UNCONDITIONAL WRAPPER", _ => throw Unsupported("json.wrapper") });
+                    Outcome(node.OnEmpty, " ON EMPTY");
+                    Outcome(node.OnError, " ON ERROR");
+                    writer.Write(")");
+                }
+                else if (sqlite) { writer.Write("("); Arg(0); writer.Write(" -> "); Arg(1); writer.Write(")"); }
+                else Call("JSON_EXTRACT");
+                return;
+            case FunctionId.JsonInsert: case FunctionId.JsonbInsert: Mutation("json_insert"); return;
+            case FunctionId.JsonSet: case FunctionId.JsonbSet: Mutation("json_set"); return;
+            case FunctionId.JsonReplace: case FunctionId.JsonbReplace: Mutation("json_replace"); return;
+            case FunctionId.JsonRemove: case FunctionId.JsonbRemove:
+                if (pg) throw Unsupported("json.remove.path-lowering");
+                Call("json_remove"); return;
+            case FunctionId.JsonKeys: case FunctionId.JsonbKeys:
+                if (pg)
+                {
+                    writer.Write(binary ? "(SELECT COALESCE(jsonb_agg(k), '[]'::jsonb) FROM jsonb_object_keys(" :
+                        "(SELECT COALESCE(json_agg(k), '[]'::json) FROM json_object_keys(");
+                    Arg(0); writer.Write(") AS keys(k))");
+                }
+                else if (sqlite) { writer.Write("(SELECT json_group_array(key) FROM json_each("); Arg(0); writer.Write("))"); }
+                else Call("JSON_KEYS");
+                return;
+            default: throw Unsupported("json.operation");
+        }
+
+        void Arg(int index) => writer.Visit(node.Arguments[index], 0);
+        void Call(string name)
+        {
+            writer.Write(name + "(");
+            for (int i = 0; i < node.Arguments.Length; i++) { if (i > 0) writer.Write(", "); Arg(i); }
+            writer.Write(")");
+        }
+        void Path(bool index)
+        {
+            if (sqlite)
+            {
+                writer.Write(index ? "('$[' || " : "('$.' || json_quote(");
+                Arg(1);
+                writer.Write(index ? " || ']')" : "))");
+            }
+            else
+            {
+                writer.Write(index ? "CONCAT('$[', " : "CONCAT('$.', JSON_QUOTE(");
+                Arg(1);
+                writer.Write(index ? ", ']')" : "))");
+            }
+        }
+        void Extract(bool index, bool asText)
+        {
+            if (sqlite && !index) { SqliteMember(asText); return; }
+            if (pg || sqlite)
+            {
+                writer.Write("("); Arg(0); writer.Write(asText ? " ->> " : " -> ");
+                if (sqlite) Path(index); else Arg(1);
+                writer.Write(")");
+            }
+            else
+            {
+                if (asText) writer.Write(mysql ? "JSON_UNQUOTE(NULLIF(" : "JSON_UNQUOTE(NULLIF(CAST(");
+                writer.Write("JSON_EXTRACT("); Arg(0); writer.Write(", "); Path(index); writer.Write(")");
+                if (asText) writer.Write(mysql ? ", CAST('null' AS JSON)))" : " AS CHAR), 'null'))");
+            }
+        }
+        void SqliteMember(bool asText)
+        {
+            // json_each compares the unescaped key. SQLite's path parser cannot address every
+            // legal JSON member name (including a double quote) using a generated path.
+            writer.Write("(SELECT CASE items.type WHEN 'null' THEN ");
+            writer.Write(asText ? "NULL" : "'null'");
+            writer.Write(" WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'text' THEN ");
+            writer.Write(asText ? "items.value" : "json_quote(items.value)");
+            writer.Write(" ELSE CAST(items.value AS TEXT) END FROM (SELECT ");
+            Arg(0); writer.Write(" AS doc, "); Arg(1);
+            writer.Write(" AS member) AS inputs CROSS JOIN json_each(inputs.doc) AS items WHERE items.key = inputs.member LIMIT 1)");
+        }
+        void Mutation(string name)
+        {
+            if (pg) throw Unsupported("json.mutation.path-lowering");
+            writer.Write(name + "("); Arg(0); writer.Write(", "); Arg(1); writer.Write(", ");
+            JsonArgument(node.Arguments[2]); writer.Write(")");
+        }
+        void JsonArgument(SqlNode value)
+        {
+            bool json = SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value is "json" or "pg.jsonb";
+            if (json && !pg) writer.Write(sqlite ? "json(" : mysql ? "CAST(" : "JSON_EXTRACT(");
+            writer.Visit(value, 0);
+            if (json && !pg) writer.Write(sqlite ? ")" : mysql ? " AS JSON)" : ", '$')");
+        }
+        void WriteConstructor()
+        {
+            bool obj = op is FunctionId.JsonObject or FunctionId.JsonbObject;
+            bool standard = pg && (node.NullPolicy == DocumentNullPolicy.Absent || node.Returning is not null);
+            if (!pg && (node.NullPolicy == DocumentNullPolicy.Absent || node.Returning is not null))
+                throw Unsupported("json.constructor.options-lowering");
+            string name = standard || !pg ? obj ? "JSON_OBJECT(" : "JSON_ARRAY(" :
+                obj ? binary ? "jsonb_build_object(" : "json_build_object(" : binary ? "jsonb_build_array(" : "json_build_array(";
+            writer.Write(name);
+            for (int i = 0; i < node.Members.Length; i++)
+            {
+                if (i > 0) writer.Write(", ");
+                var member = node.Members[i];
+                writer.Visit(member.Key!, 0); writer.Write(standard ? " VALUE " : ", "); JsonArgument(member.Value);
+            }
+            for (int i = 0; i < node.Arguments.Length; i++) { if (i > 0) writer.Write(", "); JsonArgument(node.Arguments[i]); }
+            if (standard)
+            {
+                if (node.NullPolicy == DocumentNullPolicy.Absent) writer.Write(" ABSENT ON NULL");
+                else writer.Write(" NULL ON NULL");
+                ReturnType(node.Returning ?? node.ResultType);
+            }
+            writer.Write(")");
+        }
+        void Outcome(DocumentOutcome value, string role)
+        {
+            if (value.Policy == DocumentOnOutcome.Default) return;
+            if (value.Policy == DocumentOnOutcome.Value) { writer.Write(" DEFAULT "); writer.Visit(value.DefaultValue!, 0); }
+            else writer.Write(value.Policy switch { DocumentOnOutcome.Null => " NULL", DocumentOnOutcome.Error => " ERROR",
+                DocumentOnOutcome.EmptyArray => " EMPTY ARRAY", DocumentOnOutcome.EmptyObject => " EMPTY OBJECT", _ => throw Unsupported("json.outcome") });
+            writer.Write(role);
+        }
+        void ReturnType(SqlTypeDescriptor type) => writer.Write(" RETURNING " + ReturningType(type));
+        KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,
+            "This profile has no implemented SQL/JSON form for the requested operation and options.") { Profile = writer.Profile };
+    }
+}
