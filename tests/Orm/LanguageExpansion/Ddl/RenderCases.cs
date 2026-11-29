@@ -6,6 +6,19 @@ using Korda.Orm;
 internal static class RenderCases
 {
     private static SqlName N(string x) => new([x]);
+    private static SqlNode RoutineComment()
+    {
+        RoutineParameterMetadata[] args = [
+            new(N("x"), SqlTypes.Int64.Descriptor, RoutineParameterMode.Input, false, false),
+            new(N("label"), SqlTypes.Text.Descriptor, RoutineParameterMode.Output, false, false)
+        ];
+        var comment = Sql.CommentOnFunction(N("ddl_routine")).Parameters(args).Is("ordered roles").ToCommand();
+        if (comment.Node.Actions is not [CommentOn { RoutineParameters:
+            [{ Mode: DdlParameterMode.Input }, { Mode: DdlParameterMode.Output, Name.Segments: ["label"] }] }])
+            throw new InvalidOperationException("Routine parameter declaration lost.");
+        return comment.Node;
+    }
+
     private static SqlNode[] DomainCommands()
     {
         var value = Sql.Value(SqlTypes.Int64);
@@ -44,6 +57,12 @@ internal static class RenderCases
         }
         const DatabaseFamily pg = DatabaseFamily.PostgreSql;
         const DatabaseFamily lite = DatabaseFamily.Sqlite;
+        var profile = new Writer(pg).Profile;
+        var partial = Sql.CreateIndex("partial_ix").On(table, id);
+        var predicate = partial.Where(profile, "{0} = {0}", SqlTemplatePart.From(Sql.Literal(1L))).ToCommand().Node;
+        Expect(pg, predicate, "CREATE INDEX \"partial_ix\" ON \"Book\" (\"Id\" ASC) WHERE (1 = 1)");
+        Reject(pg, partial.Where(profile, "{0} > 0", SqlTemplatePart.From(Sql.Value(3L))).ToCommand().Node);
+        Expect(pg, RoutineComment(), "COMMENT ON FUNCTION \"ddl_routine\"(IN BIGINT, OUT TEXT) IS 'ordered roles'");
         var domains = DomainCommands();
         Expect(pg, domains[0], "CREATE DOMAIN \"ddl_amount\" AS BIGINT CONSTRAINT \"positive\" CHECK ((VALUE) > 0 AND (VALUE) > 0)");
         Expect(pg, domains[1], "ALTER DOMAIN \"ddl_amount\" ADD CONSTRAINT \"small\" CHECK ((VALUE) < 9)");
@@ -87,6 +106,7 @@ internal static class RenderCases
     internal static void WriteDatabaseFixtures(string directory)
     {
         Directory.CreateDirectory(directory);
+        WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
         var name = N("ddl_book");
         var table = Table.Define(name);
@@ -100,6 +120,9 @@ internal static class RenderCases
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) dropIndex = dropIndex.On(name);
             SqlNode[] operations = [create.Node, view.Node, index.Node, Sql.DropView("ddl_view").ToCommand().Node,
                 dropIndex.ToCommand().Node, Sql.DropTable(name).ToCommand().Node];
+            if (family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite)
+                operations[2] = Sql.CreateIndex("ddl_price_ix").On(table, table.Column("price", SqlTypes.NullableInt64))
+                    .Where(new Writer(family).Profile, "{0} = {0}", SqlTemplatePart.From(Sql.Literal(1L))).ToCommand().Node;
             WriteOperations(directory, family + ".sql", operations, family);
             WriteOperations(directory, family + ".tx.sql",
                 [Sql.StartTransaction().Node, Sql.Savepoint("ddl_sp").Node, Sql.Rollback().ToSavepoint("ddl_sp").Node,

@@ -497,7 +497,15 @@ internal sealed class DdlStatementRenderer
         Text("COMMENT ON "); Text(target); Words(" ", d.Name!);
         if (c.Target is DdlTargetKind.Function or DdlTargetKind.Procedure && c.ParametersSpecified)
         {
-            Text("("); Items(c.ParameterTypes, TypeName); Text(")");
+            Text("(");
+            if (c.RoutineParameters.IsEmpty) Items(c.ParameterTypes, TypeName);
+            else Items(c.RoutineParameters, parameter =>
+            {
+                Text(parameter.Mode switch { DdlParameterMode.Input => "IN ", DdlParameterMode.Output => "OUT ",
+                    DdlParameterMode.InputOutput => "INOUT ", _ => throw DdlOperations.Invalid("Unknown routine parameter mode.") });
+                TypeName(parameter.Type);
+            });
+            Text(")");
         }
         Text(" IS "); if (c.Comment is null) Text("NULL"); else Literal(c.Comment);
     }

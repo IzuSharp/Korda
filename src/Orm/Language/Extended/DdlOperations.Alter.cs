@@ -38,7 +38,9 @@ public static partial class DdlOperations
     /// <summary>Changes the SQL type of the selected column.</summary>
     public static DdlBuilder<D.Alter, D.Table> Set<T>(this DdlBuilder<D.Alter, D.Table> b, SqlType<T> type) =>
         State<PendingDdlSelection>(b.Node) is { Selection: DdlSelection.ChangeColumn, ReplacementName: { } newName } change
-            ? With(b, new ChangeColumnDefinition(change.Name!, Sql.Column(newName, type).Column, change.Existence))
+            ? change.SelectedType is null || change.SelectedType.ClrIdentity == type.Descriptor.ClrIdentity
+                ? With(b, new ChangeColumnDefinition(change.Name!, Sql.Column(newName, type).Column, change.Existence))
+                : throw Invalid("The replacement type requires the declared CLR carrier of the new column.")
             : FinishColumn(b, p => new ChangeColumnType(p.Name!, type.Descriptor, null));
 
     /// <summary>Sets the default expression of the selected column.</summary>
@@ -74,17 +76,8 @@ public static partial class DdlOperations
 
     /// <summary>Adds an ordered group of column actions as one ALTER TABLE statement.</summary>
     public static DdlBuilder<D.Alter, D.Table> Add(this DdlBuilder<D.Alter, D.Table> b, params SqlColumnDefinition[] columns)
-    {
-        Require(columns.Length > 0, "An action list must be nonempty.");
-        var captures = ParameterValues.Empty;
-        var actions = ImmutableArray.CreateBuilder<DdlAction>(columns.Length);
-        foreach (var column in columns)
-        {
-            actions.Add(new AddColumn(column.Column, null, DdlExistence.Default));
-            captures = ParameterValues.MergeCaptured(captures, column.Captured);
-        }
-        return AlterAction(b, new AlterTableActions(actions.MoveToImmutable()), captures);
-    }
+        => b.Add((IEnumerable<SqlTableElement>)columns);
+
 
     /// <summary>Drops a nonempty ordered group of columns as one ALTER.</summary>
     public static DdlBuilder<D.Alter, D.Table> DropColumns(this DdlBuilder<D.Alter, D.Table> b, params SqlName[] columns)
@@ -104,7 +97,9 @@ public static partial class DdlOperations
 
     /// <summary>Sets a domain default expression.</summary>
     public static DdlBuilder<D.Alter, D.Domain> SetDefault<T>(this DdlBuilder<D.Alter, D.Domain> b, Field<T> value) =>
-        AlterAction(b, new ChangeDefault(null, value.Node), value.Captured);
+        b.Node.DeclaredDomainBaseType is null || value.TypeDescriptor == b.Node.DeclaredDomainBaseType
+            ? AlterAction(b, new ChangeDefault(null, value.Node), value.Captured)
+            : throw Invalid("The domain default requires its declared base type.");
 
     /// <summary>Removes a domain default.</summary>
     public static DdlBuilder<D.Alter, D.Domain> DropDefault(this DdlBuilder<D.Alter, D.Domain> b) =>
@@ -396,7 +391,8 @@ public static partial class DdlOperations
 
     /// <summary>Replaces the SELECT body of the view.</summary>
     public static DdlBuilder<D.Alter, D.View> As<T>(this DdlBuilder<D.Alter, D.View> b, Query<T> query) =>
-        AlterAction(b, new DefineView([], query.Node) { SourceShape = query.Projection.Shape }, query.Captured);
+        AlterAction(b, new DefineView(b.Node.Actions is [DefineView { As: null } v] ? v.OutputNames : [], query.Node)
+            { SourceShape = query.Projection.Shape }, query.Captured);
 
     /// <summary>Replaces the SELECT body of the view.</summary>
     public static DdlBuilder<D.Alter, D.MaterializedView> As<T>(this DdlBuilder<D.Alter, D.MaterializedView> b, Query<T> query) =>
