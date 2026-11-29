@@ -52,6 +52,7 @@ internal abstract record TypedLiteral
     internal sealed record TimestampValue(DateTime Value) : TypedLiteral;
     internal sealed record InstantValue(DateTimeOffset Value) : TypedLiteral;
     internal sealed record OffsetTimeValue(SqlOffsetTime Value) : TypedLiteral;
+    internal sealed record TupleIdValue(SqlTupleId Value) : TypedLiteral;
     internal sealed record IntervalValue(TimeSpan Value) : TypedLiteral;
     internal sealed record GuidValue(Guid Value) : TypedLiteral;
     internal sealed record BytesValue(ImmutableArray<byte> Value) : TypedLiteral

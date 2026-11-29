@@ -32,6 +32,8 @@ internal static class LiteralValue
             string v when carrier == typeof(string) => new TypedLiteral.TextValue(v),
             DateOnly v when carrier == typeof(DateOnly) => new TypedLiteral.DateValue(v),
             TimeOnly v when carrier == typeof(TimeOnly) => new TypedLiteral.TimeValue(v),
+            SqlTupleId v when carrier == typeof(SqlTupleId) && type.Descriptor.Id.Value == "postgresql.tid" =>
+                new TypedLiteral.TupleIdValue(v),
             SqlOffsetTime v when carrier == typeof(SqlOffsetTime) && type.Descriptor.Id.Value == "timetz" =>
                 new TypedLiteral.OffsetTimeValue(v),
             DateTime v when carrier == typeof(DateTime) => new TypedLiteral.TimestampValue(v),
@@ -94,6 +96,8 @@ internal static class LiteralValue
             case TypedLiteral.BigIntegerValue v:
                 var integer = v.Value.ToByteArray(isUnsigned: false, isBigEndian: false);
                 writer.Write((byte)16); writer.Write((uint)integer.Length); writer.Write(integer); break;
+            case TypedLiteral.TupleIdValue v:
+                writer.Write((byte)17); writer.Write(v.Value.BlockNumber); writer.Write(v.Value.OffsetNumber); break;
             default:
                 throw new KordaOrmException("KORM-MODEL-001", "Literal", "Unknown structural literal.");
         }

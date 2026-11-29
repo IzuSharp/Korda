@@ -82,6 +82,11 @@ public static class SqlTypes
     /// <summary>The nullable SQL binary type.</summary>
     public static SqlType<byte[]?> NullableBinary { get; } = NullableReference(Binary);
 
+    /// <summary>The required PostgreSQL physical tuple location.</summary>
+    public static SqlType<SqlTupleId> TupleId { get; } = BuiltIn<SqlTupleId>("postgresql.tid");
+    /// <summary>The nullable PostgreSQL physical tuple location.</summary>
+    public static SqlType<SqlTupleId?> NullableTupleId { get; } = Nullable(TupleId);
+
     /// <summary>The required SQL uuid type.</summary>
     public static SqlType<Guid> Uuid { get; } = BuiltIn<Guid>("uuid");
     /// <summary>The nullable SQL uuid type.</summary>

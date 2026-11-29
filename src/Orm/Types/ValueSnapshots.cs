@@ -32,6 +32,7 @@ public static class ValueSnapshots
             type == typeof(byte) || type == typeof(byte?) ||
             type == typeof(ushort) || type == typeof(ushort?) ||
             type == typeof(uint) || type == typeof(uint?) ||
+            type == typeof(SqlTupleId) || type == typeof(SqlTupleId?) ||
             type == typeof(BigInteger) || type == typeof(BigInteger?) ||
             type == typeof(short) || type == typeof(short?) ||
             type == typeof(int) || type == typeof(int?) ||

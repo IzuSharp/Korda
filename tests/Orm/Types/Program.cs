@@ -18,6 +18,7 @@ internal static class Program
         OffsetTimes();
         DayToSecondIntervals();
         IntegerCarriers();
+        TupleLocations();
         Snapshots();
         Conversions();
         Literals();
@@ -223,6 +224,41 @@ internal static class Program
             "Canonical signed integers beyond 96 bits.");
         var nominal = SqlTypes.Define<BigInteger>(SqlTypes.DecimalInteger.Descriptor with { Id = new("custom-integer") });
         Fails("KORM-TYPE-005", () => LiteralValue.Create(wide, nominal));
+    }
+
+    private static void TupleLocations()
+    {
+        var type = SqlTypes.TupleId;
+        var nullable = SqlTypes.NullableTupleId;
+        var descriptor = type.Descriptor;
+        Require(descriptor.Id.Value == "postgresql.tid" && descriptor.ClrType == typeof(SqlTupleId) &&
+            descriptor.Nullability == SqlNullability.NonNull && descriptor.Facets == new TypeFacets() &&
+            nullable.Descriptor.Id == descriptor.Id && nullable.Descriptor.Nullability == SqlNullability.Nullable &&
+            nullable.Descriptor.ClrType == typeof(SqlTupleId?), "Exact tuple location descriptors.");
+        var zero = new SqlTupleId(0, 0);
+        var mixed = new SqlTupleId(65_537, 258);
+        var max = new SqlTupleId(uint.MaxValue, ushort.MaxValue);
+        var slot = new Param<SqlTupleId>("location", type);
+        var list = new ListParam<SqlTupleId?>("locations", nullable);
+        SqlTupleId?[] inputs = [null, zero, mixed, max];
+        var parameters = ParameterValues.Empty.With(slot, mixed).WithList(list, inputs);
+        inputs[2] = zero;
+        Require(parameters.GetCaptured(slot).Value == mixed && parameters.GetCapturedElement(list, 4, 0).Value is null &&
+            parameters.GetCapturedElement(list, 4, 1).Value == zero && parameters.GetCapturedElement(list, 4, 2).Value == mixed &&
+            parameters.GetCapturedElement(list, 4, 3).Value == max, "Tuple scalar/list snapshots and present zero.");
+        foreach (var facets in new TypeFacets[] { new(Length: 6), new(Precision: 6), new(Precision: 6, Scale: 0),
+                     new(ElementType: new("int16")), new(Domain: "other") })
+            Fails("KORM-TYPE-001", () => SqlTypes.Define<SqlTupleId>(descriptor with { Facets = facets }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<ulong>(SqlTypes.UInt64.Descriptor with { Id = descriptor.Id }));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<SqlTupleId>(descriptor with { Nullability = SqlNullability.Nullable }));
+        var foreign = SqlTypes.Define<SqlTupleId>(descriptor with { Id = new("custom-tuple-domain") });
+        var foreignSlot = new Param<SqlTupleId>(slot.Id, "location", foreign);
+        Fails("KORM-BIND-002", () => parameters.GetCaptured(foreignSlot));
+        Fails("KORM-TYPE-005", () => LiteralValue.Create(mixed, foreign));
+        static string Bytes<T>(T value, SqlType<T> t) => Convert.ToHexStringLower(LiteralValue.CanonicalBytes(LiteralValue.Create(value, t)));
+        Require(Bytes<SqlTupleId?>(null, nullable) == "00" && Bytes(zero, type) == "11000000000000" &&
+            Bytes(new SqlTupleId(1, 1), type) == "11010000000100" && Bytes(mixed, type) == "11010001000201" &&
+            Bytes<SqlTupleId?>(max, nullable) == "11ffffffffffff", "Canonical little-endian tuple values and NULL.");
     }
 
     private static void Snapshots()
