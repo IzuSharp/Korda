@@ -340,7 +340,7 @@ internal sealed class DdlStatementRenderer
         {
             if (key.Expression is ColumnNode column) Name(column.Name);
             else Missing("index.expression-key");
-            Text(key.Direction == SortDirection.Descending ? " DESC" : " ASC");
+            Text(key.Direction.SqlSuffix());
             if (key.Nulls != NullOrder.Unspecified)
             {
                 Need(Pg, "index.null-order"); Text(key.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");

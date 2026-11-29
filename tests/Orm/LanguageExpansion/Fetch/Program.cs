@@ -22,6 +22,26 @@ if (RelationalValidator.ProvesAtMostOne(query.LimitLiteral(1).WithTies().Node) |
     RelationalValidator.ProvesAtMostOne(query.LimitLiteral(1).Percent().Node) ||
     !RelationalValidator.ProvesAtMostOne(query.LimitLiteral(0).WithTies().Node)) throw new Exception("Scalar cardinality proof.");
 
+var declaredOrder = value.NullsLast().WithField(value.As("ordered"));
+if (declaredOrder.GetSortOrder() != SortDirection.Default || declaredOrder.GetNullOrdering() != NullOrder.Last ||
+    declaredOrder.GetField() is not Field<int> || SortDirection.Default.ToSql() != "" || SortDirection.Descending.ToKeyword().Text != "desc")
+    throw new Exception("Default direction and sort metadata.");
+var old = Sql.Value(91, SqlTypes.Int32);
+var previous = query.OrderBy(old.Asc()).Limit(old).Offset(old);
+var pageModel = previous.WithOrderBy([value.SortDefault()]).WithLimit(null).WithOffset(Sql.Literal(2));
+if (pageModel.GetLimit() is not null || pageModel.GetOffset()?.AsField(SqlTypes.Int32).Node is not LiteralNode ||
+    pageModel.GetOrderBy() is not [{ Direction: SortDirection.Default, Nulls: NullOrder.Unspecified }] ||
+    !ReferenceEquals(pageModel.Captured.SelectCaptured(QueryExpressions.CapturedSlots(old.Node)), ParameterValues.Empty))
+    throw new Exception("Replacing order and pagination must remove unreachable bindings.");
+var mixedPage = query.Limit(Sql.Literal(1), 2L).AddOrderBy([value.Desc()]);
+if (mixedPage.GetOffset()!.Type != SqlTypes.Int32.Descriptor || mixedPage.GetLimit()!.Type != SqlTypes.Int64.Descriptor ||
+    mixedPage.GetOrderBy().Length != 2 || query.GetOrderBy().Length != 1) throw new Exception("Mixed limit and offset operands.");
+var clearedPage = query.LimitLiteral(1).Percent().WithTies().WithLimit(null);
+if (clearedPage.GetLimitPercent() || clearedPage.GetLimitWithTies()) throw new Exception("Releasing the count releases its dependent flags.");
+Reject("KORM-QUERY-002", () => query.LimitLiteral(1).WithTies().WithOrderBy([]));
+Reject("KORM-QUERY-002", () => query.LimitLiteral(25).Percent().WithLimit(Sql.Value(50L, SqlTypes.Int64)));
+Reject("KORM-QUERY-001", () => query.WithOffset(value));
+Reject("KORM-QUERY-001", () => query.Limit(-1, 2));
 foreach (string path in Directory.GetFiles(args[1], "*.json"))
 {
     using var document = JsonDocument.Parse(File.ReadAllText(path));
@@ -48,6 +68,10 @@ foreach (string path in Directory.GetFiles(args[1], "*.json"))
     else View("check_view", writeChecked);
     View("readonly_view", writeChecked.WithReadOnly());
     View("readonly_distinct", query.Distinct().WithReadOnly());
+    var omitted = Render(query.OrderBy(value.SortDefault())).ToString();
+    if (omitted.Contains(" ASC") || omitted.Contains(" DESC")) throw new Exception("Explicit default direction emitted a keyword.");
+    Save("model-order", query.WithOrderBy([value.NullsLast().WithSortOrder(SortDirection.Descending)]).Limit(Sql.Literal(1), Sql.Literal(3)));
+    Save("model-compound", query.UnionAll(Sql.Select(Sql.Literal(8).As("v"))).OrderBy(value.SortDefault()).Limit(Sql.Literal(0), Sql.Literal(2)));
     Save("ties", query.LimitLiteral(2).WithTies());
     Save("ties-offset", query.LimitLiteral(1).Offset(Sql.Literal(2)).WithTies());
     Save("zero", query.LimitLiteral(0).Offset(Sql.Literal(2)).WithTies());

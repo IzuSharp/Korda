@@ -13,7 +13,7 @@ root = here.parents[3]
 expected = {
     "ties": [1, 2, 2, 2], "ties-offset": [2, 2], "zero": [], "percent": [1, 2, 2],
     "offset-percent": [2, 3, 4], "ties-percent": [1, 2, 2, 2], "all": [1, 2, 2, 2, 3, 4],
-    "distinct": [1, 2], "compound": [1, 1],
+    "distinct": [1, 2], "compound": [1, 1], "model-order": [3, 2, 2], "model-compound": [1, 2],
 }
 
 
