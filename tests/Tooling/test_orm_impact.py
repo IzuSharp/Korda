@@ -453,16 +453,21 @@ class OrmImpactTests(unittest.TestCase):
                 self.commit()
                 # The index retains the malformed committed blob even when the working copy has been repaired.
                 fixture.write_text("{}")
-                result = subprocess.run([sys.executable, "eng/ci/worker.py", "check-index"],
-                                        cwd=self.repo, capture_output=True, text=True)
+                result = subprocess.run(
+                    [sys.executable, "eng/ci/worker.py", "check-index"],
+                    cwd=self.repo,
+                    capture_output=True,
+                    text=True,
+                )
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(f"{path}: duplicate key {key!r}", result.stderr)
         self.setUp()
         (self.repo / path).write_text('{"orm-oracle": {}}')
         self.commit()
         (self.repo / path).write_text("{}")
-        result = subprocess.run([sys.executable, "eng/ci/worker.py", "check-index"],
-                                cwd=self.repo, capture_output=True, text=True)
+        result = subprocess.run(
+            [sys.executable, "eng/ci/worker.py", "check-index"], cwd=self.repo, capture_output=True, text=True
+        )
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(f"Duplicate module in {path}", result.stderr)
 

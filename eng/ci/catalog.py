@@ -214,7 +214,10 @@ def read_registrations(path, document):
 def load_catalog(tree=None, *, historical=False):
     modules = {}
     if tree is None:
-        documents = [(p.relative_to(ROOT).as_posix(), p.read_bytes()) for p in sorted((ROOT / DIRECTORY).glob("*.json"))]
+        documents = [
+            (p.relative_to(ROOT).as_posix(), p.read_bytes())
+            for p in sorted((ROOT / DIRECTORY).glob("*.json"))
+        ]
     else:
         names = git("ls-tree", "-r", "--name-only", tree, "--", DIRECTORY).decode().splitlines()
         documents = [(p, git("show", f"{tree}:{p}")) for p in names if p.endswith(".json")]
