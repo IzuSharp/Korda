@@ -75,7 +75,7 @@ def main():
             "uuid-bytes": bytes.fromhex("00112233445566778899aabbccddeeff"),
             "uuid-roundtrip": "00112233-4455-6677-8899-aabbccddeeff", "uuid-null": None,
         }
-        clocks = {"server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
+        clocks = {"server-clock-precision": "CURRENT_TIMESTAMP", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
                   "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
         expected.update(dict.fromkeys(clocks, True))
         with sqlite3.connect(":memory:") as connection:

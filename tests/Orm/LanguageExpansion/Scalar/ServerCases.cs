@@ -84,6 +84,10 @@ internal static partial class Program
             Add("text-date", Sql.Date("2024-2-29"), "2024-02-29");
             Add("text-clock", Sql.LocalTime("23:59:59.123456000"), "23:59:59.123456");
             Add("text-invalid", Sql.LocalDateTime("not-a-timestamp"), null);
+            Add("clock-precision-3", Sql.CurrentTimestamp(3), "true");
+            Add("clock-precision-literal", Sql.CurrentLocalDateTime(Sql.Literal(5, SqlTypes.Int32)), "true");
+            Add("clock-precision-6", Sql.Now(ExpressionOperand.Capture(6, SqlTypes.Int32)), "true");
+            Add("clock-precision-invalid", Sql.Now(ExpressionOperand.Capture(7, SqlTypes.Int32)), "error-21000");
             Add("date-add", Sql.DateAdd(origin, 1), "2024-02-29");
             Add("date-diff", Sql.DateDiff(origin, origin.AddDays(1)), "-1");
             Add("iso-week", Sql.Week(new DateOnly(2019, 12, 30)), "1");

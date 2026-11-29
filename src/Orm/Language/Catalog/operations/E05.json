@@ -3,6 +3,170 @@
   "FamilyId": "E05",
   "Operations": [
     {
+      "OperationId": "clock.currentLocalDateTime",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "precision"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Local timestamp, precision of structural integer literal or conservative microsecond precision for a runtime expression.",
+      "NullRule": "Requires a nonnullable Int32 precision in the range 0 through 6.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalClock",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "clock.currentLocalDateTime",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "ValuePolicy": "Freeze an ordinary precision value as one parameter. A fixed literal retains its structural identity. Read the database clock at execution.",
+      "Upstream": "org.jooq.impl.DSL.currentLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CLOCK-PRECISION"
+      ]
+    },
+    {
+      "OperationId": "clock.currentTimestamp",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "precision"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Local timestamp, precision of structural integer literal or conservative microsecond precision for a runtime expression.",
+      "NullRule": "Requires a nonnullable Int32 precision in the range 0 through 6.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalClock",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "clock.currentTimestamp",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "ValuePolicy": "Freeze an ordinary precision value as one parameter. A fixed literal retains its structural identity. Read the database clock at execution.",
+      "Upstream": "org.jooq.impl.DSL.currentTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CLOCK-PRECISION"
+      ]
+    },
+    {
+      "OperationId": "clock.now",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "precision"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Local timestamp, precision of structural integer literal or conservative microsecond precision for a runtime expression.",
+      "NullRule": "Requires a nonnullable Int32 precision in the range 0 through 6.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalClock",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "clock.now",
+      "ValidatorIds": [
+        "clock.precision",
+        "clock.profile"
+      ],
+      "ValuePolicy": "Freeze an ordinary precision value as one parameter. A fixed literal retains its structural identity. Read the database clock at execution.",
+      "Upstream": "org.jooq.impl.DSL.now",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Now",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CLOCK-PRECISION"
+      ]
+    },
+    {
       "OperationId": "duration.localDateTimeDiff",
       "FamilyId": "E05",
       "NodeKind": "Function",
@@ -10590,8 +10754,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> currentLocalDateTime(Field<Integer> precision)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "clock.currentLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10617,8 +10798,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> currentLocalDateTime(int precision)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "clock.currentLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10716,8 +10914,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> currentTimestamp(int precision)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "clock.currentTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -10725,8 +10940,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> currentTimestamp(Field<Integer> precision)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "clock.currentTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17425,8 +17657,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> now(Field<Integer> precision)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "clock.now",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Now",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "precision",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

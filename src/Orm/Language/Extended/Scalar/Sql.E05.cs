@@ -1736,6 +1736,26 @@ public static partial class Sql
     public static Field<DateTimeOffset?> OffsetDateTime(string? value) =>
         OffsetDateTimeNullable(TemporalText.Zoned(value, instant: false));
 
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentLocalDateTime(int precision) =>
+        TemporalParts.Clock(FunctionId.CurrentLocalDateTime, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentLocalDateTime(Field<int> precision) =>
+        TemporalParts.Clock(FunctionId.CurrentLocalDateTime, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentTimestamp(int precision) =>
+        TemporalParts.Clock(FunctionId.CurrentTimestamp, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> CurrentTimestamp(Field<int> precision) =>
+        TemporalParts.Clock(FunctionId.CurrentTimestamp, precision);
+
+    /// <summary>Reads the server timestamp at the requested fractional precision.</summary>
+    public static Field<DateTime> Now(Field<int> precision) =>
+        TemporalParts.Clock(FunctionId.Now, precision);
+
     /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
     public static Field<TimeSpan> TimestampDiff(DateTime first, DateTime second) =>
         TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);

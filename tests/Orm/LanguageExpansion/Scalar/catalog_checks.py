@@ -27,7 +27,7 @@ def verify(root, xml):
                 if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
                     raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
-            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "UnaryPlus"):
+            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "TemporalClock", "UnaryPlus"):
                 continue
             for method in operation["CSharpMethods"]:
                 if method["Assembly"] != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
@@ -140,6 +140,16 @@ def generate_consumer(root, target):
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
+    source += ["    private static void VerifyClockBindings(ref int total)", "    {"]
+    for op in json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]:
+        if not op["SemanticConstructor"].endswith(".TemporalClock"):
+            continue
+        for m in op["CSharpMethods"]:
+            field = m["Parameters"][0]["Type"].startswith("Korda.Orm.Field")
+            arg = "Sql.Literal(6, SqlTypes.Int32)" if field else "6"
+            name = m["MethodName"]
+            source.append(f'        CheckBinding(Sql.{name}({arg}), FunctionId.{name}, "{"F" if field else "V"}", SqlTypes.Timestamp, ref total);')
+    source += ["    }"]
     source += ["    private static void VerifyDurationBindings(ref int total)", "    {"]
     for op in json.loads((root / "src/Orm/Language/Catalog/operations/E05.json").read_text())["Operations"]:
         if not op["SemanticConstructor"].endswith(".TemporalDuration"):
@@ -158,5 +168,5 @@ def generate_consumer(root, target):
     source.extend(vendor_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
+    source += ["        VerifyClockBindings(ref total);", "        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
     target.write_text("\n".join(source) + "\n")
