@@ -2,18 +2,23 @@
 
 import argparse
 import json
+from importlib import import_module
 import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
-import tempfile
+import sys
 
 from Documents import maria_json, mysql_json_value
+from native_fixture import published
 from Scalar import server_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "eng/ci"))
+from modules.orm_language_servers import SERVER_SUITES
+
 ENGINE = {"postgres": "PostgreSql", "mysql": "MySql", "mariadb": "MariaDb"}
 # ADO.NET connection strings quote values by doubling the enclosing quote.
 PAIR = re.compile(r"""\s*([^=;\s][^=;]*?)\s*=\s*(?:"((?:[^"]|"")*)"|'((?:[^']|'')*)'|([^;'"][^;]*|))\s*(?:;|$)""")
@@ -125,19 +130,24 @@ def connection(family):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", required=True, choices=("documents", "scalar"))
+    parser.add_argument("--suite", required=True, choices=sorted({s.partition(".")[0] for s in SERVER_SUITES}))
     parser.add_argument("--family", required=True, choices=ENGINE)
     args = parser.parse_args()
-    if args.suite == "documents" and args.family not in {"mysql", "mariadb"}:
-        parser.error("the dedicated document fixtures target MySQL and MariaDB")
+    if f"{args.suite}.{args.family}" not in SERVER_SUITES:
+        parser.error(f"{args.suite} has no dedicated {args.family} fixture")
     client, env = connection(args.family)
+    if args.suite not in ("documents", "scalar"):
+        pg = args.family == "postgres"
+        version = subprocess.check_output([*client, *(["-XqAtc", "SHOW server_version"] if pg else
+                                            ["-BN", "-e", "SELECT VERSION()"])], env=env, text=True).strip()
+        if not version.startswith({"postgres":"18.", "mysql":"8.4.", "mariadb":"11.8."}[args.family]) or (
+                not pg and ("MariaDB" in version) != (args.family == "mariadb")):
+            raise ValueError(f"Unexpected {args.family} server version {version}")
+        runner = import_module(args.suite.capitalize() + ".server_cases")
+        runner.verify_server(args.family, client, env)
+        return
     project = HERE / ("Documents/Documents.csproj" if args.suite == "documents" else "Scalar/Scalar.Tests.csproj")
-    with tempfile.TemporaryDirectory() as temp:
-        work = Path(temp)
-        out = work / "publish"
-        subprocess.run(["dotnet", "publish", str(project), "-c", "Release", "-r", "linux-x64",
-                        "-p:PublishAot=true", "--artifacts-path", str(work / "artifacts"), "-o", str(out)], cwd=ROOT, check=True)
-        binary = out / "Korda.Orm.LanguageExpansion.Tests"
+    with published(project) as (work, binary):
         if args.suite == "scalar":
             cases = work / "server.json"
             subprocess.run([binary, "--server", args.family, cases], check=True)

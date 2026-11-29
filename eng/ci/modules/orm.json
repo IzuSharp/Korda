@@ -93,6 +93,9 @@
     "run": ["python3", "tests/Orm/LanguageExpansion/verify.py", "--catalog-only"],
     "checks": [
       "orm.language.aggregates",
+      "orm.language.aggregates.mariadb",
+      "orm.language.aggregates.mysql",
+      "orm.language.aggregates.postgres",
       "orm.language.api",
       "orm.language.atoms",
       "orm.language.compounds",

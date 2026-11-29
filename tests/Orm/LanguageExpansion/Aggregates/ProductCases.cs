@@ -20,10 +20,14 @@ internal static class ProductCases
             var writer = new LeafWriter(family);
             var routine = new SqlFunctionSignature<int?>(family == DatabaseFamily.PostgreSql ? Sql.Name("pg_temp","product_tick") : Sql.Name("product_tick"),
                 SqlTypes.NullableInt32, "test.product-tick", RoutineVolatility.Volatile, SqlTypes.NullableInt32.Descriptor);
-            Case("volatile-window", Sql.Select(id,Sql.Product(Sql.Function(routine,n)).Over(window)).From(t).OrderBy(id.Asc()).Node);
+            var observedFactor = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb
+                ? Sql.Case(SqlTypes.NullableInt32).When(
+                    Sql.Fragment(writer.Profile,"LAST_INSERT_ID(LAST_INSERT_ID() + 1) > 0").AsCondition(), n).End()
+                : Sql.Function(routine,n);
+            Case("volatile-window", Sql.Select(id,Sql.Product(observedFactor).Over(window)).From(t).OrderBy(id.Asc()).Node);
             var empty = Sql.Window().OrderBy(id.Asc()).RowsBetween(WindowBound.Following(2), WindowBound.Following(3));
             Case("empty-frame",Sql.Select(id,Sql.Product(n).Over(empty)).From(t).OrderBy(id.Asc()).Node);
-            Case("volatile", Sql.Select(Sql.Product(Sql.Function(routine,n))).From(t).Node);
+            Case("volatile", Sql.Select(Sql.Product(observedFactor)).From(t).Node);
             var observed = Sql.Product(n).Ge(Sql.Literal((decimal?)5,SqlTypes.NullableDecimal));
             Case("having-window", Sql.Select(g,Sql.Count().Over(Sql.Window())).From(t).GroupBy(g).Having(observed).OrderBy(g.Asc()).Node);
             Case("nested-sum", Sql.Select(g, Sql.Sum(Sql.Product(n)).Over(Sql.Window())).From(t).GroupBy(g).OrderBy(g.Asc()).Node);
@@ -123,6 +127,7 @@ internal sealed partial class LeafWriter
                 return true;
             case ColumnNode field when productRelations.TryGetValue(field.Relation,out var owner):
                 Write(Quote(new SqlName([owner,field.Name.Segments[^1]]))); return true;
+            case SqlFragmentNode fragment: SqlFragmentWriter.Write(fragment,this); return true;
             case NamedFunctionNode fn:
                 Write(Quote(fn.Name) + "("); List(fn.Arguments); Write(")"); return true;
             case DerivedTableNode relation:

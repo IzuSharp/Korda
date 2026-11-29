@@ -1,6 +1,10 @@
 """Route database-specific fixtures and shared native entry points to their consuming checks."""
 
+AGGREGATE_SERVERS = ("aggregates.postgres", "aggregates.mysql", "aggregates.mariadb")
+_AGGREGATE_MY = AGGREGATE_SERVERS[1:]
+
 SERVER_SUITES = {
+    **{suite: suite.partition(".")[2] for suite in AGGREGATE_SERVERS},
     "documents.mariadb": "mariadb",
     "documents.mysql": "mysql",
     "scalar.postgres": "postgres",
@@ -12,6 +16,16 @@ _SCALAR = ("scalar.postgres", "scalar.mysql", "scalar.mariadb")
 _DOCUMENTS = ("documents.mysql", "documents.mariadb")
 
 _FIXTURES = {
+    **{"Aggregates/" + file: ("aggregates", *AGGREGATE_SERVERS) for file in (
+        "Program.cs", "Aggregates.csproj", "packages.linux-x64.aot.lock.json", "packages.lock.json",
+        "fixture.py", "ProductCases.cs", "product_cases.py", "ProfileCases.cs", "profile_cases.py",
+    )},
+    **{"Aggregates/" + file: _AGGREGATE_MY for file in (
+        "OrderedGroupCases.cs", "ordered_group_cases.py", "CheckedConcatCases.cs", "checked_concat.py",
+    )},
+    "Aggregates/server_cases.py": AGGREGATE_SERVERS,
+    "native_fixture.py": ("aggregates", *SERVER_SUITES),
+    "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
     "Documents/MySqlJsonValueCases.cs": ("documents.mysql",),
@@ -39,6 +53,18 @@ def fixture_suites(path):
 _RENDER = "src/Orm/Rendering/Expansion/"
 _LANG = "src/Orm/Language/Extended/"
 _SOURCES = {
+    **{_RENDER + file: AGGREGATE_SERVERS for file in (
+        "AggregateFilterLowering.cs", "AggregateSqlWriter.cs", "BitAggregateSqlWriter.cs",
+        "DecimalProductFold.cs", "HypotheticalRankWriter.cs", "ProductSqlWriter.cs",
+    )},
+    **{_RENDER + file: _AGGREGATE_MY for file in (
+        "CheckedGroupConcat.cs", "IntegralRegressionWriter.cs", "MySqlOrderedAggregateWriter.cs",
+        "StoredAggregateInputs.cs", "RegressionSqlWriter.cs",
+    )},
+    **{_RENDER + file: ("aggregates.mariadb",) for file in ("MariaProductFrames.cs", "MariaProductWriter.cs")},
+    **{_LANG + file: AGGREGATE_SERVERS for file in (
+        "AggregateModifierOperations.cs", "Sql.Aggregates.cs", "OrderedMode.cs", "WindowValueOperations.cs",
+    )},
     **{_RENDER + "Scalar/" + file: _SCALAR for file in (
         "ArithmeticScalarWriter.cs", "PortableScalarWriter.cs", "ScalarFunctionWriter.cs",
         "TemporalExtractWriter.cs", "TemporalPartWriter.cs", "TemporalScalarWriter.cs",
@@ -53,7 +79,7 @@ _SOURCES = {
     **{_LANG + "Model/" + file: _SCALAR for file in (
         "CommutativeOperators.cs", "ScalarOperatorModels.g.cs", "SqlOperatorModel.cs", "SqlOperatorPositions.g.cs",
     )},
-    _RENDER + "Documents/MariaJsonAggregateWriter.cs": ("documents.mariadb",),
+    _RENDER + "Documents/MariaJsonAggregateWriter.cs": ("documents.mariadb", "aggregates.mariadb"),
     _RENDER + "Documents/JsonArrayQueryWriter.cs": ("documents.mariadb",),
     _RENDER + "Documents/DocumentAggregateWriter.cs": ("documents.mariadb",),
     _RENDER + "Documents/MySqlJsonValueWriter.cs": ("documents.mysql",),

@@ -4,7 +4,7 @@ import json
 from pathlib import PurePosixPath
 
 from catalog import git
-from modules.orm_language_servers import SERVER_SUITES, fixture_suites, source_servers
+from modules.orm_language_servers import AGGREGATE_SERVERS, SERVER_SUITES, fixture_suites, source_servers
 
 MODULE = "orm-language-expansion-tests"
 TESTS = "tests/Orm/LanguageExpansion/"
@@ -34,6 +34,8 @@ FAMILIES = {
     **{f"E{i:02}": "scalar" for i in range(1, 7)}, **{f"E{i:02}": "documents" for i in range(11, 16)},
     "N01": "nested rows lowering", **{f"N{i:02}": "nested" for i in range(2, 6)},
 }
+AGGREGATE_FAMILIES = {"E00", "E07", "E08", "E09", "E10"}
+
 TEST_DIRS = {key.lower(): key for key in COMMANDS}
 TEST_DIRS.update(updaterows="update", atomcompilecases="atoms", apimanifest="api")
 TEST_FILES = {PurePosixPath(argv[0]).name: name for name, argv in COMMANDS.items() if "/" not in argv[0] and argv[0] != "verify.py"}
@@ -60,6 +62,11 @@ SOURCE_PREFIXES = {
     "RecursiveSeries": "tables nested lowering", "RelationModifiers": "tables", "Physical": "tables update",
     "Aggregate": "aggregates", "Sql.Aggregates": "aggregates", "OrderedMode": "aggregates", "Window": "aggregates operands",
     "BitAggregate": "aggregates", "Regression": "aggregates", "CollectionAggregate": "aggregates",
+    "CheckedGroupConcat": "aggregates", "IntegralRegression": "aggregates", "HypotheticalRank": "aggregates",
+    "MySqlOrderedAggregate": "aggregates", "StoredAggregateInputs": "aggregates documents",
+    "ProductSqlWriter": "aggregates", "DecimalProduct": "aggregates", "MariaProduct": "aggregates",
+    "SqliteProduct": "aggregates", "SqliteStatistics": "aggregates", "SqliteWindowStatistics": "aggregates",
+    "SqliteOrderedAggregate": "aggregates",
     "Row": "rows nested", "ExtendedRow": "rows nested", "SqlFragment": "templates", "Asterisk": "atoms joins",
 }
 
@@ -75,7 +82,9 @@ def records(document):
 
 def profile_suites(path, entries, old_entries):
     mysql = path == CATALOG + "profiles/mysql-8.4.json"
-    shared = set(COMMANDS) | ({"documents.mysql"} if mysql else set())
+    server = {"mysql-8.4":"aggregates.mysql", "mariadb-11.8":"aggregates.mariadb",
+              "postgresql-18":"aggregates.postgres"}.get(PurePosixPath(path).stem)
+    shared = set(COMMANDS) | ({"documents.mysql"} if mysql else set()) | ({server} if server else set())
     if not old_entries or path not in old_entries or path not in entries:
         return shared
     old, new = (blob(tree[path]) for tree in (old_entries, entries))
@@ -96,6 +105,8 @@ def profile_suites(path, entries, old_entries):
                 owned = {op["OperationId"] for op in blob(entry)["Operations"]} & remaining
                 if owned:
                     suites.update(FAMILIES[family].split())
+                    if server and family in AGGREGATE_FAMILIES:
+                        suites.add(server)
                     remaining -= owned
     return shared if remaining else suites
 
@@ -103,7 +114,10 @@ def profile_suites(path, entries, old_entries):
 def family_suites(families):
     if families is None or any(f not in FAMILIES for f in families):
         return set(COMMANDS)
-    return {suite for f in families for suite in FAMILIES[f].split()}
+    suites = {suite for f in families for suite in FAMILIES[f].split()}
+    if AGGREGATE_FAMILIES.intersection(families):
+        suites.update(AGGREGATE_SERVERS)
+    return suites
 
 
 def select(paths, entries, old_entries):

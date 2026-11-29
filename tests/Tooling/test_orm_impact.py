@@ -11,6 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "eng/ci"))
+from modules.orm_language_servers import SERVER_SUITES
 from modules.orm import FAMILIES, NATIVE, SAMPLE_CASES, recipes, sample_profiles
 from fixtures.orm_routes import activate
 from orm_test_plan import workflow_plan
@@ -408,11 +409,15 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Documents/Program.cs", user+"Documents/Documents.csproj"],
              {"documents", "documents.mariadb", "documents.mysql"}),
             (["src/Orm/Rendering/Expansion/Documents/MariaJsonAggregateWriter.cs"],
-             {"documents", "documents.mariadb"}),
+             {"documents", "documents.mariadb", "aggregates.mariadb"}),
             ([user+"Scalar/Program.cs", user+"Scalar/Scalar.Tests.csproj"],
              {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
             ([user+"Scalar/SqliteMathCases.cs"], {"scalar"}),
-            ([user+"server_fixture.py"], {"documents.mariadb", "documents.mysql", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            ([user+"server_fixture.py"], set(SERVER_SUITES)),
+            ([user+"Aggregates/WindowStatisticCases.cs"], {"aggregates"}),
+            ([user+"Aggregates/OrderedGroupCases.cs", user+"Aggregates/checked_concat.py"], {"aggregates.mysql", "aggregates.mariadb"}),
+            ([user+"Aggregates/ProductCases.cs"], {"aggregates", "aggregates.postgres", "aggregates.mysql", "aggregates.mariadb"}),
+            (["src/Orm/Rendering/Expansion/MariaProductFrames.cs"], {"aggregates", "aggregates.mariadb"}),
             ([user+"Documents/MySqlJsonValueCases.cs", user+"Documents/mysql_json_value.py"], {"documents.mysql"}),
             ([user+"Scalar/OffsetTimeCases.cs"], {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
             (["src/Orm/Rendering/Expansion/Scalar/ServerTranslateWriter.cs"], {"scalar", "scalar.mysql", "scalar.mariadb"}),

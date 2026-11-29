@@ -3,9 +3,9 @@ from pathlib import Path
 import subprocess
 
 
-def verify(fragments, family, container):
+def verify(fragments, family, container=None, *, client=None, env=None):
     grouped, empty, filtered, constant, median = Path(f"{fragments}.{family}.ordered-groups.sql").read_text().splitlines()
-    client = "mysql" if family == "MySql" else "mariadb"
+    argv = client or ["docker", "exec", "-i", container, "mysql" if family == "MySql" else "mariadb", "-uroot", "mysql"]
     schema = """
 SET sql_mode=CONCAT_WS(',',@@session.sql_mode,'ANSI_QUOTES');
 CREATE TEMPORARY TABLE ordered_sample(bucket INT, id INT, val INT, k INT);
@@ -14,8 +14,8 @@ INSERT INTO ordered_sample VALUES (1,1,2,5),(1,2,NULL,5),(1,3,8,7),(1,4,2,NULL),
 """
 
     def query(statements):
-        return subprocess.run(["docker","exec","-i",container,client,"-uroot","-BN","mysql"],
-                              input=schema + statements,text=True,capture_output=True)
+        return subprocess.run([*argv,"-BN","--default-character-set=utf8mb4"],
+                              input=schema + statements,text=True,capture_output=True,env=env)
 
     def execute(sql, value):
         stmt = sql.replace("'", "''")

@@ -1,6 +1,7 @@
 """Run the registered ORM package tests on one Linux host, optionally limited by an impact plan."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -14,9 +15,9 @@ from impact import plan_tree
 from orm_test_plan import orm_checks
 
 
-def run(*command):
+def run(*command, env=None):
     print("+", *command, flush=True)
-    subprocess.run(command, cwd=ROOT, check=True)
+    subprocess.run(command, cwd=ROOT, env=env, check=True)
 
 
 def verify(path, package=None):
@@ -43,8 +44,10 @@ def verify(path, package=None):
             else:
                 target.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
-    for group in groups:
-        run(sys.executable, CI / "worker.py", "run", path, group)
+    with tempfile.TemporaryDirectory(prefix="orm-package-fixtures-") as work:
+        env = dict(os.environ, KORDA_ORM_TEST_RUN_DIRECTORY=work)
+        for group in groups:
+            run(sys.executable, CI / "worker.py", "run", path, group, env=env)
 
 
 def main():

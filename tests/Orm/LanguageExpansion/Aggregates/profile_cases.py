@@ -1,7 +1,6 @@
 """Check SQL results and profile diagnostics emitted by the aggregate Native AOT fixture."""
 
 import argparse
-from ordered_group_cases import verify as verify_ordered_groups
 from math import isclose
 from pathlib import Path
 import sqlite3
@@ -41,25 +40,25 @@ def expected_guard(family, operation):
     return None
 
 
-def execute(family, container, statements):
+def execute(family, container, statements, client=None, env=None):
     if family == "Sqlite":
         with sqlite3.connect(":memory:") as db:
             db.executescript(SCHEMA)
             return [db.execute(query).fetchone()[0] for query in statements]
     if family == "PostgreSql":
-        cmd = ["psql", "-U", "postgres", "-XqAt", "--pset=null=NULL", "-v", "ON_ERROR_STOP=1"]
+        cmd = [*(client or ["docker", "exec", "-i", container, "psql", "-U", "postgres"]), "-XqAt", "--pset=null=NULL", "-v", "ON_ERROR_STOP=1"]
         script = SCHEMA
     else:
-        cmd = ["mysql" if family == "MySql" else "mariadb", "-uroot", "-BN", "mysql"]
+        cmd = [*(client or ["docker", "exec", "-i", container, "mysql" if family == "MySql" else "mariadb", "-uroot", "mysql"]), "-BN", "--default-character-set=utf8mb4"]
         script = "SET SESSION sql_mode=CONCAT_WS(',', @@session.sql_mode, 'ANSI_QUOTES');\n" + SCHEMA
-    result = subprocess.run(["docker", "exec", "-i", container, *cmd], input=script + "\n".join(statements),
+    result = subprocess.run(cmd, env=env, input=script + "\n".join(statements),
                             text=True, capture_output=True)
     if result.returncode:
         raise RuntimeError(f"{family}: {result.stderr}")
     return result.stdout.splitlines()
 
 
-def check(family, path, container):
+def check(family, path, container=None, *, client=None, env=None):
     cases = []
     guarded = 0
     for row in path.read_text().splitlines():
@@ -76,7 +75,7 @@ def check(family, path, container):
         if kind == "window":
             query += " ORDER BY id LIMIT 1"
         cases.append((operation, expected, query + ";"))
-    results = execute(family, container, [case[2] for case in cases])
+    results = execute(family, container, [case[2] for case in cases], client, env)
     assert len(results) == len(cases), (family, len(results), len(cases))
     for (operation, expected, query), actual in zip(cases, results, strict=True):
         if actual is None:
@@ -96,6 +95,7 @@ def check(family, path, container):
 
 
 if __name__ == "__main__":
+    from ordered_group_cases import verify as verify_ordered_groups
     parser = argparse.ArgumentParser()
     parser.add_argument("fragments", type=Path)
     parser.add_argument("--postgres-container")
