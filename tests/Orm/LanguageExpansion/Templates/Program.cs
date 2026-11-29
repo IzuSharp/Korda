@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.Json;
 using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
@@ -20,7 +21,7 @@ writer.Visit(scalar.Node, 0);
 Check(writer.Slots.SequenceEqual([secondSlot, firstSlot, firstSlot]), "Physical occurrences lost lexical order or repeated slot identity.");
 Check(scalar.Type == SqlTypes.Int32 && ReferenceEquals(new ExpansionTree().Visit(scalar.Node), scalar.Node), "Rewriting an unchanged fragment changed its identity.");
 Check(writer.ToString() == "(?1 - (?2 + ?3) + length('?{9}') /* ? {4} */)", "Changed quoted text or token order.");
-if (args is [var path]) File.WriteAllText(path, "SELECT " + writer);
+File.WriteAllText(args[0], "SELECT " + writer);
 Check(QueryExpressions.Children(scalar.Node).Select(n => ((ParameterNode)n).Slot).SequenceEqual(writer.Slots), "Traversal and SQL order differ.");
 var nested = Sql.Fragment(sqlite, "{0} > :min", SqlTemplatePart.From(scalar)).AsCondition();
 var nestedWriter = new FixtureWriter(sqlite);
@@ -41,6 +42,13 @@ AssertSubstitution(postgres, "?<>1", "?1<>1");
 AssertSubstitution(sqlite, "\"doubled\"\"?\" || [braces{7}] || \u0060q?\u0060 || :value", "\"doubled\"\"?\" || [braces{7}] || \u0060q?\u0060 || ?1");
 AssertSubstitution(sqlite, "{0} -- ? {7}", "?1 -- ? {7}\n");
 AssertSubstitution(mysql, "{0} + length('a\\'?') # {9}\n", "?1 + length('a\\'?') # {9}\n");
+foreach (var (id, family) in new[] { ("mysql-8.4", DatabaseFamily.MySql), ("mariadb-11.8", DatabaseFamily.MariaDb) })
+{
+    var registered = RegisteredProfile(Path.Combine(args[1], id + ".json"), family);
+    AssertSubstitution(registered, "length('\\') + {0}", "length('\\') + ?1");
+    var ansi = registered with { Settings = registered.Settings.SetItem("ANSI_QUOTES", "on").SetItem("NO_BACKSLASH_ESCAPES", "off") };
+    AssertSubstitution(ansi, "\"a\\\" + {0}", "\"a\\\" + ?1");
+}
 var strict = mysql with { Settings = mysql.Settings.Add("sql_mode", "NO_BACKSLASH_ESCAPES,ANSI_QUOTES") };
 AssertSubstitution(strict, "length('\\') + {0}", "length('\\') + ?1");
 AssertSubstitution(sqlite, "{cast}({0} AS INTEGER)", "cast(?1 AS INTEGER)");
@@ -56,6 +64,17 @@ void AssertSubstitution(SqlProfile profile, string sql, string expected)
     var output = new FixtureWriter(profile);
     output.Visit(Sql.Fragment(profile, sql, SqlTemplatePart.From(first)).AsField(SqlTypes.Text).Node, 0);
     Check(output.ToString() == "(" + expected + ")" && output.Slots.SequenceEqual([firstSlot]), "Lexical case failed: " + sql);
+}
+static SqlProfile RegisteredProfile(string path, DatabaseFamily family)
+{
+    using var document = JsonDocument.Parse(File.ReadAllBytes(path));
+    var domain = document.RootElement.GetProperty("ProfileDomain");
+    var settings = domain.GetProperty("RequiredSettings").EnumerateObject().ToImmutableDictionary(
+        item => item.Name, item => (item.Value.ValueKind == JsonValueKind.Array ? item.Value[0] : item.Value).GetString()!);
+    var profile = new SqlProfile(family, Version.Parse(domain.GetProperty("MinimumVersion").GetString()!),
+        Version.Parse(domain.GetProperty("MaximumExclusive").GetString()!), PlaceholderStyle.Named, settings);
+    _ = ExpansionCatalog.Describe(profile);
+    return profile;
 }
 static SqlProfile Profile(DatabaseFamily family) => new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered, ImmutableDictionary<string, string>.Empty);
 static void Check(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }

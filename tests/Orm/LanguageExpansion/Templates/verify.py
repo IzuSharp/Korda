@@ -10,7 +10,8 @@ with tempfile.TemporaryDirectory(prefix="korda-fragment-") as output:
     subprocess.run(["dotnet", "publish", here / "Templates.csproj", "-c", "Release", "-r", "linux-x64",
                     "-p:PublishAot=true", "-o", out], check=True)
     sql = out / "expression.sql"
-    subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
+    subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql,
+                    here.parents[3] / "src/Orm/Language/Catalog/profiles"], check=True)
     with sqlite3.connect(":memory:") as database:
         result = database.execute(sql.read_text(), (11, 2, 2)).fetchall()
     if result != [(11,)]:
