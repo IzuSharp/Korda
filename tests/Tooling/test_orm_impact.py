@@ -16,8 +16,20 @@ from fixtures.orm_routes import activate
 
 
 def git(root, *args):
-    return subprocess.check_output(["git", "-c", "user.name=ORM CI Fixture", "-c", "user.email=ci@example.invalid",
-                                    "-c", "core.hooksPath=/dev/null", *args], cwd=root, text=True).strip()
+    return subprocess.check_output(
+        [
+            "git",
+            "-c",
+            "user.name=ORM CI Fixture",
+            "-c",
+            "user.email=ci@example.invalid",
+            "-c",
+            "core.hooksPath=/dev/null",
+            *args,
+        ],
+        cwd=root,
+        text=True,
+    ).strip()
 
 
 def actions(plan):
@@ -32,11 +44,22 @@ class OrmImpactTests(unittest.TestCase):
         cls.repo = Path(temp.name) / "repo"
         git(ROOT, "clone", "--quiet", "--local", "--no-hardlinks", "--no-checkout", str(ROOT), str(cls.repo))
         git(cls.repo, "checkout", "--quiet", "--detach", git(ROOT, "rev-parse", "HEAD"))
-        for name in ("catalog.py", "impact.py", "facts.py", "database_plan.py", "worker.py", "modules/orm.py", "modules/orm.json"):
+        for name in (
+            "catalog.py",
+            "impact.py",
+            "facts.py",
+            "database_plan.py",
+            "worker.py",
+            "modules/orm.py",
+            "modules/orm.json",
+        ):
             shutil.copyfile(ROOT / "eng/ci" / name, cls.repo / "eng/ci" / name)
         cls.spec = activate(cls.repo)
         cls.registry = cls.repo / "eng/ci/modules/orm.json"
-        for path in ("src/Orm/Providers/PostgreSql/SessionFactory.cs", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs"):
+        for path in (
+            "src/Orm/Providers/PostgreSql/SessionFactory.cs",
+            "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs",
+        ):
             source = cls.repo / path
             source.parent.mkdir(parents=True, exist_ok=True)
             source.touch()
@@ -44,9 +67,12 @@ class OrmImpactTests(unittest.TestCase):
         package_probe = cls.repo / "tests/Tooling/fixtures/orm_packages/verify.py"
         package_probe.parent.mkdir(parents=True, exist_ok=True)
         if not package_probe.is_file():
-            package_probe.write_text('raise SystemExit("Use the package staging fixture for archive verification")\n')
-        cls.spec["orm-packaging-tests"].update(run=["python3", "tests/Tooling/fixtures/orm_packages/verify.py"],
-                                              resources=["dotnet", "native"])
+            package_probe.write_text(
+                'raise SystemExit("Use the package staging fixture for archive verification")\n'
+            )
+        cls.spec["orm-packaging-tests"].update(
+            run=["python3", "tests/Tooling/fixtures/orm_packages/verify.py"], resources=["dotnet", "native"]
+        )
         cls.registry.write_text(json.dumps(cls.spec))
         git(cls.repo, "add", "-A")
         git(cls.repo, "commit", "--quiet", "--no-gpg-sign", "-m", "Register ORM process and package fixtures")
@@ -66,8 +92,13 @@ class OrmImpactTests(unittest.TestCase):
         git(self.repo, "commit", "--quiet", "--no-gpg-sign", "-m", "Change routing fixture inputs")
 
     def output(self, *args, check=True):
-        return subprocess.run([sys.executable, "eng/ci/impact.py", *args], cwd=self.repo, capture_output=True,
-                              text=True, check=check)
+        return subprocess.run(
+            [sys.executable, "eng/ci/impact.py", *args],
+            cwd=self.repo,
+            capture_output=True,
+            text=True,
+            check=check,
+        )
 
     def plan(self, *paths):
         self.commit(*paths)
@@ -84,7 +115,11 @@ class OrmImpactTests(unittest.TestCase):
         self.assertTrue(all(a.startswith("orm.") for a in actions(plan)))
 
     def test_docs_and_benchmark(self):
-        for path in ["docs/orm/guide.md", "docs/orm/research/evidence.md", "samples/orm/01-render-only/README.md"]:
+        for path in [
+            "docs/orm/guide.md",
+            "docs/orm/research/evidence.md",
+            "samples/orm/01-render-only/README.md",
+        ]:
             with self.subTest(path=path):
                 p = self.plan(path)
                 self.assertEqual((p["modules"], p["module_packages"], actions(p)), ([], [], set()))
@@ -111,8 +146,11 @@ class OrmImpactTests(unittest.TestCase):
         self.assertNotIn("orm.mariadb.acquire", actions(p))
         self.profile(p, "postgres")
         self.no_legacy(p)
-        for path in ("src/Orm/SchemaTool/Program.cs", "src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj",
-                     "tests/Orm/SchemaTool/check.sh"):
+        for path in (
+            "src/Orm/SchemaTool/Program.cs",
+            "src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj",
+            "tests/Orm/SchemaTool/check.sh",
+        ):
             with self.subTest(path=path):
                 p = self.plan(path)
                 self.assertTrue({f"orm.{family}.acquire" for family in FAMILIES} <= actions(p))
@@ -128,8 +166,12 @@ class OrmImpactTests(unittest.TestCase):
             self.profile(p, family)
 
     def test_foundation_and_shared_inputs(self):
-        paths = ["src/Orm/Compiler/Model/CompiledSitePlan.cs", "src/Orm/Precompile.Build/Protocol/CompilerRequest.cs",
-                 "src/Orm/Language/Semantics/SqlSemanticBuilder.cs", "tests/Orm/Contracts/Program.cs"]
+        paths = [
+            "src/Orm/Compiler/Model/CompiledSitePlan.cs",
+            "src/Orm/Precompile.Build/Protocol/CompilerRequest.cs",
+            "src/Orm/Language/Semantics/SqlSemanticBuilder.cs",
+            "tests/Orm/Contracts/Program.cs",
+        ]
         for changed in [[s] for s in paths] + [paths]:
             with self.subTest(changed=changed):
                 p = self.plan(*changed)
@@ -148,14 +190,20 @@ class OrmImpactTests(unittest.TestCase):
                 self.assertIn("orm-package-core", p["module_packages"])
                 self.assertCountEqual(p["packages"], ["postgresql", "sqlite"])
         sln = self.repo / "Korda.slnx"
-        sln.write_text(sln.read_text().replace('    <Project Path="src/Orm/Types/Korda.Orm.Types.csproj" />\n', ""))
+        sln.write_text(
+            sln.read_text().replace('    <Project Path="src/Orm/Types/Korda.Orm.Types.csproj" />\n', "")
+        )
         p = self.plan()
         self.assertIn("orm-foundation-tests", p["modules"])
         self.assertFalse(p["packages"])
         p = self.plan("tests/Tooling/test_planner.py")
         self.assertNotIn("orm-packaging-tests", p["modules"])
-        for path in ["eng/ci/module_job.py", "eng/ci/orm_package_restore.py", "eng/ci/validate_public.py",
-                     "tests/Tooling/fixtures/orm_packages/Consumer.cs"]:
+        for path in [
+            "eng/ci/module_job.py",
+            "eng/ci/orm_package_restore.py",
+            "eng/ci/validate_public.py",
+            "tests/Tooling/fixtures/orm_packages/Consumer.cs",
+        ]:
             with self.subTest(path=path):
                 self.assertIn("orm-packaging-tests", self.plan(path)["modules"])
 
@@ -184,11 +232,16 @@ class OrmImpactTests(unittest.TestCase):
         repaired = json.loads(self.output("HEAD~2").stdout)
         self.assertIn("orm-multiresult", repaired["reasons"])
         self.assertIn("orm.multiresult.contracts.native", actions(repaired))
-        for kind, expected in [("project", "missing referenced project"), ("fixture-ref", "missing referenced project"),
-                               ("solution", "missing referenced project"), ("identity", "registered package identity"),
-                               ("unknown", "Unregistered CI path"),
-                               ("ambiguous", "Ambiguous ownership"), ("cycle", "Invalid module dependency"),
-                               ("stale", "Invalid CI action")]:
+        for kind, expected in [
+            ("project", "missing referenced project"),
+            ("fixture-ref", "missing referenced project"),
+            ("solution", "missing referenced project"),
+            ("identity", "registered package identity"),
+            ("unknown", "Unregistered CI path"),
+            ("ambiguous", "Ambiguous ownership"),
+            ("cycle", "Invalid module dependency"),
+            ("stale", "Invalid CI action"),
+        ]:
             with self.subTest(kind=kind):
                 self.setUp()
                 spec = json.loads(self.registry.read_bytes())
@@ -196,10 +249,16 @@ class OrmImpactTests(unittest.TestCase):
                     git(self.repo, "rm", "--quiet", "src/Orm/Contracts/Korda.Orm.Contracts.csproj")
                 elif kind == "fixture-ref":
                     fixture = self.repo / "tests/Orm/Contracts/Bad.csproj"
-                    fixture.write_text('<Project><ItemGroup><ProjectReference Include="missing.csproj" /></ItemGroup></Project>')
+                    fixture.write_text(
+                        '<Project><ItemGroup><ProjectReference Include="missing.csproj" /></ItemGroup></Project>'
+                    )
                 elif kind == "solution":
                     sln = self.repo / "Korda.slnx"
-                    sln.write_text(sln.read_text().replace("</Solution>", '<Project Path="tests/Orm/Gone.csproj" /></Solution>'))
+                    sln.write_text(
+                        sln.read_text().replace(
+                            "</Solution>", '<Project Path="tests/Orm/Gone.csproj" /></Solution>'
+                        )
+                    )
                 elif kind == "identity":
                     manifest = self.repo / "packaging/orm/Korda.Orm.json"
                     data = json.loads(manifest.read_text())
@@ -224,17 +283,20 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm-dml", p["modules"])
         self.assertNotIn("orm-query", p["modules"])
         p = self.plan("src/Orm/Language/Korda.Orm.Language.csproj")
-        self.assertTrue({"orm-query", "orm-expressions", "orm-dml", "orm-relational", "orm-language-expansion"} <= set(p["modules"]))
+        self.assertTrue(
+            {"orm-query", "orm-expressions", "orm-dml", "orm-relational", "orm-language-expansion"}
+            <= set(p["modules"])
+        )
         p = self.plan("src/Orm/Language/Catalog/Operation.cs")
-        self.assertTrue({"orm-language-expansion","orm-language-expansion-tests"} <= set(p["modules"]))
-        self.assertTrue({"orm-package-core","orm-package-precompile"} <= set(p["module_packages"]))
+        self.assertTrue({"orm-language-expansion", "orm-language-expansion-tests"} <= set(p["modules"]))
+        self.assertTrue({"orm-package-core", "orm-package-precompile"} <= set(p["module_packages"]))
         for path in ["src/Orm/Schema/Model/Schema.cs", "src/Orm/Generation/Emission/SchemaSourceEmitter.cs"]:
             p = self.plan(path)
             self.assertIn("orm-generator", p["modules"])
             self.assertIn("orm.schema.offline", actions(p))
             self.assertIn("orm.precompile.build.schema-staging", actions(p))
         p = self.plan("src/Orm/Generation/Korda.Orm.Generators.csproj")
-        self.assertTrue({"orm-package-generator","orm-package-precompile"} <= set(p["module_packages"]))
+        self.assertTrue({"orm-package-generator", "orm-package-precompile"} <= set(p["module_packages"]))
         p = self.plan("src/Orm/Compiler/Emission/Emitter.cs")
         self.assertIn("orm-precompile-emit", p["modules"])
         self.assertIn("orm.precompile.build.incremental", actions(p))
@@ -258,7 +320,10 @@ class OrmImpactTests(unittest.TestCase):
     def test_execution_leaves_and_host_only_fixtures(self):
         p = self.plan("src/Orm/Execution/Korda.Orm.Execution.csproj")
         self.assertIn("orm-execution-core", p["modules"])
-        self.assertTrue({"orm.batch.contracts.native", "orm.multiresult.contracts.native", "orm.rawsql.contracts"} <= actions(p))
+        self.assertTrue(
+            {"orm.batch.contracts.native", "orm.multiresult.contracts.native", "orm.rawsql.contracts"}
+            <= actions(p)
+        )
         p = self.plan("src/Orm/Execution/Compiled/CompiledQuery.cs")
         self.assertIn("orm-execution-core", p["modules"])
         self.assertTrue({"orm.postgres.driver", "orm.mysql.integration", "orm.mariadb.driver"} <= actions(p))
@@ -277,7 +342,12 @@ class OrmImpactTests(unittest.TestCase):
         p = self.plan("src/Orm/Generation/Raw/RawEmitter.cs")
         self.assertIn("orm-generator", p["modules"])
         self.assertTrue({"orm.rawsql.generator", "orm.rawsql.sqlite.native"} <= actions(p))
-        for family, folder in [("sqlite", "Sqlite"), ("postgres", "Postgres"), ("mysql", "MySql"), ("mariadb", "MariaDb")]:
+        for family, folder in [
+            ("sqlite", "Sqlite"),
+            ("postgres", "Postgres"),
+            ("mysql", "MySql"),
+            ("mariadb", "MariaDb"),
+        ]:
             for leaf, root in [("batch", "Batch"), ("multiresult", "MultipleResults"), ("rawsql", "RawSql")]:
                 p = self.plan(f"tests/Orm/{root}/Native/{folder}/One.cs")
                 self.assertEqual(actions(p), {f"orm.{leaf}.{family}.native"})
@@ -397,31 +467,67 @@ class OrmImpactTests(unittest.TestCase):
 
     def test_recipe_arguments_reach_a_real_process(self):
         # Use the production Command and Context. The endpoint lifecycle is exercised in test_orm_services.
-        selected = ["orm.rawsql.postgres.native", "orm.batch.postgres.native", "orm.mariadb.driver",
-                    "orm.precompile.frontend.binding", "orm.precompile.verify.catalog", "orm.docs.precompile-policy.sqlite"]
+        selected = [
+            "orm.rawsql.postgres.native",
+            "orm.batch.postgres.native",
+            "orm.mariadb.driver",
+            "orm.precompile.frontend.binding",
+            "orm.precompile.verify.catalog",
+            "orm.docs.precompile-policy.sqlite",
+        ]
         expected = [
             ["--mode", "native", "--provider", "postgresql"],
             ["--mode", "native", "--provider", "postgres"],
             ["--profile", "mariadb-11.8", "--mode", "native", "--connection-env", "KORDA_TEST_MARIADB"],
             ["--suite", "binding"],
-            ["--lane", "catalog", "--profile", "all", "--native", "false", "--configuration", "Release",
-             "--output", "artifacts/precompile-catalog"],
+            [
+                "--lane",
+                "catalog",
+                "--profile",
+                "all",
+                "--native",
+                "false",
+                "--configuration",
+                "Release",
+                "--output",
+                "artifacts/precompile-catalog",
+            ],
             ["--case", "precompile-policy", "--profile", "sqlite-3.45"],
         ]
-        cases = ["tests/Orm/RawSql/Native/Postgres/Case.cs", "tests/Orm/Batch/Native/Postgres/Case.cs",
-                 "tests/Orm/Providers/MySql/MariaDb/Case.cs", "tests/Orm/Precompile/Frontend/Case.cs",
-                 "tests/Orm/Precompile/Conformance/Case.cs", "samples/orm/14-precompile-policy/config.json",
-                 "tests/Orm/Providers/Sqlite/Case.cs"]
+        cases = [
+            "tests/Orm/RawSql/Native/Postgres/Case.cs",
+            "tests/Orm/Batch/Native/Postgres/Case.cs",
+            "tests/Orm/Providers/MySql/MariaDb/Case.cs",
+            "tests/Orm/Precompile/Frontend/Case.cs",
+            "tests/Orm/Precompile/Conformance/Case.cs",
+            "samples/orm/14-precompile-policy/config.json",
+            "tests/Orm/Providers/Sqlite/Case.cs",
+        ]
         plan = self.plan(*cases)
         with tempfile.TemporaryDirectory() as tmp:
             log = Path(tmp) / "args.jsonl"
             path = Path(tmp) / "plan.json"
             path.write_text(json.dumps(plan))
-            env = os.environ | {"ORM_ARGV_LOG": str(log), "KORDA_TEST_POSTGRES": "borrowed-route-fixture",
-                                "KORDA_TEST_MARIADB": "borrowed-route-fixture"}
+            env = os.environ | {
+                "ORM_ARGV_LOG": str(log),
+                "KORDA_TEST_POSTGRES": "borrowed-route-fixture",
+                "KORDA_TEST_MARIADB": "borrowed-route-fixture",
+            }
             for action in selected:
-                subprocess.run([sys.executable, "eng/ci/worker.py", "run", str(path), action], cwd=self.repo,
-                               env=env, check=True, capture_output=True)
-            subprocess.run([sys.executable, "eng/ci/worker.py", "module-check", str(path), "orm-sqlite-driver"],
-                           cwd=self.repo, env=env, check=True, capture_output=True)
-            self.assertEqual([json.loads(line) for line in log.read_text().splitlines()], expected + [["--mode", "native"]])
+                subprocess.run(
+                    [sys.executable, "eng/ci/worker.py", "run", str(path), action],
+                    cwd=self.repo,
+                    env=env,
+                    check=True,
+                    capture_output=True,
+                )
+            subprocess.run(
+                [sys.executable, "eng/ci/worker.py", "module-check", str(path), "orm-sqlite-driver"],
+                cwd=self.repo,
+                env=env,
+                check=True,
+                capture_output=True,
+            )
+            self.assertEqual(
+                [json.loads(line) for line in log.read_text().splitlines()], expected + [["--mode", "native"]]
+            )

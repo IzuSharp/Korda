@@ -21,25 +21,61 @@ def activate(repo):
     def checks(name, *names):
         modules["orm-" + name]["checks"] = ["orm." + action for action in names]
 
-    for name, folder in {"types": "Types", "query": "Query", "expressions": "Expressions", "dml": "Dml",
-                         "relational": "Relational", "render": "Rendering", "advanced-types": "AdvancedTypes",
-                         "nested": "Nested", "parser": "Parser", "postgres-dialect": "Dialects/PostgreSql",
-                         "sqlite-dialect": "Dialects/Sqlite", "mysql-dialect": "Dialects/MySql",
-                         "mariadb-dialect": "Dialects/MariaDb"}.items():
+    for name, folder in {
+        "types": "Types",
+        "query": "Query",
+        "expressions": "Expressions",
+        "dml": "Dml",
+        "relational": "Relational",
+        "render": "Rendering",
+        "advanced-types": "AdvancedTypes",
+        "nested": "Nested",
+        "parser": "Parser",
+        "postgres-dialect": "Dialects/PostgreSql",
+        "sqlite-dialect": "Dialects/Sqlite",
+        "mysql-dialect": "Dialects/MySql",
+        "mariadb-dialect": "Dialects/MariaDb",
+    }.items():
         run(name, ["python3", f"tests/Orm/{folder}/verify.py"])
     run("execution-core", ["python3", "tests/Orm/Execution/check.py", "--mode", "native"])
     run("sqlite-driver", ["python3", "tests/Orm/Providers/Sqlite/check.py", "--mode", "native"])
     run("schema", ["bash", "tests/Orm/Schema/check.sh"])
     run("generator", ["bash", "tests/Orm/Generation/check.sh"])
     run("oracle", ["python3", "tests/Orm/Conformance/verify.py"], ())
-    run("language-expansion", ["python3", "tests/Orm/LanguageExpansion/verify.py", "--generated-api", "--all-families"], HOST)
-    run("render-expansion", ["python3", "tests/Orm/LanguageExpansion/verify.py", "--lowerings", "--truth-tables"], HOST)
+    run(
+        "language-expansion",
+        ["python3", "tests/Orm/LanguageExpansion/verify.py", "--generated-api", "--all-families"],
+        HOST,
+    )
+    run(
+        "render-expansion",
+        ["python3", "tests/Orm/LanguageExpansion/verify.py", "--lowerings", "--truth-tables"],
+        HOST,
+    )
     run("language-expansion-tests", ["python3", "tests/Orm/LanguageExpansion/verify.py"], HOST)
     run("precompile-emit", ["python3", "tests/Orm/Precompile/Emission/verify.py", "--all"], HOST)
-    run("performance", ["python3", "benchmarks/Orm/run.py", "--profile", "sqlite", "--mode", "smoke", "--native", "true",
-                        "--workloads", "W01", "--output", "artifacts/orm-perf-smoke"])
-    run("docs", ["bash", "samples/orm/check.sh", "--all"],
-        sorted({r for _, _, resources in FAMILIES.values() for r in resources}))
+    run(
+        "performance",
+        [
+            "python3",
+            "benchmarks/Orm/run.py",
+            "--profile",
+            "sqlite",
+            "--mode",
+            "smoke",
+            "--native",
+            "true",
+            "--workloads",
+            "W01",
+            "--output",
+            "artifacts/orm-perf-smoke",
+        ],
+    )
+    run(
+        "docs",
+        ["bash", "samples/orm/check.sh", "--all"],
+        sorted({r for _, _, resources in FAMILIES.values() for r in resources}),
+    )
     checks("postgres-driver", "postgres.driver")
     checks("mysql-driver", "mysql.driver", "mariadb.driver")
     for family in ("mysql", "mariadb"):
@@ -60,8 +96,10 @@ def activate(repo):
             checks(module + "-native-" + family, f"{module}.{family}.native")
         checks("integration-" + family, family + ".integration")
     checks("precompile-coverage", "precompile.coverage")
-    for component, suites in [("frontend", ("binding", "evaluation", "semantics", "coverage")),
-                              ("build", ("protocol", "schema-staging", "incremental", "failures", "native"))]:
+    for component, suites in [
+        ("frontend", ("binding", "evaluation", "semantics", "coverage")),
+        ("build", ("protocol", "schema-staging", "incremental", "failures", "native")),
+    ]:
         checks("precompile-" + component, *(f"precompile.{component}.{suite}" for suite in suites))
     verify = ["precompile.verify." + lane for lane in ("catalog", "semantics", "build")]
     verify.extend("precompile." + f + ".native" for f in FAMILIES)
@@ -78,17 +116,33 @@ def activate(repo):
             action_suffix = "." + family if family else ""
             checks("docs-" + case + suffix, "docs." + case + action_suffix)
 
-    products = {k: Path(spec["sources"][0]).stem for k, spec in modules.items() if k.startswith("orm-package-")}
+    products = {
+        k: Path(spec["sources"][0]).stem for k, spec in modules.items() if k.startswith("orm-package-")
+    }
     for key, identity in products.items():
         spec = modules[key]
         manifest = spec["sources"][0]
-        spec.update(package=identity, package_manifest=manifest,
-                    pack=["python3", "eng/orm-package/pack.py"], consume=["python3", "eng/orm-package/consume.py"],
-                    resources=list(NATIVE))
-        owned = {products[n]: {"module": n, "version": "candidate"}
-                 for n in spec.get("depends", []) if n in products}
-        payload = {"id": identity, "module": key, "ownedDependencies": owned, "externalDependencies": {},
-                   "consumerDependencies": {}, "consumerExternalDependencies": {}, "consumerContexts": []}
+        spec.update(
+            package=identity,
+            package_manifest=manifest,
+            pack=["python3", "eng/orm-package/pack.py"],
+            consume=["python3", "eng/orm-package/consume.py"],
+            resources=list(NATIVE),
+        )
+        owned = {
+            products[n]: {"module": n, "version": "candidate"}
+            for n in spec.get("depends", [])
+            if n in products
+        }
+        payload = {
+            "id": identity,
+            "module": key,
+            "ownedDependencies": owned,
+            "externalDependencies": {},
+            "consumerDependencies": {},
+            "consumerExternalDependencies": {},
+            "consumerContexts": [],
+        }
         target = repo / manifest
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(payload))

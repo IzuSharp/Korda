@@ -30,8 +30,12 @@ class PublicationTests(unittest.TestCase):
             "provider": "Korda.Orm.Sqlite",
             "sqlite": "Korda.Database.Sqlite",
         }
-        self.edges = {"core": {}, "execution": {"core": "candidate"}, "tools": {},
-                      "provider": {"execution": "candidate", "tools": "candidate"}}
+        self.edges = {
+            "core": {},
+            "execution": {"core": "candidate"},
+            "tools": {},
+            "provider": {"execution": "candidate", "tools": "candidate"},
+        }
         self.graph = SimpleNamespace(packages=self.identities, modules={"sqlite": {}})
         for module in self.edges:
             self.graph.modules[module] = {"package_manifest": module + ".json"}
@@ -40,15 +44,24 @@ class PublicationTests(unittest.TestCase):
             "releases": [{"module": key, "database": key == "sqlite"} for key in sorted(self.identities)],
             "versions": dict.fromkeys(self.identities, "0.1.0-preview.1"),
         }
-        self.env = {"event": "push", "repository": "IzuSharp/Korda", "ref": "refs/heads/main", "enabled": "true"}
+        self.env = {
+            "event": "push",
+            "repository": "IzuSharp/Korda",
+            "ref": "refs/heads/main",
+            "enabled": "true",
+        }
         self.enterContext(patch("publication.load_catalog", return_value=self.graph))
         self.enterContext(patch("publication.ROOT", self.directory))
 
     def write_manifests(self):
         for module, edges in self.edges.items():
-            data = {"ownedDependencies": {
-                self.identities[other]: {"module": other, "version": version} for other, version in edges.items()
-            }, "consumerDependencies": {"provider": "candidate"}}
+            data = {
+                "ownedDependencies": {
+                    self.identities[other]: {"module": other, "version": version}
+                    for other, version in edges.items()
+                },
+                "consumerDependencies": {"provider": "candidate"},
+            }
             (self.directory / (module + ".json")).write_text(json.dumps(data))
 
     def stages(self, **env):
@@ -57,8 +70,13 @@ class PublicationTests(unittest.TestCase):
 
     def test_trusted_main_schedules_exact_dependencies_in_order(self):
         self.assertEqual(self.stages(), [["core", "sqlite", "tools"], ["execution"], ["provider"]])
-        for changes in ({"event": "pull_request"}, {"ref": "refs/heads/korda-orm"}, {"event": "schedule"},
-                        {"repository": "other/Korda"}, {"enabled": "false"}):
+        for changes in (
+            {"event": "pull_request"},
+            {"ref": "refs/heads/korda-orm"},
+            {"event": "schedule"},
+            {"repository": "other/Korda"},
+            {"enabled": "false"},
+        ):
             with self.subTest(changes=changes):
                 self.assertEqual(self.stages(**changes), [[], [], []])
         self.plan["versions"]["execution"] = "0.1.0-preview.2"
@@ -84,23 +102,43 @@ class PublicationTests(unittest.TestCase):
         for stage, name in enumerate(("publish", "publish-execution", "publish-providers")):
             job = ci.split(f"\n  {name}:\n", 1)[1].split("\n  publish-", 1)[0]
             condition = " ".join(job.split("    if: >-\n")[1].split("    strategy:")[0].split())
-            prerequisites = ["", "needs.publish.result == 'success' && ",
-                             "needs.publish.result == 'success' && needs.publish-execution.result == 'success' && "]
-            self.assertEqual(condition, "!cancelled() && needs.verify.result == 'success' && github.event_name == 'push' && "
-                             "github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' && "
-                             f"{prerequisites[stage]}fromJSON(needs.plan.outputs.plan).publication_stages[{stage}][0] != null && "
-                             "vars.NUGET_PUBLISH_ENABLED == 'true'")
-            self.assertIn(f"include: ${{{{ fromJSON(needs.plan.outputs.plan).publication_stages[{stage}] }}}}", job)
+            prerequisites = [
+                "",
+                "needs.publish.result == 'success' && ",
+                "needs.publish.result == 'success' && needs.publish-execution.result == 'success' && ",
+            ]
+            self.assertEqual(
+                condition,
+                "!cancelled() && needs.verify.result == 'success' && github.event_name == 'push' && "
+                "github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' && "
+                f"{prerequisites[stage]}fromJSON(needs.plan.outputs.plan).publication_stages[{stage}][0] != null && "
+                "vars.NUGET_PUBLISH_ENABLED == 'true'",
+            )
+            self.assertIn(
+                f"include: ${{{{ fromJSON(needs.plan.outputs.plan).publication_stages[{stage}] }}}}", job
+            )
             self.assertIn("uses: ./.github/workflows/release.yml", job)
         self.assertIn("needs: [plan, verify, publish]", ci)
         self.assertIn("needs: [plan, verify, publish, publish-execution]", ci)
         release = (ROOT / ".github/workflows/release.yml").read_text()
         self.assertLess(release.index("python3 eng/ci/publication.py"), release.index("NuGet/login@"))
         self.assertLess(release.index("NuGet/login@"), release.index("dotnet nuget push"))
-        results = {name: {"result": result} for name, result in
-                   (("plan", "success"), ("security", "failure"), ("modules", "success"), ("build", "skipped"))}
-        plan = {"build_scopes": [], "modules": ["example"], "module_packages": ["provider"],
-                "public_checks": [], "candidates": ["provider"]}
+        results = {
+            name: {"result": result}
+            for name, result in (
+                ("plan", "success"),
+                ("security", "failure"),
+                ("modules", "success"),
+                ("build", "skipped"),
+            )
+        }
+        plan = {
+            "build_scopes": [],
+            "modules": ["example"],
+            "module_packages": ["provider"],
+            "public_checks": [],
+            "candidates": ["provider"],
+        }
         with self.assertRaisesRegex(ValueError, "security"):
             require_checks(plan, results, {"candidate-provider"})
         results["security"]["result"] = "success"
@@ -111,6 +149,7 @@ class PublicationTests(unittest.TestCase):
         # Two real commits and GitHub's proposed two-parent merge use the production event adapter.
         repo = self.directory / "events"
         repo.mkdir()
+
         def git(*args, data=None):
             return subprocess.check_output(["git", *args], cwd=repo, text=True, input=data).strip()
 
@@ -119,11 +158,19 @@ class PublicationTests(unittest.TestCase):
         git("config", "user.email", "fixture@example.invalid")
         modules = repo / "eng/ci/modules"
         modules.mkdir(parents=True)
-        (modules / "fixture.json").write_text(json.dumps({
-            "ci": {"tests": ["eng/ci/"]},
-            "core": {"sources": ["src/"], "package": self.identities["core"],
-                     "pack": ["dotnet", "pack"], "consume": ["dotnet", "restore"]},
-        }))
+        (modules / "fixture.json").write_text(
+            json.dumps(
+                {
+                    "ci": {"tests": ["eng/ci/"]},
+                    "core": {
+                        "sources": ["src/"],
+                        "package": self.identities["core"],
+                        "pack": ["dotnet", "pack"],
+                        "consume": ["dotnet", "restore"],
+                    },
+                }
+            )
+        )
         source = repo / "src/fixture.cs"
         source.parent.mkdir()
         source.write_text("public class First {}")
@@ -136,9 +183,14 @@ class PublicationTests(unittest.TestCase):
         head = git("rev-parse", "HEAD")
         proposed = git("commit-tree", "HEAD^{tree}", "-p", base, "-p", head, data="proposed merge")
         payload = self.directory / "event.json"
-        payload.write_text(json.dumps({"before": base, "after": head, "pull_request": {"base": {"sha": base}}}))
+        payload.write_text(
+            json.dumps({"before": base, "after": head, "pull_request": {"base": {"sha": base}}})
+        )
         empty_registry = {"core": {"version": None, "inputs": None}}
-        with patch("catalog.ROOT", repo), patch("impact.public_heads", return_value=empty_registry) as registry:
+        with (
+            patch("catalog.ROOT", repo),
+            patch("impact.public_heads", return_value=empty_registry) as registry,
+        ):
             for event, ref, flag, sha, expected in (
                 ("pull_request", "refs/pull/1/merge", "true", proposed, False),
                 ("push", "refs/heads/korda-orm", "true", head, False),
@@ -147,9 +199,15 @@ class PublicationTests(unittest.TestCase):
             ):
                 with self.subTest(event=event, ref=ref, flag=flag):
                     git("checkout", "-q", "--detach", sha)
-                    env = {"GITHUB_EVENT_PATH": str(payload), "GITHUB_EVENT_NAME": event, "GITHUB_REF": ref,
-                           "GITHUB_REPOSITORY": "IzuSharp/Korda", "NUGET_PUBLISH_ENABLED": flag,
-                           "GITHUB_OUTPUT": str(self.directory / "output"), "GITHUB_STEP_SUMMARY": str(self.directory / "summary")}
+                    env = {
+                        "GITHUB_EVENT_PATH": str(payload),
+                        "GITHUB_EVENT_NAME": event,
+                        "GITHUB_REF": ref,
+                        "GITHUB_REPOSITORY": "IzuSharp/Korda",
+                        "NUGET_PUBLISH_ENABLED": flag,
+                        "GITHUB_OUTPUT": str(self.directory / "output"),
+                        "GITHUB_STEP_SUMMARY": str(self.directory / "summary"),
+                    }
                     registry.reset_mock()
                     with chdir(repo), patch.dict(os.environ, env), redirect_stdout(io.StringIO()):
                         run_event()
@@ -171,12 +229,21 @@ class PublicationTests(unittest.TestCase):
 
         def write(path, payload):
             with zipfile.ZipFile(path, "w") as out:
-                out.writestr(identity + ".nuspec", f"<package><metadata><id>{identity}</id><version>{version}</version></metadata></package>")
+                out.writestr(
+                    identity + ".nuspec",
+                    f"<package><metadata><id>{identity}</id><version>{version}</version></metadata></package>",
+                )
                 out.writestr("lib/net11.0/fixture.txt", payload)
 
         write(archive, "accepted")
-        item = {"id": identity, "version": version, "dependencies": {}, "unsigned_entries": compat.package_entries(archive),
-                "upload_archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "source_commit": "1" * 40}
+        item = {
+            "id": identity,
+            "version": version,
+            "dependencies": {},
+            "unsigned_entries": compat.package_entries(archive),
+            "upload_archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+            "source_commit": "1" * 40,
+        }
         record = {"packages": [{"id": self.identities["execution"]}, item]}
         (folder / "release.json").write_text(json.dumps(record))
         # The pre-login check only reads this existing signature policy.
@@ -184,10 +251,14 @@ class PublicationTests(unittest.TestCase):
         policy.parent.mkdir(parents=True)
         policy.write_text("{}")
         registry = {(identity, version): archive.read_bytes()}
+
         def read(name, wanted):
             return registry[(name, wanted)]
+
         def verify(local, downloaded, expected, policy, logs):
-            self.assertEqual(compat.package_payload(local, expected), compat.package_payload(downloaded, expected))
+            self.assertEqual(
+                compat.package_payload(local, expected), compat.package_payload(downloaded, expected)
+            )
             return {"verified": True}
 
         verify_owned_dependencies(folder, "execution", download=read, verify=verify)

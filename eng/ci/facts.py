@@ -32,7 +32,11 @@ def manifest_payload(blob):
 def manifest_payload_entry(entry):
     header, path = entry.split(b"\t", 1)
     mode, kind, blob = header.split()
-    return b" ".join((mode, kind, hashlib.sha256(manifest_payload(blob.decode())).hexdigest().encode())) + b"\t" + path
+    return (
+        b" ".join((mode, kind, hashlib.sha256(manifest_payload(blob.decode())).hexdigest().encode()))
+        + b"\t"
+        + path
+    )
 
 
 def fingerprints(catalog, entries, *, include_metadata=True):
@@ -48,7 +52,9 @@ def fingerprints(catalog, entries, *, include_metadata=True):
                 continue
             if owners & catalog.dependencies(name):
                 item = entry
-                if path == catalog.modules[module].get("package_manifest") and (not include_metadata or name != module):
+                if path == catalog.modules[module].get("package_manifest") and (
+                    not include_metadata or name != module
+                ):
                     item = manifest_payload_entry(entry)
                 digest.update(item + b"\0")
     for name, digest in digests.items():

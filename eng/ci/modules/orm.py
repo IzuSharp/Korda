@@ -13,10 +13,24 @@ FAMILIES = {
 }
 
 SAMPLE_CASES = (
-    "render-only", "dto-query", "dynamic-shapes", "join-aggregate", "stream-lifetime",
-    "transaction", "schema-offline", "schema-acquire", "manual-mapping", "advanced-nested",
-    "negative-contracts", "precompile-fixed", "precompile-finite", "precompile-policy",
-    "raw-natural", "batch-commands", "multiple-results", "execution-conveniences",
+    "render-only",
+    "dto-query",
+    "dynamic-shapes",
+    "join-aggregate",
+    "stream-lifetime",
+    "transaction",
+    "schema-offline",
+    "schema-acquire",
+    "manual-mapping",
+    "advanced-nested",
+    "negative-contracts",
+    "precompile-fixed",
+    "precompile-finite",
+    "precompile-policy",
+    "raw-natural",
+    "batch-commands",
+    "multiple-results",
+    "execution-conveniences",
 )
 
 
@@ -53,30 +67,82 @@ def recipes():
         add("precompile.frontend." + suite, HOST, py("Precompile/Frontend/verify.py", "--suite", suite))
     for suite in ["protocol", "schema-staging", "incremental", "failures", "native"]:
         extra = ["--runtime", "linux-x64"] if suite == "native" else []
-        add("precompile.build." + suite, NATIVE if extra else HOST, py("Precompile/Build/verify.py", "--suite", suite, *extra))
+        add(
+            "precompile.build." + suite,
+            NATIVE if extra else HOST,
+            py("Precompile/Build/verify.py", "--suite", suite, *extra),
+        )
     for lane in ["catalog", "semantics", "build"]:
         native = lane != "catalog"
-        add("precompile.verify." + lane, NATIVE if native else HOST,
-            py("Precompile/verify.py", "--lane", lane, "--profile", "sqlite" if native else "all",
-               "--native", "true" if native else "false", "--configuration", "Release", "--output",
-               "artifacts/precompile-" + lane))
+        add(
+            "precompile.verify." + lane,
+            NATIVE if native else HOST,
+            py(
+                "Precompile/verify.py",
+                "--lane",
+                lane,
+                "--profile",
+                "sqlite" if native else "all",
+                "--native",
+                "true" if native else "false",
+                "--configuration",
+                "Release",
+                "--output",
+                "artifacts/precompile-" + lane,
+            ),
+        )
     for family, (profile, endpoint, resources) in FAMILIES.items():
         connection = ["--connection-env", endpoint] if endpoint else []
         database = "postgresql" if family == "postgres" else family
         if family == "postgres":
-            add("postgres.driver", resources, py("Providers/PostgreSql/check.py", "--mode", "native", *connection))
+            add(
+                "postgres.driver",
+                resources,
+                py("Providers/PostgreSql/check.py", "--mode", "native", *connection),
+            )
         if family in {"mysql", "mariadb"}:
-            add(family + ".driver", resources,
-                py("Providers/MySql/check.py", "--profile", profile, "--mode", "native", *connection))
-        add(family + ".integration", resources, py("Integration/check.py", "--profile", family,
-                                                  "--mode", "native", "--cases", "all", *connection))
+            add(
+                family + ".driver",
+                resources,
+                py("Providers/MySql/check.py", "--profile", profile, "--mode", "native", *connection),
+            )
+        add(
+            family + ".integration",
+            resources,
+            py(
+                "Integration/check.py", "--profile", family, "--mode", "native", "--cases", "all", *connection
+            ),
+        )
         add(family + ".acquire", resources, shell("SchemaTool/check.sh", "--provider", database))
         for name, path in [("batch", "Batch"), ("multiresult", "MultipleResults")]:
-            add(f"{name}.{family}.native", resources, py(path + "/check.py", "--mode", "native", "--provider", family))
-        add(f"rawsql.{family}.native", resources, shell("RawSql/check.sh", "--mode", "native", "--provider", database))
-        add(f"precompile.{family}.native", resources,
-            py("Precompile/verify.py", "--lane", "native", "--profile", family, "--native", "true",
-               "--configuration", "Release", *connection, "--output", "artifacts/precompile-" + family))
+            add(
+                f"{name}.{family}.native",
+                resources,
+                py(path + "/check.py", "--mode", "native", "--provider", family),
+            )
+        add(
+            f"rawsql.{family}.native",
+            resources,
+            shell("RawSql/check.sh", "--mode", "native", "--provider", database),
+        )
+        add(
+            f"precompile.{family}.native",
+            resources,
+            py(
+                "Precompile/verify.py",
+                "--lane",
+                "native",
+                "--profile",
+                family,
+                "--native",
+                "true",
+                "--configuration",
+                "Release",
+                *connection,
+                "--output",
+                "artifacts/precompile-" + family,
+            ),
+        )
     for case in SAMPLE_CASES:
         for family in sample_profiles(case):
             command = ["bash", "samples/orm/check.sh", "--case", case]

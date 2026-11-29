@@ -88,7 +88,12 @@ class Catalog:
             if unsupported:
                 raise ValueError(f"{name}: unknown runner resources {sorted(unsupported)}")
             for path in spec.get("shared_inputs", []):
-                if not path or not re.fullmatch(r"[A-Za-z0-9._/-]+", path) or path.startswith("/") or ".." in Path(path).parts:
+                if (
+                    not path
+                    or not re.fullmatch(r"[A-Za-z0-9._/-]+", path)
+                    or path.startswith("/")
+                    or ".." in Path(path).parts
+                ):
                     raise ValueError(f"{name}: expected an exact shared input path, got {path!r}")
                 self.shared_inputs.setdefault(path, set()).add(name)
             manifest = spec.get("package_manifest")
@@ -216,11 +221,23 @@ def load_catalog(tree=None, *, historical=False):
                 if path not in tracked:
                     raise ValueError(f"{module}: missing registered manifest {path}")
                 manifest = json.loads(git("show", f"{tree}:{path}"))
-                if not isinstance(manifest, dict) or (manifest.get("module"), manifest.get("id")) != (module, spec["package"]):
+                if not isinstance(manifest, dict) or (manifest.get("module"), manifest.get("id")) != (
+                    module,
+                    spec["package"],
+                ):
                     raise ValueError(f"{path}: registered package identity or module does not match {module}")
-        project_inputs = (p for p in projects if p.endswith(".csproj") and
-                          (catalog.owner(p)[1] == "sources" or p.startswith(("tests/Orm/", "samples/orm/", "packaging/orm/"))))
-        catalog.add_project_references(((p, git("show", tree + ":" + p)) for p in project_inputs), tracked=tracked)
+        project_inputs = (
+            p
+            for p in projects
+            if p.endswith(".csproj")
+            and (
+                catalog.owner(p)[1] == "sources"
+                or p.startswith(("tests/Orm/", "samples/orm/", "packaging/orm/"))
+            )
+        )
+        catalog.add_project_references(
+            ((p, git("show", tree + ":" + p)) for p in project_inputs), tracked=tracked
+        )
         if "Korda.slnx" in tracked and not historical:
             solution = ET.fromstring(git("show", tree + ":Korda.slnx"))
             for item in solution.iter("Project"):

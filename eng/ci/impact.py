@@ -48,7 +48,9 @@ def ownership_events(paths, catalog, entries, previous, old_entries):
         for module, kind in sorted(assignments(graph, path)):
             yield path, graph, module, kind
 
-    if old_entries is None or (previous.rules == catalog.rules and previous.shared_inputs == catalog.shared_inputs):
+    if old_entries is None or (
+        previous.rules == catalog.rules and previous.shared_inputs == catalog.shared_inputs
+    ):
         return
     # A rule can move an unchanged file between modules, or convert a test into a shipped source.
     # Apply only the old and new assignments that changed, avoiding unrelated owners of shared inputs.
@@ -65,14 +67,25 @@ def classify(paths, catalog, entries, previous, old_entries=None):
     direct, affected_packages, affected_modules, reasons = set(), set(), set(), {}
     owners, payload_changes, product_changes, roles = set(), set(), set(), {}
     for path, graph, module, kind in ownership_events(paths, catalog, entries, previous, old_entries):
-        if (path not in entries and path.endswith(".cs") and module.startswith("orm-")
-                and path in catalog.modules.get(module, {}).get("sources", ())):
-            raise ValueError(f"{module}: deleted explicitly registered source {path}; update its registration")
+        if (
+            path not in entries
+            and path.endswith(".cs")
+            and module.startswith("orm-")
+            and path in catalog.modules.get(module, {}).get("sources", ())
+        ):
+            raise ValueError(
+                f"{module}: deleted explicitly registered source {path}; update its registration"
+            )
         role = purpose(path, kind)
-        if (old_entries is not None and path in old_entries and path in entries
-                and old_entries[path] != entries[path] and previous.owner(path) == catalog.owner(path)
-                and path == graph.modules[module].get("package_manifest")
-                and manifest_payload_entry(old_entries[path]) == manifest_payload_entry(entries[path])):
+        if (
+            old_entries is not None
+            and path in old_entries
+            and path in entries
+            and old_entries[path] != entries[path]
+            and previous.owner(path) == catalog.owner(path)
+            and path == graph.modules[module].get("package_manifest")
+            and manifest_payload_entry(old_entries[path]) == manifest_payload_entry(entries[path])
+        ):
             role = "metadata"
         reasons.setdefault(module, {})[path] = None
         roles.setdefault(module, set()).add(role)
@@ -101,8 +114,20 @@ def classify(paths, catalog, entries, previous, old_entries=None):
     if previous is not catalog:
         for name, spec in catalog.modules.items():
             old = previous.modules.get(name, {})
-            routing_fields = ("run", "run_on", "integration", "pack", "consume", "includes", "depends",
-                              "checks", "api_checks", "resources", "shared_inputs", "package_manifest")
+            routing_fields = (
+                "run",
+                "run_on",
+                "integration",
+                "pack",
+                "consume",
+                "includes",
+                "depends",
+                "checks",
+                "api_checks",
+                "resources",
+                "shared_inputs",
+                "package_manifest",
+            )
             if any(spec.get(k) != old.get(k) for k in routing_fields):
                 direct.add(name)
     # An aggregate source edit exercises its own included components. A test-only
@@ -117,7 +142,15 @@ def classify(paths, catalog, entries, previous, old_entries=None):
         else:
             for child in children:
                 affected_modules.update(catalog.dependencies(child))
-    return direct, affected_modules, affected_packages, payload_changes, product_changes, {m: list(p) for m, p in reasons.items()}, roles
+    return (
+        direct,
+        affected_modules,
+        affected_packages,
+        payload_changes,
+        product_changes,
+        {m: list(p) for m, p in reasons.items()},
+        roles,
+    )
 
 
 def make_plan(
@@ -194,10 +227,18 @@ def make_plan(
     releases = [{"module": p, "database": p in db} for p in sorted(pending)]
     validate_packages = set(catalog.packages) if full else package_checks | (direct & catalog.packages.keys())
     module_packages = sorted(validate_packages - db)
-    metadata_only = set() if full else {
-        p for p in module_packages if catalog.modules[p].get("package_manifest")
-        and p not in payload_changes and p not in pending and p not in direct
-    }
+    metadata_only = (
+        set()
+        if full
+        else {
+            p
+            for p in module_packages
+            if catalog.modules[p].get("package_manifest")
+            and p not in payload_changes
+            and p not in pending
+            and p not in direct
+        }
+    )
     return dict(
         result,
         changed_languages=changed_languages,
@@ -217,8 +258,10 @@ def make_plan(
         module_packages=module_packages,
         module_metadata_only=sorted(metadata_only),
         reasons=reasons,
-        module_resources={n: (["dotnet"] if n in metadata_only else catalog.resources(n))
-                          for n in set(modules) | set(module_packages)},
+        module_resources={
+            n: (["dotnet"] if n in metadata_only else catalog.resources(n))
+            for n in set(modules) | set(module_packages)
+        },
         compose_from={
             p: sorted(
                 n for n in catalog.dependencies(p) & set(modules) if catalog.modules[n].get("artifacts")

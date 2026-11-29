@@ -61,7 +61,10 @@ def main():
         reconcile=kind == "push" and os.environ["GITHUB_REF"] == "refs/heads/main",
     )
     result["publication_stages"] = publication_stages(
-        result, event=kind, ref=os.environ.get("GITHUB_REF"), repository=os.environ.get("GITHUB_REPOSITORY"),
+        result,
+        event=kind,
+        ref=os.environ.get("GITHUB_REF"),
+        repository=os.environ.get("GITHUB_REPOSITORY"),
         enabled=os.environ.get("NUGET_PUBLISH_ENABLED"),
     )
     output = Path("artifacts/plan.json")

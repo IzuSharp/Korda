@@ -42,9 +42,13 @@ def publication_stages(plan, *, event, ref, repository, enabled):
     for stage in stages:
         ready = {module for module, edges in dependencies.items() if not edges}
         stage.extend(pending[module] for module in sorted(ready))
-        dependencies = {module: edges - ready for module, edges in dependencies.items() if module not in ready}
+        dependencies = {
+            module: edges - ready for module, edges in dependencies.items() if module not in ready
+        }
     if dependencies:
-        raise ValueError(f"Owned package graph exceeds the reviewed release tiers or contains a cycle: {sorted(dependencies)}")
+        raise ValueError(
+            f"Owned package graph exceeds the reviewed release tiers or contains a cycle: {sorted(dependencies)}"
+        )
     return stages
 
 
@@ -66,6 +70,7 @@ def verify_owned_dependencies(folder, module, *, download=None, verify=None):
     if verify is None:
         sys.path.insert(0, str(ROOT / "src/Packaging.Release"))
         from release import verify_registry
+
         verify = verify_registry
     download = download or package
     policy = compat.read_json(ROOT / "tests/Verification.Compatibility/signature-policy.json")
