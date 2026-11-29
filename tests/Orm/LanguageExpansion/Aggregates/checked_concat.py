@@ -55,6 +55,7 @@ CREATE TEMPORARY TABLE concat_inputs(i INT,v VARCHAR(255) CHARACTER SET utf8mb4 
     binary = [row(2,None,b'\x00\x83'),row(1,None,b'\xff\x00'),row(3,None,None)]
     check('binary',binary,6,b'\xff\x00\xff\x00\x00\x83')
     execute('binary',binary,5,error=True)
+    verify_bound_order(client, sql['bound-order'], env)
     print(f'{family} verified ordered text/binary concatenation, DISTINCT, FILTER, UTF-8 byte budgets and materialization.')
 
 
@@ -62,6 +63,16 @@ def verify(prefix):
     for family, variable in [('MySql','KORDA_SCALAR_MYSQL_CLIENT'),('MariaDb','KORDA_SCALAR_MARIADB_CLIENT')]:
         if client := os.getenv(variable):
             verify_family(prefix, family, [*shlex.split(client), 'mysql'], None)
+
+
+def verify_bound_order(client,expression,env=None):
+    statement='SELECT '+expression+" FROM (SELECT 'a' AS v UNION ALL SELECT 'a') AS items"
+    assert statement.count('?')==1,statement
+    sql=("SET SESSION sql_mode=CONCAT_WS(',',@@session.sql_mode,'ANSI_QUOTES');"
+         f"SET @sql=CONVERT(X'{statement.encode().hex()}' USING utf8mb4);PREPARE s FROM @sql;"
+         "SET @k=CAST(-22 AS SIGNED);EXECUTE s USING @k;SET @k=NULL;EXECUTE s USING @k;DEALLOCATE PREPARE s;")
+    run=subprocess.run(client,input=sql,text=True,capture_output=True,env=env)
+    assert run.returncode==0 and run.stdout.splitlines()==['a,a','a,a'],(run.stdout,run.stderr)
 
 
 if __name__=='__main__':

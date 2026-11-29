@@ -75,12 +75,7 @@ internal static class MariaJsonAggregateWriter
                     writer.Write("("); writer.Visit(sort.Expression, 0);
                     writer.Write(sort.Nulls == NullOrder.First ? " IS NULL) DESC, " : " IS NULL) ASC, ");
                 }
-                // GROUP_CONCAT interprets a bare integer literal or rebound integer
-                // marker as an argument position. Keep it a scalar sort expression.
-                var key = SqlSemanticBuilder.Unalias(sort.Expression);
-                if (key is ParameterNode or LiteralNode) writer.Write("CASE WHEN TRUE THEN ");
-                writer.Visit(key, 0);
-                if (key is ParameterNode or LiteralNode) writer.Write(" END");
+                CheckedGroupConcat.WriteOrderKey(sort.Expression,writer);
                 writer.Write(sort.Direction == SortDirection.Descending ? " DESC" : " ASC");
             }
         }

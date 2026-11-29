@@ -11,8 +11,10 @@ internal static class CheckedConcatCases
         var comma = Sql.Literal(",");
         foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
-            var writer = new LeafWriter(family);
+            var writer = new LeafWriter(family, allowBindings: true);
             using var output = File.CreateText(destination + "." + family + ".concat");
+            Emit("bound-order",Sql.GroupConcat(value).OrderBy(Sql.Value((long?)-22,SqlTypes.NullableInt64).Asc()));
+            Emit("literal-order",Sql.GroupConcat(value).OrderBy(Sql.Literal(2).Asc()));
             Emit("text",Sql.GroupConcat(value).OrderBy(position.Asc(NullOrder.Last)));
             Emit("unicode",Sql.ListAgg(value,Sql.Literal("🌱")).WithinGroupOrderBy(position.Asc()));
             Emit("distinct",Sql.GroupConcatDistinct(value).OrderBy(position.Asc()));

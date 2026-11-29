@@ -7,6 +7,17 @@ namespace Korda.Orm;
 // Compute a budget from the same non-NULL rows and separator before returning it.
 internal static class CheckedGroupConcat
 {
+    internal static void WriteOrderKey(SqlNode expression,ISqlWriter writer)
+    {
+        // A bare integer literal or a rebound integer marker can be interpreted as
+        // the position of a GROUP_CONCAT argument. Keep the declared scalar role.
+        var key=SqlSemanticBuilder.Unalias(expression);
+        bool constant=key is ParameterNode or LiteralNode;
+        if (constant) writer.Write("CASE WHEN TRUE THEN ");
+        writer.Visit(key,0);
+        if (constant) writer.Write(" END");
+    }
+
     internal static void Write(AggregateCallNode aggregate, ISqlWriter writer)
     {
         var value = aggregate.Arguments[0];
@@ -84,7 +95,7 @@ internal static class CheckedGroupConcat
                 writer.Write("("); writer.Visit(sort.Expression,0);
                 writer.Write(sort.Nulls==NullOrder.First ? " IS NULL) DESC, " : " IS NULL) ASC, ");
             }
-            writer.Visit(sort.Expression,0);
+            WriteOrderKey(sort.Expression,writer);
             writer.Write(sort.Direction.SqlSuffix());
         }
         writer.Write(" SEPARATOR X'" + Convert.ToHexString(delimiter) + "') END");
