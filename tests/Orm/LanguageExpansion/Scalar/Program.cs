@@ -11,6 +11,8 @@ internal static partial class Program
     public static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        Expect("KORM-BIND-005", () => Sql.OffsetDateTime(DateTimeOffset.UnixEpoch.ToOffset(TimeSpan.FromHours(1))));
+        Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetDateTime(), DatabaseFamily.PostgreSql));
         VerifyOffsetTimes();
         VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
@@ -103,6 +105,9 @@ internal static partial class Program
         Sqlite("century-boundary", Sql.Century(leapDay));
         Sqlite("millennium-boundary", Sql.Millennium(leapDay));
         Sqlite("decade", Sql.Decade(sunday));
+        Sqlite("epoch32-negative", Sql.Epoch(new DateOnly(1969, 12, 31)));
+        Sqlite("epoch32-null", Sql.EpochNullable((DateOnly?)null));
+        Sqlite("epoch32-overflow", Sql.Epoch(new DateOnly(2100, 1, 1)));
         Sqlite("epoch-negative", Sql.EpochLarge(new DateOnly(1969, 12, 31)));
         Sqlite("epoch-large", Sql.EpochLarge(new DateOnly(2100, 1, 1)));
         Sqlite("last-hour", Sql.Hour(endOfDay));
@@ -311,7 +316,7 @@ internal static partial class Program
             family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.MySql => new(8, 4), DatabaseFamily.MariaDb => new(11, 8), _ => new(3, 45) },
             family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
             PlaceholderStyle.Named, vendorSettings
-                ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
+                ? ImmutableDictionary<string, string>.Empty.Add("TimeZone", "UTC").Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
                 : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);
         public void Visit(SqlNode node, int parentPrecedence)

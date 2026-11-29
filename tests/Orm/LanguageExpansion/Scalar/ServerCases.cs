@@ -79,6 +79,8 @@ internal static partial class Program
             Add("trunc-timestamp-month", Sql.Trunc(timestamp, SqlDatePart.Month), "2024-02-01 00:00:00");
             Add("trunc-timestamp-second", Sql.Trunc(timestamp, SqlDatePart.Second), "2024-02-29 23:59:59");
             Add("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Minute), null);
+            var fractional = new TimeOnly(1, 2, 3).Add(TimeSpan.FromTicks(4_567_890));
+            Add("microsecond", Sql.Microsecond(fractional), family == DatabaseFamily.PostgreSql ? "3456789" : "456789");
             Add("date-add", Sql.DateAdd(origin, 1), "2024-02-29");
             Add("date-diff", Sql.DateDiff(origin, origin.AddDays(1)), "-1");
             Add("iso-week", Sql.Week(new DateOnly(2019, 12, 30)), "1");
@@ -103,6 +105,15 @@ internal static partial class Program
                 Add("timetz-offset-boundary", Sql.OffsetTime("12:34:56.123456+15:59:59"), "12:34:56.123456+15:59:59");
                 Add("timetz-null", Sql.OffsetTimeNullable((SqlOffsetTime?)null), null);
                 Add("timetz-clock", Sql.CurrentOffsetTime(), "true");
+                Add("epoch32", Sql.Epoch(new DateOnly(1969, 12, 31)), "-86400");
+                Add("millisecond", Sql.Millisecond(fractional), "3456");
+                Add("offset-date-time-utc", Sql.OffsetDateTime(DateTimeOffset.UnixEpoch), "1970-01-01 00:00:00+00");
+                Add("current-offset-date-time-utc", Sql.CurrentOffsetDateTime(), "true");
+                var offsetClock = new SqlOffsetTime(123_456_000, -3_723);
+                Add("timezone", Sql.Timezone(offsetClock), "-3723");
+                Add("timezone-hour", Sql.TimezoneHour(offsetClock), "-1");
+                Add("timezone-minute", Sql.TimezoneMinute(offsetClock), "-2");
+                Add("timezone-null", Sql.TimezoneNullable((SqlOffsetTime?)null), null);
                 Add("epoch64", Sql.EpochLarge(new DateOnly(2100, 1, 1)), "4102444800");
                 Add("binary-trim", Sql.BinaryTrim(bytes, new byte[] { 0, 255 }), "41");
                 Add("split-part", Sql.SplitPart("a:b:c", ":", 2), "b");

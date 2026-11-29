@@ -49,6 +49,12 @@ public enum SqlDatePart
 
 internal static class TemporalParts
 {
+    internal static Field<T> Identity<T>(FunctionId operation, Field<T> value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return ScalarFunctions.Create(operation, value.Type, value);
+    }
+
     internal static Field<T> Truncate<T>(Field<T> value, SqlDatePart part)
     {
         ArgumentNullException.ThrowIfNull(value);

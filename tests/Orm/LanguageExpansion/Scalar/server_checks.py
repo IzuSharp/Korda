@@ -61,6 +61,8 @@ def verify(path):
             raise ValueError("Incomplete or duplicated scalar server fixtures")
         for case in owned:
             sql, args = case["sql"], case["arguments"]
+            if case["case"] == "current-offset-date-time-utc":
+                sql = f"(({sql}) = CURRENT_TIMESTAMP AND CURRENT_SETTING('TimeZone') = 'UTC')"
             if case["case"] == "timetz-clock":
                 sql = f"(({sql}) = CURRENT_TIME)"
             if case["type"] == "interval-day-second" and pg:
@@ -73,7 +75,7 @@ def verify(path):
                 types = ", ".join(PG_TYPES[arg["type"]] for arg in args)
                 decl = f"({types})" if args else ""
                 bound = "(" + ", ".join(values) + ")" if args else ""
-                command = f"PREPARE q{decl} AS {sql}; EXECUTE q{bound};"
+                command = f"SET TIME ZONE 'UTC'; PREPARE q{decl} AS {sql}; EXECUTE q{bound};"
             else:
                 assignments = "".join(f"SET @p{i} = {value};\n" for i, value in enumerate(values))
                 using = " USING " + ", ".join(f"@p{i}" for i in range(len(args))) if args else ""

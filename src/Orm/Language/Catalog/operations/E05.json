@@ -889,6 +889,43 @@
       ]
     },
     {
+      "OperationId": "scalar.currentOffsetDateTime",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Checked UTC-only timestamptz/DateTimeOffset. An original nonzero offset is not representable by this logical SQL identity.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.currentOffsetDateTime",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.currentOffsetDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentOffsetDateTime",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
       "OperationId": "scalar.currentOffsetTime",
       "FamilyId": "E05",
       "NodeKind": "Function",
@@ -2093,6 +2130,100 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "DecadeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.epoch",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(date) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.epoch",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.epoch",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Epoch",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Epoch",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EpochNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EpochNullable",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -3415,6 +3546,100 @@
       ]
     },
     {
+      "OperationId": "scalar.microsecond",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(time) -> int32; validate exact built-in carriers and reject domain and array descriptors. PostgreSQL native extraction includes integral seconds; MySQL/MariaDB return only fractional microseconds.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.microsecond",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.microsecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Microsecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Microsecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MicrosecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MicrosecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
       "OperationId": "scalar.millennium",
       "FamilyId": "E05",
       "NodeKind": "Function",
@@ -3495,6 +3720,100 @@
             {
               "Name": "value",
               "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.millisecond",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(time) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.millisecond",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.millisecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Millisecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Millisecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MillisecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MillisecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -3725,6 +4044,101 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.offsetDateTime",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "Checked UTC-only timestamptz/DateTimeOffset. An original nonzero offset is not representable by this logical SQL identity.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.offsetDateTime",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "temporal.utc-session"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.offsetDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
         }
       ],
       "Fixtures": [
@@ -4227,6 +4641,291 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.timezone",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(timetz) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.timezone",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "timetz.exact-codec"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.timezone",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Timezone",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Timezone",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.timezoneHour",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(timetz) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.timezoneHour",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "timetz.exact-codec"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.timezoneHour",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHour",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHour",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHourNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHourNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.timezoneMinute",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(timetz) -> int32; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.timezoneMinute",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result",
+        "timetz.exact-codec"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.timezoneMinute",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinute",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinute",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinuteNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinuteNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
       "Fixtures": [
@@ -9787,8 +10486,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<OffsetDateTime> currentOffsetDateTime()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.currentOffsetDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentOffsetDateTime",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11977,8 +12685,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> epoch(java.util.Date value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.epoch",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Epoch",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EpochNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11986,8 +12727,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> epoch(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.epoch",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Epoch",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EpochNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -11995,8 +12769,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> epoch(Temporal value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.epoch",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Epoch",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EpochNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15727,8 +16534,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> microsecond(java.util.Date value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.microsecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Microsecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MicrosecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15736,8 +16576,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> microsecond(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.microsecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Microsecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MicrosecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15745,8 +16618,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> microsecond(Temporal value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.microsecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Microsecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MicrosecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15880,8 +16786,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> millisecond(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.millisecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Millisecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MillisecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15889,8 +16828,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> millisecond(java.util.Date value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.millisecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Millisecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MillisecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -15898,8 +16870,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> millisecond(Temporal value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.millisecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Millisecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "MillisecondNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.TimeOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16186,8 +17191,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<OffsetDateTime> offsetDateTime(Field<OffsetDateTime> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.offsetDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTimeOffset>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16195,8 +17233,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<OffsetDateTime> offsetDateTime(OffsetDateTime value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.offsetDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTimeOffset",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "OffsetDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTimeOffset>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18269,8 +19340,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezone(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezone",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Timezone",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18278,8 +19382,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezone(java.util.Date value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezone",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Timezone",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18287,8 +19424,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezone(Temporal value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezone",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Timezone",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18296,8 +19466,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezoneHour(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezoneHour",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHour",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHourNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18305,8 +19508,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezoneHour(Temporal value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezoneHour",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHour",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHourNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18314,8 +19550,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezoneHour(java.util.Date value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezoneHour",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHour",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneHourNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18323,8 +19592,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezoneMinute(Field<?> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezoneMinute",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinute",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinuteNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18332,8 +19634,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezoneMinute(Temporal value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezoneMinute",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinute",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinuteNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18341,8 +19676,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Integer> timezoneMinute(java.util.Date value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.timezoneMinute",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinute",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlOffsetTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TimezoneMinuteNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<Korda.Orm.SqlOffsetTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

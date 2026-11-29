@@ -36,6 +36,7 @@ def main():
             "date-diff": -1, "local-date-diff-null": None, "local-date-add": "2000-03-01", "local-date-sub": "2000-02-28",
             "sunday": 1, "iso-sunday": 7, "leap-day-number": 60, "iso-week-previous-year": 53, "iso-week-next-year": 1,
             "quarter": 4, "century-boundary": 20, "millennium-boundary": 2, "decade": 202,
+            "epoch32-negative": -86400, "epoch32-null": None, "epoch32-overflow": "overflow",
             "epoch-negative": -86400, "epoch-large": 4102444800, "last-hour": 23, "last-minute": 59, "last-second": 59,
             "ws-frozen": "a::b", "ws-null-separator": None, "ws-null-values": "",
             "empty-concat": None, "concat-many": "a😀b", "concat-only-null": None, "concat-characters": "A😀",
@@ -81,6 +82,15 @@ def main():
                 name = case["case"]
                 if name in results:
                     raise ValueError(f"Duplicate native case {name}")
+                if name == "epoch32-overflow":
+                    try:
+                        connection.execute("SELECT " + case["sql"], values).fetchone()
+                    except sqlite3.OperationalError as error:
+                        if "integer overflow" not in str(error):
+                            raise
+                        results[name] = "overflow"
+                        continue
+                    raise AssertionError("Epoch overflow must not produce an out-of-range integer.")
                 if name.startswith("server-"):
                     actual, native = connection.execute("SELECT " + case["sql"] + ", " + clocks[name], values).fetchone()
                     if actual is None or actual != native:
