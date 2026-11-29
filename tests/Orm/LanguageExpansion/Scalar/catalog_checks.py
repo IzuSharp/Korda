@@ -31,6 +31,8 @@ def verify(root, xml):
             if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "TemporalClock", "TemporalExtract", "UnaryPlus"):
                 continue
             for method in operation["CSharpMethods"]:
+                if method["DeclaringType"] != "Korda.Orm.Sql":
+                    continue
                 if method["Assembly"] != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
                     raise ValueError("Incorrect scalar declaring assembly")
                 args = ",".join(doc_type(p["Type"]) for p in method["Parameters"])
@@ -62,6 +64,13 @@ def verify(root, xml):
                       item.split("(", 1)[0].rsplit(".", 1)[-1] in numeric_names}
     if not numeric_ids or numeric_ids != actual_numeric:
         raise ValueError("Promoted arithmetic public method identities differ from compiled documentation.")
+    text_ops = json.loads((library / "Catalog/operations/E03.json").read_text())["Operations"]
+    receiver_ids = {f"M:{m['DeclaringType']}.{m['MethodName']}(" +
+                    ",".join(doc_type(p["Type"]) for p in m["Parameters"]) + ")"
+                    for op in text_ops for m in op["CSharpMethods"] if m["DeclaringType"] == "Korda.Orm.TextFields"}
+    text_receivers = {v for v in members if v.startswith("M:Korda.Orm.TextFields.") and "Like" not in v}
+    if len(receiver_ids) != 12 or receiver_ids != text_receivers:
+        raise ValueError(f"Text receiver identities differ from compiled metadata: {receiver_ids ^ text_receivers}")
     actual = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")
               if re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]) and
               re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]).group(1) in source_methods}
@@ -113,6 +122,8 @@ def generate_consumer(root, target):
             name = op["OperationId"].split(".", 1)[1]
             name = name[0].upper() + name[1:]
             for m in op["CSharpMethods"]:
+                if m["DeclaringType"] != "Korda.Orm.Sql":
+                    continue
                 params = m["Parameters"]
                 last = params[-1]["Type"] if params else ""
                 variadic = m["MethodName"] in ("Concat", "ConcatWs") and (
@@ -194,11 +205,33 @@ def generate_consumer(root, target):
             source.append(f'        CheckBinding({call}, FunctionId.{name.removesuffix("Nullable")}, "{roles}", SqlTypes.{result}, ref total);')
     source += ["    }"]
     source.extend(qom_checks.consumer(root))
+    source += ["    static void VerifyTextReceivers(ref int total)", "    {"]
+    for op in json.loads((root / "src/Orm/Language/Catalog/operations/E03.json").read_text())["Operations"]:
+        for m in op["CSharpMethods"]:
+            if m["DeclaringType"] != "Korda.Orm.TextFields":
+                continue
+            name = m["MethodName"]
+            nullable = name.endswith("Nullable")
+            text_type = "NullableText" if nullable else "Text"
+            left = f'Sql.Literal((string{"?" if nullable else ""})"x", SqlTypes.{text_type})'
+            roles, args = "F", ""
+            if len(m["Parameters"]) == 2:
+                rhs = m["Parameters"][1]["Type"]
+                if "Field" in rhs:
+                    args, roles = left, "FF"
+                elif "Param" in rhs:
+                    args, roles = f'Sql.Param("rhs", SqlTypes.{text_type})', "FV"
+                else:
+                    args, roles = '"y"', "FV"
+            fn = name.removesuffix("Nullable")
+            result = ("Nullable" if nullable else "") + ("Int64" if fn == "Length" else "Text")
+            source.append(f'        CheckBinding({left}.{name}({args}), FunctionId.{fn}, "{roles}", SqlTypes.{result}, ref total);')
+    source += ["    }"]
     source.extend(numeric_checks.consumer(root))
     source.extend(numeric_checks.temporal_consumer(root))
     source.extend(numeric_checks.shift_consumer(root))
     source.extend(vendor_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["        VerifyExtractBindings(ref total);", "        VerifyScalarModels(ref total);", "        VerifyClockBindings(ref total);", "        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
+    source += ["        VerifyExtractBindings(ref total);", "        VerifyScalarModels(ref total);", "        VerifyClockBindings(ref total);", "        VerifyDurationBindings(ref total);", "        VerifyNumericBindings(ref total);", "        VerifyTextReceivers(ref total);", "        VerifyTemporalBindings(ref total);", "        VerifyShiftBindings(ref total);", "        VerifyVendorAbi();", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

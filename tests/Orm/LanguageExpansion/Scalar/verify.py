@@ -77,6 +77,8 @@ def main():
             "typed-date": "2021-01-03", "typed-local-date": "2000-02-29", "typed-time": "23:59:59.999999",
             "typed-local-time": "23:59:59.999999", "typed-timestamp": "2000-02-29 23:59:59.999999",
             "typed-local-timestamp": "2000-02-29 23:59:59.999999",
+            "promoted-abs-overflow": "overflow", "promoted-abs-min-int": 2147483648, "promoted-abs-float": 2.75, "promoted-abs-null": None,
+            "text-length64": 3, "text-length64-null": None,
             "arithmetic-divide": -3, "arithmetic-zero": None, "arithmetic-remainder": -1, "arithmetic-negative": 7,
             "arithmetic-add": 2, "arithmetic-subtract": -10, "arithmetic-multiply": -21, "arithmetic-float-divide": 3.5,
             "nand": 2147483647, "xnor": -6, "popcount": 32, "popcount-null": None, "bit-get": 1,
@@ -116,7 +118,7 @@ def main():
                 name = case["case"]
                 if name in results:
                     raise ValueError(f"Duplicate native case {name}")
-                if name == "epoch32-overflow":
+                if name in ("epoch32-overflow", "promoted-abs-overflow"):
                     try:
                         connection.execute("SELECT " + case["sql"], values).fetchone()
                     except sqlite3.OperationalError as error:
@@ -124,7 +126,7 @@ def main():
                             raise
                         results[name] = "overflow"
                         continue
-                    raise AssertionError("Epoch overflow must not produce an out-of-range integer.")
+                    raise AssertionError(f"{name} returned a value outside the signed result range.")
                 if name.startswith("server-"):
                     actual, native = connection.execute("SELECT " + case["sql"] + ", " + clocks[name], values).fetchone()
                     if actual is None or actual != native:
