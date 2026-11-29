@@ -10,8 +10,8 @@
   ],
   "upstream": {
     "commit": "3c58109e7ab69772de75e640852935ee7e284177",
-    "symbol": "Transformations",
-    "path": "jOOQ/src/main/java/org/jooq/impl/Transformations.java"
+    "symbol": "ParserImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java"
   },
   "construction": "family-x05",
   "parameters": [],
@@ -25,9 +25,9 @@
   "expectedRows": [],
   "expectedDiagnostic": null,
   "difference": {
-    "reason": "Commercial MATCH_RECOGNIZE transformation bodies are outside the reviewed OSS source.",
+    "reason": "The fixed source contains no typed MATCH_RECOGNIZE construction or implementation.",
     "ruleId": "SOURCE_UNAVAILABLE",
-    "expectedKorda": "Keep the unavailable grammar classified separately from typed SQL acceptance.",
-    "upstreamBehavior": "The public API and documentation do not supply this transformation body."
+    "expectedKorda": "Keep MATCH_RECOGNIZE classified as absent in the reviewed source until an independent typed rule is specified.",
+    "upstreamBehavior": "The inspected parser and public typed language provide no MATCH_RECOGNIZE query part in this revision."
   }
 }

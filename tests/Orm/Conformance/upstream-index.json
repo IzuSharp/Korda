@@ -519,13 +519,6 @@
       ]
     },
     {
-      "path": "jOOQ/src/main/java/org/jooq/impl/Transformations.java",
-      "blob": "5a532ce43adf6a74c1c35496c10abe5fbfb741b6",
-      "symbols": [
-        "Transformations"
-      ]
-    },
-    {
       "path": "jOOQ/src/main/java/org/jooq/impl/UpdateQueryImpl.java",
       "blob": "24f32d2965dce5c4f93413483ef39efce50c28cb",
       "symbols": [
