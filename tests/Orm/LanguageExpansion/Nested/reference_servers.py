@@ -7,7 +7,7 @@ INSERT INTO parent_rows VALUES (1,7),(2,7),(3,8);
 INSERT INTO child_rows VALUES (10,1,7),(11,2,7),(12,1,7),(13,3,8),(20,NULL,7),(24,1,8);"""
 EXPECTED = {"one-parent":[1],"many-parents":[1,2],"null-parent":[],"empty":[],"one-child":[11],
             "many-children":[10,11,12],"parent-params":[1,2],"child-params":[10,11,12],"short-key":[1,2],
-            "referenced-order":[1],"large-list":[1,2]}
+            "referenced-order":[1],"large-list":[1,2],"schema-lookup":[2]}
 
 
 def check_references(run, directory, family):
@@ -31,4 +31,4 @@ def check_references(run, directory, family):
         assert rows == EXPECTED[name], (family, name, rows)
         seen.add(name)
     assert seen == EXPECTED.keys()
-    print(f"{family} verified eleven bound scalar/composite foreign-key navigation queries.")
+    print(f"{family} verified eleven bound foreign-key queries and one declared-schema SELECT.")

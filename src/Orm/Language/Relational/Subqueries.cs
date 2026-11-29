@@ -21,7 +21,7 @@ public static partial class Sql
     }
 
     /// <summary>Uses a scalar reference query as a nullable SQL field.</summary>
-    public static Field<T?> ScalarReference<T>(Query<T> query) where T : class =>
+    public static Field<T?> ScalarReference<T>(Query<T> query) where T : class? =>
         MakeScalar(query, SqlTypes.NullableReference(ScalarField(query).Type));
 
     private static Field<T> ScalarField<T>(Query<T> query)
