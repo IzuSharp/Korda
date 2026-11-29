@@ -41,7 +41,9 @@
   "orm-dml": {
     "sources": ["src/Orm/Language/Dml/"],
     "tests": ["tests/Orm/Dml/"],
-    "depends": ["orm-query", "orm-types"]
+    "depends": ["orm-query", "orm-types"],
+    "run": ["python3", "tests/Orm/Dml/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-relational": {
     "sources": ["src/Orm/Language/Relational/"],
