@@ -44,6 +44,16 @@ class OrmWorkflowTests(unittest.TestCase):
                 ("run", path, "orm.language.api"), ("run", path, "orm.language.scalar.mysql"),
             ])
 
+    def test_direct_command_runs_the_package_even_on_a_clean_checkout(self):
+        received = []
+        def record(path):
+            received.append(entry.orm_checks(json.loads(path.read_text())))
+        with patch.object(sys, "argv", ["verify.py"]), patch.object(entry, "verify", side_effect=record):
+            entry.main()
+        groups, modules = received[0]
+        self.assertIn("orm.language.api", groups)
+        self.assertIn("orm-language-expansion-tests", modules)
+
     def test_packages_remain_separate_from_test_groups(self):
         self.plan["build_scopes"].append("postgresql")
         self.plan["resources"]["postgresql"] = ["pg-server"]

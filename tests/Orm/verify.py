@@ -1,4 +1,4 @@
-"""Run the ORM checks selected for this checkout on one Linux host."""
+"""Run the registered ORM package tests on one Linux host, optionally limited by an impact plan."""
 import argparse
 import json
 from pathlib import Path
@@ -10,6 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 CI = ROOT / "eng/ci"
 sys.path.insert(0, str(CI))
+from impact import plan_tree
 from orm_test_plan import orm_checks
 
 
@@ -43,14 +44,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--plan", type=Path, help="Use an existing impact plan")
-    selection.add_argument("--base", default="origin/korda-orm", help="Compare this Git revision with HEAD")
+    selection.add_argument("--base", help="Limit tests to those selected by changes from this revision to HEAD")
     args = parser.parse_args()
     if args.plan:
         verify(args.plan.resolve())
     else:
         with tempfile.TemporaryDirectory(prefix="korda-orm-checks-") as work:
             path = Path(work) / "plan.json"
-            run(sys.executable, CI / "impact.py", args.base, "--tree", "HEAD", "--output", path)
+            plan = plan_tree(args.base or "HEAD", full=args.base is None)
+            path.write_text(json.dumps(plan))
             verify(path)
 
 
