@@ -57,7 +57,7 @@ internal enum PredicateOperation
     ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields, SelectIsNull, SelectIsNotNull
 }
 internal enum RelationJoinConstraint { On, Using, Key }
-internal enum TableFunctionKind { Named, GenerateSeries, Unnest, JsonEach, JsonTree }
+internal enum TableFunctionKind { Named, GenerateSeries, Unnest, JsonEach, JsonTree, RowsFrom }
 internal enum DocumentNullPolicy { Default, Null, Absent }
 internal enum DocumentOnOutcome { Default, Null, Error, EmptyArray, EmptyObject, Value }
 internal enum JsonWrapper { Default, Without, Conditional, Unconditional }

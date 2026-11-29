@@ -26,3 +26,10 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
             if len(rows) != 4 or rows[:2] != ["2000", "0"] or rows[2] != rows[3]:
                 raise RuntimeError((method, rows))
         print("PostgreSQL verified both sampling methods, 0/100 percent and repeatable frozen seeds.")
+        zipped = (out / "zipped.sql").read_text()
+        unnest = (out / "unnest.sql").read_text()
+        query = f"SELECT coalesce(a::text,'null'), b, n FROM {zipped} ORDER BY n;\n"
+        query += f"PREPARE fields(int,int) AS SELECT * FROM {unnest}; EXECUTE fields(4,8);\n"
+        result = subprocess.run(json.loads(client), input=query, check=True, capture_output=True, text=True)
+        assert result.stdout.splitlines() == ["1|4|1", "null|5|2", "null|6|3", "4", "8"], result.stdout
+        print("PostgreSQL verified ROWS FROM NULL-padding, ordinality and prepared UNNEST values.")

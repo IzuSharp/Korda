@@ -26,6 +26,18 @@ if (sample.WithTable(other).Id != other.Id || sample.GetTable() != original) thr
 QueryValidator.Validate(Sql.Select(id).From(sample).Node);
 Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(id).From(sample.WithTable(other)).Node));
 Reject("KORM-TYPE-003", () => original.TableSample(Sql.Literal("bad")));
+var shortSeries = Sql.GenerateSeries(Sql.Literal(1), Sql.Literal(1));
+var longSeries = Sql.GenerateSeries(Sql.Literal(4), Sql.Literal(6), Sql.Literal(1));
+var zipped = Sql.RowsFrom(shortSeries, longSeries).As("z", "a", "b").WithOrdinality("n");
+if (zipped.GetTables().Length != 2 || longSeries.GetStep()?.Node is not LiteralNode ||
+    shortSeries.GetStep() is not null || shortSeries.GetFrom().Type != SqlTypes.Int32 || longSeries.GetTo().Type != SqlTypes.Int32 ||
+    zipped.Column("a", SqlTypes.NullableInt32).Type != SqlTypes.NullableInt32 ||
+    zipped.Column("n", SqlTypes.Int64).Type != SqlTypes.Int64) throw new Exception("ROWS FROM location, padding and ordinality shape.");
+Reject("KORM-QUERY-002", () => zipped.Column("a", SqlTypes.Int32));
+var items = new[] { 4, 8 };
+var expanded = Sql.Unnest(SqlTypes.Int32, items);
+items[0] = 91;
+if (expanded.Shape.Columns.Length != 1) throw new Exception("Unnest scalar degree.");
 foreach (var path in Directory.GetFiles(args[1], "*.json"))
 {
     using var doc = JsonDocument.Parse(File.ReadAllText(path));
@@ -44,11 +56,21 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
     if (profile.Family != DatabaseFamily.PostgreSql)
     {
         Reject("KORM-DIALECT-001", () => Render(sample));
+        Reject("KORM-DIALECT-001", () => new Writer(profile).Visit(zipped.Node, 0));
         continue;
     }
     Reject("KORM-DIALECT-001", () => Render(sample.Rows()));
     var derived = Sql.Select(id).From(original).AsTable("d");
     Reject("KORM-DIALECT-001", () => Render(derived.TableSample(10)));
+    var zipWriter = new Writer(profile);
+    zipWriter.Visit(zipped.Node, 0);
+    File.WriteAllText(Path.Combine(args[0], "zipped.sql"), zipWriter.ToString());
+    var arrayWriter = new Writer(profile);
+    arrayWriter.Visit(expanded.Node, 0);
+    File.WriteAllText(Path.Combine(args[0], "unnest.sql"), arrayWriter.ToString());
+    var capturedArray = new IntValues();
+    foreach (var entry in arrayWriter.Occurrences) expanded.Captured.Accept(entry, capturedArray);
+    if (!capturedArray.Values.SequenceEqual([4,8])) throw new Exception("Original array must stay frozen.");
     var writer = Render(sample);
     if (writer.Slots.Count != 2 || writer.Slots[0] != ((ParameterNode)size.Node).Slot || writer.Slots[1] != ((ParameterNode)seed.Node).Slot)
         throw new Exception("TABLESAMPLE then REPEATABLE operand occurrence order.");
@@ -68,11 +90,13 @@ sealed class Writer(SqlProfile profile) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
     internal List<SlotId> Slots { get; } = [];
+    internal List<ParameterOccurrence> Occurrences { get; } = [];
     public SqlProfile Profile => profile;
     public void Write(string text) => sql.Append(text);
     public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
     public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
     {
+        Occurrences.Add(new(slot, index, Slots.Count, "p" + Slots.Count, type) { Constraint = constraint });
         Slots.Add(slot);
         return "$" + Slots.Count.ToString(CultureInfo.InvariantCulture);
     }
@@ -85,9 +109,16 @@ sealed class Writer(SqlProfile profile) : ISqlWriter
         switch (node)
         {
             case TableNode t: Write(Quote(t.Name)); if (t.Alias is { } alias) Write(" AS " + Quote(new([alias]))); break;
+            case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
             case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, p.Constraint)); break;
             default: throw new InvalidOperationException(node.Kind.ToString());
         }
     }
     public override string ToString() => sql.ToString();
+}
+
+sealed class IntValues : IParameterValueVisitor
+{
+    internal List<int> Values { get; } = [];
+    public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence) => Values.Add(value is int i ? i : throw new Exception());
 }
