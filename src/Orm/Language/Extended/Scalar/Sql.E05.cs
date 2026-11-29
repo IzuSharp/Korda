@@ -1448,4 +1448,132 @@ public static partial class Sql
     public static Field<DateTime?> TimestampSubNullable(Field<DateTime?> value, Field<int?> amount, SqlDatePart part) =>
         TemporalParts.Shift(FunctionId.TimestampSub, value, amount,
             part, SqlTypes.NullableTimestamp);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> DateDiff(SqlDatePart part, DateOnly start, DateOnly end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, ExpressionOperand.Capture(start, SqlTypes.Date), ExpressionOperand.Capture(end, SqlTypes.Date), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> DateDiff(SqlDatePart part, Field<DateOnly> start, DateOnly end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, start, ExpressionOperand.Capture(end, SqlTypes.Date), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> DateDiff(SqlDatePart part, DateOnly start, Field<DateOnly> end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, ExpressionOperand.Capture(start, SqlTypes.Date), end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> DateDiff(SqlDatePart part, Field<DateOnly> start, Field<DateOnly> end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, start, end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> DateDiffNullable(SqlDatePart part, DateOnly? start, DateOnly? end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, ExpressionOperand.Capture(start, SqlTypes.NullableDate), ExpressionOperand.Capture(end, SqlTypes.NullableDate), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> DateDiffNullable(SqlDatePart part, Field<DateOnly?> start, DateOnly? end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, start, ExpressionOperand.Capture(end, SqlTypes.NullableDate), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> DateDiffNullable(SqlDatePart part, DateOnly? start, Field<DateOnly?> end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, ExpressionOperand.Capture(start, SqlTypes.NullableDate), end, part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL DateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> DateDiffNullable(SqlDatePart part, Field<DateOnly?> start, Field<DateOnly?> end) =>
+        TemporalParts.Difference(FunctionId.DateDiff, start, end, part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateDiff(SqlDatePart part, DateOnly start, DateOnly end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, ExpressionOperand.Capture(start, SqlTypes.Date), ExpressionOperand.Capture(end, SqlTypes.Date), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateDiff(SqlDatePart part, Field<DateOnly> start, DateOnly end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, start, ExpressionOperand.Capture(end, SqlTypes.Date), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateDiff(SqlDatePart part, DateOnly start, Field<DateOnly> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, ExpressionOperand.Capture(start, SqlTypes.Date), end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateDiff(SqlDatePart part, Field<DateOnly> start, Field<DateOnly> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, start, end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateDiffNullable(SqlDatePart part, DateOnly? start, DateOnly? end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, ExpressionOperand.Capture(start, SqlTypes.NullableDate), ExpressionOperand.Capture(end, SqlTypes.NullableDate), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateDiffNullable(SqlDatePart part, Field<DateOnly?> start, DateOnly? end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, start, ExpressionOperand.Capture(end, SqlTypes.NullableDate), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateDiffNullable(SqlDatePart part, DateOnly? start, Field<DateOnly?> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, ExpressionOperand.Capture(start, SqlTypes.NullableDate), end, part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateDiffNullable(SqlDatePart part, Field<DateOnly?> start, Field<DateOnly?> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateDiff, start, end, part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateTimeDiff(SqlDatePart part, DateTime start, DateTime end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(start, SqlTypes.Timestamp), ExpressionOperand.Capture(end, SqlTypes.Timestamp), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateTimeDiff(SqlDatePart part, Field<DateTime> start, DateTime end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, start, ExpressionOperand.Capture(end, SqlTypes.Timestamp), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateTimeDiff(SqlDatePart part, DateTime start, Field<DateTime> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(start, SqlTypes.Timestamp), end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> LocalDateTimeDiff(SqlDatePart part, Field<DateTime> start, Field<DateTime> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, start, end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateTimeDiffNullable(SqlDatePart part, DateTime? start, DateTime? end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(start, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(end, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateTimeDiffNullable(SqlDatePart part, Field<DateTime?> start, DateTime? end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, start, ExpressionOperand.Capture(end, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateTimeDiffNullable(SqlDatePart part, DateTime? start, Field<DateTime?> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, ExpressionOperand.Capture(start, SqlTypes.NullableTimestamp), end, part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL LocalDateTimeDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> LocalDateTimeDiffNullable(SqlDatePart part, Field<DateTime?> start, Field<DateTime?> end) =>
+        TemporalParts.Difference(FunctionId.LocalDateTimeDiff, start, end, part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> TimestampDiff(SqlDatePart part, DateTime start, DateTime end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, ExpressionOperand.Capture(start, SqlTypes.Timestamp), ExpressionOperand.Capture(end, SqlTypes.Timestamp), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> TimestampDiff(SqlDatePart part, Field<DateTime> start, DateTime end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, start, ExpressionOperand.Capture(end, SqlTypes.Timestamp), part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> TimestampDiff(SqlDatePart part, DateTime start, Field<DateTime> end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, ExpressionOperand.Capture(start, SqlTypes.Timestamp), end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int> TimestampDiff(SqlDatePart part, Field<DateTime> start, Field<DateTime> end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, start, end, part, SqlTypes.Int32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> TimestampDiffNullable(SqlDatePart part, DateTime? start, DateTime? end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, ExpressionOperand.Capture(start, SqlTypes.NullableTimestamp), ExpressionOperand.Capture(end, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> TimestampDiffNullable(SqlDatePart part, Field<DateTime?> start, DateTime? end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, start, ExpressionOperand.Capture(end, SqlTypes.NullableTimestamp), part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> TimestampDiffNullable(SqlDatePart part, DateTime? start, Field<DateTime?> end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, ExpressionOperand.Capture(start, SqlTypes.NullableTimestamp), end, part, SqlTypes.NullableInt32);
+
+    /// <summary>Computes a SQL TimestampDiff using a structural temporal unit and ordered endpoints.</summary>
+    public static Field<int?> TimestampDiffNullable(SqlDatePart part, Field<DateTime?> start, Field<DateTime?> end) =>
+        TemporalParts.Difference(FunctionId.TimestampDiff, start, end, part, SqlTypes.NullableInt32);
 }

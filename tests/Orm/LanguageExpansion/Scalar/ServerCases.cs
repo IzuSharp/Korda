@@ -57,6 +57,11 @@ internal static partial class Program
             Add("binary-concat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 0, 7 }), "00ff0007");
             Add("trunc-date-month", Sql.Trunc(origin, SqlDatePart.Month), "2024-02-01");
             var timestamp = new DateTime(2024, 2, 29, 23, 59, 59).AddTicks(9_999_990);
+            Add("difference-calendar-year", Sql.DateDiff(SqlDatePart.Year, new DateOnly(2023, 12, 31), new DateOnly(2024, 1, 1)), "1");
+            Add("difference-calendar-month", Sql.LocalDateDiff(SqlDatePart.Month, new DateOnly(2024, 1, 31), new DateOnly(2023, 12, 31)), "-1");
+            Add("difference-negative-minute", Sql.TimestampDiff(SqlDatePart.Minute, timestamp, timestamp.AddSeconds(-119)), "-1");
+            Add("difference-cross-midnight", Sql.LocalDateTimeDiff(SqlDatePart.Second, timestamp, timestamp.AddTicks(10)), "0");
+            Add("difference-null", Sql.DateDiffNullable(SqlDatePart.Day, (DateOnly?)null, origin), null);
             Add("shift-month-boundary", Sql.DateAdd(new DateOnly(2024, 1, 31), 1, SqlDatePart.Month), "2024-02-29");
             Add("shift-year-boundary", Sql.LocalDateAdd(new DateOnly(2000, 2, 29), 1, SqlDatePart.Year), "2001-02-28");
             Add("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month), "2024-02-29");

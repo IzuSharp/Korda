@@ -4,6 +4,11 @@ internal static class TemporalPartWriter
 {
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {
+        if (TemporalParts.IsDifference(node.Function) && node.Arguments.Length == 3)
+        {
+            WriteDifference(node, writer, RequireUnit(node));
+            return true;
+        }
         if (TemporalParts.IsShift(node.Function) && node.Arguments.Length == 3)
         {
             WriteShift(node, writer, RequireUnit(node));
@@ -59,6 +64,38 @@ internal static class TemporalPartWriter
             type != SqlTypes.Int32.Descriptor || unit.Value is < 0 or > 5 || !TemporalParts.Truncatable((SqlDatePart)unit.Value))
             throw new KordaOrmException("KORM-QUERY-002", "TemporalUnit", "A structural temporal unit is required.");
         return (SqlDatePart)unit.Value;
+    }
+
+    private static void WriteDifference(FunctionNode node, ISqlWriter writer, SqlDatePart part)
+    {
+        bool sqlite = writer.Profile.Family == DatabaseFamily.Sqlite;
+        bool postgres = writer.Profile.Family == DatabaseFamily.PostgreSql;
+        bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        if (!sqlite && !postgres && !mysql)
+            throw new KordaOrmException("KORM-DIALECT-001", "TemporalDifference", "No grammar for the selected profile.");
+        string Year(string v) => sqlite ? $"CAST(SUBSTR({v}, 1, 4) AS INTEGER)" : mysql ? $"CAST(YEAR({v}) AS SIGNED)" : $"EXTRACT(YEAR FROM {v})";
+        string Month(string v) => sqlite ? $"CAST(SUBSTR({v}, 6, 2) AS INTEGER)" : mysql ? $"CAST(MONTH({v}) AS SIGNED)" : $"EXTRACT(MONTH FROM {v})";
+        string Micros(string v) => $"(UNIXEPOCH(SUBSTR({v}, 1, 19)) * 1000000 + CAST(SUBSTR(SUBSTR({v}, 21) || '000000', 1, 6) AS INTEGER))";
+        string value;
+        if (part == SqlDatePart.Year) value = Year("e") + " - " + Year("s");
+        else if (part == SqlDatePart.Month) value = $"(({Year("e")} - {Year("s")}) * 12 + {Month("e")} - {Month("s")})";
+        else
+        {
+            var (unit, divisor) = part switch
+            {
+                SqlDatePart.Day => ("DAY", "86400"), SqlDatePart.Hour => ("HOUR", "3600"),
+                SqlDatePart.Minute => ("MINUTE", "60"), SqlDatePart.Second => ("SECOND", "1"),
+                _ => throw new InvalidOperationException()
+            };
+            if (sqlite) value = $"(({Micros("e")} - {Micros("s")}) / ({divisor} * 1000000))";
+            else if (mysql) value = part == SqlDatePart.Day ? "DATEDIFF(e, s)" : $"TIMESTAMPDIFF({unit}, s, e)";
+            else value = $"TRUNC(EXTRACT(EPOCH FROM (CAST(e AS TIMESTAMP) - CAST(s AS TIMESTAMP))) / {divisor})";
+        }
+        if (mysql) writer.Write("(SELECT CAST((" + value + ") AS SIGNED) FROM (SELECT ");
+        else writer.Write("(WITH dd(s,e) AS MATERIALIZED (SELECT ");
+        writer.Visit(node.Arguments[0], 0); writer.Write(mysql ? " AS s, " : ", ");
+        writer.Visit(node.Arguments[1], 0);
+        writer.Write(mysql ? " AS e LIMIT 1) AS dd)" : ") SELECT CAST((" + value + ") AS INTEGER) FROM dd)");
     }
 
     private static void WriteShift(FunctionNode node, ISqlWriter writer, SqlDatePart part)

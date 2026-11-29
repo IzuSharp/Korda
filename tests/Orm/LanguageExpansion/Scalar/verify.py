@@ -42,6 +42,8 @@ def main():
             "digits": "0000000043", "digits-null": None, "digits-min": "2147483648", "length-alias": 3,
             "trim-chars": "inner", "ltrim-chars": "inner..", "rtrim-chars": "..inner",
             "format-date-text": "2000-02-29",
+            "difference-calendar-year": 1, "difference-calendar-month": -1, "difference-negative-minute": -1,
+            "difference-cross-midnight": 0, "difference-null": None,
             "shift-month-boundary": "2024-02-29", "shift-year-boundary": "2001-02-28",
             "shift-sub-month": "2024-02-29", "shift-below-midnight": "2000-02-28",
             "shift-ts-second": "2000-03-01 00:00:00.999999", "shift-ts-day": "2000-02-28 23:59:59.999999",
