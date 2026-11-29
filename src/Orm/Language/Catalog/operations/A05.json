@@ -622,6 +622,65 @@
       ]
     },
     {
+      "OperationId": "atom.a05.compare.quantified",
+      "FamilyId": "A05",
+      "NodeKind": "QuantifiedComparison",
+      "OrderedChildRoles": [
+        "left",
+        "operation",
+        "query"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a05.compare.quantified",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Field.compare",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A05"
+      ]
+    },
+    {
       "OperationId": "atom.a05.compare.subquery",
       "FamilyId": "A05",
       "NodeKind": "Compare",
@@ -3493,8 +3552,39 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition compare(Comparator comparator, QuantifiedSelect<? extends Record1<T>> query)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a05.compare.quantified",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

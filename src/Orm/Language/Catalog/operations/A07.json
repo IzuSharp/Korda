@@ -3,11 +3,156 @@
   "FamilyId": "A07",
   "Operations": [
     {
+      "OperationId": "atom.a07.case.deferred",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "resultType"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.Sql.Case",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.case.deferred",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.impl.DSL.case_",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Case"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.case.operand",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "value",
+        "type",
+        "resultType"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.Sql.Case",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.case.operand",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.impl.DSL.case_",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
       "OperationId": "atom.a07.choose",
       "FamilyId": "A07",
       "NodeKind": "Case",
       "OrderedChildRoles": [
         "index",
+        "source",
+        "result",
+        "values",
         "nullableResult",
         "choices"
       ],
@@ -26,6 +171,43 @@
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.choose",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "index",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -70,6 +252,43 @@
               "Optional": false
             },
             {
+              "Name": "source",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "index",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
               "Name": "nullableResult",
               "Type": "Korda.Orm.SqlType`1<!!1>",
               "RefKind": "none",
@@ -92,12 +311,45 @@
       ]
     },
     {
-      "OperationId": "atom.a07.coalesce",
+      "OperationId": "atom.a07.choose.deferred",
       "FamilyId": "A07",
-      "NodeKind": "Function",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.Sql.Choose",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.choose.deferred",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.impl.DSL.choose",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Case"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.choose.operand",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
       "OrderedChildRoles": [
         "value",
-        "fallback"
+        "type"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
@@ -105,14 +357,84 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.Coalesce",
+      "SemanticConstructor": "Korda.Orm.Sql.Choose",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.choose.operand",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.impl.DSL.choose",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.coalesce",
+      "FamilyId": "A07",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "fallback",
+        "first",
+        "second",
+        "rest"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.Sql.Coalesce",
       "Renderer": "Korda.Orm.SqlSemanticBuilder",
       "AvailabilityId": "atom.a07.coalesce",
       "ValidatorIds": [
         "atom.operand-context"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
-      "Upstream": "org.jooq.impl.DSL.coalesce",
+      "Upstream": "org.jooq.Field.coalesce, org.jooq.impl.DSL.coalesce",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -155,6 +477,36 @@
               "Type": "!!0",
               "RefKind": "none",
               "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Coalesce",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rest",
+              "Type": "Korda.Orm.Field`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
               "Optional": false
             }
           ],
@@ -255,12 +607,46 @@
       ]
     },
     {
+      "OperationId": "atom.a07.decode.deferred",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.Sql.Decode",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.decode.deferred",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.impl.DSL.decode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Decode",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Case"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
       "OperationId": "atom.a07.else.searched",
       "FamilyId": "A07",
       "NodeKind": "Case",
       "OrderedChildRoles": [
         "c",
-        "result"
+        "result",
+        "builder"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
@@ -316,6 +702,52 @@
             {
               "Name": "result",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "ElseReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1137,6 +1569,202 @@
       ]
     },
     {
+      "OperationId": "atom.a07.mapFields.first",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "fields"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.CaseValueStep`1.MapFields",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.mapFields.first",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.CaseValueStep.mapFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "MapFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!0>,Korda.Orm.Field`1<!!0>>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.mapFields.simple",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "builder",
+        "fields"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.CaseOperations.MapFields",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.mapFields.simple",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.CaseWhenStep.mapFields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "MapFields",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!!0>,Korda.Orm.Field`1<!!1>>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.mapValues.first",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "values",
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.CaseValueStep`1.MapValues",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.mapValues.first",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.CaseValueStep.mapValues",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "MapValues",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<!0,!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
+      "OperationId": "atom.a07.mapValues.simple",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "builder",
+        "values"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.CaseOperations.MapValues",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.mapValues.simple",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.CaseWhenStep.mapValues",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "MapValues",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<!!0,!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
       "OperationId": "atom.a07.nullIf",
       "FamilyId": "A07",
       "NodeKind": "Function",
@@ -1588,6 +2216,73 @@
       ]
     },
     {
+      "OperationId": "atom.a07.value.start",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "value",
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.Case.Value",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.value.start",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Case.value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
       "OperationId": "atom.a07.when",
       "FamilyId": "A07",
       "NodeKind": "Case",
@@ -1716,13 +2411,241 @@
       ]
     },
     {
+      "OperationId": "atom.a07.when.first",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "match",
+        "result",
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.CaseValueStep`1.When",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.when.first",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.CaseValueStep.when",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
+    },
+    {
       "OperationId": "atom.a07.when.searched",
       "FamilyId": "A07",
       "NodeKind": "Case",
       "OrderedChildRoles": [
         "c",
         "condition",
-        "result"
+        "result",
+        "builder"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
@@ -1792,6 +2715,306 @@
             {
               "Name": "result",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1952,6 +3175,332 @@
       "Fixtures": [
         "ATOM-A07"
       ]
+    },
+    {
+      "OperationId": "atom.a07.when.start",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "condition",
+        "result",
+        "type"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.Case.When",
+      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "AvailabilityId": "atom.a07.when.start",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "Upstream": "org.jooq.Case.when",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A07"
+      ]
     }
   ],
   "Signatures": [
@@ -1960,8 +3509,32 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<V> CaseValueStep<V> value(V value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.value.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1969,8 +3542,25 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<V> CaseValueStep<V> value(Field<V> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.value.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1978,8 +3568,55 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, Field<T> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1987,8 +3624,69 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, T result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1996,8 +3694,32 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<T> CaseConditionStep<T> when(Condition condition, Field<T> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2005,8 +3727,101 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<T> CaseConditionStep<T> when(Field<Boolean> condition, Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2014,8 +3829,39 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<T> CaseConditionStep<T> when(Condition condition, T result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2023,8 +3869,55 @@
       "DeclaringType": "org.jooq.Case",
       "File": "jOOQ/src/main/java/org/jooq/Case.java",
       "Signature": "<T> CaseConditionStep<T> when(Condition condition, Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.start",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Case",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2098,8 +3991,55 @@
       "DeclaringType": "org.jooq.CaseConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
       "Signature": "Field<T> else_(Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.else.searched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "ElseReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2140,8 +4080,55 @@
       "DeclaringType": "org.jooq.CaseConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
       "Signature": "Field<T> otherwise(Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.else.searched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "Else",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "ElseReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2182,8 +4169,129 @@
       "DeclaringType": "org.jooq.CaseConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
       "Signature": "CaseConditionStep<T> when(Field<Boolean> condition, Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.searched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2191,8 +4299,69 @@
       "DeclaringType": "org.jooq.CaseConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
       "Signature": "CaseConditionStep<T> when(Field<Boolean> condition, Field<T> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.searched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2200,8 +4369,69 @@
       "DeclaringType": "org.jooq.CaseConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
       "Signature": "CaseConditionStep<T> when(Field<Boolean> condition, T result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.searched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2249,8 +4479,69 @@
       "DeclaringType": "org.jooq.CaseConditionStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseConditionStep.java",
       "Signature": "CaseConditionStep<T> when(Condition condition, Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.searched",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.CaseBuilder`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2298,8 +4589,25 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> mapFields(Map<? extends Field<V>, ? extends Field<T>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.mapFields.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "MapFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!0>,Korda.Orm.Field`1<!!0>>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2307,8 +4615,32 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> mapValues(Map<V, T> values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.mapValues.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "MapValues",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<!0,!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2316,8 +4648,55 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> when(V compareValue, Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2325,8 +4704,39 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> when(V compareValue, T result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2334,8 +4744,39 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> when(Field<V> compareValue, T result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2343,8 +4784,32 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> when(Field<V> compareValue, Field<T> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2352,8 +4817,32 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> when(V compareValue, Field<T> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2361,8 +4850,55 @@
       "DeclaringType": "org.jooq.CaseValueStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseValueStep.java",
       "Signature": "<T> CaseWhenStep<V, T> when(Field<V> compareValue, Select<? extends Record1<T>> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.when.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "When",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseValueStep`1",
+          "MethodName": "WhenReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "match",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2436,8 +4972,32 @@
       "DeclaringType": "org.jooq.CaseWhenStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
       "Signature": "CaseWhenStep<V, T> mapFields(Map<? extends Field<V>, ? extends Field<T>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.mapFields.simple",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "MapFields",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!!0>,Korda.Orm.Field`1<!!1>>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2445,8 +5005,32 @@
       "DeclaringType": "org.jooq.CaseWhenStep",
       "File": "jOOQ/src/main/java/org/jooq/CaseWhenStep.java",
       "Signature": "CaseWhenStep<V, T> mapValues(Map<V, T> values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.mapValues.simple",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseOperations",
+          "MethodName": "MapValues",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "builder",
+              "Type": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<!!0,!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2689,8 +5273,39 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> coalesce(Field<T> option, Field<?>... options)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.coalesce",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Coalesce",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "second",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rest",
+              "Type": "Korda.Orm.Field`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3190,8 +5805,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<V> CaseValueStep<V> case_(V value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.case.operand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3199,8 +5838,33 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Case case_()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.case.deferred",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Case"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3208,8 +5872,48 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<V> CaseValueStep<V> case_(Field<V> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.case.operand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Case",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "resultType",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3257,8 +5961,46 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> choose(int index, T... values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.choose",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "index",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3266,8 +6008,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<V> CaseValueStep<V> choose(Field<V> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.choose.operand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3275,8 +6034,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<V> CaseValueStep<V> choose(V value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.choose.operand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CaseValueStep`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3324,8 +6107,46 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> choose(Field<Integer> index, T... values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.choose",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "index",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3333,8 +6154,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Case choose()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.choose.deferred",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Choose",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Case"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3425,8 +6255,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Case decode()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a07.decode.deferred",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Decode",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Case"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

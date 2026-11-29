@@ -58,6 +58,32 @@ QueryValidator.Validate(Sql.Select(present.As("n")).From(blank).Node);
 Fail("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(present.As("n")).Node));
 Fail("KORM-QUERY-002", () => Sql.CountDistinct(Sql.Asterisk()));
 Fail("KORM-QUERY-002", () => Sql.Count(star.Except(columnB)));
+var pending = Sql.Choose(I(2));
+var arms = pending.When(I(1), I(10)).When(I(2), I(20));
+Check(arms.Node.Branches.Length == 2 && pending.When(I(3), I(30)).Node.Branches.Length == 1,
+    "Deferred CASE scopes keep independent immutable branches");
+var mapped = pending.MapFields(new[] { new KeyValuePair<Field<int>,Field<int>>(I(2), I(42)) }).Else(I(0));
+Check(Sql.Case().When(Sql.Unknown(), Sql.Select(I(1).As("n"))).Node.ResultType == SqlTypes.NullableInt32.Descriptor,
+    "Deferred scalar subquery CASE infers nullable carrier");
+Fail("KORM-QUERY-002", () => pending.MapFields(Array.Empty<KeyValuePair<Field<int>,Field<int>>>()));
+Check(Sql.GetDataType<int?>().Descriptor == SqlTypes.NullableInt32.Descriptor, "Closed SQL descriptor lookup");
+var cteQuery = Sql.Select(I(2).As("original"), S("text").As("caption"));
+var cteName = Sql.Name("group");
+var cte = cteName.Fields("renamed", "order").AsMaterialized(cteQuery);
+var cteRef = cte.As("rows");
+var projectedCte = Sql.Select(cteRef.Column("order", SqlTypes.Text)).From(cteRef).With(cte);
+QueryValidator.Validate(projectedCte.Node);
+Check(cte.Node.Materialization == CteMaterialization.Materialized && cte.Node.Columns.Columns[0].Alias == "renamed"
+    && !(ReferenceEquals(cteQuery.Projection.Shape, cte.Node.Columns)), "Fixed CTE declarations retain aliases and type");
+var mutableNames = new[] { "a", "b" };
+var variableCte = cteName.Fields(mutableNames);
+mutableNames[0] = "changed";
+Check(variableCte.As(cteQuery).Node.Columns.Columns[0].Alias == "a", "Erased CTE declarations snapshot names");
+Fail("KORM-QUERY-002", () => variableCte.As(Sql.Select(I(2))));
+Fail("KORM-SCOPE-002", () => cteName.Fields("a", "a"));
+var qualifiedName = Sql.Name("a").Append(Sql.Name("b", "c"));
+Check(qualifiedName.PartsCount() == 3 && qualifiedName.QualifierQualified() && qualifiedName.Qualifier()!.Last() == "b",
+    "Identifier qualification remains segment based");
 SqlNode[] ordinary =
 [
     S("Ada").Like(S("A%")).Node,
@@ -78,6 +104,14 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
 {
     var w = new FixtureWriter(family);
     var expressions = ordinary.Select(w.Render).ToList();
+    var collation = family switch
+    {
+        DatabaseFamily.PostgreSql => "C", DatabaseFamily.Sqlite => "BINARY",
+        _ => "utf8mb4_bin"
+    };
+    File.WriteAllLines(Path.Combine(directory, family.ToString() + ".case.sql"),
+        new[] { w.Render(arms.Else(I(0)).Node), w.Render(mapped.Node), w.Render(S("A").Collate(Sql.Collation(collation)).Node),
+                w.Render(Sql.Decode(n, I(9), (Sql.Literal<int?>(2, SqlTypes.NullableInt32), I(20)), (n, I(42))).Node) });
     if (family == DatabaseFamily.PostgreSql)
     {
         File.WriteAllLines(Path.Combine(directory, "stars.sql"),
@@ -118,7 +152,11 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
         ImmutableDictionary<string,string>.Empty);
     public string Render(SqlNode n) { result.Clear(); Visit(n, 0); return result.ToString(); }
     public void Write(string text) => result.Append(text);
-    public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+    public string Quote(SqlName name)
+    {
+        string quote = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "`" : "\"";
+        return string.Join(".", name.Segments.Select(s => quote + s.Replace(quote, quote + quote) + quote));
+    }
     public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
         throw new Exception("Execution fixtures use structural literals.");
     public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
