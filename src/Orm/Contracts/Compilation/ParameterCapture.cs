@@ -50,7 +50,7 @@ public static class ParameterCapture
         ParameterConstraintValidator.Validate(value.Type, value.Value, occurrence);
     }
 
-    private static void ValidateValue<T>(SqlTypeDescriptor descriptor, T value)
+    internal static void ValidateValue<T>(SqlTypeDescriptor descriptor, T value)
     {
         if (value is null)
         {

@@ -7,7 +7,10 @@ public sealed class RowExpression<T1>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(1), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(1), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 2.</summary>
@@ -15,7 +18,10 @@ public sealed class RowExpression<T1, T2>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(2), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(2), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 3.</summary>
@@ -23,7 +29,10 @@ public sealed class RowExpression<T1, T2, T3>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(3), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(3), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 4.</summary>
@@ -31,7 +40,10 @@ public sealed class RowExpression<T1, T2, T3, T4>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(4), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(4), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 5.</summary>
@@ -39,7 +51,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(5), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(5), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 6.</summary>
@@ -47,7 +62,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(6), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(6), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 7.</summary>
@@ -55,7 +73,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(7), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(7), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 8.</summary>
@@ -63,7 +84,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(8), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(8), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 9.</summary>
@@ -71,7 +95,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(9), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(9), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 10.</summary>
@@ -79,7 +106,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(10), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(10), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 11.</summary>
@@ -87,7 +117,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(11), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(11), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 12.</summary>
@@ -95,7 +128,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(12), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(12), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 13.</summary>
@@ -103,7 +139,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(13), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(13), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 14.</summary>
@@ -111,7 +150,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(14), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(14), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 15.</summary>
@@ -119,7 +161,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(15), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(15), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 16.</summary>
@@ -127,7 +172,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(16), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(16), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 17.</summary>
@@ -135,7 +183,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(17), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(17), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 18.</summary>
@@ -143,7 +194,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(18), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(18), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 19.</summary>
@@ -151,7 +205,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(19), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(19), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 20.</summary>
@@ -159,7 +216,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(20), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(20), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 21.</summary>
@@ -167,7 +227,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(21), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(21), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A typed row expression of degree 22.</summary>
@@ -175,7 +238,10 @@ public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, 
 {
     internal RowValueNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(22), captured);
+    internal ImmutableArray<IField> Fields { get; }
+
+    internal RowExpression(RowValueNode node, ParameterValues captured, ImmutableArray<IField> fields) =>
+        (Node, Captured, Fields) = (node.RequireDegree(22), captured, Frozen.Copy(fields));
 }
 
 /// <summary>A row with explicit runtime degree and ordered component descriptors.</summary>
