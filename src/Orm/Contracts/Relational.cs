@@ -12,8 +12,9 @@ public abstract class Cte
 public sealed class Cte<T> : Cte
 {
     internal Projection<T> Projection { get; }
-    internal Cte(CteDefinitionNode node, Projection<T> projection, ParameterValues captured) : base(node, captured) =>
-        Projection = projection;
+    internal Projection<T> BodyProjection { get; }
+    internal Cte(CteDefinitionNode node, Projection<T> projection, ParameterValues captured, Projection<T>? bodyProjection = null)
+        : base(node, captured) => (Projection, BodyProjection) = (projection, bodyProjection ?? projection);
 }
 
 /// <summary>A named reference to a common table expression in the enclosing query.</summary>

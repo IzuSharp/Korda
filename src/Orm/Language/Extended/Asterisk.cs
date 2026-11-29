@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 /// <summary>An SQL asterisk with an optional projection known from static column metadata.</summary>
-public sealed class Asterisk
+public sealed class Asterisk : ISelectFieldOrAsterisk
 {
     /// <summary>Known output fields in declaration order, after exclusions.</summary>
     public ImmutableArray<IField> Fields { get; }

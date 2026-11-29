@@ -18,7 +18,7 @@ internal static class CompoundQueryWriter
             SetOperationKind.ExceptAll when !sqlite => " EXCEPT ALL ",
             _ => throw ExpansionSelect.Unsupported(writer.Profile, "set." + set.Operation)
         };
-        WriteWith(set.Ctes, writer);
+        CteClauseWriter.Write(set.Ctes, writer);
         WriteOperand(set.Left, writer);
         writer.Write(token);
         WriteOperand(set.Right, writer);
@@ -68,37 +68,5 @@ internal static class CompoundQueryWriter
             if (!mysql && key.Nulls != NullOrder.Unspecified)
                 writer.Write(key.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
         }
-    }
-
-    internal static void WriteWith(ImmutableArray<CteDefinitionNode> definitions, ISqlWriter writer)
-    {
-        if (definitions.IsEmpty) return;
-        writer.Write(definitions.Any(d => d.Recursive) ? "WITH RECURSIVE " : "WITH ");
-        for (int i = 0; i < definitions.Length; i++)
-        {
-            if (i > 0) writer.Write(", ");
-            var cte = definitions[i];
-            bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
-            if (cte.Materialization != CteMaterialization.Default && (mysql || cte.Body is DmlNode) ||
-                cte.Body is DmlNode && writer.Profile.Family != DatabaseFamily.PostgreSql)
-                throw ExpansionSelect.Unsupported(writer.Profile, "cte." + (cte.Body is DmlNode ? "mutation" : "materialization"));
-            writer.Write(writer.Quote(new SqlName([cte.Name])));
-            writer.Write("(");
-            for (int column = 0; column < cte.Columns.Columns.Length; column++)
-            {
-                if (column > 0) writer.Write(", ");
-                writer.Write(writer.Quote(new SqlName([cte.Columns.Columns[column].Alias])));
-            }
-            writer.Write(cte.Materialization switch
-            {
-                CteMaterialization.Default => ") AS (",
-                CteMaterialization.Materialized => ") AS MATERIALIZED (",
-                CteMaterialization.NotMaterialized => ") AS NOT MATERIALIZED (",
-                _ => throw new KordaOrmException("KORM-MODEL-001", "CTE", "Invalid materialization directive.")
-            });
-            writer.Visit(cte.Body, 0);
-            writer.Write(")");
-        }
-        writer.Write(" ");
     }
 }

@@ -31,14 +31,17 @@ public sealed class MergeSource
 {
     private readonly Table target;
     private readonly TableLike source;
-    internal MergeSource(Table target, TableLike source) => (this.target, this.source) = (target, source);
+    private readonly WithClause? prefix;
+    internal MergeSource(Table target, TableLike source, WithClause? prefix = null) =>
+        (this.target, this.source, this.prefix) = (target, source, prefix);
 
     /// <summary>Specifies which candidate source and target rows match.</summary>
     public MergeBuilder On(Condition predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
-        var node = SqlSemanticBuilder.Merge([], target.Node, source.Node, predicate.Node, [], null);
-        return new(node, ParameterValues.MergeCaptured(source.Captured, predicate.Captured));
+        var node = SqlSemanticBuilder.Merge(prefix?.Definitions ?? [], target.Node, source.Node, predicate.Node, [], null);
+        var captured = ParameterValues.MergeCaptured(source.Captured, predicate.Captured);
+        return new(node, prefix is null ? captured : ParameterValues.MergeCaptured(prefix.Captured, captured));
     }
 }
 
