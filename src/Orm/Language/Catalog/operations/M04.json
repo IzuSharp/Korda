@@ -20628,8 +20628,8 @@
       "FamilyId": "M04",
       "NodeKind": "Merge",
       "OrderedChildRoles": [
-        "source",
         "target",
+        "source",
         "predicate"
       ],
       "BuilderTransition": "MergeSource -> MergeBuilder",
