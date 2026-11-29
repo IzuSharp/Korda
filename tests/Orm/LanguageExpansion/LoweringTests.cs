@@ -311,7 +311,10 @@ static class LoweringTests
         TableFunctionWriter.TryWrite(each.Node, sibling);
         if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SQLITE_TABLES") is { } directory)
         {
-            File.WriteAllText(Path.Combine(directory, "series.sql"), "SELECT item, position FROM " + sqlite.Text + " ORDER BY position");
+            var independent = new SeriesWriter(Sqlite);
+            TableFunctionWriter.TryWrite(Sql.GenerateSeries(0, 0).WithOrdinality().As("sequence", "item", "position").Node, independent);
+            Expect(independent.Slots.Distinct().Count() == 2, "The boundary execution fixture must bind independent inputs.");
+            File.WriteAllText(Path.Combine(directory, "series.sql"), "SELECT item, position FROM " + independent.Text + " ORDER BY position");
             File.WriteAllText(Path.Combine(directory, "tree.sql"), "SELECT type, fullkey FROM " + scalar.Text + " ORDER BY id");
             File.WriteAllText(Path.Combine(directory, "each.sql"), "SELECT Book.Id, entry.type FROM Book CROSS JOIN " + sibling.Text + " ORDER BY Book.Id, entry.id");
         }
@@ -345,7 +348,7 @@ static class LoweringTests
         public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
         {
             Slots.Add(slot);
-            return "$" + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return (profile.Family == DatabaseFamily.Sqlite ? "?" : "$") + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
         public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
     }

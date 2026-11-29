@@ -12933,6 +12933,708 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.e00.filterWhere.template",
+      "AvailabilityId": "model.e00.filterWhere.template",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.filterWhere.text",
+      "AvailabilityId": "model.e00.filterWhere.text",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.getFilterWhere",
+      "AvailabilityId": "model.e00.getFilterWhere",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.getWithinGroupOrderBy",
+      "AvailabilityId": "model.e00.getWithinGroupOrderBy",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.withFilterWhere",
+      "AvailabilityId": "model.e00.withFilterWhere",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e00.withWithinGroupOrderBy",
+      "AvailabilityId": "model.e00.withWithinGroupOrderBy",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e07.getAggregateDistinct",
+      "AvailabilityId": "model.e07.getAggregateDistinct",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e07.getAggregateField",
+      "AvailabilityId": "model.e07.getAggregateField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e07.getAggregateFields",
+      "AvailabilityId": "model.e07.getAggregateFields",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e07.getCountTable",
+      "AvailabilityId": "model.e07.getCountTable",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e07.withAggregateDistinct",
+      "AvailabilityId": "model.e07.withAggregateDistinct",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e07.withAggregateField",
+      "AvailabilityId": "model.e07.withAggregateField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e07.withAggregateFields",
+      "AvailabilityId": "model.e07.withAggregateFields",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.getAggregateBy",
+      "AvailabilityId": "model.e08.getAggregateBy",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.getAggregateField",
+      "AvailabilityId": "model.e08.getAggregateField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.getAggregatePercentile",
+      "AvailabilityId": "model.e08.getAggregatePercentile",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.getAggregateValue",
+      "AvailabilityId": "model.e08.getAggregateValue",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.getAggregateX",
+      "AvailabilityId": "model.e08.getAggregateX",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.getAggregateY",
+      "AvailabilityId": "model.e08.getAggregateY",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.withAggregateBy",
+      "AvailabilityId": "model.e08.withAggregateBy",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.withAggregateField",
+      "AvailabilityId": "model.e08.withAggregateField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.withAggregatePercentile",
+      "AvailabilityId": "model.e08.withAggregatePercentile",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.withAggregateValue",
+      "AvailabilityId": "model.e08.withAggregateValue",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.withAggregateX",
+      "AvailabilityId": "model.e08.withAggregateX",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e08.withAggregateY",
+      "AvailabilityId": "model.e08.withAggregateY",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.getAggregateCondition",
+      "AvailabilityId": "model.e09.getAggregateCondition",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.getAggregateDistinct",
+      "AvailabilityId": "model.e09.getAggregateDistinct",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.getAggregateField",
+      "AvailabilityId": "model.e09.getAggregateField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.getAggregateSeparator",
+      "AvailabilityId": "model.e09.getAggregateSeparator",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.getAggregateValue",
+      "AvailabilityId": "model.e09.getAggregateValue",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.withAggregateCondition",
+      "AvailabilityId": "model.e09.withAggregateCondition",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.withAggregateField",
+      "AvailabilityId": "model.e09.withAggregateField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.withAggregateSeparator",
+      "AvailabilityId": "model.e09.withAggregateSeparator",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e09.withAggregateValue",
+      "AvailabilityId": "model.e09.withAggregateValue",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getAggregateFields",
+      "AvailabilityId": "model.e10.getAggregateFields",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getFromFirstOrLast",
+      "AvailabilityId": "model.e10.getFromFirstOrLast",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getNullTreatment",
+      "AvailabilityId": "model.e10.getNullTreatment",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getTiles",
+      "AvailabilityId": "model.e10.getTiles",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getWindowDefault",
+      "AvailabilityId": "model.e10.getWindowDefault",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getWindowDefinition",
+      "AvailabilityId": "model.e10.getWindowDefinition",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getWindowField",
+      "AvailabilityId": "model.e10.getWindowField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getWindowName",
+      "AvailabilityId": "model.e10.getWindowName",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getWindowOffset",
+      "AvailabilityId": "model.e10.getWindowOffset",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.getWindowSpecification",
+      "AvailabilityId": "model.e10.getWindowSpecification",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withAggregateFields",
+      "AvailabilityId": "model.e10.withAggregateFields",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withFromFirstOrLast",
+      "AvailabilityId": "model.e10.withFromFirstOrLast",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withNullTreatment",
+      "AvailabilityId": "model.e10.withNullTreatment",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withTiles",
+      "AvailabilityId": "model.e10.withTiles",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withWindowDefault",
+      "AvailabilityId": "model.e10.withWindowDefault",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withWindowDefinition",
+      "AvailabilityId": "model.e10.withWindowDefinition",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withWindowField",
+      "AvailabilityId": "model.e10.withWindowField",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withWindowName",
+      "AvailabilityId": "model.e10.withWindowName",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withWindowOffset",
+      "AvailabilityId": "model.e10.withWindowOffset",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.e10.withWindowSpecification",
+      "AvailabilityId": "model.e10.withWindowSpecification",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "nested.collect",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -13709,6 +14411,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.generate-series",
+      "AvailabilityId": "unit-step",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "relation.recursive-or-ordinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.unnest",
       "AvailabilityId": "default",
       "State": "Unsupported",
@@ -13739,6 +14455,20 @@
     {
       "OperationId": "relation.with-ordinality",
       "AvailabilityId": "default",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "relation.recursive-or-ordinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.with-ordinality",
+      "AvailabilityId": "unit-step",
       "State": "Unimplemented",
       "ValidatorIds": [
         "table-function.shape",
@@ -16721,6 +17451,34 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "sqlite.json_each",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.json1-identity",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "sqlite.json_tree",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.json1-identity",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

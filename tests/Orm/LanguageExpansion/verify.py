@@ -1,7 +1,9 @@
 """Check the canonical SQL catalogue, public construction and shared lowering on Linux."""
 import argparse
+import os
 import platform
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -15,8 +17,8 @@ PROJECT = HERE / "Korda.Orm.LanguageExpansion.Tests.csproj"
 ROOT = HERE.parents[2]
 
 
-def run(*args):
-    subprocess.run(args, cwd=ROOT, check=True)
+def run(*args, env=None):
+    subprocess.run(args, cwd=ROOT, check=True, env=env)
 
 
 def main():
@@ -41,7 +43,19 @@ def main():
             run(sys.executable, HERE / verifier)
     with tempfile.TemporaryDirectory(prefix="korda-expansion-") as output:
         run("dotnet", "publish", PROJECT, "-c", "Release", "-r", "linux-x64", "-p:PublishAot=true", "-o", output)
-        run(Path(output) / "Korda.Orm.LanguageExpansion.Tests")
+        run(Path(output) / "Korda.Orm.LanguageExpansion.Tests", env={**os.environ, "KORDA_EXPANSION_SQLITE_TABLES": output})
+        with sqlite3.connect(":memory:") as db:
+            series = (Path(output) / "series.sql").read_text()
+            for bounds, rows in [((2, 4), [(2, 1), (3, 2), (4, 3)]), ((5, 4), []),
+                                 ((2147483647, 2147483647), [(2147483647, 1)])]:
+                assert db.execute(series, bounds).fetchall() == rows
+            tree = (Path(output) / "tree.sql").read_text()
+            assert db.execute(tree, ('{"a":[0,{"b":null}]}', '$.a')).fetchall() == [
+                ('array', '$.a'), ('integer', '$.a[0]'), ('object', '$.a[1]'), ('null', '$.a[1].b')]
+            db.executescript("CREATE TABLE Book(Id INTEGER, document TEXT);")
+            db.executemany("INSERT INTO Book VALUES (?,?)", [(1, '[null,0]'), (2, '{}'), (3, '{"x":false}')])
+            assert db.execute((Path(output) / "each.sql").read_text()).fetchall() == [(1, "null"), (1, "integer"), (3, "false")]
+            print(f"SQLite {sqlite3.sqlite_version} executed typed JSON tree paths, correlated children and series boundaries.")
     if args.all_families and states["required-planned"]:
         raise SystemExit(f"Full-language acceptance pending: {states['required-planned']} required source signatures remain.")
     print("Implemented expansion checks passed.", flush=True)
