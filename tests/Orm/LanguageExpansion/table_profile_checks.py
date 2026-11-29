@@ -256,30 +256,30 @@ def check_table_boundaries(family, cases, client):
         command = [*client, "--batch", "--skip-column-names"]
         selected = subprocess.run(command, input="SELECT DATABASE();", text=True, capture_output=True,
                                   check=True).stdout.strip()
-        temporary = "korda_identity_" + uuid.uuid4().hex if selected == "NULL" else None
-        if temporary:
-            subprocess.run(command, input=f"CREATE DATABASE {temporary};", text=True, check=True)
-        fixture_command = [*command, *(["--database=" + temporary] if temporary else [])]
+        fixture_command = command
+        if selected == "NULL":
+            databases = subprocess.run(command, input="SHOW DATABASES;", text=True, capture_output=True,
+                                       check=True).stdout.splitlines()
+            available = sorted(set(databases) - {"information_schema", "mysql", "performance_schema", "sys"})
+            if not available:
+                raise RuntimeError(f"{family} DDL fixture requires a selected, non-system test database")
+            fixture_command = [*command, "--database=" + available[0]]
 
         def fails(script, number):
             result = subprocess.run(fixture_command, input=script, text=True, capture_output=True)
             assert result.returncode and f"ERROR {number} " in result.stderr, result.stderr
 
-        try:
-            fails("CREATE TEMPORARY TABLE auto_probe(a INT UNSIGNED NOT NULL); "
-                  "ALTER TABLE auto_probe MODIFY COLUMN a INT AUTO_INCREMENT;", 1075)
-            observe = ("CREATE TEMPORARY TABLE auto_probe(a BIGINT UNSIGNED NOT NULL AUTO_INCREMENT "
-                       "COMMENT 'retained', PRIMARY KEY(a)); SHOW CREATE TABLE auto_probe; "
-                       "ALTER TABLE auto_probe MODIFY COLUMN a INT; SHOW CREATE TABLE auto_probe;")
-            result = subprocess.run(fixture_command, input=observe, text=True, capture_output=True,
-                                    check=True).stdout.splitlines()
-            assert len(result) == 2 and "unsigned" in result[0].lower() and "retained" in result[0], result
-            assert "unsigned" not in result[1].lower() and "retained" not in result[1], result
-            if family == "MySql":
-                fails("ALTER TABLE IF EXISTS missing_table ADD COLUMN a INT;", 1064)
-        finally:
-            if temporary:
-                subprocess.run(command, input=f"DROP DATABASE {temporary};", text=True, check=True)
+        fails("CREATE TEMPORARY TABLE auto_probe(a INT UNSIGNED NOT NULL); "
+              "ALTER TABLE auto_probe MODIFY COLUMN a INT AUTO_INCREMENT;", 1075)
+        observe = ("CREATE TEMPORARY TABLE auto_probe(a BIGINT UNSIGNED NOT NULL AUTO_INCREMENT "
+                   "COMMENT 'retained', PRIMARY KEY(a)); SHOW CREATE TABLE auto_probe; "
+                   "ALTER TABLE auto_probe MODIFY COLUMN a INT; SHOW CREATE TABLE auto_probe;")
+        result = subprocess.run(fixture_command, input=observe, text=True, capture_output=True,
+                                check=True).stdout.splitlines()
+        assert len(result) == 2 and "unsigned" in result[0].lower() and "retained" in result[0], result
+        assert "unsigned" not in result[1].lower() and "retained" not in result[1], result
+        if family == "MySql":
+            fails("ALTER TABLE IF EXISTS missing_table ADD COLUMN a INT;", 1064)
 
 
 def verify(path):
