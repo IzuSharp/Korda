@@ -1,0 +1,60 @@
+"""Publish the native atom fixture and execute its emitted SQL against the specified servers."""
+
+import argparse
+from pathlib import Path
+import sqlite3
+import subprocess
+import tempfile
+
+
+def server_query(container, client, query):
+    result = subprocess.run(["docker", "exec", "-i", container, *client],
+                            input=query, text=True, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr)
+    return result.stdout.strip().splitlines()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--postgres-container")
+    parser.add_argument("--mysql-container")
+    parser.add_argument("--mariadb-container")
+    args = parser.parse_args()
+    here = Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory(prefix="orm-atoms-") as tmp:
+        out = Path(tmp)
+        subprocess.run(["dotnet", "publish", here / "Atoms" / "Atoms.csproj", "-c", "Release",
+                        "-r", "linux-x64", "-p:PublishAot=true", "-o", out], check=True)
+        subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out], check=True)
+
+        def query(family):
+            return "SELECT " + ", ".join((out / (family + ".sql")).read_text().splitlines()) + ";"
+
+        expected = (1, 1, 1, 1, None, 1, 1, 1, 1, 7, None, 2, 7, 2, -1, 1, None)
+        with sqlite3.connect(":memory:") as db:
+            actual = db.execute(query("Sqlite")).fetchone()
+            if actual != expected:
+                raise ValueError(f"Unexpected SQLite result {actual}")
+        print(f"SQLite {sqlite3.sqlite_version} passed {len(expected)} emitted expression cases.")
+
+        if args.postgres_container:
+            actual = server_query(args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-v", "ON_ERROR_STOP=1"], query("PostgreSql"))
+            if actual != ["t|t|t|t||t|t|t|1|7||2|7|2|-1|t||||-42|t|t|t"]:
+                raise ValueError(f"Unexpected PostgreSQL result {actual}")
+            print("PostgreSQL passed 23 emitted expressions including invalid input and overflow TRY_CAST.")
+
+        for family, client, container in (("MySql", "mysql", args.mysql_container),
+                                          ("MariaDb", "mariadb", args.mariadb_container)):
+            if container:
+                actual = server_query(container, [client, "-uroot", "--batch", "--skip-column-names"], query(family))
+                # Native FIELD(NULL, NULL, NULL) returns zero with multiple candidates.
+                expected_mysql = list(expected)
+                expected_mysql[8] = 0
+                if actual != ["\t".join("NULL" if x is None else str(x) for x in expected_mysql)]:
+                    raise ValueError(f"Unexpected {family} result {actual}")
+                print(f"{family} passed {len(expected_mysql)} emitted expression cases.")
+
+
+if __name__ == "__main__":
+    main()
