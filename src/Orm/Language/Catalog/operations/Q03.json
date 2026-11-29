@@ -3,6 +3,95 @@
   "FamilyId": "Q03",
   "Operations": [
     {
+      "OperationId": "relation.derived",
+      "FamilyId": "Q03",
+      "NodeKind": "DerivedTable",
+      "OrderedChildRoles": [
+        "query"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.TableFrom",
+      "TypeRule": "derived SELECT exposes the original flat aliases and conversions",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "derived SELECT exposes the original flat aliases and conversions",
+      "SemanticConstructor": "Korda.Orm.Sql.TableFrom",
+      "Renderer": null,
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.dual",
+      "FamilyId": "Q03",
+      "NodeKind": "DerivedTable",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Korda.Orm.Sql.Dual",
+      "TypeRule": "one row with DUMMY of text X",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "one row with DUMMY of text X",
+      "SemanticConstructor": "Korda.Orm.Sql.Dual",
+      "Renderer": "Korda.Orm.ExpansionSqlWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Dual",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.DerivedTable`1<System.String>"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
       "OperationId": "relation.generate-series",
       "FamilyId": "Q03",
       "NodeKind": "TableFunction",
@@ -366,6 +455,76 @@
       ]
     },
     {
+      "OperationId": "relation.hint-model",
+      "FamilyId": "Q03",
+      "NodeKind": "Table",
+      "OrderedChildRoles": [
+        "table",
+        "hint"
+      ],
+      "BuilderTransition": "Korda.Orm.TableModifierOperands.WithHintedTable",
+      "TypeRule": "reads or replaces only the input below the latest index hint",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "reads or replaces only the input below the latest index hint",
+      "SemanticConstructor": "Korda.Orm.TableModifierOperands.WithHintedTable",
+      "Renderer": null,
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.QOM.HintedTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "GetHintedTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "WithHintedTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
       "OperationId": "relation.index-hint",
       "FamilyId": "Q03",
       "CSharpMethods": [
@@ -600,6 +759,336 @@
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Joins/verify.py"
+      ]
+    },
+    {
+      "OperationId": "relation.lateral",
+      "FamilyId": "Q03",
+      "NodeKind": "RelationDecoration",
+      "OrderedChildRoles": [
+        "table"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.Lateral",
+      "TypeRule": "left-visible relation with its original source and lexical alias",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "left-visible relation with its original source and lexical alias",
+      "SemanticConstructor": "Korda.Orm.Sql.Lateral",
+      "Renderer": "Korda.Orm.ExpansionSqlWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Lateral",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ModifiedTable"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.only",
+      "FamilyId": "Q03",
+      "NodeKind": "RelationDecoration",
+      "OrderedChildRoles": [
+        "table"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.Only",
+      "TypeRule": "physical parent table scan excluding inherited rows",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "physical parent table scan excluding inherited rows",
+      "SemanticConstructor": "Korda.Orm.Sql.Only",
+      "Renderer": "Korda.Orm.ExpansionSqlWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.util.postgres.PostgresDSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Only",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ModifiedTable"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.optional",
+      "FamilyId": "Q03",
+      "NodeKind": "NoTable",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Korda.Orm.Sql.NoTable",
+      "TypeRule": "optional source omitted from FROM/JOIN along with unreachable ON operands",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "optional source omitted from FROM/JOIN along with unreachable ON operands",
+      "SemanticConstructor": "Korda.Orm.Sql.NoTable",
+      "Renderer": null,
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.ordinal-model",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "table",
+        "ordinality"
+      ],
+      "BuilderTransition": "Korda.Orm.TableModifierOperands.WithOrdinalityTable",
+      "TypeRule": "reads and replaces the original table function beneath the ordinality declaration",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "reads and replaces the original table function beneath the ordinality declaration",
+      "SemanticConstructor": "Korda.Orm.TableModifierOperands.WithOrdinalityTable",
+      "Renderer": null,
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.QOM.WithOrdinalityTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "GetOrdinalityTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "WithOrdinalityTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.physical",
+      "FamilyId": "Q03",
+      "NodeKind": "Table",
+      "OrderedChildRoles": [
+        "name",
+        "comment"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.NamedTable",
+      "TypeRule": "physical table with an optional descriptive comment",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "physical table with an optional descriptive comment",
+      "SemanticConstructor": "Korda.Orm.Sql.NamedTable",
+      "Renderer": null,
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NamedTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.record",
+      "FamilyId": "Q03",
+      "NodeKind": "DerivedTable",
+      "OrderedChildRoles": [
+        "rows"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.TableFrom",
+      "TypeRule": "ordered frozen rows retain the original record descriptor, aliases and duplicates",
+      "NullRule": "Keep SQL descriptor nullability and typed values.",
+      "ConversionRule": "Retain declared column conversion IDs.",
+      "ScopeRule": "Preserve and validate underlying relation identity and source qualifier.",
+      "ResultShapeRule": "ordered frozen rows retain the original record descriptor, aliases and duplicates",
+      "SemanticConstructor": "Korda.Orm.Sql.TableFrom",
+      "Renderer": null,
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Only captured SQL operands become bound values; structural identifiers remain declared.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RecordTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RecordTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RecordTable"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-OPERANDS",
+        "TABLE-SCOPE"
       ]
     },
     {
@@ -2976,8 +3465,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> dual()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.dual",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Dual",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.DerivedTable`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3437,8 +3935,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> Table<R> lateral(TableLike<R> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.lateral",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Lateral",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ModifiedTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3446,8 +3961,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<?> noTable()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.optional",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3514,8 +4038,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> table(Name name, Comment comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.physical",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NamedTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3523,8 +4071,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> Table<R> table(R... records)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.record",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RecordTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3565,8 +4130,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> table(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.physical",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NamedTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3574,8 +4163,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> Table<R> table(Result<R> result)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.record",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RecordTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3583,8 +4189,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> Table<R> table(R record)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.record",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RecordTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3592,8 +4215,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<R extends Record> Table<R> table(Select<R> select)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.derived",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4412,8 +5059,25 @@
       "DeclaringType": "org.jooq.impl.QOM.HintedTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<R> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.hint-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "GetHintedTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4422,8 +5086,32 @@
       "DeclaringType": "org.jooq.impl.QOM.HintedTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "<O extends Record> HintedTable<O> $table(Table<O> newTable)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.hint-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "WithHintedTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4739,8 +5427,25 @@
       "DeclaringType": "org.jooq.impl.QOM.WithOrdinalityTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<?> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.ordinal-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "GetOrdinalityTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4749,8 +5454,32 @@
       "DeclaringType": "org.jooq.impl.QOM.WithOrdinalityTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "WithOrdinalityTable<?> $table(Table<?> newTable)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.ordinal-model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableModifierOperands",
+          "MethodName": "WithOrdinalityTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -4768,8 +5497,25 @@
       "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Table<Record> only(Table<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.only",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Only",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ModifiedTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
