@@ -33,6 +33,17 @@ var captured = a.Join(b).On(x.Eq(memo)).Or(y.Eq(memo));
 if (QueryExpressions.CapturedSlots(captured.Node).Distinct().Count() != 1)
     throw new InvalidOperationException("Repeated captured operands must retain one parameter slot.");
 
+var skills = Table.Define(Sql.Name("skills")).As("__korda_dividend");
+var worker = skills.Column("worker", SqlTypes.NullableInt32);
+var skill = skills.Column("skill", SqlTypes.NullableInt32);
+var need = Table.Define(Sql.Name("needed"));
+var required = need.Column("skill", SqlTypes.NullableInt32);
+var div = skills.DivideBy(need).On(skill.Eq(required));
+var quotient = div.Returning("quotient", Sql.Project<int?>(worker.As("worker")));
+var emptyNeed = Sql.Select(required).From(need).Where(Sql.False()).AsTable("no_need");
+var emptyDivision = skills.DivideBy(emptyNeed).On(skill.Eq(emptyNeed.Column("skill", SqlTypes.NullableInt32)))
+    .Returning("q_empty", [worker]);
+var impossible = div.And(Sql.False()).Returning("q_none", [worker]);
 foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb})
 {
     var dir = Path.Combine(args[0], family.ToString());
@@ -41,6 +52,9 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     var anti = b.LeftAntiJoin(c).On(y.Eq(z));
     var rightSemi = Sql.Select(x.As("x"), y.As("y")).From(a.LeftJoin(semi).On(x.Eq(y)));
     var rightAnti = Sql.Select(x.As("x"), y.As("y")).From(a).LeftJoin(anti).On(x.Eq(y));
+    Emit("division", Sql.Select(quotient.Column("worker", SqlTypes.NullableInt32)).From(quotient).Node);
+    Emit("division-empty", Sql.Select(emptyDivision.Column("worker", SqlTypes.NullableInt32)).From(emptyDivision).Node);
+    Emit("division-impossible", Sql.Select(impossible.Column("worker", SqlTypes.NullableInt32)).From(impossible).Node);
     Emit("root-semi", Sql.Select(y).From(semi).Node);
     Emit("right-semi", rightSemi.Node);
     Emit("right-anti", rightAnti.Node);

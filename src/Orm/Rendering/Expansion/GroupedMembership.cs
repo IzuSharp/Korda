@@ -16,8 +16,8 @@ internal static class GroupedMembership
         if (Contains(select.From))
             while (select.From is JoinedRelationNode group)
                 select = select with { From = group.Left, Joins = select.Joins.Insert(0, group.Join) };
-        foreach (var join in select.Joins)
-            if (Contains(join.Right)) select = Materialize(select, (JoinedRelationNode)join.Right, profile);
+        while (select.Joins.FirstOrDefault(join => Contains(join.Right)) is { } next)
+            select = Materialize(select, (JoinedRelationNode)next.Right, profile);
         return select;
     }
 

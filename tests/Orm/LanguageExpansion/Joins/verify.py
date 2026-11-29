@@ -8,10 +8,14 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 with_rows = """WITH ja(id) AS (SELECT 1 UNION ALL SELECT 2),
-jb(id) AS (SELECT 1 UNION ALL SELECT 2), jc(id) AS (SELECT 2) """
+jb(id) AS (SELECT 1 UNION ALL SELECT 2), jc(id) AS (SELECT 2),
+skills(worker,skill) AS (SELECT 1,1 UNION ALL SELECT 1,2 UNION ALL SELECT 1,2 UNION ALL SELECT 2,1
+    UNION ALL SELECT 3,NULL UNION ALL SELECT NULL,1 UNION ALL SELECT NULL,2),
+needed(skill) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) """
 expected = {
     "grouped": ["1|NULL|NULL", "2|2|2"], "flat": ["2|2|2"], "grouped-using": ["2"], "aliased": ["1", "2"],
     "before-extension": ["1", "2"], "after-extension": ["1"], "using": ["1", "2"],
+    "division": ["1"], "division-empty": ["1", "2", "3", "NULL"], "division-impossible": [],
     "root-semi": ["2"], "right-semi": ["1|NULL", "2|2"], "right-anti": ["1|1", "2|NULL"], "natural-semi": ["2"],
     "natural": ["1", "2"], "filtered": ["1", "2"]
 }
