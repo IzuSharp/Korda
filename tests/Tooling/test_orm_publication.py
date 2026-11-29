@@ -121,9 +121,6 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("needs: [plan, verify, publish]", ci)
         self.assertIn("needs: [plan, verify, publish, publish-execution]", ci)
         release = (ROOT / ".github/workflows/release.yml").read_text()
-        self.assertIn("name: ci-plan\n          path: artifacts", release)
-        self.assertLess(release.index("name: ci-plan"), release.index("python3 eng/ci/validate_public.py"))
-        self.assertNotIn("inputs.plan", release)
         self.assertLess(release.index("python3 eng/ci/publication.py"), release.index("NuGet/login@"))
         self.assertLess(release.index("NuGet/login@"), release.index("dotnet nuget push"))
         results = {
@@ -219,11 +216,9 @@ class PublicationTests(unittest.TestCase):
                     self.assertEqual(any(result["publication_stages"]), expected)
                     route = json.loads((self.directory / "output").read_text().splitlines()[-1].removeprefix("plan="))
                     if expected:
-                        self.assertEqual(route["publication_stages"], result["publication_stages"])
-                        self.assertIn("core", result["inputs"])
-                        for key in ("inputs", "payload_inputs", "module_metadata_only"):
-                            self.assertIn(key, result)
-                            self.assertNotIn(key, route)
+                        self.assertEqual(route["inputs"], result["inputs"])
+                        self.assertEqual(route["payload_inputs"], result["payload_inputs"])
+                        self.assertEqual(route["module_metadata_only"], result["module_metadata_only"])
                     self.assertEqual(registry.called, event == "push" and ref == "refs/heads/main")
 
     def test_prelogin_reads_exact_owned_archive_and_rejects_missing_or_changed_registry_bytes(self):

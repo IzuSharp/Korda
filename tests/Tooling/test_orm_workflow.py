@@ -80,7 +80,8 @@ class OrmWorkflowTests(unittest.TestCase):
             "postgresql": ["pg-server"], core: ["dotnet", "native", "orm-mysql-server"], execution: ["dotnet", "native"],
         })
         self.assertEqual(schedule["build_packages"], [core, execution])
-        self.assertEqual(schedule["module_packages"], [])
+        self.assertEqual(schedule["module_packages"], [core, execution])
+        self.assertEqual(schedule["module_package_jobs"], [])
         self.assertFalse(schedule["orm_outputs"])
         self.assertEqual(entry.orm_checks(self.plan, execution), ([], ["orm-execution-core"]))
         self.assertEqual(entry.orm_checks(self.plan, core), (self.plan["build_scopes"][:2], ["orm-query", "orm-types"]))
@@ -90,6 +91,13 @@ class OrmWorkflowTests(unittest.TestCase):
         require_checks(schedule, results, artifacts)
         with self.assertRaisesRegex(ValueError, "Missing verified package"):
             require_checks(schedule, results, artifacts - {"candidate-" + execution})
+
+        # The release allowlist and package fingerprints survive projection on a main push.
+        self.plan.update(publication_stages=[[{"module": core}], [{"module": execution}], []],
+                         inputs={core: "a", execution: "b"}, payload_inputs={}, module_metadata_only=[])
+        release = workflow_plan(self.plan)
+        for key in ("module_packages", "public_checks", "inputs", "versions", "payload_inputs", "module_metadata_only"):
+            self.assertEqual(release[key], self.plan[key])
 
         # Test-only changes retain the package boundary and never produce a candidate.
         self.plan.update(module_packages=[], compose_from={}, artifacts={})
@@ -130,6 +138,7 @@ class OrmWorkflowTests(unittest.TestCase):
         schedule = workflow_plan(self.plan)
         self.assertEqual(schedule["build_scopes"], ["orm"])
         self.assertEqual(schedule["module_packages"], [core, execution])
+        self.assertEqual(schedule["module_package_jobs"], [core, execution])
         self.assertTrue(schedule["orm_outputs"])
         self.assertEqual(entry.orm_checks(self.plan, "orm"), ([], ["orm-query"]))
         self.assertEqual(entry.orm_checks(self.plan, core), (self.plan["build_scopes"], ["orm-types"]))

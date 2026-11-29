@@ -62,7 +62,8 @@ def workflow_plan(plan):
     result["resources"] = {group: plan["resources"][group] for group in result["build_scopes"]}
     result["modules"] = [module for module in plan["modules"] if module not in modules]
     result["build_packages"] = []
-    result["module_packages"] = []
+    result["module_packages"] = plan["module_packages"]
+    result["module_package_jobs"] = []
     result["module_resources"] = {m: plan["module_resources"][m] for m in result["modules"]}
     jobs = plan["orm_jobs"]
     for scope in sorted(set(jobs) | set(plan["module_packages"])):
@@ -72,11 +73,14 @@ def workflow_plan(plan):
         if scope in plan["module_packages"]:
             resources.update(plan["module_resources"][scope])
             if not scope.startswith("orm-package-") or set(plan["compose_from"][scope]) - set(modules):
-                result["module_packages"].append(scope)
+                result["module_package_jobs"].append(scope)
                 result["module_resources"][scope] = sorted(resources)
                 continue
             result["build_packages"].append(scope)
         result["build_scopes"].append(scope)
         result["resources"][scope] = sorted(resources)
     result["orm_outputs"] = any(m in plan["artifacts"] for m in orm_checks(plan, "orm")[1])
+    if any(plan["publication_stages"]):
+        for key in ("inputs", "payload_inputs", "module_metadata_only"):
+            result[key] = plan[key]
     return result

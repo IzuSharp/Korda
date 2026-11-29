@@ -28,11 +28,11 @@ jobs:
     needs: modules
     if: >-
       !cancelled() && (needs.modules.result == 'success' || needs.modules.result == 'skipped') &&
-      fromJSON(inputs.plan).module_packages[0] != null
+      fromJSON(inputs.plan).module_package_jobs[0] != null
     strategy:
       fail-fast: false
       matrix:
-        module: ${{ fromJSON(inputs.plan).module_packages }}
+        module: ${{ fromJSON(inputs.plan).module_package_jobs }}
     uses: ./.github/workflows/build.yml
     with:
       mode: module-pack

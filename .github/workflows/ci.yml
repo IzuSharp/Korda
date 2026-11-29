@@ -72,7 +72,7 @@ jobs:
     if: >-
       !cancelled() && needs.plan.result == 'success' &&
       (needs.build.result == 'success' || needs.build.result == 'skipped') &&
-      (fromJSON(needs.plan.outputs.plan).modules[0] != null || fromJSON(needs.plan.outputs.plan).module_packages[0] != null)
+      (fromJSON(needs.plan.outputs.plan).modules[0] != null || fromJSON(needs.plan.outputs.plan).module_package_jobs[0] != null)
     uses: ./.github/workflows/modules.yml
     with:
       plan: ${{ needs.plan.outputs.plan }}
@@ -123,6 +123,7 @@ jobs:
       module: ${{ matrix.module }}
       database: ${{ matrix.database }}
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
+      plan: ${{ needs.plan.outputs.plan }}
   publish-execution:
     needs: [plan, verify, publish]
     if: >-
@@ -143,6 +144,7 @@ jobs:
       module: ${{ matrix.module }}
       database: ${{ matrix.database }}
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
+      plan: ${{ needs.plan.outputs.plan }}
   publish-providers:
     needs: [plan, verify, publish, publish-execution]
     if: >-
@@ -163,3 +165,4 @@ jobs:
       module: ${{ matrix.module }}
       database: ${{ matrix.database }}
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
+      plan: ${{ needs.plan.outputs.plan }}
