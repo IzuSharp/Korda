@@ -48,7 +48,10 @@ internal static class RelationalValidator
     internal static bool ProvesAtMostOne(QueryNode query)
     {
         SqlNode? limit = query switch { SelectNode s => s.Limit, SetNode s => s.Limit, _ => null };
-        if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 or 1 } }) return true;
+        if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } }) return true;
+        if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 1 } } &&
+            query is SelectNode { LimitPercent: false, LimitWithTies: false } or SetNode { LimitPercent: false, LimitWithTies: false })
+            return true;
         if (query is not SelectNode select || select.GroupBy.Any(item => item is GroupingNode))
             return false;
         if (select.From is null && select.Joins.IsEmpty) return true;

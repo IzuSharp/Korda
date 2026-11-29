@@ -34,11 +34,16 @@ internal static partial class SqlSemanticBuilder
 
     internal static QueryNode Page(QueryNode query, SqlNode count, bool offset)
     {
-        bool int32 = count is ParameterNode { Type.Id.Value: "int32", Type.Nullability: SqlNullability.NonNull };
-        bool literal = count is LiteralNode { Value: TypedLiteral.IntegerValue { Value: >= 0 and <= int.MaxValue },
-            Type.Id.Value: "int32", Type.Nullability: SqlNullability.NonNull };
-        if (!int32 && (offset || !literal))
+        bool parameter = count is ParameterNode { Type.Id.Value: "int32" or "int64", Type.Nullability: SqlNullability.NonNull };
+        bool literal = count is LiteralNode { Value: TypedLiteral.IntegerValue { Value: >= 0 },
+            Type.Id.Value: "int32" or "int64", Type.Nullability: SqlNullability.NonNull };
+        if (!parameter && !literal)
             throw Diagnostics.Argument("KORM-QUERY-001", nameof(count), "Invalid pagination expression.");
+        if (!offset && literal && count is LiteralNode { Value: TypedLiteral.IntegerValue { Value: > 100 } } &&
+            query is SelectNode { LimitPercent: true } or SetNode { LimitPercent: true })
+            throw Diagnostics.Range("KORM-QUERY-001", nameof(count), "The percentage cannot exceed one hundred.");
+        if (count is ParameterNode input)
+            count = input with { Constraint = input.Type.Id.Value == "int64" ? ParameterValueConstraint.NonNegativeInt64 : ParameterValueConstraint.NonNegativeInt32 };
         return query switch
         {
             SelectNode select => offset ? select with { Offset = count } : select with { Limit = count },

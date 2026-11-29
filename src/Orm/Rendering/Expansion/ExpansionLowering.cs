@@ -11,7 +11,8 @@ internal static class ExpansionLowering
         var withChanges = DataChangeDeltaLowering.Apply(root, profile);
         var paged = new SeekPass(profile, capabilities).Visit(withChanges);
         var selected = new Before(profile, capabilities, paged).Visit(paged);
-        var joined = new JoinPass(profile, capabilities).Visit(selected);
+        var fetched = new FetchPass(profile, capabilities).Visit(selected);
+        var joined = new JoinPass(profile, capabilities).Visit(fetched);
         return new AggregatePass(profile, capabilities, ExpansionPhase.BeforeDialect).Visit(joined);
     }
 
@@ -105,6 +106,19 @@ internal static class ExpansionLowering
                 select = RankedSelections.DistinctOn(select, profile);
             }
             return select;
+        }
+    }
+
+    private sealed class FetchPass(SqlProfile profile, DialectCapabilitySet capabilities) : ExpansionTree
+    {
+        protected override SqlNode RewriteNode(SqlNode node)
+        {
+            var current = Children(node);
+            bool percent = current is SelectNode { LimitPercent: true } or SetNode { LimitPercent: true };
+            bool ties = current is SelectNode { LimitWithTies: true } or SetNode { LimitWithTies: true };
+            if (!percent && !ties) return current;
+            Emulated(capabilities, percent ? "query.fetch-percent" : "query.fetch-ties", "default", "fetch.window-boundary", ExpansionPhase.BeforeDialect);
+            return FetchPageLowering.Apply((QueryNode)current, profile);
         }
     }
 
