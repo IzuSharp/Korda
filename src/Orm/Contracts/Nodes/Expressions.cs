@@ -95,7 +95,12 @@ internal enum FunctionId
     ToDate, ToHex, ToLocalDate, ToLocalDateTime, ToTimestamp, Translate, Trim, Trunc, Uuid, UuidToBin, VarPop,
     VarSamp, Week, When, WidthBucket, Xmlagg, Xmlattributes, Xmlcomment, Xmlconcat, Xmlelement, Xmlexists,
     Xmlforest, XmlparseContent, XmlparseDocument, Xmlpi, Xmlquery, XmlserializeContent, XmlserializeDocument,
-    Year
+    Year,
+
+    // Vendor-specific semantics keep distinct discriminants from equally named portable operations.
+    VendorAesDecrypt = 1024, VendorAesEncrypt, VendorCompress, VendorDecode, VendorDesDecrypt,
+    VendorDesEncrypt, VendorEncode, VendorPassword, VendorSha1, VendorSha2, VendorUncompress,
+    VendorUncompressedLength, CubridDecr, CubridIncr,
 }
 internal sealed record BetweenNode(SqlNode Value, SqlNode Lower, SqlNode Upper,
     bool Negated) : SqlNode(NodeKind.Between);
