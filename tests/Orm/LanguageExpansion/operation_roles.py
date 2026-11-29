@@ -67,6 +67,10 @@ def verify_role_rejections(families):
         "comparison.quantified": [["right", "left", "quantifier"], ["left", "right", "operator"]],
         "array.all-match": [["sql-lambda", "array"], ["array"]],
         "update.model-update-get-table": [["source"], ["receiver"], []],
+        "select.into-command": [["source query"], ["destination", "source query"]],
+        "model.a00.sqlmodellist.at": [["index", "list"], ["index"]],
+        "declared.template-child": [["text"], ["typed expression or condition", "text"]],
+        "cte.model.returning-body": [["CTE name"], ["body statement"]],
         "arithmetic.add": [["right", "left"], ["left", "not-an-operand"]],
     }
     for op, mutations in vectors.items():
