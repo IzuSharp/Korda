@@ -22,7 +22,7 @@ def check_collections(run, directory, family):
     optional = [[json.loads(cell) for cell in r.split("\t")] for r in raw]
     assert optional == [[[1,[None]],[0,None]],[[1,["seen"]],[1,["seen"]]],[[0,None],[0,None]]], (family,optional)
     actual = run((directory / ("rows-" + family + ".sql")).read_text())
-    assert actual == ["u\tf\tt\tf\tf\tt\tu\tt\tt\tt\tt"], (family, actual)
+    assert actual == ["u\tf\tt\tf\tf\tt\tu\tt\tt\tt\tt\tt\tt\tf\tt\tf\tu"], (family, actual)
     setup = ("USE mysql; " if family in {"MySql", "MariaDb"} else "") + TABLES
     queries = (directory / ("collection-" + family + ".sql")).read_text()
     rows = run(setup + queries)
