@@ -94,6 +94,8 @@ internal static class RelationalValidator
     {
         switch (node)
         {
+            case SelectNullTestNode { Columns.Length: 1 } test when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(test.Query):
+                throw new KordaOrmException("KORM-DIALECT-006", "Select.IsNull", "SQLite requires a scalar cardinality proof.") { Profile = profile };
             case ScalarSubqueryNode scalar when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(scalar.Query):
                 throw new KordaOrmException("KORM-DIALECT-006", "Scalar", "SQLite requires an at-most-one-row proof.") { Profile = profile };
             case CteDefinitionNode { Materialization: not CteMaterialization.Default } cte

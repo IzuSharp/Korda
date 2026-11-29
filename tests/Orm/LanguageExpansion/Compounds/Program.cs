@@ -150,7 +150,10 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
     private readonly StringBuilder buffer = new();
     private readonly Dictionary<CteId, string> ctes = [];
     internal List<SlotId> Slots { get; } = [];
-    public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0), PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+    public SqlProfile Profile { get; } = new(family,
+        family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.Sqlite => new(3, 45), DatabaseFamily.MySql => new(8, 4), _ => new(11, 8) },
+        family switch { DatabaseFamily.PostgreSql => new(19, 0), DatabaseFamily.Sqlite => new(4, 0), DatabaseFamily.MySql => new(8, 5), _ => new(11, 9) },
+        family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
     public void Write(string sql) => buffer.Append(sql);
     public void Visit(SqlNode node, int precedence)
     {
@@ -182,6 +185,8 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
                 if (s.Having is not null) { Write(" HAVING "); Visit(s.Having, 0); }
                 if (s.Limit is not null) { Write(" LIMIT "); Visit(s.Limit, 0); }
                 break;
+            case SelectNullTestNode test: SelectNullTestWriter.Write(test, this); break;
+            case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
             case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", null => "NULL" }); break;
             case CompareNode compare:
                 Write("("); Visit(compare.Left, 0);

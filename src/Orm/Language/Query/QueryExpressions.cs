@@ -111,6 +111,7 @@ internal static partial class QueryExpressions
         RowInNode n => [n.Row, n.Query],
         ScalarSubqueryNode n => [n.Query],
         ExistsNode n => [n.Query],
+        SelectNullTestNode n => [n.Query],
         NamedWindowNode n => [n.Definition],
         WindowNode n => n.Partition.Concat(Order(n.Order)).Concat(Present(n.Frame?.Start.OffsetExpression, n.Frame?.End.OffsetExpression)),
         OverNode n => Present(n.Function, n.InlineWindow),

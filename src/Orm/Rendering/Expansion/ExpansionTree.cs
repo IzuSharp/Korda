@@ -137,6 +137,7 @@ internal class ExpansionTree
         DerivedTableNode n => RewriteDerivedTableNode(n),
         ExcludedNode n => n,
         ExistsNode n => RewriteExistsNode(n),
+        SelectNullTestNode n => RewriteSelectNullTest(n),
         FunctionNode n => RewriteFunctionNode(n),
         GroupingNode n => RewriteGroupingNode(n),
         InNode n => RewriteInNode(n),
@@ -628,6 +629,12 @@ internal class ExpansionTree
         if (ReferenceEquals(newOnEmpty, n.OnEmpty) &&
             ReferenceEquals(newOnError, n.OnError)) return n;
         return n with { OnEmpty = newOnEmpty, OnError = newOnError };
+    }
+
+    private SelectNullTestNode RewriteSelectNullTest(SelectNullTestNode test)
+    {
+        var query = (QueryNode)Visit(test.Query);
+        return ReferenceEquals(query, test.Query) ? test : test with { Query = query };
     }
 
     private ExistsNode RewriteExistsNode(ExistsNode n)
