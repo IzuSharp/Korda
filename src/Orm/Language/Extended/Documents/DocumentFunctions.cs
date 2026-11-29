@@ -74,6 +74,7 @@ public static partial class Sql
     /// <summary>Sets the explicit SQL/JSON RETURNING type.</summary>
     public static Field<TResult> Returning<T,TResult>(this Field<T> source, SqlType<TResult> type)
     {
+        if (source.Node is JsonConstructionNode json) DocumentArguments.RequireFallbacks(json, type.Descriptor);
         SqlNode node = source.Node switch
         {
             JsonConstructionNode { Operation: FunctionId.JsonObject or FunctionId.JsonbObject or FunctionId.JsonArray or FunctionId.JsonbArray
@@ -107,7 +108,7 @@ public static partial class Sql
         if (fallback is not null) SqlSemanticBuilder.RequireMatch(field.TypeDescriptor, fallback.TypeDescriptor, "Json.Default");
         var outcome = new DocumentOutcome(policy, fallback?.Node);
         var updated = empty ? call with { OnEmpty = outcome } : call with { OnError = outcome };
-        return new(field.Type, updated, ParameterValues.MergeCaptured(ModelCaptures.From(field.Captured, [updated]),
+        return new(field.Type, updated, ParameterValues.MergeCaptured(DocumentArguments.WithoutFallback(call, empty, field.Captured),
             fallback?.Captured ?? ParameterValues.Empty));
     }
 

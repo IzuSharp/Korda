@@ -90,6 +90,25 @@ internal static partial class SqlSemanticBuilder
 
 internal static class DocumentArguments
 {
+    internal static void RequireFallbacks(JsonConstructionNode node, SqlTypeDescriptor result)
+    {
+        Validate(node.OnEmpty);
+        Validate(node.OnError);
+        void Validate(DocumentOutcome outcome)
+        {
+            if (outcome.Policy == DocumentOnOutcome.Value &&
+                (outcome.DefaultValue == null || SqlSemanticBuilder.RelationalFieldType(outcome.DefaultValue) != result))
+                throw SqlSemanticBuilder.TypeMismatch("Json.Default");
+        }
+    }
+
+    internal static ParameterValues WithoutFallback(JsonConstructionNode node, bool empty, ParameterValues source)
+    {
+        var retained = empty ? node with { OnEmpty = node.OnEmpty with { DefaultValue = null } }
+            : node with { OnError = node.OnError with { DefaultValue = null } };
+        return ModelCaptures.From(source, [retained]);
+    }
+
     internal static (ImmutableArray<SqlNode> Nodes, ImmutableArray<SqlTypeDescriptor> Types, ParameterValues Captured)
         Freeze(IEnumerable<IField> arguments)
     {

@@ -14,7 +14,7 @@ internal static class DocumentAggregateWriter
             throw Unsupported("document.aggregate.operation");
         if (!pg && (xml || binary)) throw Unsupported("document.aggregate.type");
         if (writer.Profile.Family == DatabaseFamily.MariaDb)
-            throw Unsupported("document.aggregate.group-concat-limit");
+            throw Unsupported(obj ? "document.aggregate.object-result-width" : "document.aggregate.group-concat-limit");
         if (!pg && !sqlite && (node.Filter is not null || node.Distinct || !node.WithinGroup.IsEmpty))
             throw Unsupported("document.aggregate.order-filter-distinct");
         if (obj && (node.Distinct || !node.WithinGroup.IsEmpty)) throw Unsupported("document.object-aggregate.order-distinct");

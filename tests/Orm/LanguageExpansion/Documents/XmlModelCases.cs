@@ -4,6 +4,7 @@ internal static class XmlModelCases
 {
     internal static void Run(string directory, SqlProfile profile)
     {
+        DocumentCaptureCases.Run();
         var xml = SqlXml.Type;
         var nullable = SqlTypes.NullableReference(xml);
         var raw = SqlXml.ValueOf("<r/>");

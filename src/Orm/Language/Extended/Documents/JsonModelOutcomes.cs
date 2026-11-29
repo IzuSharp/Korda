@@ -34,7 +34,9 @@ public static partial class JsonModelOperations
             option == JsonPathOutcome.Value && (query || before.DefaultValue == null))
             throw Invalid();
         var after = before with { Policy = (DocumentOnOutcome)option };
-        return new(model.Type, empty ? call with { OnEmpty = after } : call with { OnError = after }, model.Captured);
+        var updated = empty ? call with { OnEmpty = after } : call with { OnError = after };
+        DocumentArguments.RequireFallbacks(updated, model.TypeDescriptor);
+        return new(model.Type, updated, model.Captured);
     }
 
     private static Field<T> SetDefault<T>(Field<T> model, bool empty, Field<T>? value)
@@ -45,6 +47,6 @@ public static partial class JsonModelOperations
         if (value != null) SqlSemanticBuilder.RequireMatch(call.ResultType, value.TypeDescriptor, "Json.Default");
         var after = before with { DefaultValue = value?.Node };
         var updated = empty ? call with { OnEmpty = after } : call with { OnError = after };
-        return new(model.Type, updated, ParameterValues.MergeCaptured(ModelCaptures.From(model.Captured, [updated]), value?.Captured ?? ParameterValues.Empty));
+        return new(model.Type, updated, ParameterValues.MergeCaptured(DocumentArguments.WithoutFallback(call, empty, model.Captured), value?.Captured ?? ParameterValues.Empty));
     }
 }

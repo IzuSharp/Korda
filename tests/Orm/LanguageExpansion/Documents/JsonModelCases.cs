@@ -37,6 +37,9 @@ internal static class JsonModelCases
         Check(inactive.GetJsonOnEmptyDefault() == null && path.Default(two).OnError().GetJsonOnError() == JsonPathOutcome.Value,
             "default roles independent");
         Reject(() => active.WithJsonOnEmptyDefault(null));
+        Reject(() => active.Returning(SqlTypes.Text));
+        Reject(() => active.WithoutJsonReturning(Sql.NullableJsonType));
+        Reject(() => stored.Returning(SqlTypes.Text).WithJsonOnEmpty(JsonPathOutcome.Value));
         Reject(() => path.WithJsonOnEmpty(JsonPathOutcome.EmptyObject));
         var emptyObject = Sql.JsonQuery(document, Text("$.missing")).WithJsonOnEmpty(JsonPathOutcome.EmptyObject);
         var objectAgg = Sql.JsonObjectAgg(Text("x"), one).WithJsonObjectAggEntry(entries[1]);
@@ -62,7 +65,7 @@ internal static class JsonModelCases
             var writer = new TestWriter(profile);
             var sql = new List<string> { writer.Render(values.Node), writer.Render(values.AbsentOnNull().Node), writer.Render(none.Node) };
             if (profile.Family == DatabaseFamily.PostgreSql)
-                sql.AddRange([writer.Render(jsonb.Node), writer.Render(active.Node), writer.Render(emptyObject.Node)]);
+                sql.AddRange([writer.Render(jsonb.Node), writer.Render(active.Node), writer.Render(emptyObject.Node), writer.Render(Sql.JsonArray(data.Where(Sql.False())).Node)]);
             File.WriteAllText(Path.Combine(directory, name + "-json-model.sql"), "SELECT " + string.Join(", ", sql) + ";");
         }
         Reject(() => new TestWriter(pg with { Family = DatabaseFamily.MariaDb }).Render(values.Node));
