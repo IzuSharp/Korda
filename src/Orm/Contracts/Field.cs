@@ -24,6 +24,7 @@ internal interface IFieldPayload
     SqlNode Node { get; }
     ParameterValues Captured { get; }
     SqlName? PhysicalColumnOwner { get; }
+    IField RebindProjectedColumn(RelationId relation, ResultColumn column);
     IField CaptureInput(object? input, IFieldInputFactory factory);
     IField CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory);
 }
@@ -46,6 +47,14 @@ public sealed class Field<T> : IField, IFieldPayload
     ParameterValues IFieldPayload.Captured => Captured;
     SqlName? IFieldPayload.PhysicalColumnOwner => PhysicalColumnOwner;
     private SqlName? PhysicalColumnOwner { get; }
+
+    IField IFieldPayload.RebindProjectedColumn(RelationId relation, ResultColumn column)
+    {
+        if (column.Type != Type.Descriptor)
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(column), "A projected column must keep the declared SQL type.");
+        return new Field<T>(Type, new ColumnNode(relation, new SqlName([column.Alias]), column.Type, column.ConversionId),
+            ParameterValues.Empty);
+    }
 
     IField IFieldPayload.CaptureCell(DynamicRecord record, int ordinal, IFieldInputFactory factory) =>
         factory.Capture(record.Get(ordinal, Type), Type);

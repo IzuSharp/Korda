@@ -47,9 +47,23 @@ internal static partial class Program
         foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
             Fail("KORM-DIALECT-004", () => KeyedSql(source, Postgres with { Family = family }));
         Fail("KORM-DIALECT-001", () => KeyedSql(query, Postgres with { Family = DatabaseFamily.Sqlite }));
+        var prefix = Sql.WithRecursive("candidate", "candidate_price", "candidate_id").As(incoming);
+        var relation = prefix.Definition.As("supplied");
+        var candidate = Sql.Select(relation.Column("candidate_price", SqlTypes.Int64), relation.Column("candidate_id", SqlTypes.Int64)).From(relation);
+        var prefixedQuery = prefix.WithRecursive(false).MergeInto(target, price, id).Key(id).Select(candidate);
+        var prefixedValues = prefix.MergeInto(target, new IField[] { id, price }.AsEnumerable()).Key(id)
+            .Values(Sql.Literal(11L, SqlTypes.Int64), Sql.Literal(99L, SqlTypes.Int64));
+        var orphan = Sql.MergeInto(target, price, id).Key(id).Select(candidate);
+        Fail("KORM-SCOPE-001", () => KeyedSql(orphan));
+        Fail("KORM-DIALECT-001", () => KeyedSql(prefix.MergeInto(target, price, id).Key(id).Select(candidate)));
+        Fail("KORM-DIALECT-001", () => Write(prefix.MergeInto(Books).Using(Incoming).On(Id.Eq(SourceId)).WhenMatched().ThenDelete()));
+        Check(KeyedSql(prefixedQuery).StartsWith("WITH ", StringComparison.Ordinal) &&
+              KeyedSql(prefixedValues).StartsWith("WITH RECURSIVE ", StringComparison.Ordinal), "The ordinary MERGE and recursive INSERT headers must be preserved.");
         if (directory is null) return;
         Directory.CreateDirectory(directory);
         var triggered = keyed.Values(Sql.Literal(3L, SqlTypes.Int64), Sql.Literal(7L, SqlTypes.Int64), Sql.Literal(12L, SqlTypes.Int64));
+        File.WriteAllText(Path.Combine(directory, "keyed-cte-query.sql"), KeyedSql(prefixedQuery));
+        File.WriteAllText(Path.Combine(directory, "keyed-cte-values.sql"), KeyedSql(prefixedValues));
         File.WriteAllText(Path.Combine(directory, "keyed-trigger.sql"), KeyedSql(triggered));
         File.WriteAllText(Path.Combine(directory, "keyed-default.sql"), KeyedSql(omitted));
         File.WriteAllText(Path.Combine(directory, "keyed-select.sql"), KeyedSql(query));
@@ -58,7 +72,9 @@ internal static partial class Program
     private static string KeyedSql(KeyedMerge command, SqlProfile? profile = null)
     {
         var writer = new FixtureWriter(profile ?? Postgres);
-        KeyedMergeRenderer.Write((KeyedMergeNode)command.Node, writer);
+        var node = (KeyedMergeNode)command.Node;
+        foreach (var cte in node.Ctes) writer.Definitions.Add(cte.Id, cte.Name);
+        KeyedMergeRenderer.Write(node, writer);
         return writer.Text;
     }
 }

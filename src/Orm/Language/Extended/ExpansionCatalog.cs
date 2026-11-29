@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "0a633e1e65962fb583ed245fd91a0f2abba4ef36727ee31734b8ded0d016de47";
+    internal const string Hash = "44b12c0a2fa53fe790c39f710d9d58591b737643fa879189738aa7ba07931331";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -737,8 +737,10 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.keyed-merge", "cte.keyed-merge", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "keyed-merge.keys", "cte.recursive-merge-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.merge", "cte.merge", SqlCapabilityState.Native,
-            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "cte.recursive-merge-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.model-body", "cte.model-body", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.model-columns", "cte.model-columns", SqlCapabilityState.Native,
@@ -3080,8 +3082,10 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.keyed-merge", "cte.keyed-merge", SqlCapabilityState.Unsupported,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "keyed-merge.keys", "cte.recursive-merge-profile"], null, ExpansionPhase.None, "cte.keyed-merge.sqlite-3.45", [], CommandTransportRequirement.Any),
         new("cte.merge", "cte.merge", SqlCapabilityState.Unsupported,
-            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.merge.sqlite-3.45", [], CommandTransportRequirement.Any),
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "cte.recursive-merge-profile"], null, ExpansionPhase.None, "cte.merge.sqlite-3.45", [], CommandTransportRequirement.Any),
         new("cte.model-body", "cte.model-body", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.model-columns", "cte.model-columns", SqlCapabilityState.Native,
@@ -5428,8 +5432,10 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Unsupported,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.insert.mysql-8.4", [], CommandTransportRequirement.Any),
+        new("cte.keyed-merge", "cte.keyed-merge", SqlCapabilityState.Unsupported,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "keyed-merge.keys", "cte.recursive-merge-profile"], null, ExpansionPhase.None, "cte.keyed-merge.mysql-8.4", [], CommandTransportRequirement.Any),
         new("cte.merge", "cte.merge", SqlCapabilityState.Unsupported,
-            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.merge.mysql-8.4", [], CommandTransportRequirement.Any),
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "cte.recursive-merge-profile"], null, ExpansionPhase.None, "cte.merge.mysql-8.4", [], CommandTransportRequirement.Any),
         new("cte.model-body", "cte.model-body", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.model-columns", "cte.model-columns", SqlCapabilityState.Native,
@@ -7779,8 +7785,10 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.delete.mariadb-11.8", [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Unsupported,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.insert.mariadb-11.8", [], CommandTransportRequirement.Any),
+        new("cte.keyed-merge", "cte.keyed-merge", SqlCapabilityState.Unsupported,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "keyed-merge.keys", "cte.recursive-merge-profile"], null, ExpansionPhase.None, "cte.keyed-merge.mariadb-11.8", [], CommandTransportRequirement.Any),
         new("cte.merge", "cte.merge", SqlCapabilityState.Unsupported,
-            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.merge.mariadb-11.8", [], CommandTransportRequirement.Any),
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile", "cte.recursive-merge-profile"], null, ExpansionPhase.None, "cte.merge.mariadb-11.8", [], CommandTransportRequirement.Any),
         new("cte.model-body", "cte.model-body", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.model-columns", "cte.model-columns", SqlCapabilityState.Native,

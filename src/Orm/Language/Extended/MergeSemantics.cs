@@ -127,11 +127,14 @@ internal static partial class DmlValidator
         _ => []
     };
 
-    internal static void RequireMergeProfile(SqlProfile profile)
+    internal static void RequireMergeProfile(SqlProfile profile, ImmutableArray<CteDefinitionNode> ctes = default)
     {
         if (profile.Family != DatabaseFamily.PostgreSql || profile.MinimumVersion.Major != 18 ||
             profile.MaximumExclusive > new Version(19, 0))
             throw new KordaOrmException("KORM-DIALECT-001", "Merge", "MERGE requires the PostgreSQL 18 profile.") { Profile = profile };
+        if (!ctes.IsDefaultOrEmpty && ctes.Any(cte => cte.UsesRecursiveKeyword))
+            throw new KordaOrmException("KORM-DIALECT-001", "Merge.Recursive",
+                "PostgreSQL 18 rejects WITH RECURSIVE on a MERGE statement.") { Profile = profile };
     }
 }
 

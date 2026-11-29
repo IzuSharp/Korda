@@ -9217,6 +9217,2212 @@
       ]
     },
     {
+      "OperationId": "cte.keyed-merge",
+      "FamilyId": "Q05",
+      "NodeKind": "KeyedMerge",
+      "OrderedChildRoles": [
+        "ordered CTE definitions",
+        "declared columns",
+        "body statement"
+      ],
+      "BuilderTransition": "Begin a keyed command under a WITH clause. PostgreSQL 18 uses INSERT for VALUES and native MERGE for query sources; the latter rejects WITH RECURSIVE.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.KeyedMerge",
+      "Renderer": "Korda.Orm.KeyedMergeRenderer.Write",
+      "AvailabilityId": "cte.keyed-merge",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile",
+        "keyed-merge.keys",
+        "cte.recursive-merge-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumnsN"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumnsN"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`2<!!0,!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`3<!!0,!!1,!!2>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`4<!!0,!!1,!!2,!!3>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`5<!!0,!!1,!!2,!!3,!!4>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`6<!!0,!!1,!!2,!!3,!!4,!!5>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 8,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 10,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 11,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 12,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 13,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 14,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 15,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 16,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 17,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 18,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 19,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 20,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 21,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 22,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column22",
+              "Type": "Korda.Orm.Field`1<!!21>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
+        }
+      ],
+      "Fixtures": [
+        "Q05-CHAIN-ORDER",
+        "Q05-NAME-DEGREE",
+        "Q05-RECURSIVE-KEYWORD",
+        "Q05-RENAME-SNAPSHOT"
+      ]
+    },
+    {
       "OperationId": "cte.merge",
       "FamilyId": "Q05",
       "NodeKind": "Merge",
@@ -9238,7 +11444,8 @@
         "cte.declaration-order",
         "cte.projection-degree",
         "cte.alias-scope",
-        "cte.materialization-profile"
+        "cte.materialization-profile",
+        "cte.recursive-merge-profile"
       ],
       "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
       "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
@@ -18306,6 +20513,154 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -39177,8 +41532,32 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record> MergeKeyStepN<R> mergeInto(Table<R> table, Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumnsN"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39186,8 +41565,81 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8> MergeKeyStep8<R, T1, T2, T3, T4, T5, T6, T7, T8> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 8,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39195,8 +41647,116 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> MergeKeyStep13<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 13,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39204,8 +41764,151 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> MergeKeyStep18<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 18,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39213,8 +41916,74 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7> MergeKeyStep7<R, T1, T2, T3, T4, T5, T6, T7> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 7,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39222,8 +41991,144 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> MergeKeyStep17<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 17,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39231,8 +42136,109 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> MergeKeyStep12<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 12,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39240,8 +42246,123 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> MergeKeyStep14<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 14,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39249,8 +42370,130 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> MergeKeyStep15<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 15,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39258,8 +42501,172 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> MergeKeyStep21<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 21,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39267,8 +42674,102 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> MergeKeyStep11<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 11,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39276,8 +42777,95 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> MergeKeyStep10<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 10,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39285,8 +42873,179 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> MergeKeyStep22<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20, Field<T21> field21, Field<T22> field22)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 22,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column21",
+              "Type": "Korda.Orm.Field`1<!!20>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column22",
+              "Type": "Korda.Orm.Field`1<!!21>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39320,8 +43079,46 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3> MergeKeyStep3<R, T1, T2, T3> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`3<!!0,!!1,!!2>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39329,8 +43126,60 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5> MergeKeyStep5<R, T1, T2, T3, T4, T5> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 5,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`5<!!0,!!1,!!2,!!3,!!4>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39338,8 +43187,53 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4> MergeKeyStep4<R, T1, T2, T3, T4> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 4,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`4<!!0,!!1,!!2,!!3>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39347,8 +43241,88 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9> MergeKeyStep9<R, T1, T2, T3, T4, T5, T6, T7, T8, T9> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 9,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39356,8 +43330,32 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1> MergeKeyStep1<R, T1> mergeInto(Table<R> table, Field<T1> field1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39365,8 +43363,158 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> MergeKeyStep19<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 19,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39374,8 +43522,137 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> MergeKeyStep16<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 16,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39383,8 +43660,67 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6> MergeKeyStep6<R, T1, T2, T3, T4, T5, T6> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 6,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`6<!!0,!!1,!!2,!!3,!!4,!!5>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39392,8 +43728,165 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> MergeKeyStep20<R, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2, Field<T3> field3, Field<T4> field4, Field<T5> field5, Field<T6> field6, Field<T7> field7, Field<T8> field8, Field<T9> field9, Field<T10> field10, Field<T11> field11, Field<T12> field12, Field<T13> field13, Field<T14> field14, Field<T15> field15, Field<T16> field16, Field<T17> field17, Field<T18> field18, Field<T19> field19, Field<T20> field20)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 20,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column3",
+              "Type": "Korda.Orm.Field`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column4",
+              "Type": "Korda.Orm.Field`1<!!3>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column5",
+              "Type": "Korda.Orm.Field`1<!!4>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column6",
+              "Type": "Korda.Orm.Field`1<!!5>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column7",
+              "Type": "Korda.Orm.Field`1<!!6>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column8",
+              "Type": "Korda.Orm.Field`1<!!7>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column9",
+              "Type": "Korda.Orm.Field`1<!!8>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column10",
+              "Type": "Korda.Orm.Field`1<!!9>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column11",
+              "Type": "Korda.Orm.Field`1<!!10>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column12",
+              "Type": "Korda.Orm.Field`1<!!11>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column13",
+              "Type": "Korda.Orm.Field`1<!!12>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column14",
+              "Type": "Korda.Orm.Field`1<!!13>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column15",
+              "Type": "Korda.Orm.Field`1<!!14>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column16",
+              "Type": "Korda.Orm.Field`1<!!15>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column17",
+              "Type": "Korda.Orm.Field`1<!!16>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column18",
+              "Type": "Korda.Orm.Field`1<!!17>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column19",
+              "Type": "Korda.Orm.Field`1<!!18>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column20",
+              "Type": "Korda.Orm.Field`1<!!19>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39401,8 +43894,32 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record> MergeKeyStepN<R> mergeInto(Table<R> table, Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumnsN"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -39410,8 +43927,39 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "<R extends Record, T1, T2> MergeKeyStep2<R, T1, T2> mergeInto(Table<R> table, Field<T1> field1, Field<T2> field2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.keyed-merge",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "MergeInto",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column1",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column2",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.KeyedMergeColumns`2<!!0,!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -43968,8 +48516,32 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(Name table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -43977,8 +48549,53 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -43986,8 +48603,60 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "firstBinding",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remainingBindings",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -43995,8 +48664,53 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "expression",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -44004,8 +48718,39 @@
       "DeclaringType": "org.jooq.WithStep",
       "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
       "Signature": "SelectWhereStep<Record> selectFrom(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "cte.select-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithClause",
+          "MethodName": "SelectFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "fragment",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "output",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

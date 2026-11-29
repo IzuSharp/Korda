@@ -67,6 +67,21 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
     }
     Save("ordered-named-ctes", staged);
     Save("named-by-callback", byCallback);
+    var witness = Sql.Value(123456, SqlTypes.Int32).As("v");
+    var output = Sql.Project<int>(witness);
+    var profile = new FixtureWriter(family).Profile;
+    var fromDeclared = next.SelectFrom(profile, "(SELECT {0} AS v)", "declared", output, SqlTemplatePart.From(Sql.Literal(23)));
+    var projected = ((SelectNode)fromDeclared.Node).Projection[0].Expression;
+    if (projected is not ColumnNode { Name.Segments: ["v"] } || fromDeclared.Projection.Shape != output.Shape)
+        throw new InvalidOperationException("The declared output must become a column of the local relation.");
+    var witnessSlot = ((ParameterNode)((AliasNode)witness.Node).Expression).Slot;
+    Reject("KORM-BIND-001", () => fromDeclared.Captured.ValidateBinding([], [new(witnessSlot, -1, 0, "v", SqlTypes.Int32.Descriptor)]));
+    Save("cte-fragment-source", fromDeclared);
+    var byName = Sql.With("declared_source", "v").As(Sql.Select(Sql.Literal(31)));
+    Save("cte-named-source", byName.SelectFrom(Sql.Name("declared_source"), output));
+    var qualified = (SelectNode)next.SelectFrom(Sql.Name("sales", "books"), output).Node;
+    if (qualified.From is not TableNode { Name.Segments: ["sales", "books"] })
+        throw new InvalidOperationException("A qualified table name was changed.");
     Save("cte-star", next.SelectFrom(end, end.Column("value", SqlTypes.Int32)));
     var mixed = next.Select(new ISelectFieldOrAsterisk[] { end.Asterisk(end.Column("value", SqlTypes.Int32)), Sql.Literal(3) }).From(end);
     if (mixed.Projection.Shape.Columns.Length != 2) throw new InvalidOperationException("The mixed select list lost a projected field.");
@@ -158,6 +173,11 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
                 }
                 if (s.From is not null) { Write(" FROM "); Visit(s.From, 0); }
                 if (s.Limit is not null) { Write(" LIMIT "); Visit(s.Limit, 0); }
+                break;
+            case SqlFragmentTableNode fragment: SqlFragmentWriter.WriteTable(fragment, this); break;
+            case TableNode table:
+                Write(Quote(table.Name));
+                if (table.Alias is not null) Write(" AS " + Name(table.Alias));
                 break;
             case CteReferenceNode c: Write(Name(ctes[c.Cte]) + " AS " + Name(c.Alias)); break;
             case ColumnNode c: Write(Quote(c.Name)); break;
