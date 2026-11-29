@@ -19,9 +19,11 @@ def run(*command):
     subprocess.run(command, cwd=ROOT, check=True)
 
 
-def verify(path):
+def verify(path, package=None):
     plan = json.loads(path.read_text())
-    groups, modules = orm_checks(plan)
+    if package and package not in plan["orm_jobs"] and package not in plan["module_packages"]:
+        raise ValueError(f"No selected ORM package named {package!r}")
+    groups, modules = orm_checks(plan, package)
     print(f"Running {len(groups)} selected ORM action groups and {len(modules)} modules.", flush=True)
     for module in modules:
         if module == "orm-oracle":
@@ -30,8 +32,12 @@ def verify(path):
         run(sys.executable, CI / "worker.py", "module-check", path, module)
         if module in plan["artifacts"]:
             source = ROOT / plan["artifacts"][module]
-            target = ROOT / "artifacts/orm-module-outputs" / module
-            if source.is_dir():
+            folder = "modules" if package and package != "orm" else "orm-module-outputs"
+            target = ROOT / "artifacts" / folder / module
+            if source == target:
+                if not target.is_dir():
+                    raise ValueError(f"Missing module output directory {target}")
+            elif source.is_dir():
                 shutil.copytree(source, target, dirs_exist_ok=True)
             else:
                 target.mkdir(parents=True, exist_ok=True)
@@ -45,15 +51,16 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--plan", type=Path, help="Use an existing impact plan")
     selection.add_argument("--base", help="Limit tests to those selected by changes from this revision to HEAD")
+    parser.add_argument("--package", help="Run only the selected checks assigned to this ORM package")
     args = parser.parse_args()
     if args.plan:
-        verify(args.plan.resolve())
+        verify(args.plan.resolve(), args.package)
     else:
         with tempfile.TemporaryDirectory(prefix="korda-orm-checks-") as work:
             path = Path(work) / "plan.json"
             plan = plan_tree(args.base or "HEAD", full=args.base is None)
             path.write_text(json.dumps(plan))
-            verify(path)
+            verify(path, args.package)
 
 
 if __name__ == "__main__":

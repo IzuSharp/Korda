@@ -23,7 +23,7 @@ def require_checks(plan, results, artifacts):
         want = "success" if required else "skipped"
         if results[name]["result"] != want:
             raise ValueError(f"{name}: expected {want}, got {results[name]['result']}")
-    packages = set(plan["public_checks"]) | set(plan["module_packages"])
+    packages = set(plan["public_checks"]) | set(plan["module_packages"]) | set(plan.get("build_packages", ()))
     missing = {f"candidate-{p}" for p in packages} - artifacts
     if missing or not set(plan["candidates"]).issubset(packages):
         raise ValueError(
@@ -100,7 +100,7 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--verify"]:
         plan = workflow_plan(json.loads(Path("artifacts/plan.json").read_text()))
-        packages = plan["public_checks"] or plan["module_packages"]
+        packages = plan["public_checks"] or plan["module_packages"] or plan["build_packages"]
         artifacts = set()
         if packages:
             endpoint = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"

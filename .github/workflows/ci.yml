@@ -63,6 +63,7 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.scope] || '0.1.0-ci.1' }}
+      mode: ${{ contains(fromJSON(needs.plan.outputs.plan).build_packages, matrix.scope) && 'module-pack' || 'run' }}
       scope: ${{ matrix.scope }}
       resources: ${{ toJSON(fromJSON(needs.plan.outputs.plan).resources[matrix.scope]) }}
       plan: ${{ needs.plan.outputs.plan }}

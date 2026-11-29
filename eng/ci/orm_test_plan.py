@@ -1,28 +1,84 @@
-"""Project the detailed impact plan onto the package-level GitHub jobs."""
+"""Project selected ORM tests onto the packages that own their code."""
+
+from collections import defaultdict
 
 
-def orm_checks(plan):
-    return ([group for group in plan["build_scopes"] if group.startswith("orm.")],
-            [module for module in plan["modules"] if module.startswith("orm-")])
+def orm_checks(plan, package=None):
+    if package is None:
+        return ([g for g in plan["build_scopes"] if g.startswith("orm.")],
+                [m for m in plan["modules"] if m.startswith("orm-")])
+    checks = plan["orm_jobs"].get(package, {})
+    return checks.get("groups", []), checks.get("modules", [])
+
+
+def assign_orm_checks(plan, catalog, selected):
+    owners = defaultdict(set)
+    for package in sorted(catalog.packages):
+        if not package.startswith("orm-package-"):
+            continue
+        todo = [package]
+        while todo:
+            module = todo.pop()
+            if package not in owners[module]:
+                owners[module].add(package)
+                todo.extend(catalog.modules[module].get("includes", []))
+
+    def home(modules):
+        # External test modules declare the production modules they exercise.
+        visited = set()
+        level = set(modules)
+        while level and owners:
+            packages = level & catalog.packages.keys() & owners.keys()
+            if not packages:
+                packages = {p for m in level for p in owners.get(m, ())}
+            if packages:
+                # Shared checks execute once, preferring a package being built.
+                return min(packages, key=lambda p: (p not in plan["module_packages"], p))
+            visited.update(level)
+            level = {d for m in level for d in catalog.modules[m].get("depends", ())} - visited
+        return "orm"
+
+    jobs = defaultdict(lambda: {"groups": [], "modules": []})
+    groups, modules = orm_checks(plan)
+    for group in groups:
+        sources = [m for m in selected if group in catalog.modules[m].get("checks", ())]
+        jobs[home(sources)]["groups"].append(group)
+    for module in modules:
+        package = home([module])
+        consumers = {p for p, inputs in plan["compose_from"].items() if module in inputs}
+        # A shared internal artifact must be ready before any consuming package starts.
+        if consumers - {package}:
+            package = "orm"
+        jobs[package]["modules"].append(module)
+    return dict(jobs)
 
 
 def workflow_plan(plan):
     groups, modules = orm_checks(plan)
     # GitHub expressions only need the scheduling fields. Workers read the full plan file.
-    keys = ("languages", "versions", "module_packages", "publication_stages", "artifacts",
-            "public_checks", "candidates")
+    keys = ("languages", "versions", "publication_stages", "artifacts", "public_checks", "candidates")
     result = {key: plan[key] for key in keys}
     result["build_scopes"] = [group for group in plan["build_scopes"] if group not in groups]
     result["resources"] = {group: plan["resources"][group] for group in result["build_scopes"]}
     result["modules"] = [module for module in plan["modules"] if module not in modules]
-    result["module_resources"] = {module: plan["module_resources"][module]
-                                  for module in result["modules"] + result["module_packages"]}
-    if groups or modules:
-        result["build_scopes"].append("orm")
-        resources = [plan["resources"][g] for g in groups] + [plan["module_resources"][m] for m in modules]
-        result["resources"]["orm"] = sorted({r for required in resources for r in required})
-    result["orm_outputs"] = any(module in plan["artifacts"] for module in modules)
-    # The release workflow consumes the checked package fingerprints on publishing main pushes.
+    result["build_packages"] = []
+    result["module_packages"] = []
+    result["module_resources"] = {m: plan["module_resources"][m] for m in result["modules"]}
+    jobs = plan["orm_jobs"]
+    for scope in sorted(set(jobs) | set(plan["module_packages"])):
+        groups, modules = orm_checks(plan, scope)
+        resources = {r for g in groups for r in plan["resources"][g]}
+        resources.update(r for m in modules for r in plan["module_resources"][m])
+        if scope in plan["module_packages"]:
+            resources.update(plan["module_resources"][scope])
+            if not scope.startswith("orm-package-") or set(plan["compose_from"][scope]) - set(modules):
+                result["module_packages"].append(scope)
+                result["module_resources"][scope] = sorted(resources)
+                continue
+            result["build_packages"].append(scope)
+        result["build_scopes"].append(scope)
+        result["resources"][scope] = sorted(resources)
+    result["orm_outputs"] = any(m in plan["artifacts"] for m in orm_checks(plan, "orm")[1])
     if any(plan["publication_stages"]):
         for key in ("inputs", "payload_inputs", "module_metadata_only"):
             result[key] = plan[key]

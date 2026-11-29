@@ -146,7 +146,7 @@ jobs:
           SCOPE: ${{ inputs.scope }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          for module in $(jq -r --arg id "$SCOPE" '.compose_from[$id][]' artifacts/plan.json); do
+          for module in $(jq -r --arg id "$SCOPE" '(.compose_from[$id] - (.orm_jobs[$id].modules // []))[]' artifacts/plan.json); do
             if [[ "$module" == orm-* ]]; then
               if [[ ! -d artifacts/orm-module-outputs ]]; then
                 gh run download "$GITHUB_RUN_ID" -n "orm-module-outputs" -D artifacts/orm-module-outputs
@@ -169,8 +169,11 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if [[ "$MODE" == run && "$SCOPE" == orm ]]; then
-            python3 tests/Orm/verify.py --plan artifacts/plan.json
+          if [[ "$SCOPE" == orm || "$SCOPE" == orm-package-* ]]; then
+            python3 tests/Orm/verify.py --plan artifacts/plan.json --package "$SCOPE"
+            if [[ "$MODE" == module-pack ]]; then
+              python3 eng/ci/worker.py module-pack artifacts/plan.json "$SCOPE"
+            fi
           else
             python3 eng/ci/worker.py "$MODE" artifacts/plan.json "$SCOPE"
           fi

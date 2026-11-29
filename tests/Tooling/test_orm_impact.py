@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "eng/ci"))
 from modules.orm import FAMILIES, NATIVE, SAMPLE_CASES, recipes, sample_profiles
 from fixtures.orm_routes import activate
+from orm_test_plan import workflow_plan
 
 
 def git(root, *args):
@@ -47,6 +48,7 @@ class OrmImpactTests(unittest.TestCase):
         for name in (
             "catalog.py",
             "impact.py",
+            "orm_test_plan.py",
             "facts.py",
             "database_plan.py",
             "worker.py",
@@ -480,6 +482,14 @@ class OrmImpactTests(unittest.TestCase):
             self.assertEqual(actions(p), {"orm.rawsql." + scope.lower()})
             self.assertEqual(list(p["resources"].values()), [["dotnet"]])
 
+    def test_package_test_jobs_follow_the_registered_payloads(self):
+        plan = self.plan("tests/Orm/Query/Projection.cs", "tests/Orm/Generation/Consumer.cs")
+        schedule = workflow_plan(plan | {"publication_stages": [[], [], []]})
+        self.assertEqual(schedule["build_scopes"], ["orm-package-core", "orm-package-generator"])
+        self.assertEqual(schedule["build_packages"], [])
+        self.assertEqual(plan["orm_jobs"]["orm-package-core"]["modules"], ["orm-query"])
+        self.assertEqual(plan["orm_jobs"]["orm-package-generator"]["modules"], ["orm-generator"])
+
     def test_archive_metadata_and_provider_props(self):
         for module, identity in [("core", "Korda.Orm"), ("precompile", "Korda.Orm.Precompile")]:
             key = "orm-package-" + module
@@ -489,6 +499,10 @@ class OrmImpactTests(unittest.TestCase):
             self.assertEqual(p["module_resources"], {key: ["dotnet"]})
             self.assertFalse(actions(p))
             self.assertFalse(p["modules"])
+            schedule = workflow_plan(p | {"publication_stages": [[], [], []]})
+            self.assertEqual(schedule["build_scopes"], [key])
+            self.assertEqual(schedule["build_packages"], [key])
+            self.assertEqual(schedule["resources"], {key: ["dotnet"]})
         manifest = self.repo / "packaging/orm/Korda.Orm.json"
         record = json.loads(manifest.read_text())
         record["description"] = "New description without a managed input change"

@@ -14,6 +14,7 @@ from facts import manifest_payload_entry
 from language import language, purpose
 from database_plan import plan_actions
 from modules import orm_language
+from orm_test_plan import assign_orm_checks
 
 
 def changed_paths(base, tree):
@@ -261,7 +262,7 @@ def make_plan(
             and p not in direct
         }
     )
-    return dict(
+    plan = dict(
         result,
         changed_languages=changed_languages,
         inputs=hashes,
@@ -292,6 +293,8 @@ def make_plan(
             for p in module_packages
         },
     )
+    plan["orm_jobs"] = assign_orm_checks(plan, catalog, selected)
+    return plan
 
 
 def plan_tree(base, tree="HEAD", *, replay=None, full=False, images=False, reconcile=False):

@@ -9,7 +9,9 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "eng/ci"))
-from orm_test_plan import workflow_plan
+from catalog import load_catalog
+from orm_test_plan import assign_orm_checks, workflow_plan
+from plan_run import require_checks
 
 spec = importlib.util.spec_from_file_location("orm_test_entry", ROOT / "tests/Orm/verify.py")
 entry = importlib.util.module_from_spec(spec)
@@ -23,9 +25,16 @@ class OrmWorkflowTests(unittest.TestCase):
             "resources": {"orm.language.api": ["dotnet"], "orm.language.scalar.mysql": ["dotnet", "native", "orm-mysql-server"]},
             "modules": ["orm-query", "orm-types"], "module_resources": {"orm-query": ["dotnet"], "orm-types": ["native"]},
             "public_checks": [], "candidates": [], "module_packages": [], "languages": ["csharp"],
-            "versions": {}, "publication_stages": [[], [], []], "artifacts": {},
+            "versions": {}, "compose_from": {}, "publication_stages": [[], [], []], "artifacts": {},
             "language_action_reasons": {"orm.language.api": [f"tests/Orm/LanguageExpansion/Case{i}.cs" for i in range(6000)]},
         }
+
+        self.catalog = load_catalog("HEAD")
+        self.assign()
+
+    def assign(self):
+        selected = set(self.plan["modules"]) | {"orm-language-expansion-tests"}
+        self.plan["orm_jobs"] = assign_orm_checks(self.plan, self.catalog, selected)
 
     def test_large_orm_plan_uses_one_scheduled_job_and_a_file(self):
         self.assertGreater(len(json.dumps(self.plan)), 131072)
@@ -46,23 +55,60 @@ class OrmWorkflowTests(unittest.TestCase):
 
     def test_direct_command_runs_the_package_even_on_a_clean_checkout(self):
         received = []
-        def record(path):
-            received.append(entry.orm_checks(json.loads(path.read_text())))
+        def record(path, package):
+            received.append(entry.orm_checks(json.loads(path.read_text()), package))
         with patch.object(sys, "argv", ["verify.py"]), patch.object(entry, "verify", side_effect=record):
             entry.main()
         groups, modules = received[0]
         self.assertIn("orm.language.api", groups)
         self.assertIn("orm-language-expansion-tests", modules)
 
-    def test_packages_remain_separate_from_test_groups(self):
+    def test_enabled_packages_run_their_checks_and_pack_on_the_same_worker(self):
+        core, execution = "orm-package-core", "orm-package-execution"
+        self.catalog.packages.update({core: "Korda.Orm", execution: "Korda.Orm.Execution"})
+        self.plan["modules"].append("orm-execution-core")
+        self.plan["module_resources"].update({core: ["dotnet"], execution: ["dotnet"], "orm-execution-core": ["native"]})
+        self.plan["module_packages"] = [core, execution]
+        self.plan["compose_from"] = {core: ["orm-query"], execution: []}
+        self.plan["artifacts"] = {"orm-query": "artifacts/query"}
         self.plan["build_scopes"].append("postgresql")
         self.plan["resources"]["postgresql"] = ["pg-server"]
-        self.plan["module_packages"] = ["orm-package-core", "orm-package-schema"]
-        self.plan["module_resources"].update({p: ["dotnet"] for p in self.plan["module_packages"]})
+        self.assign()
         schedule = workflow_plan(self.plan)
-        self.assertEqual(schedule["build_scopes"], ["postgresql", "orm"])
-        self.assertEqual(schedule["resources"]["postgresql"], ["pg-server"])
-        self.assertEqual(schedule["module_packages"], self.plan["module_packages"])
-        self.assertEqual(schedule["module_resources"], {p: ["dotnet"] for p in self.plan["module_packages"]})
-        self.plan.update(build_scopes=[], modules=[])
-        self.assertEqual(workflow_plan(self.plan)["build_scopes"], [])
+        self.assertEqual(schedule["build_scopes"], ["postgresql", core, execution])
+        self.assertEqual(schedule["resources"], {
+            "postgresql": ["pg-server"], core: ["dotnet", "native", "orm-mysql-server"], execution: ["dotnet", "native"],
+        })
+        self.assertEqual(schedule["build_packages"], [core, execution])
+        self.assertEqual(schedule["module_packages"], [])
+        self.assertFalse(schedule["orm_outputs"])
+        self.assertEqual(entry.orm_checks(self.plan, execution), ([], ["orm-execution-core"]))
+        self.assertEqual(entry.orm_checks(self.plan, core), (self.plan["build_scopes"][:2], ["orm-query", "orm-types"]))
+        results = {name: {"result": "success"} for name in ("plan", "security", "build")}
+        results["modules"] = {"result": "skipped"}
+        artifacts = {"candidate-" + p for p in [core, execution]}
+        require_checks(schedule, results, artifacts)
+        with self.assertRaisesRegex(ValueError, "Missing verified package"):
+            require_checks(schedule, results, artifacts - {"candidate-" + execution})
+
+        # Test-only changes retain the package boundary and never produce a candidate.
+        self.plan.update(module_packages=[], compose_from={}, artifacts={})
+        self.assign()
+        schedule = workflow_plan(self.plan)
+        self.assertEqual(schedule["build_scopes"], ["postgresql", core, execution])
+        self.assertEqual(schedule["build_packages"], [])
+
+    def test_shared_internal_output_is_built_once_before_its_consumers(self):
+        core, execution = "orm-package-core", "orm-package-execution"
+        self.catalog.packages.update({core: "Korda.Orm", execution: "Korda.Orm.Execution"})
+        self.plan["module_packages"] = [core, execution]
+        self.plan["compose_from"] = {core: ["orm-query"], execution: ["orm-query"]}
+        self.plan["artifacts"] = {"orm-query": "artifacts/query"}
+        self.plan["module_resources"].update({core: ["dotnet"], execution: ["dotnet"]})
+        self.assign()
+        schedule = workflow_plan(self.plan)
+        self.assertEqual(schedule["build_scopes"], ["orm"])
+        self.assertEqual(schedule["module_packages"], [core, execution])
+        self.assertTrue(schedule["orm_outputs"])
+        self.assertEqual(entry.orm_checks(self.plan, "orm"), ([], ["orm-query"]))
+        self.assertEqual(entry.orm_checks(self.plan, core), (self.plan["build_scopes"], ["orm-types"]))
