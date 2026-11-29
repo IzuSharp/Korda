@@ -81,6 +81,17 @@ internal static class AggregateSqlWriter
         if (node.Operation == AggregateId.Count && node.Arguments.IsEmpty) w.Write("*");
         else if (node.Operation == AggregateId.Count && node.Arguments is [TableNode table])
             TableCount(table, node.Distinct, w);
+        else if (node.Operation == AggregateId.Count && node.Arguments is [RowValueNode row])
+        {
+            if (row.Items.Length == 1) w.Visit(row.Items[0], 0);
+            else if (profile == DatabaseFamily.Sqlite) throw Unsupported(node.Operation, w, "count.distinct-tuple");
+            else
+            {
+                if (profile == DatabaseFamily.PostgreSql) w.Write("(");
+                Arguments(row.Items, w);
+                if (profile == DatabaseFamily.PostgreSql) w.Write(")");
+            }
+        }
         else if (!mode)
         {
             if (node.ResultType.Id.Value == "float64" && profile == DatabaseFamily.PostgreSql && !orderedSet &&

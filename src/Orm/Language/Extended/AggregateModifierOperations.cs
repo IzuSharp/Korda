@@ -30,6 +30,26 @@ public static class AggregateModifierOperations
     public static Field<T> OrderBy<T>(this Field<T> value, params SortField[] fields) =>
         Ordered(value, fields, false);
 
+    /// <summary>Uses order keys from a single-pass enumerable.</summary>
+    public static Field<T> OrderBy<T>(this Field<T> value, IEnumerable<SortField> fields) =>
+        Ordered(value, fields.ToArray(), false);
+
+    /// <summary>Declares ordered-set sort keys from a single-pass enumerable.</summary>
+    public static Field<T> WithinGroupOrderBy<T>(this Field<T> value, IEnumerable<SortField> fields) =>
+        Ordered(value, fields.ToArray(), true);
+
+    /// <summary>Uses the conjunction of conditions yielded by the input.</summary>
+    public static Field<T> FilterWhere<T>(this Field<T> value, IEnumerable<Condition> conditions) =>
+        FilterWhere(value, conditions.ToArray());
+
+    /// <summary>Includes rows whose Boolean field is TRUE.</summary>
+    public static Field<T> FilterWhere<T>(this Field<T> value, Field<bool> condition) =>
+        FilterWhere(value, new Condition(condition.Node, condition.Captured));
+
+    /// <summary>Includes rows whose nullable Boolean field is TRUE.</summary>
+    public static Field<T> FilterWhere<T>(this Field<T> value, Field<bool?> condition) =>
+        FilterWhere(value, new Condition(condition.Node, condition.Captured));
+
     /// <summary>Sets a GROUP_CONCAT separator, retaining its captured operand.</summary>
     public static Field<string?> Separator(this Field<string?> value, Field<string> separator)
     {
